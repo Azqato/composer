@@ -1,6 +1,6 @@
 {
   "beta-ballers-original": {
-    "annualized_turnover": 112.81095346842164,
+    "annualized_turnover": 112.6978752539644,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 33,
@@ -10,7 +10,7 @@
       "total": 33
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.999977699923063,
+    "herfindahl_index": 0.9999777502350652,
     "holdings": {
       "AGG": 0.0,
       "BIL": 0.0,
@@ -33,9 +33,9 @@
       "SPXS": 0.0,
       "SPXU": 0.0,
       "SQQQ": 0.0,
-      "TECL": 116963882.22221355,
+      "TECL": 0.0,
       "TECS": 0.0,
-      "TMF": 0.0,
+      "TMF": 459562394.97458994,
       "TMV": 0.0,
       "TQQQ": 0.0,
       "UCO": 0.0,
@@ -125,22 +125,22 @@
         "ticker": "YCS"
       }
     ],
-    "kurtosis": 18.735990472137985,
+    "kurtosis": 18.497554134403053,
     "oos_date": "2022-10-21",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.231549564016439,
-    "sortino_ratio": 4.87013486202862,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.234385354591968,
+    "sortino_ratio": 4.933108566777252,
     "spy_best_day_baseline": {
       "days": 1761,
       "top_five_percent_day_contribution": 2.238719
     },
     "symphony_id": "mlgAKFuUIPZiCT0aV7ho",
-    "tail_ratio": 1.4721806904383443,
-    "top_five_percent_day_contribution": 0.9765921666178251,
-    "top_one_day_contribution": 0.032980147227836445,
-    "top_ten_percent_day_contribution": 1.4719849082826735,
-    "total_costs": 6814422652.95,
-    "win_rate": 0.5517633674630261
+    "tail_ratio": 1.474034654593078,
+    "top_five_percent_day_contribution": 0.9779789678726684,
+    "top_one_day_contribution": 0.032479645854842865,
+    "top_ten_percent_day_contribution": 1.465853709521888,
+    "total_costs": 6828385286.74,
+    "win_rate": 0.5516458569807038
   },
   "bnd-vs-sphb": {
     "annualized_turnover": 42.43161537395062,
@@ -181,7 +181,7 @@
     "win_rate": 0.4927536231884058
   },
   "dip-buying-tech": {
-    "annualized_turnover": 12.275900418712357,
+    "annualized_turnover": 12.305039631872697,
     "backtest_floor": {
       "date": "1998-12-22",
       "dated": 3,
@@ -192,11 +192,11 @@
       "total": 3
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997303621498,
+    "herfindahl_index": 0.999999730287094,
     "holdings": {
       "SPY": 0.0,
-      "XLK": 2277.2330716059323,
-      "XLP": 0.0
+      "XLK": 0.0,
+      "XLP": 4087.1811241425094
     },
     "holdings_inception": {
       "SPY": "1993-01-29",
@@ -204,22 +204,22 @@
       "XLP": "1998-12-22"
     },
     "k1_holdings": [],
-    "kurtosis": 20.91154129069892,
+    "kurtosis": 21.006043555341503,
     "oos_date": "2022-10-06",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.228783503069058,
-    "sortino_ratio": 1.2084477309061217,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.275042567638219,
+    "sortino_ratio": 1.2427552594393758,
     "spy_best_day_baseline": null,
     "symphony_id": "98cACZSS00eDg8Kv5BBV",
-    "tail_ratio": 0.9440893762827062,
-    "top_five_percent_day_contribution": 2.535754749688305,
-    "top_one_day_contribution": 0.042066331323409374,
-    "top_ten_percent_day_contribution": 3.8431704056704925,
-    "total_costs": 20564.43,
-    "win_rate": 0.5404512142549217
+    "tail_ratio": 0.944445545981117,
+    "top_five_percent_day_contribution": 2.4826135673470735,
+    "top_one_day_contribution": 0.0407927572516904,
+    "top_ten_percent_day_contribution": 3.751548218740014,
+    "total_costs": 20942.14,
+    "win_rate": 0.5407152089616545
   },
   "four-horsemen": {
-    "annualized_turnover": 60.1229479610225,
+    "annualized_turnover": 60.18487630963138,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 25,
@@ -230,9 +230,9 @@
       "total": 25
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.408509705442072,
+    "herfindahl_index": 0.4085908045636521,
     "holdings": {
-      "BSV": 0.0,
+      "BSV": 59698379.86936175,
       "DIA": 0.0,
       "IEF": 0.0,
       "IWM": 0.0,
@@ -246,10 +246,10 @@
       "SPY": 0.0,
       "SQQQ": 0.0,
       "SVXY": 0.0,
-      "TECL": 105473344.16976981,
+      "TECL": 0.0,
       "TLT": 0.0,
       "TMF": 0.0,
-      "TQQQ": 0.0,
+      "TQQQ": 156850478.21249875,
       "UDOW": 0.0,
       "UPRO": 0.0,
       "UUP": 0.0,
@@ -317,25 +317,25 @@
         "ticker": "VIXY"
       }
     ],
-    "kurtosis": 39.9458899764393,
+    "kurtosis": 39.49275077701825,
     "oos_date": "2023-09-29",
-    "refresh_date": "2026-11-22",
-    "skewness": 3.1660461709744223,
-    "sortino_ratio": 3.8605223074321278,
+    "refresh_date": "2026-11-29",
+    "skewness": 3.2072981243248666,
+    "sortino_ratio": 3.9180036213308815,
     "spy_best_day_baseline": {
       "days": 3744,
       "top_five_percent_day_contribution": 1.943938
     },
     "symphony_id": "vkJ5YCvzJLBu2KKF6Oy0",
-    "tail_ratio": 1.1857981452628776,
-    "top_five_percent_day_contribution": 1.1235171219940012,
-    "top_one_day_contribution": 0.029395379235661,
-    "top_ten_percent_day_contribution": 1.6433292278494356,
-    "total_costs": 1600533579.83,
-    "win_rate": 0.5653568564554932
+    "tail_ratio": 1.187906057712747,
+    "top_five_percent_day_contribution": 1.1186834535042163,
+    "top_one_day_contribution": 0.02892837306837247,
+    "top_ten_percent_day_contribution": 1.632150262659666,
+    "total_costs": 1624060905.1799998,
+    "win_rate": 0.5652870493991989
   },
   "gold-miner-original": {
-    "annualized_turnover": 62.15881115383971,
+    "annualized_turnover": 62.69095168277111,
     "backtest_floor": {
       "date": "2020-12-03",
       "dated": 3,
@@ -357,10 +357,10 @@
         "ticker": "GDXU"
       }
     ],
-    "herfindahl_index": 0.999999745776164,
+    "herfindahl_index": 0.9999997450871009,
     "holdings": {
       "GDXD": 0.0,
-      "GDXU": 7472949.429421886,
+      "GDXU": 6531098.335005015,
       "GLD": 0.0
     },
     "holdings_inception": {
@@ -369,25 +369,25 @@
       "GLD": "2004-11-18"
     },
     "k1_holdings": [],
-    "kurtosis": 4.385264060666318,
+    "kurtosis": 4.341571812362973,
     "oos_date": "2026-08-19",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.2623197368103537,
-    "sortino_ratio": 4.1279833767648135,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.2745757700402979,
+    "sortino_ratio": 4.216832167416774,
     "spy_best_day_baseline": {
       "days": 1426,
       "top_five_percent_day_contribution": 2.147458
     },
     "symphony_id": "tlDwKY3NRXjYU61jCt0g",
-    "tail_ratio": 1.4265588380959286,
-    "top_five_percent_day_contribution": 0.9941752440392447,
-    "top_one_day_contribution": 0.02509568771851545,
-    "top_ten_percent_day_contribution": 1.6203037838410397,
-    "total_costs": 32729242.45,
-    "win_rate": 0.5368938861560084
+    "tail_ratio": 1.430281251047821,
+    "top_five_percent_day_contribution": 0.9751574728141408,
+    "top_one_day_contribution": 0.024450666974668942,
+    "top_ten_percent_day_contribution": 1.590018723956472,
+    "total_costs": 34234682.94,
+    "win_rate": 0.5374912403644009
   },
   "holy-grail": {
-    "annualized_turnover": 23.444936906520038,
+    "annualized_turnover": 23.486475415519305,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 6,
@@ -397,12 +397,12 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999996405852497,
+    "herfindahl_index": 0.999999640437662,
     "holdings": {
-      "BSV": 0.0,
+      "BSV": 114494824.81074402,
       "SOXL": 0.0,
       "SQQQ": 0.0,
-      "TECL": 75304256.49299224,
+      "TECL": 0.0,
       "TQQQ": 0.0,
       "UVXY": 0.0
     },
@@ -422,25 +422,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 16.31770522902001,
+    "kurtosis": 16.34953395234871,
     "oos_date": "2022-07-20",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.394132970839541,
-    "sortino_ratio": 2.8238361396766214,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.435385436607765,
+    "sortino_ratio": 2.866761303257937,
     "spy_best_day_baseline": {
       "days": 3808,
       "top_five_percent_day_contribution": 1.909408
     },
     "symphony_id": "MmQbpf2U5TMQFmr9Nt2e",
-    "tail_ratio": 1.0526399643137694,
-    "top_five_percent_day_contribution": 1.3272475191905293,
-    "top_one_day_contribution": 0.03013122538566061,
-    "top_ten_percent_day_contribution": 2.0276858905164517,
-    "total_costs": 378175049.98,
-    "win_rate": 0.5645203679369251
+    "tail_ratio": 1.0537429916724463,
+    "top_five_percent_day_contribution": 1.3174548675453408,
+    "top_one_day_contribution": 0.02962627891365162,
+    "top_ten_percent_day_contribution": 2.007264485046909,
+    "total_costs": 387163999.96000004,
+    "win_rate": 0.5647151483328958
   },
   "mean-reversion-py": {
-    "annualized_turnover": 7.285150590718576,
+    "annualized_turnover": 7.277500135820963,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 3,
@@ -450,7 +450,7 @@
       "total": 3
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999994525950455,
+    "herfindahl_index": 0.999999452212747,
     "holdings": {
       "SPY": 0.0,
       "TQQQ": 828049.7439474034,
@@ -469,25 +469,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 12.974816771229106,
+    "kurtosis": 12.883824219431677,
     "oos_date": "2022-10-20",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.5400986319250792,
-    "sortino_ratio": 1.7221905867848994,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.557503075397546,
+    "sortino_ratio": 1.749277613953931,
     "spy_best_day_baseline": {
       "days": 3808,
       "top_five_percent_day_contribution": 1.909408
     },
     "symphony_id": "KJqNBGxYyyKuCcEfdHhq",
-    "tail_ratio": 1.0028915393246896,
-    "top_five_percent_day_contribution": 2.103335287703341,
-    "top_one_day_contribution": 0.04985197333679428,
-    "top_ten_percent_day_contribution": 3.2814095745206773,
+    "tail_ratio": 1.0039969611866117,
+    "top_five_percent_day_contribution": 2.0759871829209535,
+    "top_one_day_contribution": 0.04882965638137489,
+    "top_ten_percent_day_contribution": 3.233848954460266,
     "total_costs": 1522081.27,
-    "win_rate": 0.5603153745072273
+    "win_rate": 0.560252034654765
   },
   "nancy-pelosi-chips": {
-    "annualized_turnover": 67.36051014762806,
+    "annualized_turnover": 67.49581542484837,
     "backtest_floor": {
       "date": "2012-03-30",
       "dated": 9,
@@ -497,17 +497,17 @@
       "total": 9
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9100742650556516,
+    "herfindahl_index": 0.9098962560004328,
     "holdings": {
       "AMD": 0.0,
-      "DBC": 0.0,
+      "DBC": 364527.30084602366,
       "ENPH": 0.0,
       "NVDA": 0.0,
-      "SOXL": 444275.41372602887,
+      "SOXL": 0.0,
       "SOXS": 0.0,
       "SOXX": 0.0,
       "SPY": 0.0,
-      "XLE": 0.0
+      "XLE": 174668.10021079943
     },
     "holdings_inception": {
       "AMD": "1980-03-17",
@@ -522,31 +522,31 @@
     },
     "k1_holdings": [
       {
-        "held": false,
+        "held": true,
         "name": "Invesco DB Commodity Index Tracking Fund",
         "tax_form": "Schedule K-1",
         "ticker": "DBC"
       }
     ],
-    "kurtosis": 13.288746649254962,
+    "kurtosis": 13.77746881172458,
     "oos_date": "2022-07-28",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.6505243452745842,
-    "sortino_ratio": 1.6004104272427742,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.7674435410669813,
+    "sortino_ratio": 1.671774567385105,
     "spy_best_day_baseline": {
       "days": 3595,
       "top_five_percent_day_contribution": 1.98076
     },
     "symphony_id": "HgK8mCeBnH4fQFNcfZ7q",
-    "tail_ratio": 1.154300609325987,
-    "top_five_percent_day_contribution": 2.946291781006669,
-    "top_one_day_contribution": 0.060335815229321986,
-    "top_ten_percent_day_contribution": 4.447926699148409,
-    "total_costs": 7362508.5,
-    "win_rate": 0.5297884187082406
+    "tail_ratio": 1.1580208992474765,
+    "top_five_percent_day_contribution": 2.8148590644656877,
+    "top_one_day_contribution": 0.05678826993594323,
+    "top_ten_percent_day_contribution": 4.234475489748062,
+    "total_costs": 7423759.659999999,
+    "win_rate": 0.5300333704115684
   },
   "ob-os-staple-bonds": {
-    "annualized_turnover": 51.38365529868632,
+    "annualized_turnover": 51.39032843228354,
     "backtest_floor": {
       "date": "1999-03-10",
       "dated": 3,
@@ -556,10 +556,10 @@
       "total": 3
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999395497648941,
+    "herfindahl_index": 0.9999395815356883,
     "holdings": {
-      "QQQ": 1448.789465034103,
-      "VBF": 0.0,
+      "QQQ": 0.0,
+      "VBF": 65753.0,
       "XLP": 0.0
     },
     "holdings_inception": {
@@ -568,22 +568,22 @@
       "XLP": "1998-12-22"
     },
     "k1_holdings": [],
-    "kurtosis": 28.152885289909044,
+    "kurtosis": 28.027979124178447,
     "oos_date": "2025-03-25",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.6123383317694644,
-    "sortino_ratio": 1.6788055970509042,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.6332302916526402,
+    "sortino_ratio": 1.704885093859285,
     "spy_best_day_baseline": null,
     "symphony_id": "OmMmeWyyAu0IRN2yOP6k",
-    "tail_ratio": 1.1034221495690606,
-    "top_five_percent_day_contribution": 2.0227071708956563,
-    "top_one_day_contribution": 0.03452087710992268,
-    "top_ten_percent_day_contribution": 2.949176562394667,
-    "total_costs": 292749.64,
-    "win_rate": 0.51429803132634
+    "tail_ratio": 1.1038058834387376,
+    "top_five_percent_day_contribution": 2.004042298437077,
+    "top_one_day_contribution": 0.03395266497089349,
+    "top_ten_percent_day_contribution": 2.9155257035030706,
+    "total_costs": 293712.33999999997,
+    "win_rate": 0.5144334338647135
   },
   "rains-unified-best-signals": {
-    "annualized_turnover": 87.6367706171498,
+    "annualized_turnover": 87.82386077448443,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 20,
@@ -593,18 +593,18 @@
       "total": 20
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.5782666978353556,
+    "herfindahl_index": 0.5780571482364449,
     "holdings": {
       "BSV": 0.0,
       "LQD": 0.0,
-      "SOXL": 4587148.902525906,
+      "SOXL": 0.0,
       "SOXS": 0.0,
       "SPXL": 0.0,
       "SPXU": 0.0,
       "SQQQ": 0.0,
       "TECL": 0.0,
       "TECS": 0.0,
-      "TLT": 0.0,
+      "TLT": 1236925.0854815864,
       "TMF": 0.0,
       "TMV": 0.0,
       "TQQQ": 0.0,
@@ -614,7 +614,7 @@
       "VIXY": 0.0,
       "XLP": 0.0,
       "XLU": 0.0,
-      "XLV": 0.0
+      "XLV": 545184.7628121607
     },
     "holdings_inception": {
       "BSV": "2007-04-10",
@@ -652,25 +652,25 @@
         "ticker": "VIXY"
       }
     ],
-    "kurtosis": 34.68409126122516,
+    "kurtosis": 37.0407598001533,
     "oos_date": "2025-11-08",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.7218867862965785,
-    "sortino_ratio": 6.056821489692493,
+    "refresh_date": "2026-11-29",
+    "skewness": 3.149155975029018,
+    "sortino_ratio": 6.285478975926852,
     "spy_best_day_baseline": {
       "days": 1492,
       "top_five_percent_day_contribution": 2.093237
     },
     "symphony_id": "sEUgeRfSayPbBh8mJxSy",
-    "tail_ratio": 1.5423500593121033,
-    "top_five_percent_day_contribution": 0.7682987206197593,
-    "top_one_day_contribution": 0.045599483177017626,
-    "top_ten_percent_day_contribution": 1.1659826224529044,
-    "total_costs": 20433810.450000003,
-    "win_rate": 0.5681665547347213
+    "tail_ratio": 1.5474786319147906,
+    "top_five_percent_day_contribution": 0.7685990752607336,
+    "top_one_day_contribution": 0.043990197474884245,
+    "top_ten_percent_day_contribution": 1.158637562138008,
+    "total_costs": 20946402.78,
+    "win_rate": 0.5686537173476223
   },
   "s90-half-low-catch": {
-    "annualized_turnover": 75.09256004686235,
+    "annualized_turnover": 75.62714224072144,
     "backtest_floor": {
       "date": "2024-04-02",
       "dated": 27,
@@ -680,30 +680,30 @@
       "total": 27
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.8011345895564963,
+    "herfindahl_index": 0.8002639563682484,
     "holdings": {
       "AGQ": 0.0,
-      "BIL": 0.0,
+      "BIL": 530.9122512175493,
       "BITX": 0.0,
       "DPST": 0.0,
       "FAS": 0.0,
-      "GLD": 0.0,
+      "GLD": 148.58169065194758,
       "GLL": 0.0,
       "KORU": 0.0,
       "LABU": 0.0,
       "NAIL": 0.0,
       "SBIT": 0.0,
-      "SOXL": 16477.09022474356,
+      "SOXL": 0.0,
       "SPY": 0.0,
       "SQQQ": 0.0,
       "TECL": 0.0,
-      "TLT": 0.0,
+      "TLT": 591.896315999644,
       "TMF": 0.0,
       "TNA": 0.0,
       "TQQQ": 0.0,
       "UDOW": 0.0,
       "UGL": 0.0,
-      "UPRO": 0.0,
+      "UPRO": 4993.636643835616,
       "URTY": 0.0,
       "UVXY": 0.0,
       "VIXY": 0.0,
@@ -777,25 +777,25 @@
         "ticker": "ZSL"
       }
     ],
-    "kurtosis": 25.960283046135668,
+    "kurtosis": 25.926114378595305,
     "oos_date": "2026-02-13",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.8823634358607966,
-    "sortino_ratio": 4.385642036154236,
+    "refresh_date": "2026-11-29",
+    "skewness": 3.1186056238942466,
+    "sortino_ratio": 4.801518455476574,
     "spy_best_day_baseline": {
       "days": 666,
       "top_five_percent_day_contribution": 1.864291
     },
     "symphony_id": "K8ql2SKFd4VDBemIstEr",
-    "tail_ratio": 1.3089080273426408,
-    "top_five_percent_day_contribution": 1.1192611215437323,
-    "top_one_day_contribution": 0.11091735342823153,
-    "top_ten_percent_day_contribution": 1.599724333402196,
-    "total_costs": 52843.840000000004,
-    "win_rate": 0.5580693815987934
+    "tail_ratio": 1.3247849676220216,
+    "top_five_percent_day_contribution": 1.0774944437071088,
+    "top_one_day_contribution": 0.10068603126059782,
+    "top_ten_percent_day_contribution": 1.518274486974803,
+    "total_costs": 54752.44,
+    "win_rate": 0.5592203898050975
   },
   "safe-sectors-or-bonds-original": {
-    "annualized_turnover": 95.43330982695998,
+    "annualized_turnover": 95.37805823700938,
     "backtest_floor": {
       "date": "1999-05-26",
       "dated": 7,
@@ -805,7 +805,7 @@
       "total": 7
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999640003887723,
+    "herfindahl_index": 0.9999640209269901,
     "holdings": {
       "BKT": 0.0,
       "EVN": 181616.0,
@@ -825,22 +825,22 @@
       "XLP": "1998-12-22"
     },
     "k1_holdings": [],
-    "kurtosis": 58.073728284455115,
+    "kurtosis": 57.98850027183074,
     "oos_date": "2025-11-14",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.3504296443228863,
-    "sortino_ratio": 1.8804934148896524,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.3489917116424617,
+    "sortino_ratio": 1.8940811383911664,
     "spy_best_day_baseline": null,
     "symphony_id": "DtlEo2Y1DWR7hngZkxTB",
-    "tail_ratio": 1.116153795103778,
-    "top_five_percent_day_contribution": 1.610778282866243,
-    "top_one_day_contribution": 0.04125210399800453,
-    "top_ten_percent_day_contribution": 2.3881243293357874,
-    "total_costs": 1161661.47,
-    "win_rate": 0.5310644460535844
+    "tail_ratio": 1.1212508341328469,
+    "top_five_percent_day_contribution": 1.6000781060771827,
+    "top_one_day_contribution": 0.04092598775420513,
+    "top_ten_percent_day_contribution": 2.372994911184866,
+    "total_costs": 1161661.51,
+    "win_rate": 0.531191199884209
   },
   "simons-kmlm-switcher": {
-    "annualized_turnover": 82.52923763599009,
+    "annualized_turnover": 82.48169079201269,
     "backtest_floor": {
       "date": "2022-03-30",
       "dated": 8,
@@ -850,14 +850,14 @@
       "total": 8
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.7633928183500953,
+    "herfindahl_index": 0.7625061360192827,
     "holdings": {
       "LABU": 0.0,
-      "SOXL": 0.0,
+      "SOXL": 655375.046285582,
       "SPXL": 0.0,
       "SQQQ": 0.0,
-      "SVIX": 0.0,
-      "TECL": 484534.3728357888,
+      "SVIX": 1653167.2936368943,
+      "TECL": 0.0,
       "TLT": 0.0,
       "UVXY": 0.0
     },
@@ -873,7 +873,7 @@
     },
     "k1_holdings": [
       {
-        "held": false,
+        "held": true,
         "name": "-1x Short VIX Futures ETF",
         "tax_form": "Schedule K-1",
         "ticker": "SVIX"
@@ -885,25 +885,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 7.141830011371109,
+    "kurtosis": 7.113232288205724,
     "oos_date": "2024-07-22",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.5223010203152434,
-    "sortino_ratio": 4.580012693183021,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.5829857777827535,
+    "sortino_ratio": 4.635385602870547,
     "spy_best_day_baseline": {
       "days": 1159,
       "top_five_percent_day_contribution": 2.217338
     },
     "symphony_id": "u5iBJE751BM5FKPRJvKf",
-    "tail_ratio": 1.433080074672825,
-    "top_five_percent_day_contribution": 0.8567113671689199,
-    "top_one_day_contribution": 0.03888583409769222,
-    "top_ten_percent_day_contribution": 1.3561303161992764,
-    "total_costs": 5196031.61,
-    "win_rate": 0.5640138408304498
+    "tail_ratio": 1.4651916386375712,
+    "top_five_percent_day_contribution": 0.8579623735556055,
+    "top_one_day_contribution": 0.03811395058959573,
+    "top_ten_percent_day_contribution": 1.3533825345426866,
+    "total_costs": 5253884.16,
+    "win_rate": 0.5637931034482758
   },
   "sometimes-tqqq": {
-    "annualized_turnover": 67.79844882770159,
+    "annualized_turnover": 67.85942873672354,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 11,
@@ -913,16 +913,16 @@
       "total": 11
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9994147133543918,
+    "herfindahl_index": 0.999413251567713,
     "holdings": {
       "BIL": 0.0,
-      "GLD": 0.0,
+      "GLD": 37565783367.728745,
       "PSQ": 0.0,
       "QQQ": 0.0,
       "SH": 0.0,
       "SPY": 0.0,
       "SQQQ": 0.0,
-      "TECL": 104866628503.23328,
+      "TECL": 0.0,
       "TQQQ": 0.0,
       "UPRO": 0.0,
       "UVXY": 0.0
@@ -948,25 +948,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 33.08991324883063,
+    "kurtosis": 32.78801626734126,
     "oos_date": "2024-06-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.70646996285658,
-    "sortino_ratio": 4.915045791219288,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.733807564069996,
+    "sortino_ratio": 4.971924899029505,
     "spy_best_day_baseline": {
       "days": 3808,
       "top_five_percent_day_contribution": 1.909408
     },
     "symphony_id": "MyRyWhvbdxTsRfzHmE1U",
-    "tail_ratio": 1.3723176440535791,
-    "top_five_percent_day_contribution": 0.9009238164617767,
-    "top_one_day_contribution": 0.021889065401990423,
-    "top_ten_percent_day_contribution": 1.3399352246070104,
-    "total_costs": 14075614350.29,
-    "win_rate": 0.5716162943495401
+    "tail_ratio": 1.3726628088831416,
+    "top_five_percent_day_contribution": 0.89825251233994,
+    "top_one_day_contribution": 0.021624805927262326,
+    "top_ten_percent_day_contribution": 1.3327734758136331,
+    "total_costs": 14164926946.12,
+    "win_rate": 0.5718036229981622
   },
   "soxl-growth-rl": {
-    "annualized_turnover": 31.181545121051983,
+    "annualized_turnover": 31.341106395331245,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 8,
@@ -977,12 +977,12 @@
       "total": 8
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9494047254999557,
+    "herfindahl_index": 0.9493293218988448,
     "holdings": {
-      "SOXL": 545772882.98057,
+      "SOXL": 0.0,
       "SOXS": 0.0,
       "SPXL": 0.0,
-      "SPXS": 0.0,
+      "SPXS": 989512611.309757,
       "SQQQ": 0.0,
       "TMF": 0.0,
       "TMV": 0.0,
@@ -999,25 +999,25 @@
       "TQQQ": "2010-02-11"
     },
     "k1_holdings": [],
-    "kurtosis": 5.7621615491770175,
+    "kurtosis": 6.208078974028366,
     "oos_date": "2023-03-14",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.37091845911468885,
-    "sortino_ratio": 2.3320405461192237,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.45489668517220855,
+    "sortino_ratio": 2.3951658666674307,
     "spy_best_day_baseline": {
       "days": 3955,
       "top_five_percent_day_contribution": 2.124131
     },
     "symphony_id": "CW8oWU12S6vEvn2Hh7jD",
-    "tail_ratio": 1.211047373624768,
-    "top_five_percent_day_contribution": 1.711709654855863,
-    "top_one_day_contribution": 0.030400360432494018,
-    "top_ten_percent_day_contribution": 2.742969384300446,
-    "total_costs": 853482856.83,
-    "win_rate": 0.5387145748987854
+    "tail_ratio": 1.214003752882055,
+    "top_five_percent_day_contribution": 1.6755836451847306,
+    "top_one_day_contribution": 0.029411908995913293,
+    "top_ten_percent_day_contribution": 2.6767959230975573,
+    "total_costs": 919471390.09,
+    "win_rate": 0.538928210313448
   },
   "soxx-group": {
-    "annualized_turnover": 76.43195837894608,
+    "annualized_turnover": 76.45130849117311,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 4,
@@ -1028,12 +1028,12 @@
       "total": 4
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.812399858437183,
+    "herfindahl_index": 0.8123328697807147,
     "holdings": {
       "BIL": 0.0,
       "BSV": 0.0,
-      "SOXL": 4774264.124385014,
-      "SOXS": 0.0
+      "SOXL": 3153319.719920191,
+      "SOXS": 2176033.508877975
     },
     "holdings_inception": {
       "BIL": "2007-05-30",
@@ -1042,25 +1042,25 @@
       "SOXS": "2010-03-11"
     },
     "k1_holdings": [],
-    "kurtosis": 13.892524993215012,
+    "kurtosis": 14.862113900322687,
     "oos_date": "2022-12-05",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.4032125314003149,
-    "sortino_ratio": 1.9715376747048539,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.5820783846759642,
+    "sortino_ratio": 2.0483337143301634,
     "spy_best_day_baseline": {
       "days": 3724,
       "top_five_percent_day_contribution": 1.983749
     },
     "symphony_id": "7PBSP926Mp40r6bPnP0j",
-    "tail_ratio": 1.2174404532745355,
-    "top_five_percent_day_contribution": 2.0451709503763893,
-    "top_one_day_contribution": 0.045462756601232994,
-    "top_ten_percent_day_contribution": 3.1551192534408563,
-    "total_costs": 82706910.07000001,
-    "win_rate": 0.5079279763504434
+    "tail_ratio": 1.2309221974110869,
+    "top_five_percent_day_contribution": 1.9866985012771987,
+    "top_one_day_contribution": 0.043439899871094784,
+    "top_ten_percent_day_contribution": 3.0517969805641254,
+    "total_costs": 83060316.84,
+    "win_rate": 0.5079194630872483
   },
   "spy-energy-chips": {
-    "annualized_turnover": 19.082403254533734,
+    "annualized_turnover": 19.06117699990154,
     "backtest_floor": {
       "date": "2012-03-30",
       "dated": 8,
@@ -1070,7 +1070,7 @@
       "total": 8
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999998040008209,
+    "herfindahl_index": 0.9999998036231337,
     "holdings": {
       "AMD": 0.0,
       "DBC": 0.0,
@@ -1105,25 +1105,25 @@
         "ticker": "VIXM"
       }
     ],
-    "kurtosis": 8.483369753397787,
+    "kurtosis": 8.494592878807318,
     "oos_date": "2022-08-22",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.6907726100445719,
-    "sortino_ratio": 1.8012449801440387,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.6909242306566433,
+    "sortino_ratio": 1.8035726222883228,
     "spy_best_day_baseline": {
       "days": 3595,
       "top_five_percent_day_contribution": 1.98076
     },
     "symphony_id": "rtyBIBOKEY2cPSbJSQX8",
-    "tail_ratio": 1.132326209302812,
-    "top_five_percent_day_contribution": 2.3175820987707967,
-    "top_one_day_contribution": 0.03812467331801402,
-    "top_ten_percent_day_contribution": 3.541320762711176,
+    "tail_ratio": 1.1317609134488325,
+    "top_five_percent_day_contribution": 2.3116964438569205,
+    "top_one_day_contribution": 0.038027853157479856,
+    "top_ten_percent_day_contribution": 3.532327341524622,
     "total_costs": 997919.59,
-    "win_rate": 0.5314587973273942
+    "win_rate": 0.5317018909899889
   },
   "super-semiconductors": {
-    "annualized_turnover": 59.78981197718449,
+    "annualized_turnover": 59.793255040102196,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 31,
@@ -1133,14 +1133,14 @@
       "total": 31
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.6427669449634132,
+    "herfindahl_index": 0.6431499528554423,
     "holdings": {
       "ADI": 0.0,
       "AMAT": 0.0,
       "AMD": 0.0,
       "ASML": 0.0,
       "AVGO": 0.0,
-      "BSV": 0.0,
+      "BSV": 4264527.544745057,
       "INTC": 0.0,
       "KLAC": 0.0,
       "LRCX": 0.0,
@@ -1154,7 +1154,7 @@
       "SHY": 0.0,
       "SMH": 0.0,
       "SNPS": 0.0,
-      "SOXL": 7595275.080310881,
+      "SOXL": 0.0,
       "SOXS": 0.0,
       "SPLV": 0.0,
       "SSG": 0.0,
@@ -1220,25 +1220,25 @@
         "ticker": "VIXY"
       }
     ],
-    "kurtosis": 41.45501870403011,
+    "kurtosis": 44.446736306843626,
     "oos_date": "2023-07-27",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.9984709041432462,
-    "sortino_ratio": 2.9261730542293254,
+    "refresh_date": "2026-11-29",
+    "skewness": 3.332822016337829,
+    "sortino_ratio": 3.0237364448572817,
     "spy_best_day_baseline": {
       "days": 3729,
       "top_five_percent_day_contribution": 1.96247
     },
     "symphony_id": "zTV33nu3o0h5fKpT6IqL",
-    "tail_ratio": 1.2016344326052846,
-    "top_five_percent_day_contribution": 1.451481591118039,
-    "top_one_day_contribution": 0.0433143945014472,
-    "top_ten_percent_day_contribution": 2.1047714306981575,
-    "total_costs": 21685176.790000003,
-    "win_rate": 0.538647342995169
+    "tail_ratio": 1.2068269995493128,
+    "top_five_percent_day_contribution": 1.4326312897346585,
+    "top_one_day_contribution": 0.041916489258360654,
+    "top_ten_percent_day_contribution": 2.0662599023357346,
+    "total_costs": 22020000.740000002,
+    "win_rate": 0.5388739946380697
   },
   "top-cap-ma-rsi": {
-    "annualized_turnover": 104.94173316192423,
+    "annualized_turnover": 105.05815732149293,
     "backtest_floor": {
       "date": "2015-05-28",
       "dated": 11,
@@ -1248,7 +1248,7 @@
       "total": 11
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997475388106,
+    "herfindahl_index": 0.9999997473690505,
     "holdings": {
       "AAPL": 0.0,
       "AMZN": 0.0,
@@ -1257,8 +1257,8 @@
       "LABU": 0.0,
       "MSTR": 0.0,
       "SPXL": 0.0,
-      "TQQQ": 2142839.6637878045,
-      "TSLA": 0.0,
+      "TQQQ": 0.0,
+      "TSLA": 263320.52225,
       "UVXY": 0.0,
       "WMT": 0.0
     },
@@ -1283,25 +1283,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 9.402938720896982,
+    "kurtosis": 9.388583560779356,
     "oos_date": "2023-06-13",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.0635903823492234,
-    "sortino_ratio": 2.638895401717463,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.082266816607478,
+    "sortino_ratio": 2.681725867115377,
     "spy_best_day_baseline": {
       "days": 2887,
       "top_five_percent_day_contribution": 2.187378
     },
     "symphony_id": "wadbe3IfwvSES5vk6yiu",
-    "tail_ratio": 1.4255749118684744,
-    "top_five_percent_day_contribution": 1.7484719561638318,
-    "top_one_day_contribution": 0.03311684202313061,
-    "top_ten_percent_day_contribution": 2.583401885918527,
-    "total_costs": 25387254.330000002,
-    "win_rate": 0.5225381414701803
+    "tail_ratio": 1.428485055122117,
+    "top_five_percent_day_contribution": 1.7264883784705305,
+    "top_one_day_contribution": 0.03248573206957452,
+    "top_ten_percent_day_contribution": 2.548683375744855,
+    "total_costs": 25709179.17,
+    "win_rate": 0.5225069252077562
   },
   "tqqq-long-term": {
-    "annualized_turnover": 21.72299406690341,
+    "annualized_turnover": 21.766340883320417,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 6,
@@ -1311,11 +1311,11 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999998779884007,
+    "herfindahl_index": 0.9999998779851974,
     "holdings": {
       "SQQQ": 0.0,
-      "TECL": 87405007.71531029,
-      "TLT": 0.0,
+      "TECL": 0.0,
+      "TLT": 125068265.22938849,
       "TQQQ": 0.0,
       "UPRO": 0.0,
       "UVXY": 0.0
@@ -1336,25 +1336,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 15.563937125187634,
+    "kurtosis": 15.601369674821797,
     "oos_date": "2023-01-24",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.3504899484526245,
-    "sortino_ratio": 2.829377127794081,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.3910069567908097,
+    "sortino_ratio": 2.87077636609109,
     "spy_best_day_baseline": {
       "days": 3808,
       "top_five_percent_day_contribution": 1.909408
     },
     "symphony_id": "HukRwDJLlYPLMbrQbua5",
-    "tail_ratio": 1.0750188891100088,
-    "top_five_percent_day_contribution": 1.3172331179169439,
-    "top_one_day_contribution": 0.029801282270174864,
-    "top_ten_percent_day_contribution": 2.0245844001916975,
-    "total_costs": 559824572.58,
-    "win_rate": 0.5658344283837057
+    "tail_ratio": 1.0773776139534426,
+    "top_five_percent_day_contribution": 1.3081470061772058,
+    "top_one_day_contribution": 0.029319542475577668,
+    "top_ten_percent_day_contribution": 2.0052139331882315,
+    "total_costs": 570257945.02,
+    "win_rate": 0.5657652927277501
   },
   "tqqq-or-not-original": {
-    "annualized_turnover": 37.336610613677514,
+    "annualized_turnover": 37.43180233278381,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 7,
@@ -1364,14 +1364,14 @@
       "total": 7
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.7347018230872846,
+    "herfindahl_index": 0.7345840690619827,
     "holdings": {
-      "BIL": 0.0,
-      "SOXL": 3181610.6781146703,
+      "BIL": 5467670.670691041,
+      "SOXL": 0.0,
       "SOXS": 0.0,
       "SPXL": 0.0,
       "SQQQ": 0.0,
-      "TQQQ": 7157528.865269471,
+      "TQQQ": 0.0,
       "UVXY": 0.0
     },
     "holdings_inception": {
@@ -1391,25 +1391,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 84.2636256479623,
+    "kurtosis": 82.20110289402751,
     "oos_date": "2023-01-09",
-    "refresh_date": "2026-11-22",
-    "skewness": 5.453978251056128,
-    "sortino_ratio": 4.113118179267514,
+    "refresh_date": "2026-11-29",
+    "skewness": 5.475188350418279,
+    "sortino_ratio": 4.205196381851855,
     "spy_best_day_baseline": {
       "days": 3724,
       "top_five_percent_day_contribution": 1.983749
     },
     "symphony_id": "g0J87gnk7SausotpUoCt",
-    "tail_ratio": 1.3138007752183734,
-    "top_five_percent_day_contribution": 1.1763665783768984,
-    "top_one_day_contribution": 0.0383334597414282,
-    "top_ten_percent_day_contribution": 1.630166097281687,
-    "total_costs": 48497311.35,
-    "win_rate": 0.5092717011556034
+    "tail_ratio": 1.3203896906804904,
+    "top_five_percent_day_contribution": 1.1674597515064933,
+    "top_one_day_contribution": 0.03747313012779678,
+    "top_ten_percent_day_contribution": 1.6133087806440356,
+    "total_costs": 49507609.42,
+    "win_rate": 0.5092617449664429
   },
   "triple-accelerator": {
-    "annualized_turnover": 12.450984671699043,
+    "annualized_turnover": 12.437909339935642,
     "backtest_floor": {
       "date": "2011-10-04",
       "dated": 3,
@@ -1419,7 +1419,7 @@
       "total": 3
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999998879056419,
+    "herfindahl_index": 0.9999998880233262,
     "holdings": {
       "SPY": 45064.98641389788,
       "TQQQ": 0.0,
@@ -1438,25 +1438,25 @@
         "ticker": "UVXY"
       }
     ],
-    "kurtosis": 19.55264617678802,
+    "kurtosis": 19.551186096977244,
     "oos_date": "2026-07-29",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.0454690206649666,
-    "sortino_ratio": 1.9316848613673345,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.0447493952241338,
+    "sortino_ratio": 1.9412891495623954,
     "spy_best_day_baseline": {
       "days": 3808,
       "top_five_percent_day_contribution": 1.909408
     },
     "symphony_id": "0jPwZ5Lm2Y3xH24oEijB",
-    "tail_ratio": 0.9958720016459042,
-    "top_five_percent_day_contribution": 1.6947392749185892,
-    "top_one_day_contribution": 0.05042841882341435,
-    "top_ten_percent_day_contribution": 2.693099264098123,
+    "tail_ratio": 0.9958402588648998,
+    "top_five_percent_day_contribution": 1.6833679085811777,
+    "top_one_day_contribution": 0.05009005407743594,
+    "top_ten_percent_day_contribution": 2.6762226906961737,
     "total_costs": 1742703.25,
-    "win_rate": 0.5613666228646518
+    "win_rate": 0.5613021790496193
   },
   "wooden-arkk": {
-    "annualized_turnover": 132.84927939925174,
+    "annualized_turnover": 133.04561042497772,
     "backtest_floor": {
       "date": "2022-05-02",
       "dated": 12,
@@ -1466,7 +1466,7 @@
       "total": 12
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999439672781332,
+    "herfindahl_index": 0.9999441612857424,
     "holdings": {
       "DRV": 0.0,
       "EDC": 0.0,
@@ -1474,8 +1474,8 @@
       "SARK": 0.0,
       "SOXX": 0.0,
       "TARK": 0.0,
-      "TECL": 10980.831379718249,
-      "TMF": 0.0,
+      "TECL": 0.0,
+      "TMF": 45244.675648021825,
       "TMV": 0.0,
       "TYO": 0.0,
       "UPRO": 0.0,
@@ -1496,25 +1496,25 @@
       "YINN": "2009-12-03"
     },
     "k1_holdings": [],
-    "kurtosis": 5.768469087377834,
+    "kurtosis": 6.362027130709052,
     "oos_date": "2023-04-22",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.3922102778057972,
-    "sortino_ratio": 3.0877518956185788,
+    "refresh_date": "2026-11-29",
+    "skewness": 0.5533210459817166,
+    "sortino_ratio": 3.2422996883482402,
     "spy_best_day_baseline": {
       "days": 1143,
       "top_five_percent_day_contribution": 1.886653
     },
     "symphony_id": "kl2dR0Rlp4RgZUHAJY2k",
-    "tail_ratio": 1.270188285730735,
-    "top_five_percent_day_contribution": 1.2310308091297997,
-    "top_one_day_contribution": 0.05390661391429552,
-    "top_ten_percent_day_contribution": 1.9702295956302474,
-    "total_costs": 358856.01,
-    "win_rate": 0.5245614035087719
+    "tail_ratio": 1.2899842880070254,
+    "top_five_percent_day_contribution": 1.212844638562327,
+    "top_one_day_contribution": 0.051020227236791664,
+    "top_ten_percent_day_contribution": 1.916037786492577,
+    "total_costs": 362822.61000000004,
+    "win_rate": 0.5244755244755245
   },
   "zoops-2026-frontrunner": {
-    "annualized_turnover": 28.793518362949442,
+    "annualized_turnover": 28.854957920522203,
     "backtest_floor": {
       "date": "2018-01-25",
       "dated": 6,
@@ -1530,10 +1530,10 @@
         "ticker": "VXX"
       }
     ],
-    "herfindahl_index": 0.9999998499358462,
+    "herfindahl_index": 0.9999998499789738,
     "holdings": {
-      "BIL": 0.0,
-      "SOXL": 97413.73834196891,
+      "BIL": 45905.50567561654,
+      "SOXL": 0.0,
       "SPXU": 0.0,
       "TQQQ": 0.0,
       "UPRO": 0.0,
@@ -1548,25 +1548,25 @@
       "VXX": "2018-01-25"
     },
     "k1_holdings": [],
-    "kurtosis": 151.98641541758747,
+    "kurtosis": 144.96166791889797,
     "oos_date": "2026-03-16",
-    "refresh_date": "2026-11-22",
-    "skewness": 9.526198885043895,
-    "sortino_ratio": 5.751795455095472,
+    "refresh_date": "2026-11-29",
+    "skewness": 9.621371512910347,
+    "sortino_ratio": 6.108900037173465,
     "spy_best_day_baseline": {
       "days": 2224,
       "top_five_percent_day_contribution": 2.354546
     },
     "symphony_id": "4aI4kVT5cEc0XJpTLei3",
-    "tail_ratio": 7.546919158116929,
-    "top_five_percent_day_contribution": 1.3316202615028372,
-    "top_one_day_contribution": 0.07637964649788698,
-    "top_ten_percent_day_contribution": 1.477384473859793,
-    "total_costs": 177395.62000000002,
-    "win_rate": 0.5609536662168241
+    "tail_ratio": 7.654534288857312,
+    "top_five_percent_day_contribution": 1.3096682195696472,
+    "top_one_day_contribution": 0.07213599790319046,
+    "top_ten_percent_day_contribution": 1.4506442816204712,
+    "total_costs": 181699.69,
+    "win_rate": 0.5617422541535698
   },
   "zoops-excellent-adventure-2026": {
-    "annualized_turnover": 45.75590646512631,
+    "annualized_turnover": 45.77463476885197,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 6,
@@ -1576,13 +1576,13 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997852254807,
+    "herfindahl_index": 0.999999785322894,
     "holdings": {
       "SH": 0.0,
-      "SOXL": 15888643.603626942,
+      "SOXL": 0.0,
       "SPXU": 0.0,
       "TECL": 0.0,
-      "TQQQ": 0.0,
+      "TQQQ": 13968390.696147278,
       "UPRO": 0.0
     },
     "holdings_inception": {
@@ -1594,25 +1594,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 32.52315227651905,
+    "kurtosis": 35.13727556985455,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.147612986386728,
-    "sortino_ratio": 2.8318302245107345,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.4674840519035603,
+    "sortino_ratio": 2.9148759123067163,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "YIiBr33X4rRTVlOWhCNq",
-    "tail_ratio": 1.1304463799958886,
-    "top_five_percent_day_contribution": 1.3587045415685188,
-    "top_one_day_contribution": 0.040354517719013765,
-    "top_ten_percent_day_contribution": 2.0448523460872163,
-    "total_costs": 59143821.33,
-    "win_rate": 0.5327534656156564
+    "tail_ratio": 1.130321141615337,
+    "top_five_percent_day_contribution": 1.3510166833098505,
+    "top_one_day_contribution": 0.039158688357344054,
+    "top_ten_percent_day_contribution": 2.018117426319506,
+    "total_costs": 59844261.79,
+    "win_rate": 0.5327178930219929
   },
   "zoops-frontrunner": {
-    "annualized_turnover": 27.659914906047707,
+    "annualized_turnover": 27.72339055891909,
     "backtest_floor": {
       "date": "2018-01-25",
       "dated": 5,
@@ -1628,11 +1628,11 @@
         "ticker": "VXX"
       }
     ],
-    "herfindahl_index": 0.9999997459992986,
+    "herfindahl_index": 0.9999997455390573,
     "holdings": {
-      "SOXL": 46808.69365284974,
+      "SOXL": 0.0,
       "SPXL": 0.0,
-      "SPY": 0.0,
+      "SPY": 2797.3957274778827,
       "TQQQ": 0.0,
       "VXX": 0.0
     },
@@ -1644,25 +1644,25 @@
       "VXX": "2018-01-25"
     },
     "k1_holdings": [],
-    "kurtosis": 155.9054911449251,
+    "kurtosis": 149.99680688016664,
     "oos_date": "2026-09-01",
-    "refresh_date": "2026-11-22",
-    "skewness": 8.372527830306561,
-    "sortino_ratio": 3.7904699287326813,
+    "refresh_date": "2026-11-29",
+    "skewness": 8.74628781790872,
+    "sortino_ratio": 4.064451867806503,
     "spy_best_day_baseline": {
       "days": 2226,
       "top_five_percent_day_contribution": 2.335226
     },
     "symphony_id": "zPBn8HkmTIQ5BEJdff0v",
-    "tail_ratio": 1.1643003084797665,
-    "top_five_percent_day_contribution": 1.3131272532419773,
-    "top_one_day_contribution": 0.08763338499295815,
-    "top_ten_percent_day_contribution": 1.742148957408595,
-    "total_costs": 83413.03000000001,
-    "win_rate": 0.556455240665767
+    "tail_ratio": 1.175144651372734,
+    "top_five_percent_day_contribution": 1.2867479383302123,
+    "top_one_day_contribution": 0.08197583558773357,
+    "top_ten_percent_day_contribution": 1.6898558999627689,
+    "total_costs": 85485.58,
+    "win_rate": 0.5563538392456219
   },
   "zoops-holy-grail-2026": {
-    "annualized_turnover": 33.631961167235254,
+    "annualized_turnover": 33.66385693802449,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 6,
@@ -1672,10 +1672,10 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997816301637,
+    "herfindahl_index": 0.9999997817314814,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 12307877.632772021,
+      "SH": 15502797.953782454,
+      "SOXL": 0.0,
       "SPXU": 0.0,
       "TECL": 0.0,
       "TQQQ": 0.0,
@@ -1690,25 +1690,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 23.842364185524627,
+    "kurtosis": 26.270800742556837,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.6803287413459287,
-    "sortino_ratio": 2.568076065426795,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.9649852012187359,
+    "sortino_ratio": 2.6452691474432,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "Y2xvfu7iFNyO6up77gBI",
-    "tail_ratio": 1.0562303376771893,
-    "top_five_percent_day_contribution": 1.4196756805852258,
-    "top_one_day_contribution": 0.04133172054046284,
-    "top_ten_percent_day_contribution": 2.2018592874436913,
-    "total_costs": 20727828.54,
-    "win_rate": 0.547431367219353
+    "tail_ratio": 1.0613939183000232,
+    "top_five_percent_day_contribution": 1.4077417953976767,
+    "top_one_day_contribution": 0.04008743053331042,
+    "top_ten_percent_day_contribution": 2.166377792017667,
+    "total_costs": 21270429.540000003,
+    "win_rate": 0.5476513711648113
   },
   "zoops-kmlm-switcher-2026": {
-    "annualized_turnover": 73.02930515485842,
+    "annualized_turnover": 72.91805000341647,
     "backtest_floor": {
       "date": "2015-05-28",
       "dated": 7,
@@ -1718,14 +1718,14 @@
       "total": 7
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.765436080141056,
+    "herfindahl_index": 0.7647254079002368,
     "holdings": {
       "LABU": 0.0,
       "SH": 0.0,
-      "SOXL": 369512.66353626945,
+      "SOXL": 196664.30071458683,
       "SPXL": 0.0,
       "SPXU": 0.0,
-      "TECL": 0.0,
+      "TECL": 64587.35841354361,
       "TQQQ": 0.0
     },
     "holdings_inception": {
@@ -1738,25 +1738,25 @@
       "TQQQ": "2010-02-11"
     },
     "k1_holdings": [],
-    "kurtosis": 35.226551089918885,
+    "kurtosis": 36.032225138116,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.8975333880405476,
-    "sortino_ratio": 3.9544626740541244,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.268210763380687,
+    "sortino_ratio": 4.020253921466734,
     "spy_best_day_baseline": {
       "days": 1490,
       "top_five_percent_day_contribution": 2.055233
     },
     "symphony_id": "4AuTagHMeiS4usdZEuDK",
-    "tail_ratio": 1.3837738681937861,
-    "top_five_percent_day_contribution": 1.0034125642852205,
-    "top_one_day_contribution": 0.061987376949343136,
-    "top_ten_percent_day_contribution": 1.543418850260725,
-    "total_costs": 1443229.03,
-    "win_rate": 0.5480188045668234
+    "tail_ratio": 1.3853166279063587,
+    "top_five_percent_day_contribution": 1.0151334835038344,
+    "top_one_day_contribution": 0.0600132930078004,
+    "top_ten_percent_day_contribution": 1.5488375117069868,
+    "total_costs": 1452211.72,
+    "win_rate": 0.5478901540522438
   },
   "zoops-leveraged-tqqq-symphony-2026": {
-    "annualized_turnover": 35.13889266716944,
+    "annualized_turnover": 35.16915180315153,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 6,
@@ -1766,10 +1766,10 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.999999781168482,
+    "herfindahl_index": 0.9999997812703024,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 6002104.912564767,
+      "SH": 7560151.370343844,
+      "SOXL": 0.0,
       "SPXU": 0.0,
       "TECL": 0.0,
       "TQQQ": 0.0,
@@ -1784,25 +1784,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 25.773377814980034,
+    "kurtosis": 28.3028372165597,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.7225972059559462,
-    "sortino_ratio": 2.440835500061743,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.0215633211493076,
+    "sortino_ratio": 2.519163789310875,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "U6lT1G0PdE9fUxoy2opg",
-    "tail_ratio": 1.080517579749841,
-    "top_five_percent_day_contribution": 1.508863274819591,
-    "top_one_day_contribution": 0.04435200374003594,
-    "top_ten_percent_day_contribution": 2.3356380952796676,
-    "total_costs": 15690732.49,
-    "win_rate": 0.5422669203587932
+    "tail_ratio": 1.0857866752433223,
+    "top_five_percent_day_contribution": 1.4932105719510333,
+    "top_one_day_contribution": 0.04292236345992358,
+    "top_ten_percent_day_contribution": 2.2933351740164576,
+    "total_costs": 15955344.309999999,
+    "win_rate": 0.5424925332609286
   },
   "zoops-manhattan-project-2026": {
-    "annualized_turnover": 69.92833930260856,
+    "annualized_turnover": 69.92081540373577,
     "backtest_floor": {
       "date": "2011-06-15",
       "dated": 32,
@@ -1812,7 +1812,7 @@
       "total": 32
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.6959235083255282,
+    "herfindahl_index": 0.6957107791488819,
     "holdings": {
       "AGG": 0.0,
       "BIL": 0.0,
@@ -1828,9 +1828,9 @@
       "MVV": 0.0,
       "PUI": 0.0,
       "QLD": 0.0,
-      "SH": 0.0,
+      "SH": 98776974.8065609,
       "SHY": 0.0,
-      "SOXL": 157367328.32059586,
+      "SOXL": 0.0,
       "SOXS": 0.0,
       "SPXL": 0.0,
       "SPXS": 0.0,
@@ -1838,7 +1838,7 @@
       "SQQQ": 0.0,
       "TECL": 0.0,
       "TECS": 0.0,
-      "TMF": 0.0,
+      "TMF": 114576206.31758575,
       "TMV": 0.0,
       "TNA": 0.0,
       "TQQQ": 0.0,
@@ -1882,25 +1882,25 @@
       "XHB": "2006-02-06"
     },
     "k1_holdings": [],
-    "kurtosis": 32.94882835648156,
+    "kurtosis": 36.020167760201744,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.3179795977896007,
-    "sortino_ratio": 3.5226390548162154,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.6570415039736734,
+    "sortino_ratio": 3.6113232844393885,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "cCi1mupGsluFmre7HpOm",
-    "tail_ratio": 1.2309379016611206,
-    "top_five_percent_day_contribution": 1.1104137709920987,
-    "top_one_day_contribution": 0.0332876961415216,
-    "top_ten_percent_day_contribution": 1.6974341105808768,
-    "total_costs": 944390531.98,
-    "win_rate": 0.5501494971459636
+    "tail_ratio": 1.2374908978704109,
+    "top_five_percent_day_contribution": 1.1085656019585546,
+    "top_one_day_contribution": 0.03248397341952463,
+    "top_ten_percent_day_contribution": 1.6814124888939552,
+    "total_costs": 951421925.38,
+    "win_rate": 0.5500950312245452
   },
   "zoops-safety-checks-2026": {
-    "annualized_turnover": 31.62050936296189,
+    "annualized_turnover": 31.65458971349834,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 4,
@@ -1910,10 +1910,10 @@
       "total": 4
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9861845246291642,
+    "herfindahl_index": 0.9861995250095382,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 5739438.715025906,
+      "SH": 7229301.390619272,
+      "SOXL": 0.0,
       "TQQQ": 0.0,
       "UPRO": 0.0
     },
@@ -1924,25 +1924,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 24.163149127737753,
+    "kurtosis": 27.503976299268192,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.4008995110342872,
-    "sortino_ratio": 2.447841997024274,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.7655080235841594,
+    "sortino_ratio": 2.5278485982934473,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "RLt1Rzz79I6Fa2X9QKqY",
-    "tail_ratio": 1.0634161574353729,
-    "top_five_percent_day_contribution": 1.4117807306131192,
-    "top_one_day_contribution": 0.04455487857869931,
-    "top_ten_percent_day_contribution": 2.2409760151313174,
-    "total_costs": 9880119.31,
-    "win_rate": 0.5477031802120141
+    "tail_ratio": 1.064097742345009,
+    "top_five_percent_day_contribution": 1.3992019507813225,
+    "top_one_day_contribution": 0.043112342020447184,
+    "top_ten_percent_day_contribution": 2.2015506912171485,
+    "total_costs": 10133151.540000001,
+    "win_rate": 0.5479228889492261
   },
   "zoops-sometimes-tqqq-2026": {
-    "annualized_turnover": 57.87976600291058,
+    "annualized_turnover": 57.88532693271578,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 5,
@@ -1952,10 +1952,10 @@
       "total": 5
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999980897086601,
+    "herfindahl_index": 0.9999980916470184,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 476720480.27687824,
+      "SH": 600469198.6507199,
+      "SOXL": 0.0,
       "TECL": 0.0,
       "TQQQ": 0.0,
       "UPRO": 0.0
@@ -1968,25 +1968,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 39.0019230605719,
+    "kurtosis": 42.90843577109531,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.315629517284911,
-    "sortino_ratio": 4.035286956204309,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.7400269998659406,
+    "sortino_ratio": 4.132282598795733,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "uAaEkEq8cPOmGgfEWTOU",
-    "tail_ratio": 1.3556732309990853,
-    "top_five_percent_day_contribution": 0.9900957097185619,
-    "top_one_day_contribution": 0.030689907677089387,
-    "top_ten_percent_day_contribution": 1.5033302582953396,
-    "total_costs": 2135392335.91,
-    "win_rate": 0.5490622451753194
+    "tail_ratio": 1.357853503450554,
+    "top_five_percent_day_contribution": 0.9908429927929425,
+    "top_one_day_contribution": 0.02999851433242536,
+    "top_ten_percent_day_contribution": 1.4925152077559727,
+    "total_costs": 2156408506.14,
+    "win_rate": 0.5492804778713005
   },
   "zoops-soxl-growth-2026": {
-    "annualized_turnover": 41.68041910990001,
+    "annualized_turnover": 41.840418620488435,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 8,
@@ -1996,14 +1996,14 @@
       "total": 8
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9589671830448433,
+    "herfindahl_index": 0.9587402911521503,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 376355738.2891839,
+      "SH": 269301649.18465155,
+      "SOXL": 0.0,
       "SPXL": 0.0,
       "SPXU": 0.0,
       "TMF": 0.0,
-      "TMV": 0.0,
+      "TMV": 211963644.72992364,
       "TQQQ": 0.0,
       "UPRO": 0.0
     },
@@ -2018,25 +2018,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 13.636155439214704,
+    "kurtosis": 14.656879253777175,
     "oos_date": "2026-01-27",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.148668486344915,
-    "sortino_ratio": 2.8650196166899473,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.3057861733627152,
+    "sortino_ratio": 2.950498289054428,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "wcEUcb13v7M8bEluRc1h",
-    "tail_ratio": 1.1995822415839847,
-    "top_five_percent_day_contribution": 1.4217439225093658,
-    "top_one_day_contribution": 0.031209386402003398,
-    "top_ten_percent_day_contribution": 2.196904030482201,
-    "total_costs": 422449725.87,
-    "win_rate": 0.5294917097037238
+    "tail_ratio": 1.2144374921514918,
+    "top_five_percent_day_contribution": 1.4043031883724655,
+    "top_one_day_contribution": 0.030224699978128534,
+    "top_ten_percent_day_contribution": 2.1565703171037955,
+    "total_costs": 474443358.39,
+    "win_rate": 0.5297311973934292
   },
   "zoops-tqqq-200d-ma-3x-2026": {
-    "annualized_turnover": 32.80999867916446,
+    "annualized_turnover": 32.84278715968824,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 5,
@@ -2046,10 +2046,10 @@
       "total": 5
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997942877846,
+    "herfindahl_index": 0.9999997943753293,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 13261759.499352332,
+      "SH": 16704291.708853578,
+      "SOXL": 0.0,
       "SPXU": 0.0,
       "TQQQ": 0.0,
       "UPRO": 0.0
@@ -2062,25 +2062,25 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 25.049949625329674,
+    "kurtosis": 27.80484560750197,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.733493039378437,
-    "sortino_ratio": 2.6398174410016964,
+    "refresh_date": "2026-11-29",
+    "skewness": 2.0442741775815803,
+    "sortino_ratio": 2.7194817927280077,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "ZBpjzxS9RkLzft9NNWhO",
-    "tail_ratio": 1.054261633232869,
-    "top_five_percent_day_contribution": 1.3683609700585941,
-    "top_one_day_contribution": 0.04104121388938646,
-    "top_ten_percent_day_contribution": 2.134986902036174,
-    "total_costs": 16467693.0,
-    "win_rate": 0.547159554226692
+    "tail_ratio": 1.0555696068954379,
+    "top_five_percent_day_contribution": 1.3580427498955632,
+    "top_one_day_contribution": 0.03981409409386135,
+    "top_ten_percent_day_contribution": 2.1017467999953783,
+    "total_costs": 17052345.759999998,
+    "win_rate": 0.5473798533803964
   },
   "zoops-tqqq-long-term-2026": {
-    "annualized_turnover": 29.7276403683012,
+    "annualized_turnover": 29.763776509222158,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 6,
@@ -2090,10 +2090,10 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.999999753882503,
+    "herfindahl_index": 0.9999997540139693,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 7043296.881476684,
+      "SH": 8871619.480391223,
+      "SOXL": 0.0,
       "SPXL": 0.0,
       "SPXU": 0.0,
       "TECL": 0.0,
@@ -2108,25 +2108,25 @@
       "TQQQ": "2010-02-11"
     },
     "k1_holdings": [],
-    "kurtosis": 22.95769122876224,
+    "kurtosis": 25.319758355708263,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 1.565180571862389,
-    "sortino_ratio": 2.4103988274844093,
+    "refresh_date": "2026-11-29",
+    "skewness": 1.8464588415594068,
+    "sortino_ratio": 2.4859483480902513,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "yIMvLUHfzAMATCpOKr9T",
-    "tail_ratio": 1.0511992127447671,
-    "top_five_percent_day_contribution": 1.497212761215348,
-    "top_one_day_contribution": 0.04364162495550978,
-    "top_ten_percent_day_contribution": 2.330586645108176,
-    "total_costs": 16620248.56,
-    "win_rate": 0.5458004892633868
+    "tail_ratio": 1.0555075699238445,
+    "top_five_percent_day_contribution": 1.4821725273340756,
+    "top_one_day_contribution": 0.04225669954683508,
+    "top_ten_percent_day_contribution": 2.2891000846314635,
+    "total_costs": 16930761.21,
+    "win_rate": 0.546022264458322
   },
   "zoops-upro-ftlt-2026": {
-    "annualized_turnover": 31.029080111288437,
+    "annualized_turnover": 31.063802796062006,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 6,
@@ -2136,10 +2136,10 @@
       "total": 6
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997659836111,
+    "herfindahl_index": 0.9999997661017239,
     "holdings": {
-      "SH": 0.0,
-      "SOXL": 3030036.770401554,
+      "SH": 3816583.70234012,
+      "SOXL": 0.0,
       "SPXU": 0.0,
       "TECL": 0.0,
       "TQQQ": 0.0,
@@ -2154,21 +2154,21 @@
       "UPRO": "2009-06-25"
     },
     "k1_holdings": [],
-    "kurtosis": 44.58210767080133,
+    "kurtosis": 48.09166158086324,
     "oos_date": "2026-01-26",
-    "refresh_date": "2026-11-22",
-    "skewness": 2.7954699776561447,
-    "sortino_ratio": 2.6343698276977774,
+    "refresh_date": "2026-11-29",
+    "skewness": 3.193835285028723,
+    "sortino_ratio": 2.728642123616337,
     "spy_best_day_baseline": {
       "days": 3680,
       "top_five_percent_day_contribution": 1.983227
     },
     "symphony_id": "9ETFQi5cmSWq2mT4ZH2d",
-    "tail_ratio": 1.0580296401692766,
-    "top_five_percent_day_contribution": 1.38251292907918,
-    "top_one_day_contribution": 0.047667463669643084,
-    "top_ten_percent_day_contribution": 2.100019287588353,
-    "total_costs": 7023937.3100000005,
-    "win_rate": 0.541723294373471
+    "tail_ratio": 1.0611890482530686,
+    "top_five_percent_day_contribution": 1.37009727426746,
+    "top_one_day_contribution": 0.046020063165841354,
+    "top_ten_percent_day_contribution": 2.0628064179577184,
+    "total_costs": 7157525.899999999,
+    "win_rate": 0.5419494976920989
   }
 }
