@@ -9,6 +9,14 @@ ground truth. Where this document and the CSS disagree, the CSS wins and the dis
 inline as a **Discrepancy** rather than quietly overwritten, so the author can decide which side was
 the mistake. See PRD.md Section 24, "Documentation Versus Reality", for the full register.
 
+**Standards adopted (owner ruling, 2026-11-29).** Every page is held to the owner's
+[Template Interface Web Design Standard](https://www.templateinterface.com/standards/web-design/)
+(mobile, desktop and print; widths 320 to 1920 with no sideways scroll; 24px targets; live
+regions; print with `@page` margin boxes and no fixed paper size) and
+[Color Standard](https://www.templateinterface.com/standards/color/) (adopted 2026-10-07; see
+Section 2 for the one green deviation). The first audit against both is
+`docs/TICKER-DESIGN-REVIEW.md`.
+
 **Scope, stated plainly.** This document covers the shared design system in `css/main.css`, which is
 what every page loads. It does **not** yet cover the three tool pages that carry their own inline
 `<style>` blocks on top of it. See Section 10, "Undocumented Surfaces", for what those are and why
@@ -289,8 +297,15 @@ Google Fonts import (in `css/main.css`):
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 ```
 
-- **Inter**: body text, UI labels, headings, nav links
-- **JetBrains Mono**: metric values, strategy IDs, code blocks, `font-mono` utility class
+- **Inter**: body text, UI labels, headings, nav links, **and every number shown as a value**
+  (metric values, table figures, tiles, scores), always with `font-variant-numeric: tabular-nums`
+  so columns of figures line up digit for digit (v1.90.0, owner ruling 2026-11-29)
+- **JetBrains Mono**: code, JSON, strategy IDs, signal names, ticker symbols, eyebrow labels, prose
+  `code`, and the `font-mono` utility class. Mono no longer carries metric values: Inter reads
+  cleaner at large sizes, and tabular figures give the alignment Mono was used for
+
+The rule when adding a number: `font-family: var(--font-sans); font-variant-numeric: tabular-nums;`.
+Reach for Mono only when the text is something a reader might type or paste (a symbol, an ID, code).
 - **Archivo**: the brand face, and **the one font in this list the site does not load.** The
   wordmark is Archivo SemiBold caps, but it ships from `brand/logo/` as drawn outlines rather than
   as live text, so no page needs the font file to render the mark correctly. The token is declared
@@ -1755,7 +1770,7 @@ nothing. Scoped correctly it collects 3.
 
 ## 8. Undocumented Surfaces
 
-Five tool pages carry their own inline `<style>` block on top of `css/main.css`. They are listed
+Six tool pages carry their own inline `<style>` block on top of `css/main.css`. They are listed
 here rather than left silently absent, because a design system that quietly omits a third of the
 site's interface is worse than one that admits the boundary.
 
@@ -1765,6 +1780,7 @@ site's interface is worse than one that admits the boundary.
 | `converter.html` | ~48 lines | `.conv-*`, `.t-*` | Panels and actions, plus the `.t-*` syntax highlighter for the rendered logic tree (`.t-fn`, `.t-cond`, `.t-asset`, `.t-wt`, `.t-kw`, `.t-muted`). The `.j-*` raw-JSON highlighter it used to carry moved to `css/main.css` at v1.31.2 |
 | `etf-cloner.html` | ~65 lines | `.ec-*` | Panels, the file drop zone, the live/full mode toggle, and the holdings table wrapper. The `.j-*` JSON highlighter it shared with `converter.html` moved to `css/main.css` at v1.31.2 |
 | `nodes.html` | ~36 lines | `.nd-*` | Panels and actions, the oversized node total, the breakdown table (including the muted `tr.excluded` rows for what is deliberately not counted), and the quoted node definition. No syntax highlighter: this page prints one number and a table, not JSON (v1.26.0) |
+| `ticker.html` | ~320 lines | `.tk-*` | Ticker Lookup (rebuilt to the standards in v1.90.0). The search combobox (`.tk-search-ico`, `.tk-clear`, `.tk-suggest`, with `#tk-live` as the polite live region and `.tk-vh` for visually hidden text); the price row with its `.tk-pill` change pill and the one status chip component `.tk-st` (`.g*`/`.r*` tints, the reason in `title` and, in print, `.tk-st-why`); `.tk-flag` outline badges for technicals; the Performance tiles `.tk-perf-top`, which are the only range selector and lay out by container query on `.tk-main` (one row of `--n` at 1150px and up, `--h` per row below, a scroll-snap strip with an edge fade under 560px; `b.lg` shrinks figures over 7 characters so nothing is ever cut off); `.tk-chip` overlay toggles and the `.tk-seg` RSI 10/14 switch; the chart's `.grid line.goal` and `.axis text.goal` in secondary ink; `.tk-print-cap`, the `.tk-data` Show Data table, the `.tk-skel` loading skeleton and the `.tk-about` disclosure. Two ink tokens, `--tk-pos-ink` and `--tk-neg-ink`, are set per theme so tinted pills pass 4.5:1 on a 0.10 tint over the raised surface. Print writes its header and footer into `@page` margin boxes from JS on `beforeprint` (`#tk-page-css`), with `counter(page)` and `counter(pages)`; margin boxes cannot hold links, so the printed header is plain text |
 | `k1.html` | ~62 lines | `.k1-*` | The lookup form and its hint line, the result panel, the oversized Yes/No verdict and its subtitle, the fact rows beneath it (`.k1-label` + value pairs), the caveat note, and the collapsible fund table: `.k1-filters` and `.k1-filter` for the All/K-1/No K-1 pills and the Expand toggle (`.on` marks the active pill, `.k1-toggle` pushes the toggle to the right edge), and `td.yes`/`td.no` for the verdict column. `.k1-wrap` caps at `60vh` and scrolls, since the table is 184 rows expanded, and `th` is `position: sticky` so the sortable headers stay reachable while scrolling. `button.k1-sort` makes each header a real button for keyboard use, styled to look like the header text it replaced; its `.arrow` is shown only when the button carries `aria-sort`, so the visible indicator and the announced state cannot drift apart. `.k1-warn` is the one loud element on the page: a pink-bordered tinted block, used only when etfdb's `Distributes K1` flag contradicts its own `Structure` field. It is deliberately not styled like `.k1-note`, because a reader who mistakes a contested answer for a settled one files their taxes wrong, and grey caveat text is read as boilerplate. `.k1-export` carries the `margin-left: auto` that pushes the right-hand button group over, with `.k1-toggle` sitting beside it. `.k1-etn` is the second callout and is deliberately the quieter of the two: a blue-bordered tinted block on the same geometry as `.k1-warn`, shown when a fund's `structure` is `ETN`. The colour split carries the meaning. Pink says the answer above may be wrong; blue says the answer is right and a different risk sits beside it, namely that an ETN is unsecured bank debt rather than a basket of assets. Giving both the same weight would train a reader to skim both. `.k1-tag` is the matching inline badge on the ticker cell, blue outline and mono, so the same fact is visible while scanning the table rather than only after a lookup. No syntax highlighter: this page prints a verdict and a table, not JSON (v1.27.0, table reworked v1.27.2, warning and export v1.27.7, ETN callout v1.27.9) |
 
 `rsi.html`, `database.html`, `index.html`, `about.html`, `strategies.html`, `glossary.html` and

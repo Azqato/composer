@@ -43,13 +43,13 @@
 
     /* The headline number. One figure, stated once, with its own caveat under it. */
     .of-lede { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-    .of-lede .n { font-family: var(--font-mono); font-size: 3rem; line-height: 1; font-weight: 600; color: var(--color-pink); }
+    .of-lede .n { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 3rem; line-height: 1; font-weight: 600; color: var(--color-pink); }
     .of-lede .lbl { font-size: 1rem; color: var(--color-secondary); max-width: 30ch; }
 
     table.of-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     table.of-table th, table.of-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border); }
     table.of-table th { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-disabled); font-weight: 600; }
-    table.of-table td.n, table.of-table th.n { text-align: right; font-family: var(--font-mono); }
+    table.of-table td.n, table.of-table th.n { text-align: right; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
     table.of-table td.n { color: var(--color-primary); }
     table.of-table tr.hi td { background: var(--color-surface-raised); }
     table.of-table tr.hi td:first-child { font-weight: 600; }
@@ -65,7 +65,7 @@
 
     /* The score. One number, big, with its 95% range so it is never read as exact. */
     .of-score { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-    .of-score .num { font-family: var(--font-mono); font-size: 3.5rem; line-height: 1; font-weight: 600; }
+    .of-score .num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 3.5rem; line-height: 1; font-weight: 600; }
     .of-score .of-band { font-size: 1.125rem; font-weight: 600; margin-bottom: 4px; }
     .of-score .of-par { font-size: 0.8125rem; color: var(--color-secondary); }
     .of-s0 { color: var(--color-green); }
@@ -127,11 +127,11 @@
     .of-msg.info { color: var(--color-secondary); }
 
     .of-name { font-size: 1rem; color: var(--color-primary); margin-bottom: 4px; }
-    .of-name .sub { color: var(--color-disabled); font-size: 0.75rem; display: block; margin-top: 4px; font-family: var(--font-mono); }
+    .of-name .sub { color: var(--color-disabled); font-size: 0.75rem; display: block; margin-top: 4px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
     .of-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; }
     .of-row:last-child { border-bottom: none; }
     .of-row .k { color: var(--color-secondary); }
-    .of-row .v { font-family: var(--font-mono); color: var(--color-primary); text-align: right; }
+    .of-row .v { font-family: var(--font-sans); font-variant-numeric: tabular-nums; color: var(--color-primary); text-align: right; }
     .of-row .v.pos { color: var(--color-green); }
     .of-row .v.neg { color: var(--color-pink); }
     .of-row .v.none { color: var(--color-disabled); }

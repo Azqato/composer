@@ -55,17 +55,17 @@
       background: var(--color-yellow); color: var(--color-bg); vertical-align: middle; margin-left: 8px; }
 
     .k1-verdict { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-    .k1-verdict .v { font-family: var(--font-mono); font-size: 2.5rem; line-height: 1; font-weight: 600; }
+    .k1-verdict .v { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 2.5rem; line-height: 1; font-weight: 600; }
     .k1-verdict .v.yes { color: var(--color-yellow); }
     .k1-verdict .v.no { color: var(--color-green); }
     .k1-verdict .v.unknown { color: var(--color-disabled); }
     .k1-verdict .lbl { font-size: 1rem; color: var(--color-secondary); }
     .k1-sub { font-size: 0.9375rem; color: var(--color-primary); margin-top: 12px; }
-    .k1-sub .meta { color: var(--color-disabled); font-size: 0.8125rem; display: block; margin-top: 4px; font-family: var(--font-mono); }
+    .k1-sub .meta { color: var(--color-disabled); font-size: 0.8125rem; display: block; margin-top: 4px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
     .k1-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 18px; }
     .k1-facts .k { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-disabled); display: block; margin-bottom: 3px; }
-    .k1-facts .val { font-size: 0.9375rem; color: var(--color-primary); font-family: var(--font-mono); }
+    .k1-facts .val { font-size: 0.9375rem; color: var(--color-primary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
     table.k1-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     table.k1-table th, table.k1-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border); }
@@ -82,8 +82,8 @@
     .k1-filter.on { background: var(--color-green); border-color: var(--color-green); color: var(--color-bg); font-weight: 600; }
     .k1-filter.k1-export { margin-left: auto; }
     .k1-filter.k1-toggle { margin-left: 0; }
-    table.k1-table td.yes { color: var(--color-green); font-family: var(--font-mono); }
-    table.k1-table td.no { color: var(--color-secondary); font-family: var(--font-mono); }
+    table.k1-table td.yes { color: var(--color-green); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    table.k1-table td.no { color: var(--color-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
     table.k1-table th { position: sticky; top: 0; background: var(--color-surface); z-index: 1; padding: 0; }
     button.k1-sort { width: 100%; font: inherit; color: inherit; text-transform: inherit;
       letter-spacing: inherit; background: none; border: 0; padding: 8px 10px; text-align: left;
@@ -111,7 +111,7 @@
     .k1-note code { font-size: 0.75rem; }
     .k1-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .k1-head h2 { color: var(--color-primary); font-size: 1rem; font-weight: 600; margin: 0; }
-    .k1-count { font-size: 0.8125rem; color: var(--color-disabled); font-family: var(--font-mono); }
+    .k1-count { font-size: 0.8125rem; color: var(--color-disabled); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
     .k1-body { font-size: 0.875rem; color: var(--color-secondary); line-height: 1.75; }
     .k1-body strong { color: var(--color-primary); }
     .k1-body p { margin: 0 0 10px; }

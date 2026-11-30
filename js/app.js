@@ -637,7 +637,7 @@ function renderMetricsTable(s) {
     {
       label: 'Metadata',
       rows: [
-        row('Backtest Period', formatBacktestDays(s.backtest_days), 'text-primary font-mono'),
+        row('Backtest Period', formatBacktestDays(s.backtest_days), 'text-primary'),
         row('Last Updated', formatDate(s.last_updated), 'text-secondary'),
       ],
     },

@@ -28,28 +28,52 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
   <style>
+    /* Pill, chip and badge ink: the role colour moved one step further from
+       its tint so text stays 4.5:1 on the tint over the raised surface (the
+       worst case), solved in HLS from the theme's own green and red. */
+    :root { --tk-pos-ink: var(--color-positive); --tk-neg-ink: #fe9b9a; }
+    :root[data-theme="light"] { --tk-pos-ink: #006425; --tk-neg-ink: #ae0017; }
+    .tk-vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
     .tk-search { position: relative; max-width: 560px; margin-bottom: 28px; }
     .tk-search input {
-      width: 100%; box-sizing: border-box; padding: 12px 16px; font-size: 1rem;
+      width: 100%; box-sizing: border-box; padding: 12px 48px 12px 40px; font-size: 1rem; text-overflow: ellipsis;
       background: var(--color-surface); color: var(--color-primary);
       border: 1px solid var(--color-border); border-radius: 999px; font-family: inherit;
     }
+    .tk-search input::placeholder { color: var(--color-secondary); opacity: 1; }
+    .tk-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
     .tk-search input:focus { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: transparent; }
+    .tk-search-ico { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--color-secondary); pointer-events: none; }
+    .tk-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px;
+      background: none; color: var(--color-secondary); cursor: pointer;
+    }
+    .tk-clear:hover { color: var(--color-primary); background: var(--color-surface-raised); }
+    .tk-clear:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+    .tk-clear[hidden] { display: none; }
     .tk-suggest {
-      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px 0;
+      position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 4px 0;
       list-style: none; background: var(--color-surface-raised); border: 1px solid var(--color-border);
       border-radius: 12px; box-shadow: 0 8px 24px rgba(var(--rgb-shadow), 0.3); max-height: 320px; overflow-y: auto;
     }
     .tk-suggest li { display: flex; gap: 12px; align-items: baseline; padding: 8px 16px; cursor: pointer; }
     .tk-suggest li[aria-selected="true"], .tk-suggest li:hover { background: var(--color-surface); }
     .tk-suggest b { color: var(--color-primary); min-width: 56px; font-family: var(--font-mono); font-size: 0.875rem; }
-    .tk-suggest .tk-tag { font-style: normal; font-size: 0.75rem; color: var(--color-disabled); margin-left: 6px; }
+    .tk-suggest .tk-tag { font-style: normal; font-size: 0.75rem; color: var(--color-secondary); margin-left: 8px; }
     .tk-suggest span { color: var(--color-secondary); font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .tk-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
-    @media (max-width: 900px) { .tk-layout { grid-template-columns: minmax(0, 1fr); } }
+    .tk-main { container: tkmain / inline-size; min-width: 0; }
+    @media (max-width: 900px) {
+      .tk-layout { grid-template-columns: minmax(0, 1fr); }
+      /* Phones and tablets: Popular moves into the search box (focus it while
+         empty), so the panel no longer sits at the bottom of the page. */
+      .tk-layout > .tk-sidecol { display: none; }
+    }
     /* Popular collapsed: one column, and the collapsed bar sits at the right end
-       of the search row (desktop only; on phones the sidebar already stacks). */
+       of the search row (desktop only). */
     .tk-layout.pop-closed { grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 901px) {
       .tk-layout { position: relative; }
@@ -58,227 +82,275 @@
       .tk-layout.pop-closed .tk-collapse { padding: 12px 16px; }
     }
 
-    .tk-name { color: var(--color-primary); font-size: 1.5rem; font-weight: 600; margin: 0 0 2px; }
-    .tk-sym { color: var(--color-secondary); font-size: 0.875rem; font-family: var(--font-mono); margin: 0 0 14px; }
-    .tk-price-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tk-name { color: var(--color-primary); font-size: 1.5rem; font-weight: 600; margin: 0 0 4px; }
+    .tk-sym { color: var(--color-secondary); font-size: 0.875rem; line-height: 1.6; margin: 0 0 12px; }
+    .tk-sym code { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-secondary); }
+    .tk-sym a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+    .tk-src, .tk-est { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+    .tk-price-row { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
     .tk-price { color: var(--color-primary); font-size: 2.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .tk-price small { font-size: 0.875rem; font-weight: 400; color: var(--color-secondary); margin-left: 4px; }
     .tk-pill {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; line-height: 1.2;
       font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums;
     }
-    .tk-pill.up { background: rgba(var(--rgb-green), 0.14); color: var(--color-positive); }
-    .tk-pill.down { background: rgba(var(--rgb-red), 0.14); color: var(--color-negative); }
+    .tk-pill.up { background: rgba(var(--rgb-green), 0.10); color: var(--tk-pos-ink); }
+    .tk-pill.down { background: rgba(var(--rgb-red), 0.10); color: var(--tk-neg-ink); }
     .tk-pill.flat { background: var(--color-surface-raised); color: var(--color-secondary); }
     .tk-chg { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
     .tk-chg.up { color: var(--color-positive); } .tk-chg.down { color: var(--color-negative); }
+    /* Beside the headline the pill carries the colour; the amount stays neutral. */
+    .tk-price-row .tk-chg { color: var(--color-secondary); }
     .tk-alias { color: var(--color-secondary); font-size: 0.8125rem; margin: -8px 0 12px; line-height: 1.6; }
     .tk-alias a { color: var(--color-blue); }
-    .tk-asof { color: var(--color-secondary); font-size: 0.8125rem; margin: 6px 0 0; }
-    .tk-upd { font-family: var(--font-sans, inherit); font-size: 0.8125rem; }
+    .tk-asof { color: var(--color-secondary); font-size: 0.8125rem; margin: 8px 0 0; }
 
-    .tk-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--color-border); margin: 22px 0 8px; overflow-x: auto; }
-    .tk-tabs button {
-      background: none; border: 0; border-bottom: 2px solid transparent; color: var(--color-secondary);
-      font: inherit; font-size: 0.875rem; font-weight: 500; padding: 8px 12px; cursor: pointer; white-space: nowrap;
+    /* Overlay chips: one button each, pressed when the line is drawn. */
+    .tk-overlays { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+    .tk-chip {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--color-border); background: none; color: var(--color-secondary);
+      font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer;
     }
-    .tk-tabs button:hover { color: var(--color-primary); }
-    .tk-tabs button[aria-selected="true"] { color: var(--color-primary); border-bottom-color: var(--color-blue); }
-    .tk-tabs { scrollbar-width: none; } .tk-tabs::-webkit-scrollbar { display: none; }
-    @media (max-width: 640px) { .tk-tabs { gap: 0; } .tk-tabs button { flex: 1 1 auto; padding: 8px 4px; font-size: 0.8125rem; } }
-    .tk-overlays { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--color-secondary); margin: 4px 0 4px; }
-    .tk-overlays label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .tk-overlays label[hidden] { display: none !important; }
+    .tk-chip:hover { color: var(--color-primary); border-color: var(--color-border-hover); }
+    .tk-chip[aria-pressed="true"] { color: var(--color-primary); border-color: var(--color-border-strong); background: var(--color-surface); }
+    .tk-chip[hidden] { display: none !important; }
     body:not(.tk-econ) .tk-econ-only, body.tk-econ .tk-price-only { display: none !important; }
-    .tk-key { width: 14px; height: 2px; display: inline-block; border-radius: 1px; }
+    .tk-key { width: 16px; height: 2px; display: inline-block; }
+    .tk-chip:focus-visible, .tk-perf button:focus-visible, .tk-explain:focus-visible, .tk-recent-clear:focus-visible,
+    .tk-data summary:focus-visible, .tk-about summary:focus-visible, .tk-chart svg:focus-visible, .tk-data-wrap:focus-visible {
+      outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px;
+    }
 
     .tk-chart { position: relative; height: 320px; touch-action: pan-y; user-select: none; cursor: crosshair; }
-    .tk-chart.tk-rsi { height: 160px; margin-top: 10px; }
+    .tk-chart.tk-rsi { height: 160px; margin-top: 8px; }
     .tk-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .tk-chart .grid line { stroke: var(--color-border); stroke-width: 1; opacity: 0.8; stroke-dasharray: 4 4; }
     .tk-chart .axis text { fill: var(--color-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
     .tk-chart .grid rect.seg { fill: var(--color-primary); fill-opacity: 0.035; }
     .tk-chart .grid line.segdiv { stroke: var(--color-border-strong); opacity: 0.7; stroke-dasharray: none; }
     .tk-chart .grid line.hl { stroke: var(--color-border-strong); stroke-dasharray: 5 4; opacity: 1; }
+    .tk-chart .grid line.goal { stroke: var(--color-secondary); stroke-dasharray: 6 4; opacity: 0.8; }
     .tk-chart .axis text.lbl { fill: var(--color-primary); font-weight: 600; paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; stroke-linejoin: round; }
+    .tk-chart .axis text.goal { fill: var(--color-secondary); }
     .tk-tip {
       position: absolute; top: 0; pointer-events: none; transform: translateX(-50%); white-space: nowrap;
       background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: 8px;
-      padding: 6px 10px; font-size: 0.8125rem; color: var(--color-secondary); box-shadow: 0 4px 12px rgba(var(--rgb-shadow), 0.25);
+      padding: 4px 8px; font-size: 0.8125rem; color: var(--color-secondary); box-shadow: 0 4px 12px rgba(var(--rgb-shadow), 0.25);
     }
-    .tk-tip b { color: var(--color-primary); font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
+    .tk-tip b { color: var(--color-primary); font-weight: 600; margin-right: 8px; font-variant-numeric: tabular-nums; }
+    .tk-print-cap { display: none; }
+
+    /* Show Data: the chart's numbers as a table (keyboard and screen readers). */
+    .tk-data { margin-top: 8px; font-size: 0.8125rem; }
+    .tk-data summary { cursor: pointer; color: var(--color-secondary); display: inline-block; padding: 4px 0; }
+    .tk-data summary:hover { color: var(--color-primary); }
+    .tk-data-wrap { max-height: 320px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--color-border); border-radius: 8px; }
+    .tk-data table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .tk-data th, .tk-data td { padding: 4px 12px; text-align: right; border-bottom: 1px solid var(--color-border); }
+    .tk-data th:first-child, .tk-data td:first-child { text-align: left; }
+    .tk-data th { position: sticky; top: 0; background: var(--color-surface); color: var(--color-secondary); font-weight: 500; }
+    .tk-data td { color: var(--color-primary); }
+    .tk-data p { color: var(--color-secondary); margin: 8px 0 0; }
 
     .tk-section { margin-top: 28px; }
-    .tk-section h2 { color: var(--color-primary); font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
-    .tk-section h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-    .tk-explain { font: inherit; font-size: 0.75rem; font-weight: 500; color: var(--color-secondary); background: none; cursor: pointer; border: 1px solid var(--color-border); border-radius: 999px; padding: 1px 9px; }
-    .tk-explain:hover, .tk-explain[aria-expanded="true"] { color: var(--color-primary); border-color: var(--color-border-hover); }
-    .tk-explain-p { margin: 4px 0 10px; font-size: 0.8125rem; line-height: 1.65; color: var(--color-secondary); max-width: 860px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 10px 14px; }
+    .tk-section h2 { color: var(--color-primary); font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 8px; }
+    .tk-explain, .tk-recent-clear {
+      font: inherit; font-size: 0.75rem; font-weight: 500; line-height: 1; color: var(--color-secondary); background: none; cursor: pointer;
+      border: 1px solid var(--color-border); border-radius: 999px; padding: 4px 12px; min-height: 24px;
+    }
+    .tk-explain:hover, .tk-explain[aria-expanded="true"], .tk-recent-clear:hover { color: var(--color-primary); border-color: var(--color-border-hover); }
+    .tk-recent-clear { margin-left: auto; }
+    .tk-explain-p { margin: 4px 0 12px; font-size: 0.8125rem; line-height: 1.65; color: var(--color-secondary); max-width: 860px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 12px 16px; }
     .tk-sig-c { font-size: 0.8125rem; font-weight: 400; color: var(--color-secondary); }
-    .tk-sig-n { font-weight: 600; } .tk-sig-n.up { color: var(--color-positive); } .tk-sig-n.down { color: var(--color-negative); }
-    .tk-recent-clear { margin-left: auto; font: inherit; font-size: 0.75rem; font-weight: 500; color: var(--color-secondary); background: none; border: 1px solid var(--color-border); border-radius: 999px; padding: 1px 9px; cursor: pointer; }
-    .tk-recent-clear:hover { color: var(--color-primary); }
+    .tk-sig-n { font-weight: 600; color: var(--color-secondary); } .tk-sig-n.up { color: var(--color-positive); } .tk-sig-n.down { color: var(--color-negative); }
     .tk-recent-wrap { overflow-x: auto; }
     .tk-recent-t { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .tk-recent-t th { text-align: right; font-weight: 500; color: var(--color-secondary); padding: 6px 10px; border-bottom: 1px solid var(--color-border-strong); }
-    .tk-recent-t td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-primary); }
+    .tk-recent-t th { text-align: right; font-weight: 500; color: var(--color-secondary); padding: 8px 12px; border-bottom: 1px solid var(--color-border-strong); }
+    .tk-recent-t td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--color-border); color: var(--color-primary); }
     .tk-recent-t th:first-child, .tk-recent-t td:first-child { text-align: left; padding-left: 0; }
     .tk-recent-t td a { font-weight: 600; color: var(--color-primary); text-decoration: none; }
     .tk-recent-t td a:hover { text-decoration: underline; }
     .tk-recent-t .nm { color: var(--color-secondary); margin-left: 8px; font-size: 0.75rem; display: inline-block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
     .tk-recent-t td.up { color: var(--color-positive); } .tk-recent-t td.down { color: var(--color-negative); } .tk-recent-t td.na, .tk-recent-t td.dt { color: var(--color-secondary); }
     .tk-recent-t tr.cur td { background: var(--color-surface); }
-    .tk-recent-t small { color: var(--color-secondary); font-size: 0.6875rem; }
+    .tk-recent-t small { color: var(--color-secondary); font-size: 0.75rem; }
     .tk-section .tk-sub { color: var(--color-secondary); font-size: 0.8125rem; margin: 0 0 12px; line-height: 1.6; }
-    .tk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-    .tk-stats.tk-sigs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    @media (max-width: 820px) { .tk-stats.tk-sigs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .tk-stats, .tk-stats.tk-sigs { grid-template-columns: minmax(0, 1fr); } }
-    .tk-stat { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; }
-    .tk-stat dt { color: var(--color-secondary); }
+    .tk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; }
+    @media (max-width: 560px) { .tk-stats { grid-template-columns: minmax(0, 1fr); } }
+    .tk-stat { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; min-height: 24px; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; }
+    .tk-stat dt { color: var(--color-secondary); display: flex; align-items: center; gap: 8px; }
     .tk-stat dd { margin: 0; color: var(--color-primary); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
-    .tk-stat dd .note { color: var(--color-secondary); font-weight: 400; margin-left: 6px; }
-    .tk-status { margin: 8px 0 0; font-size: 0.875rem; color: var(--color-secondary); cursor: help; }
-    .tk-st { font-weight: 600; margin-left: 6px; padding: 1px 8px; border-radius: 4px; background: rgba(var(--rgb-shadow), 0.0); }
-    .tk-st-fig { margin-left: 4px; font-variant-numeric: tabular-nums; }
-    .tk-st.g1, .tk-st-fig.g1 { color: var(--color-positive); }
-    .tk-st.g3 { color: var(--color-positive); background: rgba(var(--rgb-green), 0.16); font-weight: 700; } .tk-st-fig.g3 { color: var(--color-positive); }
-    .tk-st.r1, .tk-st-fig.r1, .tk-st.r2, .tk-st-fig.r2 { color: var(--color-negative); }
-    .tk-st.r2 { background: rgba(var(--rgb-red), 0.10); }
-    .tk-st.r3 { color: var(--color-negative); background: rgba(var(--rgb-red), 0.18); font-weight: 700; } .tk-st-fig.r3 { color: var(--color-negative); }
-    .tk-st.n { color: var(--color-primary); }
-    .tk-st-why { margin-left: 6px; }
-    .tk-flag { font-size: 0.75rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
-    .tk-flag.g3 { background: rgba(var(--rgb-green), 0.16); color: var(--color-positive); }
-    .tk-flag.g1 { color: var(--color-positive); border: 1px solid rgba(var(--rgb-green), 0.35); }
-    .tk-flag.n { color: var(--color-secondary); border: 1px solid var(--color-border); }
-    .tk-flag.r1 { color: var(--color-negative); border: 1px solid rgba(var(--rgb-red), 0.35); }
-    .tk-flag.r3 { background: rgba(var(--rgb-red), 0.16); color: var(--color-negative); }
+    .tk-stat dd .note { color: var(--color-secondary); font-weight: 400; margin-left: 8px; }
 
-    .tk-perf { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-    .tk-perf button { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 10px 12px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+    /* One status chip on every page: a word on a soft tint of its role colour. */
+    .tk-st {
+      display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; line-height: 1.2;
+      font-size: 0.8125rem; font-weight: 600; background: var(--color-surface-raised); color: var(--color-secondary); cursor: help;
+    }
+    .tk-st.g1, .tk-st.g3 { background: rgba(var(--rgb-green), 0.10); color: var(--tk-pos-ink); }
+    .tk-st.r1, .tk-st.r2, .tk-st.r3 { background: rgba(var(--rgb-red), 0.10); color: var(--tk-neg-ink); }
+    .tk-st-fig { font-variant-numeric: tabular-nums; }
+    .tk-st-fig.g1 { color: var(--color-positive); } .tk-st-fig.r1 { color: var(--color-negative); }
+    /* One badge style: an outline in the role colour, no fill. */
+    .tk-flag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600; line-height: 20px; padding: 0 8px; border-radius: 4px; margin-left: 8px;
+      border: 1px solid var(--color-border-strong); color: var(--color-secondary); font-variant-numeric: normal;
+    }
+    .tk-flag.g1, .tk-flag.g3 { color: var(--tk-pos-ink); border-color: currentColor; }
+    .tk-flag.r1, .tk-flag.r3 { color: var(--tk-neg-ink); border-color: currentColor; }
+    /* RSI period switch: one row, two halves, each a 24px target. */
+    .tk-seg { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: 999px; overflow: hidden; }
+    .tk-seg button {
+      font: inherit; font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 32px; min-height: 24px; padding: 0 8px;
+      border: 0; background: none; color: var(--color-secondary); cursor: pointer;
+    }
+    .tk-seg button + button { border-left: 1px solid var(--color-border-strong); }
+    .tk-seg button:hover { color: var(--color-primary); }
+    .tk-seg button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-bg); }
+    .tk-seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+
+    /* Performance tiles: the chart's range selector. One row when the main
+       column is wide, two even rows in between, one sideways strip on phones. */
+    .tk-perf { display: grid; gap: 8px; }
+    .tk-perf button { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 8px; text-align: left; font: inherit; color: inherit; cursor: pointer; min-width: 0; }
     .tk-perf button:hover { border-color: var(--color-border-hover); }
     .tk-perf button[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
     .tk-perf span { display: block; color: var(--color-secondary); font-size: 0.75rem; margin-bottom: 4px; }
-    .tk-perf b { white-space: nowrap; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-    .tk-perf-top { margin: 12px 0 2px; }
-    @media (min-width: 820px) { .tk-perf-top { grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr)); gap: 6px; } }
-    .tk-perf-top button { padding: 7px 8px; min-width: 0; }
-    .tk-perf-top button b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .tk-perf b { display: block; white-space: nowrap; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+    .tk-perf b.lg { font-size: 0.8125rem; }
     .tk-perf b.up { color: var(--color-positive); } .tk-perf b.flat { color: var(--color-secondary); } .tk-perf b.down { color: var(--color-negative); } .tk-perf b.na { color: var(--color-disabled); font-weight: 400; }
+    .tk-perf-top { margin: 16px 0 12px; grid-template-columns: repeat(var(--h, 6), minmax(0, 1fr)); }
+    @container tkmain (min-width: 1150px) { .tk-perf-top { grid-template-columns: repeat(var(--n, 11), minmax(0, 1fr)); } }
+    @container tkmain (max-width: 559px) {
+      .tk-perf-top {
+        display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 4px; margin: 12px -4px 8px;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+      }
+      .tk-perf-top::-webkit-scrollbar { display: none; }
+      .tk-perf-top.at-end { -webkit-mask-image: none; mask-image: none; }
+      .tk-perf-top button { flex: 0 0 auto; min-width: 76px; scroll-snap-align: start; }
+    }
 
     .tk-sidecol { display: flex; flex-direction: column; gap: 16px; }
     .tk-collapse > summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; }
     .tk-collapse > summary::-webkit-details-marker { display: none; }
     .tk-collapse > summary h2 { margin: 0; }
     .tk-collapse[open] > summary { margin-bottom: 8px; }
-    .tk-chev { width: 8px; height: 8px; border-right: 2px solid var(--color-secondary); border-bottom: 2px solid var(--color-secondary); transform: rotate(45deg); margin: 0 6px 4px 0; transition: transform .15s; }
+    .tk-chev { width: 8px; height: 8px; border-right: 2px solid var(--color-secondary); border-bottom: 2px solid var(--color-secondary); transform: rotate(45deg); margin: 0 8px 4px 0; transition: transform .15s; }
     .tk-collapse:not([open]) .tk-chev { transform: rotate(-45deg); margin-bottom: 0; }
     .tk-collapse > summary:hover h2 { color: var(--color-blue); }
     .tk-collapse > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
-    .tk-pop .tk-rel-main { display: flex; align-items: baseline; gap: 6px; }
+    .tk-pop .tk-rel-main { display: flex; align-items: baseline; gap: 8px; }
     .tk-pop .tk-rel-name { flex: none; font-family: var(--font-sans); font-weight: 700; font-size: 0.9375rem; }
     .tk-pop .tk-rel-sym { font-family: var(--font-sans); font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tk-rel a[aria-current="true"] { background: var(--color-surface-raised); border-radius: 6px; }
+    .tk-rel a[aria-current="true"] { background: var(--color-surface-raised); border-radius: 4px; }
     .tk-side { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; }
     .tk-side h2 { color: var(--color-primary); font-size: 1rem; font-weight: 600; margin: 0 0 8px; }
     .tk-rel { list-style: none; margin: 0; padding: 0; }
-    .tk-rel a { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+    .tk-rel a { display: flex; align-items: center; gap: 8px; padding: 12px 4px; border-bottom: 1px solid var(--color-border); text-decoration: none; }
     .tk-rel li:last-child a { border-bottom: 0; }
-    .tk-rel li.tk-pop-h { color: var(--color-secondary); font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 16px 4px 2px; }
-    .tk-rel li.tk-pop-h:first-child { padding-top: 2px; }
     .tk-rel a:hover .tk-rel-name { color: var(--color-blue); }
     .tk-rel-main { flex: 1; min-width: 0; }
     .tk-rel-name { color: var(--color-primary); font-size: 0.875rem; font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tk-rel-sym { color: var(--color-secondary); font-size: 0.75rem; font-family: var(--font-mono); }
     .tk-rel-px { color: var(--color-primary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 
-    .tk-empty { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px; color: var(--color-secondary); line-height: 1.7; }
+    .tk-empty { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; color: var(--color-secondary); line-height: 1.7; }
     .tk-empty b { color: var(--color-primary); }
-    .tk-land { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 20px 22px; }
+    .tk-land { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
     .tk-land h2 { font-size: 1.125rem; margin: 0 0 4px; color: var(--color-primary); }
-    .tk-land > p { color: var(--color-secondary); margin: 0 0 14px; line-height: 1.6; }
+    .tk-land > p { color: var(--color-secondary); margin: 0 0 16px; line-height: 1.6; }
     .tk-land ol { margin: 0; padding-left: 20px; color: var(--color-secondary); line-height: 1.65; }
     .tk-land li { margin-bottom: 8px; }
     .tk-land li b { color: var(--color-primary); }
     .tk-land code { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-primary); }
-    .tk-land .tk-chips { margin-top: 6px; align-items: center; }
+    .tk-land .tk-chips { margin-top: 8px; align-items: center; }
     .tk-land .tk-try { color: var(--color-secondary); font-size: 0.875rem; margin-right: 4px; }
     .tk-all { margin-top: 28px; }
-    .tk-all summary { cursor: pointer; color: var(--color-secondary); font-size: 0.875rem; }
-    .tk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tk-all summary, .tk-about summary { cursor: pointer; color: var(--color-secondary); font-size: 0.875rem; padding: 4px 0; }
+    .tk-all summary:hover, .tk-about summary:hover { color: var(--color-primary); }
+    .tk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .tk-chips a {
-      font-family: var(--font-mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; text-decoration: none;
+      font-family: var(--font-mono); font-size: 0.75rem; line-height: 16px; padding: 4px 8px; border-radius: 4px; text-decoration: none;
       background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-secondary);
     }
     .tk-chips a:hover { color: var(--color-primary); border-color: var(--color-border-hover); }
     .tk-foot { color: var(--color-secondary); font-size: 0.8125rem; line-height: 1.7; margin-top: 28px; max-width: 760px; }
-    /* ---- Print: one US Letter page (8.5 x 11 in) ----
+    .tk-foot p { margin: 0; }
+    .tk-about { margin-top: 4px; }
+    .tk-about > p { margin: 8px 0 0; }
+
+    /* Loading: blocks at the real sizes, so nothing jumps when data lands. */
+    .tk-skel .sk { background: var(--color-surface); border-radius: 8px; }
+    .tk-skel .sk-name { height: 28px; width: min(320px, 60%); margin: 12px 0 8px; }
+    .tk-skel .sk-sym { height: 16px; width: min(240px, 45%); margin-bottom: 12px; }
+    .tk-skel .sk-price { height: 44px; width: min(280px, 70%); }
+    .tk-skel .sk-tiles { height: 56px; margin: 16px 0 12px; }
+    .tk-skel .sk-chips { height: 32px; width: min(360px, 80%); margin-bottom: 8px; }
+    .tk-skel .sk-chart { height: 320px; }
+
+    /* ---- Print: one page, any paper size ----
        White paper and the site's light-theme tokens to save ink; nav, search,
-       sidebar, tabs and footer dropped; a small header carries the source and
-       date. The chart is redrawn at the printed width on beforeprint (see
-       preparePrint) because it is an SVG sized in pixels to its container. */
-    .tk-print-head { display: none; }
-    html.tk-printing .tk-chart { width: 7.5in; height: 2.4in; }
+       sidebar and footer dropped. The header and footer are @page margin boxes
+       (set on beforeprint, see preparePrint), with "Page X of Y". The chart is
+       redrawn at the printed width on beforeprint because it is an SVG sized in
+       pixels to its container; 7.2in fits Letter and A4 inside the margins. */
+    html.tk-printing .tk-chart { width: 7.2in; height: 2.4in; }
     html.tk-printing .tk-chart:has(+ .tk-rsi:not([hidden])) { height: 1.6in; }
     html.tk-printing .tk-chart.tk-rsi { height: 0.95in; }
-    .tk-foot-print, .tk-print-foot { display: none; }
-    @page { size: letter; margin: 0.45in 0.5in; }
+    .tk-foot-print { display: none; }
+    @page { margin: 0.6in 0.5in 0.55in; }
     @media print {
       html:root, html:root[data-theme] {
         --color-bg: #ffffff; --color-surface: #ffffff; --color-surface-raised: #eef1f5;
         --color-border: #c9ced5; --color-border-strong: #71767d;
         --color-primary: #20252a; --color-secondary: #454b53; --color-disabled: #5c6168;
-        --color-green: #00712a; --color-red: #c5001a; --color-blue: #005bc7; --color-purple: #7e3bcb;
-        --color-positive: #00712a; --color-negative: #c5001a;
-        --rgb-green: 0, 113, 42; --rgb-red: 197, 0, 26; --rgb-shadow: 0, 0, 0;
+        --color-green: #00712a; --color-red: #c5001a; --color-blue: #005bc7; --color-purple: #7e3bcb; --color-pink: #b4226d;
+        --color-positive: #00712a; --color-negative: #c5001a; --tk-pos-ink: #00712a; --tk-neg-ink: #c5001a;
+        --rgb-green: 0, 113, 42; --rgb-red: 197, 0, 26; --rgb-blue: 0, 91, 199; --rgb-shadow: 0, 0, 0;
       }
       html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10pt; }
       #nav-root, .nav, .ref-banner, #breadcrumb-root, #footer-root, footer, h1, .tk-search,
-      .tk-sidecol, .tk-tabs, .tk-all, .tk-alias, .tk-explain, .tk-explain-p, .tk-recent, .tk-overlays input, .tk-overlays label:not(:has(input:checked)) { display: none !important; }
+      .tk-sidecol, .tk-all, .tk-alias, .tk-explain, .tk-explain-p, .tk-recent, .tk-data, .tk-foot,
+      .tk-chip:not([aria-pressed="true"]), .tk-seg button:not([aria-pressed="true"]) { display: none !important; }
       .page { padding-top: 0 !important; }
       .container { padding: 0 !important; max-width: none !important; }
       .py-12 { padding-top: 0 !important; padding-bottom: 0 !important; }
       .tk-layout { display: block !important; }
-      /* Report-style header: brand left, symbol centred, price time right. */
-      .tk-print-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; white-space: nowrap;
-        border-bottom: 1px solid var(--color-border); padding-bottom: 8px; margin-bottom: 14px; }
-      .tk-print-head > div { display: flex; flex-direction: column; gap: 2px; font-size: 8.5pt; color: var(--color-primary); }
-      .tk-print-head .ph-r { text-align: right; align-items: flex-end; }
-      .tk-print-head .ph-brand { color: var(--color-blue); font-size: 11.5pt; font-weight: 700; text-decoration: none; }
-      .ph-plain { color: inherit; text-decoration: none; font: inherit; }
-      .tk-print-head .ph-c { font-size: 20pt; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
-      /* Footer pinned to the bottom of the page: disclaimer left, link right. */
-      .tk-print-foot { display: flex !important; justify-content: space-between; gap: 16px; position: fixed; left: 0; right: 0; bottom: 0;
-        border-top: 1px solid var(--color-border); padding-top: 6px; font-size: 7.5pt; color: var(--color-secondary); white-space: nowrap; }
-      body { padding-bottom: 0.35in; }
       .tk-name { font-size: 16pt; }
-      .tk-sym { margin-bottom: 6px; }
-      .tk-upd { display: none; }
+      .tk-sym { margin-bottom: 4px; }
       .tk-price { font-size: 22pt; }
-      .tk-asof { margin-top: 2px; }
-      .tk-overlays { margin: 10px 0 2px; }
-      .tk-chart { width: 7.5in; height: 2.4in; break-inside: avoid; }
+      .tk-asof { margin-top: 4px; }
+      /* The status reason is a hover title on screen; on paper it is printed. */
+      .tk-price-row .tk-st-why { position: static !important; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: normal; font-size: 9pt; color: var(--color-secondary); }
+      .tk-st { cursor: auto; }
+      .tk-overlays { margin: 8px 0 0; }
+      .tk-chip { min-height: 0; padding: 0 8px; font-size: 8pt; border-color: var(--color-border); background: none; }
+      .tk-seg { border: 0; } .tk-seg button { background: none !important; color: var(--color-secondary) !important; min-height: 0; padding: 0; }
+      .tk-print-cap { display: block; font-size: 9pt; font-weight: 600; color: var(--color-primary); margin: 8px 0 4px; }
+      .tk-chart { width: 7.2in; height: 2.4in; break-inside: avoid; }
       .tk-chart:has(+ .tk-rsi:not([hidden])) { height: 1.6in; }
-      .tk-chart.tk-rsi { height: 0.95in; margin-top: 2px; }
-      .tk-stats.tk-sigs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 24px; }
+      .tk-chart.tk-rsi { height: 0.95in; margin-top: 4px; }
       .tk-tip, #tk-hover, #tk-sel { display: none !important; }
-      .tk-section { margin-top: 10px; break-inside: avoid; }
-      .tk-section h2 { margin-bottom: 2px; }
-      .tk-section h2 { font-size: 11pt; }
+      .tk-section { margin-top: 8px; break-inside: avoid; }
+      .tk-section h2 { font-size: 11pt; margin-bottom: 4px; }
       .tk-section .tk-sub { margin-bottom: 4px; font-size: 8pt; }
-      .tk-stat { padding: 4px 0; font-size: 9pt; }
-      .tk-perf { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
-      .tk-perf button { padding: 5px 6px; border-radius: 4px; box-shadow: none !important; border-color: var(--color-border) !important; }
-      .tk-perf span { font-size: 7.5pt; margin-bottom: 2px; }
-      .tk-perf b { font-size: 9pt; }
-      .tk-foot { display: none !important; }
-      .tk-foot-print { display: block; font-size: 7.5pt; line-height: 1.45; color: var(--color-secondary); margin: 14px 0 0; }
+      .tk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 24px; }
+      .tk-stat { padding: 4px 0; min-height: 0; font-size: 9pt; }
+      .tk-perf-top {
+        display: grid !important; grid-template-columns: repeat(var(--n, 11), minmax(0, 1fr)) !important; gap: 4px;
+        overflow: visible; padding: 0; margin: 8px 0 4px; -webkit-mask-image: none; mask-image: none;
+      }
+      .tk-perf button { padding: 4px; border-radius: 4px; box-shadow: none !important; border-color: var(--color-border) !important; min-width: 0 !important; }
+      .tk-perf span { font-size: 7.5pt; margin-bottom: 0; }
+      .tk-perf b { font-size: 8.5pt; }
+      .tk-perf b.lg { font-size: 7pt; letter-spacing: -0.01em; }
+      .tk-foot-print { display: block; font-size: 7.5pt; line-height: 1.45; color: var(--color-secondary); margin: 12px 0 0; }
     }
   </style>
 </head>
 <body>
-  <div class="tk-print-foot" id="tk-print-foot"></div>
   <nav class="nav" id="nav-root"></nav>
 
   <div class="page">
@@ -290,43 +362,41 @@
 
       <div class="tk-layout" id="tk-layout">
       <div class="tk-main">
-      <div class="tk-print-head" id="tk-print-head"></div>
       <form class="tk-search" id="tk-form" role="search" autocomplete="off">
-        <input id="tk-input" type="search" placeholder="Search any stock, ETF or fund, e.g. TQQQ or Microsoft"
-               aria-label="Search a ticker" aria-autocomplete="list" aria-controls="tk-suggest" spellcheck="false">
-        <ul class="tk-suggest" id="tk-suggest" role="listbox" hidden></ul>
+        <svg class="tk-search-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+        <input id="tk-input" type="search" placeholder="Search any ticker, company or economic indicator"
+               aria-label="Search any ticker, company or economic indicator. Press slash to focus." aria-autocomplete="list" aria-controls="tk-suggest" spellcheck="false">
+        <button type="button" class="tk-clear" id="tk-clear" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+        <ul class="tk-suggest" id="tk-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
       </form>
+      <p class="tk-vh" id="tk-live" role="status" aria-live="polite"></p>
 
-      <div id="tk-root"><p class="tk-asof">Loading prices...</p></div>
+      <div id="tk-root"><div class="tk-skel" aria-busy="true"><p class="tk-asof" role="status">Loading prices...</p><div class="sk sk-name"></div><div class="sk sk-sym"></div><div class="sk sk-price"></div><div class="sk sk-tiles"></div><div class="sk sk-chips"></div><div class="sk sk-chart"></div></div></div>
 
-      <details class="tk-all" id="tk-all">
+      <details class="tk-all" id="tk-all" hidden>
         <summary>Browse Every Covered Ticker</summary>
         <div class="tk-chips" id="tk-chips"></div>
       </details>
 
-      <p class="tk-foot-print tk-econ-only">
-        Monthly CPI from the U.S. Bureau of Labor Statistics via FRED (Federal Reserve Bank of St. Louis), seasonally adjusted; daily Treasury and TIPS yields from the U.S. Treasury's par yield curves; the effective federal funds rate from the Federal Reserve Bank of New York (FRED's DFF before July 2000). All refreshed daily.
-        Inflation is each month's index against the same month a year earlier; dotted months are estimated where no index was published.
-      </p>
+      <p class="tk-foot-print tk-econ-only" id="tk-foot-econ-p"></p>
       <p class="tk-foot-print tk-price-only">
         Daily closes from the Composer Atlas price cache; the latest price from Yahoo Finance when it was reachable.
         Prices are adjusted for splits and dividends. RSI uses Wilder's smoothing on daily closes.
       </p>
-      <p class="tk-foot tk-econ-only">
-        CPI and core CPI come from the U.S. Bureau of Labor Statistics through FRED, the Federal Reserve Bank of St. Louis's data service; Treasury and TIPS yields from the U.S. Treasury's daily par yield curves (home.treasury.gov), at each day's close; the effective federal funds rate from the Federal Reserve Bank of New York, published each business day for the day before.
-        None can be read from a browser, so a scheduled job downloads them once a day into a file this site serves; no relay is used
-        and nothing you type is sent anywhere. A new month appears about two weeks after it ends, when BLS publishes it. Not financial advice.
-      </p>
-      <p class="tk-foot tk-price-only">
-        History comes from the RSI Backtester's price cache, updated after each US market close. The page
-        then asks Yahoo Finance for a newer price through a relay (the CORS proxy set in the Backtester's
-        Settings, or the r.jina.ai reader when none is set), so the ticker you look up is sent to that relay.
-        The answer is saved in this browser and reused for ten minutes, then checked again; if the relay fails, the newest saved answer is shown when it is newer than the site's close, otherwise the site's last close. The 1D chart's 5-minute prices are not saved.
-        Tickers outside the cache are looked up on Yahoo in full. Prices are adjusted for splits and dividends,
-        so older prices read lower than the quotes printed at the time, and returns include dividends. During
-        market hours the latest point is the current price, not a close. RSI uses Wilder's smoothing on daily
-        closes, the same method as RSI Signals and Composer. Not financial advice.
-      </p>
+      <div class="tk-foot tk-econ-only" id="tk-foot-econ"></div>
+      <div class="tk-foot tk-price-only">
+        <p>Daily closes from the site&rsquo;s price cache, with a newer price from Yahoo Finance when it can be reached. Not financial advice.</p>
+        <details class="tk-about"><summary>About This Data</summary>
+          <p>History comes from the RSI Backtester's price cache, updated after each US market close. The page
+          then asks Yahoo Finance for a newer price through a relay (the CORS proxy set in the Backtester's
+          Settings, or the r.jina.ai reader when none is set), so the ticker you look up is sent to that relay.
+          The answer is saved in this browser and reused for ten minutes, then checked again; if the relay fails, the newest saved answer is shown when it is newer than the site's close, otherwise the site's last close. The 1D chart's 5-minute prices are not saved.</p>
+          <p>Tickers outside the cache are looked up on Yahoo in full. Prices are adjusted for splits and dividends,
+          so older prices read lower than the quotes printed at the time, and returns include dividends. During
+          market hours the latest point is the current price, not a close. RSI uses Wilder's smoothing on daily
+          closes, the same method as RSI Signals and Composer.</p>
+        </details>
+      </div>
       </div>
 
       <!-- Static sidebar: starts level with the search box and stays put while
@@ -438,7 +508,11 @@
       { id: '10Y', months: 120 }, { id: 'Max', all: true }
     ];
 
-    var state = { ticker: null, series: null, range: '1D', ma50: false, ma200: false, rsi: false };
+    // RSI period shown in Technicals, the chart panel and print (10 or 14,
+    // default 14). Signals always score RSI (14), as the weekly report does.
+    var RSI_KEY = 'ca-ticker-rsi';
+    var state = { ticker: null, series: null, range: '1D', ma50: false, ma200: false, rsi: false,
+      rsiP: (function () { try { return localStorage.getItem(RSI_KEY) === '10' ? 10 : 14; } catch (e) { return 14; } })() };
     var universe = [];
     var root = document.getElementById('tk-root');
 
@@ -566,6 +640,112 @@
       var d = parseD(s);
       return WD[d.getUTCDay()] + ', ' + MO[d.getUTCMonth()] + ' ' + d.getUTCDate() + (withYear ? ', ' + d.getUTCFullYear() : '');
     }
+    // The short date, used almost everywhere: "Nov 27, 2026". The long form
+    // with the time is kept for when the time matters (the price's "As of").
+    function fmtShort(s) { var d = parseD(s); return MO[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+    function live(msg) { var el = document.getElementById('tk-live'); if (el) el.textContent = msg; }
+    function skel(msg) {
+      return '<div class="tk-skel" aria-busy="true"><p class="tk-asof" role="status">' + msg + '</p><div class="sk sk-name"></div><div class="sk sk-sym"></div>' +
+        '<div class="sk sk-price"></div><div class="sk sk-tiles"></div><div class="sk sk-chips"></div><div class="sk sk-chart"></div></div>';
+    }
+    // Status chip: the word, with its reason as the hover title; the reason is
+    // also in the page for screen readers, and printed beside the chip.
+    function statusChip(word, cls, why, rule) {
+      return '<span class="tk-st ' + cls + '" title="' + esc(why ? why + '. ' + rule : rule) + '">' + word + '</span>' +
+        (why ? '<span class="tk-st-why tk-vh">' + esc(why) + '</span>' : '');
+    }
+    // Performance tiles: one per chart range, and the only range selector.
+    function tilesHtml(list, label, fmt, cls, title) {
+      return '<div class="tk-perf tk-perf-top" role="group" aria-label="' + label + '" style="--n:' + list.length + ';--h:' + Math.ceil(list.length / 2) + '">' +
+        list.map(function (p) {
+          var v = p[1], t = fmt(v);
+          return '<button type="button" data-r="' + p[0] + '" aria-pressed="' + (p[0] === state.range) + '" title="' + title(p[0]) + '"><span>' + (p[2] || p[0]) + '</span>' +
+            '<b class="' + cls(v) + (t.length > 7 ? ' lg' : '') + '">' + t + '</b></button>';
+        }).join('') + '</div>';
+    }
+    function bindTiles(redraw, remember) {
+      root.querySelectorAll('.tk-perf-top button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var had = document.activeElement === b;
+          state.range = b.getAttribute('data-r'); if (remember) savePref(RANGE_KEY, state.range); syncUrl(); redraw();
+          var nb = root.querySelector('.tk-perf-top button[data-r="' + state.range + '"]'); if (had && nb) nb.focus({ preventScroll: true });
+        });
+      });
+      // Phones: the tiles are one sideways strip. Keep the selected tile in
+      // view, and drop the edge fade once the strip is scrolled to its end.
+      var strip = root.querySelector('.tk-perf-top'); if (!strip) return;
+      var on = strip.querySelector('[aria-pressed="true"]');
+      if (on && strip.scrollWidth > strip.clientWidth + 1) strip.scrollLeft += on.getBoundingClientRect().left - strip.getBoundingClientRect().left - 40;
+      function edge() { strip.classList.toggle('at-end', strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2); }
+      strip.addEventListener('scroll', edge, { passive: true }); edge();
+    }
+    function chip(id, on, col, label) {
+      return '<button type="button" class="tk-chip" id="' + id + '" aria-pressed="' + !!on + '"><span class="tk-key" style="background:' + col + '"></span>' + label + '</button>';
+    }
+    // Show Data: the chart's numbers as a table, filled when opened.
+    function dataBox() { return '<details class="tk-data" id="tk-data"><summary>Show Data</summary><div class="tk-data-body"></div></details>'; }
+    function bindData() {
+      var d = document.getElementById('tk-data'); if (!d) return;
+      d.addEventListener('toggle', function () { d.querySelector('summary').textContent = d.open ? 'Hide Data' : 'Show Data'; fillData(); });
+    }
+    function fillData() {
+      var d = document.getElementById('tk-data'), T = state.table; if (!d || !d.open) return;
+      var body = d.querySelector('.tk-data-body');
+      if (!T) { body.innerHTML = '<p>No data to show yet.</p>'; return; }
+      body.innerHTML = '<div class="tk-data-wrap" tabindex="0" role="region" aria-label="' + T.caption + '"><table><caption class="tk-vh">' + T.caption + '</caption><thead><tr>' +
+        T.head.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        T.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') +
+        '</tbody></table></div>' + (T.note ? '<p>' + T.note + '</p>' : '');
+    }
+    // Rows for the table: every point in a short window; one a week (the last
+    // in each) from 3 months to 2 years; one a month past 2 years; every 30
+    // minutes on 1D. The newest point is always kept. Newest first.
+    function thinIdx(keys, intra) {
+      var n = keys.length, span = intra ? 0 : n > 1 ? (parseD(keys[n - 1]) - parseD(keys[0])) / 864e5 : 0;
+      var bucket = intra ? function (k) { return Math.floor(k / 1800); }
+        : span > 730 ? function (k) { return k.slice(0, 7); }
+        : span > 92 ? function (k) { return Math.floor(parseD(k) / 6048e5); }
+        : function (k) { return k; };
+      var out = [];
+      for (var i = 0; i < n; i++) if (i === n - 1 || bucket(keys[i]) !== bucket(keys[i + 1])) out.push(i);
+      return { idx: out.reverse(), note: intra ? 'One row every 30 minutes.' : span > 730 ? 'One row a month, the last close in each.' : span > 92 ? 'One row a week, the last close in each.' : '' };
+    }
+    // Left-gutter chart labels, placed with at least 13px between them. High
+    // and Low always show (they are spaced apart beforehand), then the goal
+    // line's label (nudged up or down if it would touch one), then the ticks,
+    // each dropped when it would touch a label already placed.
+    function gutter(items, x) {
+      var placed = [], out = '';
+      function clash(y) { return placed.some(function (p) { return Math.abs(p - y) < 13; }); }
+      items.sort(function (a, b) { return b.pri - a.pri; }).forEach(function (it) {
+        var y = it.y;
+        if (!it.force && clash(y) && it.nudge) {
+          var tries = [y - 13, y + 13, y - 26, y + 26].filter(function (yy) { return !clash(yy); });
+          if (tries.length) y = tries[0];
+        }
+        if (!it.force && clash(y)) return;
+        placed.push(y);
+        out += '<text' + (it.cls ? ' class="' + it.cls + '"' : '') + ' x="' + x + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + it.txt + '</text>';
+      });
+      return out;
+    }
+    var CAP = { '1W': 'Past Week', '1M': 'Past Month', '3M': 'Past 3 Months', '6M': 'Past 6 Months', 'YTD': 'Year to Date',
+      '1Y': 'Past Year', '3Y': 'Past 3 Years', '5Y': 'Past 5 Years', '10Y': 'Past 10 Years' };
+    function setCap(txt) { var el = document.getElementById('tk-cap'); if (el) el.textContent = 'Chart: ' + txt; }
+    // Keyboard reading of a chart: Left and Right step one point, Home and
+    // End jump to the ends, Escape clears; each point is announced.
+    function chartKeys(svg, count, showI, hide, tip) {
+      var ki = null;
+      svg.setAttribute('tabindex', '0');
+      svg.onkeydown = function (e) {
+        var k = e.key; if (ki == null) ki = count - 1;
+        if (k === 'ArrowLeft') ki = Math.max(0, ki - 1); else if (k === 'ArrowRight') ki = Math.min(count - 1, ki + 1);
+        else if (k === 'Home') ki = 0; else if (k === 'End') ki = count - 1;
+        else if (k === 'Escape') { hide(); ki = null; return; } else return;
+        e.preventDefault(); showI(ki); live(tip.textContent);
+      };
+      svg.onblur = function () { hide(); ki = null; };
+    }
 
     // ---- Render ----
     function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
@@ -573,17 +753,19 @@
     // Plain-language notes behind each section's Explain toggle, written the
     // way the Azqato weekly report explains its pages.
     var EXPLAIN = {
-      tech: 'RSI (Relative Strength Index) is a score from 0 to 100 that compares recent up days with recent down days. RSI (10) looks back 10 trading days and RSI (14) looks back 14, both Wilder&rsquo;s method over the past year of closes, the same as Composer&rsquo;s conditions. ' +
-        'Below 30 means the price has fallen hard lately (Oversold), 30 to 45 is a pullback, 45 to 60 is neutral, 60 to 70 is elevated, and above 70 means it has risen fast (Overbought). ' +
-        'A moving average is the average close over the last 20, 50 or 200 trading days; the percentage is how far the last close is above or below it. Drawdown is the distance from the all-time closing high. 30-day volatility is how much the daily price swung over the last 30 days, scaled to a year.',
-      sig: 'The Index &amp; ETF Method uses five timing signals to judge whether a moment is a good one to put extra money into a fund. Two are market-wide (the VIX and the AAII survey, on the weekly report); the three here are about this ticker alone. ' +
-        '<b>RSI (14)</b> is Strong at 45 or below and Caution above 70. <b>52-Week Range</b> shows where the price sits between the past year&rsquo;s lowest close (0%) and highest close (100%): Strong in the lower 25%, Caution in the top 10%. ' +
-        '<b>vs 200-Day MA</b> is Strong more than 2% above the 200-day average (the long-term trend is up) and Caution more than 2% below it. Green labels are Strong, red Caution, grey Neutral; Elevated and Upper fill the gaps between the method&rsquo;s bands. ' +
-        'The strongest setup is when they line up: a low RSI and a price near its 52-week low while it still holds above its 200-day average. One Strong reading on its own means much less. The signals are for extra cash you already have, not a reason to pause regular investing. ' +
-        'Status, under the price, is a different reading: Bear 20% or more below the 52-week closing high, Correction 10% or more below it, Bull 20% or more above the 52-week closing low, otherwise Rising or Falling when the price is more than 5% from its 200-day average, else Steady.',
+      stats: 'Previous Close is the last full session&rsquo;s close. The 52-week high and low are the highest and lowest closes of the past year; the figure beside each is how far the latest price is from it. ' +
+        'All-Time High appears when it is above the 52-week high. Inception (Data Since for crypto) is the first day in the price history.',
+      tech: 'RSI (Relative Strength Index) is a score from 0 to 100 that compares recent up days with recent down days, by Wilder&rsquo;s method over the past year of closes, the same as Composer&rsquo;s conditions. ' +
+        'The switch beside it shows RSI (10), 10 trading days, or RSI (14), 14 days; the chart&rsquo;s RSI panel follows it. Below 30 is Oversold, 30 to 45 a Pullback, 45 to 60 Neutral, 60 to 70 Elevated and above 70 Overbought. ' +
+        'The count beside the heading is the Index &amp; ETF Method&rsquo;s three timing signals for this fund, as on the Azqato weekly report: <b>RSI (14)</b> is Strong at 45 or below and Caution above 70 (it is always scored on 14, so the count never changes with the switch; on 10 the badge is grey); ' +
+        '<b>52-Week Range</b> places the price between the past year&rsquo;s lowest close (0%) and highest (100%), Strong in the lower 25% and Caution in the top 10%; <b>vs 200-Day MA</b> is Strong more than 2% above the 200-day average and Caution more than 2% below it. ' +
+        'Green badges lean Strong, red Caution, grey Neutral. The strongest setup is when they line up; one Strong reading alone means much less, and the signals are for extra cash, not a reason to pause regular investing. ' +
+        'A moving average is the average close over the last 20, 50 or 200 trading days; the percentage is how far the last close is from it. 30-day volatility is how much the daily price swung over the last 30 days, scaled to a year. ' +
+        'Status, beside the price, is a different reading: Bear 20% or more below the 52-week closing high, Correction 10% or more below it, Bull 20% or more above the 52-week closing low, otherwise Rising or Falling when the price is more than 5% from its 200-day average, else Steady.',
       cpi: 'CPI, the Consumer Price Index from the Bureau of Labor Statistics, tracks the prices of a basket of things households buy. Inflation here is each month&rsquo;s index against the same month a year earlier (the 12-month rate the news reports). ' +
         'Core CPI leaves out food and energy, whose prices jump around, so it shows the underlying trend more steadily. Both are seasonally adjusted (FRED series CPIAUCSL and CPILFESL). ' +
-        'The teal dashed line (Goal 2%) is 2%, the Federal Reserve&rsquo;s inflation goal (the Fed measures it with PCE, a broader index, so CPI tends to run a little higher). ' +
+        'Changes are in pp (percentage points): a move from 3.00% to 3.25% is +0.25 pp. ' +
+        'The grey dashed line (Goal 2%) is 2%, the Federal Reserve&rsquo;s inflation goal (the Fed measures it with PCE, a broader index, so CPI tends to run a little higher). ' +
         'The 3-month annualized rates show the recent pace: the last three months&rsquo; rise, compounded to a year. Each month&rsquo;s figure comes out about two weeks after the month ends.',
       ffr: 'The federal funds rate is what banks charge each other to lend reserves overnight. The Federal Reserve&rsquo;s FOMC sets a target range for it at its meetings, and the effective rate shown here, published daily by the New York Fed, trades inside that range. It anchors short-term borrowing costs across the economy, from T-bills to savings accounts. ' +
         'Status is Rising or Falling on a move of 10 bps or more over the past month (usually a Fed meeting), else Steady. A 3M Treasury yield below it means the market expects cuts. History before July 2000 is FRED&rsquo;s daily series (DFF).',
@@ -616,13 +798,13 @@
       if (a.length < (cur ? 2 : 1)) return '';
       function pc(v) { return v == null ? '<td class="na">-</td>' : '<td class="' + dir(v) + '">' + fmtPct(v, true) + '</td>'; }
       return '<div class="tk-section tk-recent"><h2>Recently Viewed <button type="button" class="tk-recent-clear" id="tk-recent-clear">Clear</button></h2>' +
-        '<div class="tk-recent-wrap"><table class="tk-recent-t"><thead><tr><th>Ticker</th><th>Price</th><th>Day</th><th>1M</th><th>YTD</th><th>1Y</th><th>RSI (10)</th><th>Status</th><th>As of</th></tr></thead><tbody>' +
+        '<div class="tk-recent-wrap"><table class="tk-recent-t"><thead><tr><th>Ticker</th><th>Price</th><th>Day</th><th>1M</th><th>YTD</th><th>1Y</th><th>RSI (' + state.rsiP + ')</th><th>Status</th><th>As of</th></tr></thead><tbody>' +
         a.map(function (x) {
           var px = x.last == null ? '-' : (ZERO_DEC[x.cur] ? Math.round(x.last).toLocaleString('en-US') : fmtPx(x.last)) + (x.cur && x.cur !== 'USD' ? ' <small>' + esc(x.cur) + '</small>' : '');
           return '<tr' + (x.t === cur ? ' class="cur"' : '') + '><td><a href="?t=' + encodeURIComponent(x.t) + '" data-t="' + esc(x.t) + '">' + esc(x.t) + '</a>' +
             (x.name ? '<span class="nm">' + esc(x.name) + '</span>' : '') + '</td>' +
             '<td>' + px + '</td>' + pc(x.day) + pc(x.m1) + pc(x.ytd) + pc(x.y1) +
-            '<td>' + (x.rsi == null ? '-' : Math.round(x.rsi)) + '</td>' +
+            '<td>' + (function (v) { return v == null ? '-' : Math.round(v); })(state.rsiP === 14 ? x.r14 : (x.r10 != null ? x.r10 : x.rsi)) + '</td>' +
             '<td>' + (x.st ? '<span class="tk-st ' + esc(x.st[1]) + '">' + esc(x.st[0]) + '</span>' : '-') + '</td>' +
             '<td class="dt">' + (x.date ? fmtDate(x.date, false).replace(/^\w+, /, '') : '-') + '</td></tr>';
         }).join('') + '</tbody></table></div></div>';
@@ -657,15 +839,17 @@
       // RSI bands, as on the Azqato weekly report: Oversold below 30, Pullback
       // 30 to 45 (the method's Strong zone), Neutral 45 to 60, Elevated 60 to
       // 70, Overbought above 70 (Caution).
-      function rsiFlag(r) {
+      // On RSI (10) the zone word is grey: only RSI (14) is scored.
+      function rsiFlag(r, unscored) {
         if (r == null) return '';
         var b = r < 30 ? ['Oversold', 'g3'] : r <= 45 ? ['Pullback', 'g1'] : r < 60 ? ['Neutral', 'n'] : r <= 70 ? ['Elevated', 'r1'] : ['Overbought', 'r3'];
-        return tag(b, 'Oversold below 30, Pullback 30 to 45, Neutral 45 to 60, Elevated 60 to 70, Overbought above 70');
+        return tag(unscored ? [b[0], 'n'] : b, 'Oversold below 30, Pullback 30 to 45, Neutral 45 to 60, Elevated 60 to 70, Overbought above 70' +
+          (unscored ? '. Scored on RSI (14), as the weekly report' : ''));
       }
       function tag(b, tip) { return '<span class="tk-flag ' + b[1] + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + b[0] + '</span>'; }
       function vsMa(m) { return m ? '<span class="tk-chg ' + dir(last / m - 1) + '">' + fmtPct(last / m - 1, true) + '</span><span class="note">' + fmtPxC(m) + '</span>' : '-'; }
       function stat(label, val) { return '<div class="tk-stat"><dt>' + label + '</dt><dd>' + val + '</dd></div>'; }
-      var cross = m50 && m200 ? (m50 > m200 ? '50d above 200d' : '50d below 200d') : '-';
+      var cross = m50 && m200 ? tag(m50 > m200 ? ['Above', 'g1'] : ['Below', 'r1'], 'The 50-day average is ' + (m50 > m200 ? 'above' : 'below') + ' the 200-day average') : '-';
       // Status, as on the Azqato weekly report: the first that applies, with
       // the figure that decided it. Bear 20%+ below the 52-week closing high,
       // Correction 10%+ below it, Bull 20%+ above the 52-week closing low,
@@ -681,104 +865,108 @@
       }
       var STATUS_RULE = 'The first that applies: Bear 20% or more below the 52-week closing high; Correction 10% or more below it; ' +
         'Bull 20% or more above the 52-week closing low; otherwise the price against its 200-day average: Rising more than 5% above, Falling more than 5% below, otherwise Steady.';
-      var statusHtml = st ? '<p class="tk-status" title="' + STATUS_RULE + '">Status <span class="tk-st ' + st[1] + '">' + st[0] + '</span>' +
-        ' <span class="tk-st-why">' + fmtPct(Math.abs(st[2])) + ' ' + st[3] + '</span></p>' : '';
+      var statusHtml = st ? statusChip(st[0], st[1], fmtPct(Math.abs(st[2])) + ' ' + st[3], STATUS_RULE) : '';
 
       // Signals: the Index & ETF Method's three per-fund timing signals, as on
       // the weekly report's Signals page, from this ticker's daily closes only.
       // Strong: RSI (14) 45 or below, lower 25% of the 52-week range, more than
       // 2% above the 200-day average. Caution: RSI above 70, top 10% of the
-      // range, more than 2% below the 200-day average. The labels between
-      // (Elevated, Upper, Average) fill the method's gaps, as the report does.
-      // The range here is from closing prices; the report uses intraday highs
-      // and lows, so the position can differ by a few points.
+      // range, more than 2% below the 200-day average. The range here is from
+      // closing prices; the report uses intraday highs and lows, so the
+      // position can differ by a few points. They sit in the Technicals list,
+      // with the count beside its heading.
       var pos = hi52 > lo52 ? (last - lo52) / (hi52 - lo52) : null, vs200 = m200 ? last / m200 - 1 : null;
       var sigs = [
-        ['RSI (14)', rsi14 == null ? null : rsi14 <= 45 ? 1 : rsi14 > 70 ? -1 : 0,
-          rsi14 == null ? '-' : rsi14.toFixed(2) + rsiFlag(rsi14)],
-        ['52-Week Range', pos == null ? null : pos < 0.25 ? 1 : pos > 0.90 ? -1 : 0,
-          pos == null ? '-' : Math.round(pos * 100) + '%' + tag(pos < 0.25 ? ['Lower', 'g3'] : pos <= 0.75 ? ['Middle', 'n'] : pos <= 0.90 ? ['Upper', 'r1'] : ['Top', 'r3'],
-            '0% is the 52-week closing low, 100% the high. Lower: bottom 25%. Upper: 75 to 90%. Top: top 10%.')],
-        ['vs 200-Day MA', vs200 == null ? null : vs200 > 0.02 ? 1 : vs200 < -0.02 ? -1 : 0,
-          vs200 == null ? '-' : '<span class="tk-chg ' + dir(vs200) + '">' + fmtPct(vs200, true) + '</span>' +
-            tag(vs200 > 0.02 ? ['Above', 'g1'] : vs200 < -0.02 ? ['Below', 'r3'] : ['Average', 'n'], 'Above: more than 2% over the 200-day average. Below: more than 2% under it. Average: within 2%.')]
+        rsi14 == null ? null : rsi14 <= 45 ? 1 : rsi14 > 70 ? -1 : 0,
+        pos == null ? null : pos < 0.25 ? 1 : pos > 0.90 ? -1 : 0,
+        vs200 == null ? null : vs200 > 0.02 ? 1 : vs200 < -0.02 ? -1 : 0
       ];
-      var nSig = sigs.filter(function (x) { return x[1] != null; }).length;
-      var nStrong = sigs.filter(function (x) { return x[1] === 1; }).length, nCaution = sigs.filter(function (x) { return x[1] === -1; }).length;
+      var nSig = sigs.filter(function (x) { return x != null; }).length;
+      var nStrong = sigs.filter(function (x) { return x === 1; }).length, nCaution = sigs.filter(function (x) { return x === -1; }).length;
+      var P = state.rsiP, rsiP = P === 10 ? rsi10 : rsi14;
+      var seg = '<span class="tk-seg" role="group" aria-label="RSI period">' + [10, 14].map(function (k) {
+        return '<button type="button" data-rsi="' + k + '" aria-pressed="' + (P === k) + '" title="RSI (' + k + ')' + (k === 14 ? ', the one the signals score' : '') + '">' + k + '</button>';
+      }).join('') + '</span>';
       saveRecent({ t: t, name: NAMES[t] || (state.meta && state.meta.name) || '', cur: (state.meta && state.meta.currency) || 'USD',
-        last: last, day: day, m1: trailing(s, 1, false), ytd: ytd, y1: trailing(s, 12, false), rsi: rsi10,
+        last: last, day: day, m1: trailing(s, 1, false), ytd: ytd, y1: trailing(s, 12, false), rsi: rsi10, r10: rsi10, r14: rsi14,
         st: st ? [st[0], st[1]] : null, date: s.dates[n - 1], at: Date.now() });
 
-      // One Performance tile per chart range tab (RANGES), so the two always
-      // match: add a range there and it gets a tile here.
-      var perfV = { '1D': day, '1W': n > 5 ? last / c[n - 6] - 1 : null, '1M': trailing(s, 1, false), '3M': trailing(s, 3, false),
+      // One Performance tile per chart range (RANGES), so the two always
+      // match: add a range there and it gets a tile here. Crypto's 1D tile is
+      // the live 24-hour change once the 1D chart has it, the same figure as
+      // the headline, and is then labelled 24H.
+      var crypto = /-USD$/.test(t), I0 = state.intra, roll = crypto && I0 && I0.t === t && I0.roll && !I0.err && I0.prev ? I0 : null;
+      var perfV = { '1D': roll ? roll.prices[roll.prices.length - 1] / roll.prev - 1 : day, '1W': n > 5 ? last / c[n - 6] - 1 : null, '1M': trailing(s, 1, false), '3M': trailing(s, 3, false),
         '6M': trailing(s, 6, false), 'YTD': ytd, '1Y': trailing(s, 12, false), '3Y': trailing(s, 36, false),
         '5Y': trailing(s, 60, false), '10Y': trailing(s, 120, false), 'Max': n > 1 && c[0] > 0 ? last / c[0] - 1 : null };
-      var perf = RANGES.map(function (r) { return [r.id, perfV[r.id] == null ? null : perfV[r.id]]; });
+      var perf = RANGES.map(function (r) { return [r.id, perfV[r.id] == null ? null : perfV[r.id], r.id === '1D' && roll ? '24H' : r.id]; });
 
       root.innerHTML =
         '<div>' +
           '<p class="tk-name">' + esc(NAMES[t] || (state.meta && state.meta.name) || t) + '</p>' +
-          '<p class="tk-sym">' + esc(state.meta && state.meta.exch ? state.meta.exch + ': ' + t : t) +
+          '<p class="tk-sym"><code>' + esc(state.meta && state.meta.exch ? state.meta.exch + ': ' + t : t) + '</code>' +
             '<span class="tk-upd" title="' + esc(sourceLine().replace(/&middot;/g, '-')) + '"> &middot; ' + updatedLine() + '</span></p>' +
           (state.alias ? '<p class="tk-alias">&ldquo;' + esc(state.alias.from) + '&rdquo; is not a ticker, so this is Yahoo&rsquo;s top match.' +
             (state.alias.alts.length ? ' Other listings: ' + state.alias.alts.map(function (m) {
               return '<a href="?t=' + encodeURIComponent(m.t) + '" data-t="' + esc(m.t) + '" title="' + esc(m.name) + '">' + esc(m.t) + (m.exch ? ' (' + esc(m.exch) + ')' : '') + '</a>';
             }).join(', ') : '') + '</p>' : '') +
           '<div class="tk-price-row"><span class="tk-price">' + fmtPxC(last) + '<small>' + esc((state.meta && state.meta.currency) || 'USD') + '</small></span>' +
-            '<span id="tk-head-chg" style="display:contents"></span>' +
-          '</div>' + statusHtml +
-          // Cumulative performance, each tile a chart range, under the status.
-          '<div class="tk-perf tk-perf-top" style="--n:' + perf.length + '" aria-label="Performance">' +
-            perf.map(function (p) { var v = p[1]; return '<button type="button" data-r="' + p[0] + '" aria-pressed="' + (p[0] === state.range) + '" title="' + (p[0] === '1D' ? 'Change from the previous close' : p[0] === 'Max' ? 'Total return since ' + fmtDate(s.dates[0], true).replace(/^\w+, /, '') : 'Total return, ' + p[0]) + '. Click to show it on the chart"><span>' + p[0] + '</span><b class="' + (v == null ? 'na' : dir(v)) + '">' + fmtPct(v, true) + '</b></button>'; }).join('') +
+            '<span id="tk-head-chg" style="display:contents"></span>' + statusHtml +
           '</div>' +
-          '<div class="tk-tabs" role="tablist" aria-label="Chart range">' +
-            RANGES.map(function (r) { return '<button type="button" role="tab" data-r="' + r.id + '" aria-selected="' + (r.id === state.range) + '">' + r.id + '</button>'; }).join('') +
-          '</div>' +
+          tilesHtml(perf, 'Chart range and total return', function (v) { return fmtPct(v, true); }, function (v) { return v == null ? 'na' : dir(v); },
+            function (id) { return id === '1D' ? (roll ? 'Change over the past 24 hours' : 'Change from the previous close') : id === 'Max' ? 'Total return since ' + fmtShort(s.dates[0]) : 'Total return, ' + id; }) +
           '<div class="tk-overlays">' +
-            '<label><input type="checkbox" id="tk-ma50"' + (state.ma50 ? ' checked' : '') + '><span class="tk-key" style="background:var(--color-blue)"></span>50-Day MA</label>' +
-            '<label><input type="checkbox" id="tk-ma200"' + (state.ma200 ? ' checked' : '') + '><span class="tk-key" style="background:var(--color-purple)"></span>200-Day MA</label>' +
-            '<label><input type="checkbox" id="tk-rsi10"' + (state.rsi ? ' checked' : '') + '><span class="tk-key" style="background:var(--color-teal)"></span>10-Day RSI</label>' +
+            chip('tk-ma50', state.ma50, 'var(--color-blue)', '50-Day MA') +
+            chip('tk-ma200', state.ma200, 'var(--color-purple)', '200-Day MA') +
+            chip('tk-rsi10', state.rsi, 'var(--color-pink)', 'RSI (' + P + ')') +
           '</div>' +
+          '<p class="tk-print-cap" id="tk-cap"></p>' +
           '<div class="tk-chart" id="tk-chart"></div>' +
           '<div class="tk-chart tk-rsi" id="tk-rsi" hidden></div>' +
+          dataBox() +
 
-          '<div class="tk-section"><h2>Key Stats</h2><dl class="tk-stats">' +
+          '<div class="tk-section"><h2>Key Stats' + explain() + '</h2>' + explainP(EXPLAIN.stats) + '<dl class="tk-stats">' +
             stat('Previous Close', fmtPxC(prev)) +
-            stat('Day Change', day != null ? '<span class="tk-chg ' + dir(day) + '">' + fmtPct(day, true) + '</span>' : '-') +
             stat('52-Week High', fmtPxC(hi52) + '<span class="note">' + fmtPct(last / hi52 - 1, true) + '</span>') +
             stat('52-Week Low', fmtPxC(lo52) + '<span class="note">' + fmtPct(last / lo52 - 1, true) + '</span>') +
-            stat('All-Time High', fmtPxC(ath) + '<span class="note">' + fmtPct(last / ath - 1, true) + '</span>') +
-            stat('Inception', fmtDate(s.dates[0], true).replace(/^\w+, /, '')) +
+            (Math.abs(ath - hi52) >= 0.005 ? stat('All-Time High', fmtPxC(ath) + '<span class="note">' + fmtPct(last / ath - 1, true) + '</span>') : '') +
+            stat(crypto ? 'Data Since' : 'Inception', fmtShort(s.dates[0])) +
           '</dl></div>' +
 
-          '<div class="tk-section"><h2>Technicals' + explain() + '</h2>' + explainP(EXPLAIN.tech) +
+          '<div class="tk-section"><h2>Technicals <span class="tk-sig-c"><b class="tk-sig-n' + (nStrong ? ' up' : '') + '">' + nStrong + ' of ' + nSig + ' Strong</b> &middot; ' +
+            '<b class="tk-sig-n' + (nCaution ? ' down' : '') + '">' + nCaution + ' of ' + nSig + ' Caution</b></span>' + explain() + '</h2>' + explainP(EXPLAIN.tech) +
             '<dl class="tk-stats">' +
-            stat('RSI (10)', (rsi10 != null ? rsi10.toFixed(2) : '-') + rsiFlag(rsi10)) +
-            stat('RSI (14)', (rsi14 != null ? rsi14.toFixed(2) : '-') + rsiFlag(rsi14)) +
+            stat('RSI ' + seg, rsiP != null ? rsiP.toFixed(2) + rsiFlag(rsiP, P !== 14) : '-') +
+            stat('52-Week Range', pos == null ? '-' : Math.round(pos * 100) + '%' + tag(pos < 0.25 ? ['Lower', 'g3'] : pos <= 0.75 ? ['Middle', 'n'] : pos <= 0.90 ? ['Upper', 'r1'] : ['Top', 'r3'],
+              '0% is the 52-week closing low, 100% the high. Lower: bottom 25%. Upper: 75 to 90%. Top: top 10%.')) +
             stat('vs 20-Day MA', vsMa(m20)) +
             stat('vs 50-Day MA', vsMa(m50)) +
-            stat('vs 200-Day MA', vsMa(m200)) +
+            stat('vs 200-Day MA', vs200 == null ? '-' : '<span class="tk-chg ' + dir(vs200) + '">' + fmtPct(vs200, true) + '</span>' +
+              tag(vs200 > 0.02 ? ['Above', 'g1'] : vs200 < -0.02 ? ['Below', 'r3'] : ['Average', 'n'], 'Above: more than 2% over the 200-day average. Below: more than 2% under it. Average: within 2%.')) +
             stat('50-Day vs 200-Day MA', cross) +
-            stat('Drawdown From High', fmtPct(last / ath - 1, true)) +
             stat('30-Day Volatility', v30 != null ? fmtPct(v30) + '<span class="note">annualized</span>' : '-') +
           '</dl></div>' +
-
-          '<div class="tk-section"><h2>Signals <span class="tk-sig-c"><b class="tk-sig-n up">' + nStrong + ' of ' + nSig + ' Strong</b> &middot; <b class="tk-sig-n down">' + nCaution + ' of ' + nSig + ' Caution</b></span>' +
-            explain() + '</h2>' + explainP(EXPLAIN.sig) +
-            '<dl class="tk-stats tk-sigs">' + sigs.map(function (x) { return stat(x[0], x[2]); }).join('') + '</dl>' +
-          '</div>' +
 
           recentHtml(t) +
         '</div>';
 
-      root.querySelectorAll('.tk-tabs button, .tk-perf button').forEach(function (b) {
-        b.addEventListener('click', function () { state.range = b.getAttribute('data-r'); savePref(RANGE_KEY, state.range); syncUrl(); render(); });
+      bindTiles(render, true);
+      root.querySelectorAll('.tk-chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+          if (b.id === 'tk-ma50') state.ma50 = on; else if (b.id === 'tk-ma200') state.ma200 = on; else state.rsi = on;
+          drawChart();
+        });
       });
-      document.getElementById('tk-ma50').addEventListener('change', function (e) { state.ma50 = e.target.checked; drawChart(); });
-      document.getElementById('tk-ma200').addEventListener('change', function (e) { state.ma200 = e.target.checked; drawChart(); });
+      root.querySelectorAll('.tk-seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var had = document.activeElement === b;
+          state.rsiP = +b.getAttribute('data-rsi'); savePref(RSI_KEY, String(state.rsiP)); render();
+          var nb = root.querySelector('.tk-seg [data-rsi="' + state.rsiP + '"]'); if (had && nb) nb.focus({ preventScroll: true });
+        });
+      });
       bindRecent();
-      document.getElementById('tk-rsi10').addEventListener('change', function (e) { state.rsi = e.target.checked; drawChart(); });
+      bindData();
       drawChart();
       renderPopular();
       sparkFetch(popSymbols());
@@ -792,7 +980,7 @@
       var a = Math.abs(amt), zero = state.meta && ZERO_DEC[state.meta.currency];
       var txt = zero ? Math.round(a).toLocaleString('en-US') : ref >= 1 ? a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : fmtPxC(a);
       el.innerHTML = '<span class="tk-pill ' + dir(pct) + '">' + arrow(pct) + ' ' + fmtPct(Math.abs(pct)) + '</span>' +
-        '<span class="tk-chg ' + dir(pct) + '">' + (amt >= 0 ? '+' : '-') + txt + ' ' + label + '</span>';
+        '<span class="tk-chg">' + (amt >= 0 ? '+' : '-') + txt + ' ' + label + '</span>';
     }
     function drawChart() {
       if (state.macro) return drawMacro();
@@ -804,11 +992,11 @@
       var intra = !!r.intra, I = state.intra, dates, c, prev = null, ma = { 50: null, 200: null };
       // An MA overlay is offered only when the window holds at least that many
       // trading days; the reader's tick is kept for a longer range.
-      function maToggle(n, on) { var cb = document.getElementById('tk-ma' + n); if (cb) cb.closest('label').hidden = !on; return on; }
+      function maToggle(n, on) { var cb = document.getElementById('tk-ma' + n); if (cb) cb.hidden = !on; return on; }
       // 10-day RSI: its own panel under the price chart (it is 0-100, so it
       // never shares the price axis). Daily ranges only.
       var rsiEl = document.getElementById('tk-rsi'), rsiCb = document.getElementById('tk-rsi10'), rs = null;
-      if (rsiCb) rsiCb.closest('label').hidden = intra;
+      if (rsiCb) rsiCb.hidden = intra;
       // Show or hide the panel before anything is measured: in print the price
       // chart's height depends on whether the RSI panel follows it, and an SVG
       // drawn for one height and shown at another is scaled down and centred,
@@ -823,6 +1011,7 @@
             ? 'Intraday prices could not be loaded from Yahoo Finance right now. The other ranges use the site&rsquo;s daily closes.'
             : 'Loading the latest session from Yahoo Finance...') + '</p>';
           if (!I || I.t !== state.ticker || Date.now() - I.at > 30000) loadIntra(state.ticker);
+          state.table = null; fillData(); setCap('Latest Session');
           return;
         }
         if (Date.now() - I.at > INTRA_TTL) loadIntra(state.ticker); // redraws when the newer bars arrive
@@ -832,15 +1021,24 @@
         dates = s.dates.slice(a, b + 1); c = s.closes.slice(a, b + 1);
         ma = { 50: maToggle(50, n >= 50) && state.ma50 ? smaSeries(s.closes, 50).slice(a, b + 1) : null,
                200: maToggle(200, n >= 200) && state.ma200 ? smaSeries(s.closes, 200).slice(a, b + 1) : null };
-        if (state.rsi && rsiEl) rs = rsiSeries(s.closes, 10, a, b);
+        if (state.rsi && rsiEl) rs = rsiSeries(s.closes, state.rsiP, a, b);
       }
       var chg = c[c.length - 1] / (prev || c[0]) - 1, up = chg >= 0;
       // The headline pill and amount follow the selected range, as on Google
       // Finance. 1D keeps the headline's own day change (live quote against
       // the previous close) so it never disagrees with the price above it.
-      if (intra && I.roll) setHead(chg, c[c.length - 1] - prev, 'past 24 hours', c[c.length - 1]);
+      if (intra && I.roll) {
+        setHead(chg, c[c.length - 1] - prev, 'past 24 hours', c[c.length - 1]);
+        // Crypto: the 1D tile becomes the same live 24-hour figure (24H).
+        var dt = root.querySelector('.tk-perf-top button[data-r="1D"]');
+        if (dt && dt.querySelector('span').textContent !== '24H') {
+          dt.querySelector('span').textContent = '24H'; dt.title = 'Change over the past 24 hours';
+          var db = dt.querySelector('b'); db.className = dir(chg); db.textContent = fmtPct(chg, true);
+        }
+      }
       else if (intra) setHead(state.today.pct, state.today.amt, 'today', state.today.ref);
-      else setHead(chg, c[c.length - 1] - c[0], RANGE_WORDS[r.id] || (r.all ? 'since ' + fmtDate(dates[0], true).replace(/^\w+, /, '') : r.id), c[c.length - 1]);
+      else setHead(chg, c[c.length - 1] - c[0], RANGE_WORDS[r.id] || (r.all ? 'since ' + fmtShort(dates[0]) : r.id), c[c.length - 1]);
+      setCap((intra ? (I.roll ? 'Past 24 Hours' : 'Latest Session') : CAP[r.id] || (r.all ? 'Since ' + fmtShort(dates[0]) : r.id)) + (rs ? ', With RSI (' + state.rsiP + ')' : ''));
 
       var W = Math.max(280, el.clientWidth), H = el.getBoundingClientRect().height || el.clientHeight, padL = 44, padR = 14, padT = 34, padB = 24;
       var lo = Math.min.apply(null, c), hi = Math.max.apply(null, c), cLo = lo, cHi = hi;
@@ -869,16 +1067,18 @@
       // Y labels sit left of the plot, right-aligned, as in the weekly report;
       // the left margin fits the widest one.
       // High and Low labels share that gutter, so it fits them too.
-      var hiTxt = 'High ' + fmtPxC(cHi), loTxt = 'Low ' + fmtPxC(cLo), showHL = cHi > cLo;
+      // On a narrow chart (phones) High and Low go inside the plot instead,
+      // right-aligned above their lines, so the gutter keeps only the ticks.
+      var hiTxt = 'High ' + fmtPxC(cHi), loTxt = 'Low ' + fmtPxC(cLo), showHL = cHi > cLo, inPlot = W < 560;
       padL = 12 + Math.max(Math.max.apply(null, ticksY.map(function (v) { return axLabel(v).length; })) * 6.6,
-        showHL ? Math.max(hiTxt.length, loTxt.length) * 7 : 0);
+        showHL && !inPlot ? Math.max(hiTxt.length, loTxt.length) * 7 : 0);
       // Daily ranges space the closes evenly; 1D places each bar by its time
       // across the whole session, so a session in progress fills only part.
       var fx = intra ? function (i) { return segX(I, dates[i]); }
                      : function (i) { return dates.length < 2 ? 0 : i / (dates.length - 1); };
       var X = function (i) { return padL + Math.max(0, Math.min(1, fx(i))) * (W - padL - padR); };
       function when(i, yr) {
-        if (!intra) return fmtDate(dates[i], yr);
+        if (!intra) { var dd = parseD(dates[i]); return yr ? fmtShort(dates[i]) : MO[dd.getUTCMonth()] + ' ' + dd.getUTCDate(); }
         var inPre = I.segs.some(function (g) { return g.kind === 'pre' && dates[i] >= g.start && dates[i] < g.end; });
         return intraTime(dates[i]) + (inPre ? ' (pre-market)' : '');
       }
@@ -887,14 +1087,12 @@
       var area = line + 'L' + X(c.length - 1).toFixed(1) + ' ' + (H - padB) + 'L' + X(0).toFixed(1) + ' ' + (H - padB) + 'Z';
       var col = up ? 'var(--color-positive)' : 'var(--color-negative)';
 
-      var grid = '', ax = '';
+      var grid = '', ax = '', gl = [];
       ticksY.forEach(function (v) {
         grid += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>';
-        // A tick label that would touch the High or Low label gives way to it.
-        if (showHL && (Math.abs(Y(v) - Y(cHi)) < 13 || Math.abs(Y(v) - Y(cLo)) < 13)) return;
-        ax += '<text x="' + (padL - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + axLabel(v) + '</text>';
+        gl.push({ y: Y(v), txt: axLabel(v), pri: 1 });
       });
-      if (useLog) ax += '<text x="' + (W - padR) + '" y="' + (padT - 14) + '" text-anchor="end">log scale</text>';
+      if (useLog) ax += inPlot ? '<text x="' + padL + '" y="' + (padT - 14) + '">log scale</text>' : '<text x="' + (W - padR) + '" y="' + (padT - 14) + '" text-anchor="end">log scale</text>';
       // About five x labels, formatted by span.
       // High and low of the price in this window: dashed rules, labelled in
       // the left gutter beside the Y axis at their own height.
@@ -903,9 +1101,11 @@
         grid += '<line class="hl" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yH.toFixed(1) + '" y2="' + yH.toFixed(1) + '"/>' +
                 '<line class="hl" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yL.toFixed(1) + '" y2="' + yL.toFixed(1) + '"/>';
         if (yL - yH < 13) { yH -= (13 - (yL - yH)) / 2; yL = yH + 13; } // a near-flat window: keep both readable
-        ax += '<text class="lbl" x="' + (padL - 8) + '" y="' + (yH + 4).toFixed(1) + '" text-anchor="end">' + hiTxt + '</text>' +
-              '<text class="lbl" x="' + (padL - 8) + '" y="' + (yL + 4).toFixed(1) + '" text-anchor="end">' + loTxt + '</text>';
+        if (inPlot) ax += '<text class="lbl" x="' + (W - padR) + '" y="' + (yH - 6).toFixed(1) + '" text-anchor="end">' + hiTxt + '</text>' +
+              '<text class="lbl" x="' + (W - padR) + '" y="' + (yL - 6).toFixed(1) + '" text-anchor="end">' + loTxt + '</text>';
+        else gl.push({ y: yH, txt: hiTxt, cls: 'lbl', pri: 3, force: true }, { y: yL, txt: loTxt, cls: 'lbl', pri: 3, force: true });
       }
+      ax += gutter(gl, padL - 8);
       var days = intra ? 1 : (parseD(dates[dates.length - 1]) - parseD(dates[0])) / 864e5, ticks = intra ? 0 : Math.min(5, Math.max(2, Math.floor(W / 140)));
       if (intra) {
         var plotW = W - padL - padR, PX = function (f) { return padL + f * plotW; }, rg = I.segs[I.segs.length - 1];
@@ -945,9 +1145,9 @@
         return p;
       }
       el.innerHTML =
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(state.ticker) + ' daily close, ' + r.id + '">' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(state.ticker) + (intra ? ' prices, latest session' : ' daily close, ' + r.id) + '. Use the arrow keys to read each point.">' +
           '<defs><linearGradient id="tk-fill" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" style="stop-color:rgb(var(' + (up ? '--rgb-green' : '--rgb-red') + '))" stop-opacity="0.28"/>' +
+            '<stop offset="0" style="stop-color:rgb(var(' + (up ? '--rgb-green' : '--rgb-red') + '))" stop-opacity="0.24"/>' +
             '<stop offset="1" style="stop-color:rgb(var(' + (up ? '--rgb-green' : '--rgb-red') + '))" stop-opacity="0"/></linearGradient></defs>' +
           '<g class="grid">' + grid + '</g>' +
           '<path d="' + area + '" fill="url(#tk-fill)"/>' +
@@ -975,10 +1175,10 @@
           if (v !== 50 || RH >= 110) ra += '<text x="' + (padL - 8) + '" y="' + (RY(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '</text>'; // a short panel keeps only 30 and 70
         });
         var rl = rs[rs.length - 1];
-        ra += '<text class="lbl" x="' + padL + '" y="12">RSI (10)' + (rl != null ? ' ' + rl.toFixed(2) + (rl < 30 ? ' oversold' : rl > 70 ? ' overbought' : '') : '') + '</text>' +
+        ra += '<text class="lbl" x="' + padL + '" y="12">RSI (' + state.rsiP + ')' + (rl != null ? ' ' + rl.toFixed(2) + (rl < 30 ? ' oversold' : rl > 70 ? ' overbought' : '') : '') + '</text>' +
               '<text x="' + (W - padR) + '" y="12" text-anchor="end">70 overbought, 30 oversold</text>';
-        rsiEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + RH + '" role="img" aria-label="' + esc(state.ticker) + ' 10-day RSI, ' + r.id + '">' +
-          '<g class="grid">' + rg + '</g><path d="' + rp + '" fill="none" stroke="var(--color-teal)" stroke-width="1.5" stroke-linejoin="round"/>' +
+        rsiEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + RH + '" role="img" aria-label="' + esc(state.ticker) + ' RSI (' + state.rsiP + '), ' + r.id + '">' +
+          '<g class="grid">' + rg + '</g><path d="' + rp + '" fill="none" stroke="var(--color-pink)" stroke-width="1.5" stroke-linejoin="round"/>' +
           '<g class="axis">' + ra + '</g>' +
           '<line id="tk-rx" y1="' + rT + '" y2="' + (RH - rB) + '" stroke="var(--color-border-strong)" stroke-dasharray="3 3" visibility="hidden"/></svg>';
         rx = rsiEl.querySelector('#tk-rx');
@@ -1005,8 +1205,9 @@
         var box = svg.getBoundingClientRect(), half = tip.offsetWidth / 2, left = px * box.width / W;
         tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
       }
-      function show(clientX) {
-        var i = idxAt(clientX), px = X(i), py = Y(c[i]);
+      function show(clientX) { showI(idxAt(clientX)); }
+      function showI(i) {
+        var px = X(i), py = Y(c[i]);
         hx.setAttribute('x1', px); hx.setAttribute('x2', px); hd.setAttribute('cx', px); hd.setAttribute('cy', py);
         if (rx) { rx.setAttribute('x1', px); rx.setAttribute('x2', px); rx.setAttribute('visibility', 'visible'); }
         hv.setAttribute('visibility', 'visible');
@@ -1044,13 +1245,23 @@
       };
       el.onpointerleave = function () { if (anchor === null) hide(); };
       if (rs) { rsiEl.onpointermove = function (e) { anchor = null; show(e.clientX); }; rsiEl.onpointerleave = hide; }
+      chartKeys(svg, dates.length, function (i) { anchor = null; showI(i); }, hide, tip);
+      // The same numbers as a table (Show Data).
+      var th = thinIdx(dates, intra), cur = esc((state.meta && state.meta.currency) || 'USD');
+      state.table = { caption: esc(state.ticker) + (intra ? ' prices, latest session' : ' daily closes, ' + r.id),
+        head: [intra ? 'Time' : 'Date', (intra ? 'Price' : 'Close') + ' (' + cur + ')'].concat(ma[50] ? ['50-Day MA'] : [], ma[200] ? ['200-Day MA'] : [], rs ? ['RSI (' + state.rsiP + ')'] : []),
+        rows: th.idx.map(function (i) {
+          return [intra ? intraTime(dates[i]) : fmtShort(dates[i]), fmtPxC(c[i])]
+            .concat(ma[50] ? [ma[50][i] == null ? '-' : fmtPxC(ma[50][i])] : [], ma[200] ? [ma[200][i] == null ? '-' : fmtPxC(ma[200][i])] : [], rs ? [rs[i] == null ? '-' : rs[i].toFixed(2)] : []);
+        }), note: th.note };
+      fillData();
     }
 
     // Popular: the Azqato weekly report's lists. Its 12 major funds, its 11
     // sector funds (the Select Sector SPDRs that make up the S&P 500), and a
     // few of its market readings: the VIX, the 10-year yield, oil, gold, the
     // dollar and Bitcoin, as Yahoo symbols.
-    var POPULAR = [['SPY','S&P 500'],['QQQ','Nasdaq 100'],['IWM','Russell 2000'],['DIA','Dow Jones 30'],['RSP','Equal Weight'],
+    var POPULAR = [['SPY','S&P 500'],['QQQ','Nasdaq 100'],['IWM','Russell 2000'],['DIA','Dow 30'],['RSP','Equal Weight'],
       ['VUG','Growth'],['VTV','Value'],['VIG','Dividend'],['VBR','Small-Cap Value'],['VT','World'],['VTI','Domestic'],['VXUS','International']];
     function popSymbols() { return POPULAR.map(function (x) { return x[0]; }); }
     // Side-panel prices. Batched Yahoo calls (v8 spark, 20 symbols a call)
@@ -1341,12 +1552,12 @@
     // time zone. The full source (live, saved in this browser, or site data),
     // with the exchange's own time, is its hover title.
     function updatedLine() {
-      var s = state.series, m = state.meta, lastD = fmtDate(s.dates[s.dates.length - 1], true).replace(/^\w+, /, '');
+      var s = state.series, m = state.meta, lastD = fmtShort(s.dates[s.dates.length - 1]);
       if (m && m.mtime) return 'As of ' + localTime(m.mtime);
       return 'Close ' + lastD + (state.liveStatus === 'checking' ? ', checking for a newer price' : '');
     }
     function sourceLine() {
-      var s = state.series, m = state.meta, lastD = fmtDate(s.dates[s.dates.length - 1], true);
+      var s = state.series, m = state.meta, lastD = fmtShort(s.dates[s.dates.length - 1]);
       if (m) {
         var when = m.mtime ? 'as of ' + localTime(m.mtime) + ' (' + etTime(m.mtime, m.tz, m.tzAbbr) + ' exchange time)' : 'close ' + lastD;
         return (m.how === 'live' ? 'Live from Yahoo Finance, ' : 'Yahoo Finance, saved in this browser ' + Math.max(1, Math.round((Date.now() - m.at) / 60000)) + ' min ago, ') + when;
@@ -1360,7 +1571,7 @@
     // Yahoo's top match, listing the other listings to switch to.
     function resolveName(t) {
       if (state.alias) { notCovered(t); return; } // already a resolved match: stop
-      root.innerHTML = '<p class="tk-asof">No symbol ' + esc(t) + '. Searching Yahoo Finance for it as a name...</p>';
+      root.innerHTML = skel('No symbol ' + esc(t) + '. Searching Yahoo Finance for it as a name...');
       searchYahoo(t).then(function (r) {
         if (state.ticker !== t) return;
         r = r.filter(function (m) { return m.t !== t; });
@@ -1370,13 +1581,13 @@
     }
 
     function notCovered(t) {
-      root.innerHTML = '<div class="tk-empty"><b>' + esc(t) + '</b> was not found. It is not in the RSI Backtester\'s price cache ' +
+      root.innerHTML = '<div class="tk-empty" role="status"><b>' + esc(t) + '</b> was not found. It is not in the RSI Backtester\'s price cache ' +
         '(' + universe.length + ' tickers used across Composer strategies, browsable below), and a live lookup on Yahoo Finance ' +
         'did not return it either. Check the symbol, or try again in a minute if the relay was busy.' +
         ((yCache[t] || []).length ? '<p style="margin:12px 0 0">Did you mean:</p><div class="tk-chips">' + yCache[t].slice(0, 8).map(function (m) {
           return '<a href="?t=' + encodeURIComponent(m.t) + '" data-t="' + esc(m.t) + '" title="' + esc(m.name) + '">' + esc(m.t) + ' &middot; ' + esc(m.name) + '</a>';
         }).join('') + '</div>' : '') + '</div>';
-      document.getElementById('tk-all').open = true;
+      var all = document.getElementById('tk-all'); all.hidden = false; all.open = true;
     }
 
     function syncUrl() {
@@ -1386,20 +1597,22 @@
     function open(t, alias) {
       t = String(t || '').trim().toUpperCase().replace(/\s+/g, ' ');
       if (!t) return;
-      state.macro = null;
+      state.macro = null; state.table = null;
+      document.getElementById('tk-all').hidden = true; // the Browse list is for the landing and not-found pages
+      document.getElementById('tk-foot-econ').innerHTML = document.getElementById('tk-foot-econ-p').innerHTML = '';
       document.body.classList.toggle('tk-econ', !!MACRO_ALIAS[t]);
       if (MACRO_ALIAS[t]) return openMacro(MACRO_ALIAS[t]);
       state.ticker = t; state.alias = alias || null; syncUrl(); setPop(false);
       document.title = (NAMES[t] ? t + ' ' + NAMES[t] : t) + ': Ticker Lookup: Composer Atlas';
       state.meta = null; state.liveStatus = null; state.series = null;
-      root.innerHTML = '<p class="tk-asof">Loading ' + esc(t) + '...</p>';
+      root.innerHTML = skel('Loading ' + esc(t) + '...');
       // Covered: draw the site data at once, then try for a newer price.
       // Not covered: the whole history has to come from Yahoo.
       var site = universe.indexOf(t) >= 0 ? loadSeries(t) : Promise.resolve(null);
       site.then(function (s) {
         if (state.ticker !== t) return;
         if (s) { state.series = s; render(); }
-        else root.innerHTML = '<p class="tk-asof">' + esc(t) + ' is not in the site cache. Looking it up on Yahoo Finance...</p>';
+        else root.innerHTML = skel(esc(t) + ' is not in the site cache. Looking it up on Yahoo Finance...');
         goLive(t, s);
       });
     }
@@ -1415,6 +1628,24 @@
     // has a single point in them (1M is the change from the month before).
     var MACRO_RANGES = null;
     function macroRanges() { return MACRO_RANGES || (MACRO_RANGES = RANGES.filter(function (r) { return !r.intra && !r.days; })); }
+    // Each economy page names only its own source: [visible line, folded
+    // detail, print note].
+    var ECON_FOOT = {
+      cpi: ['CPI and core CPI from the U.S. Bureau of Labor Statistics, through FRED. Not financial advice.',
+        'FRED is the Federal Reserve Bank of St. Louis&rsquo;s data service (series CPIAUCSL and CPILFESL, seasonally adjusted). It cannot be read from a browser, so a scheduled job downloads it once a day into a file this site serves; no relay is used and nothing you type is sent anywhere. A new month appears about two weeks after it ends, when BLS publishes it.',
+        'Monthly CPI from the U.S. Bureau of Labor Statistics via FRED (Federal Reserve Bank of St. Louis), seasonally adjusted, refreshed daily. Inflation is each month&rsquo;s index against the same month a year earlier; dotted months are estimated where no index was published.'],
+      yield: ['Treasury and TIPS yields from the U.S. Treasury&rsquo;s daily par yield curves. Not financial advice.',
+        'The curves (home.treasury.gov) are read from market quotes at about 3:30 PM ET each business day. They cannot be read from a browser, so a scheduled job downloads them once a day into a file this site serves; no relay is used and nothing you type is sent anywhere.',
+        'Daily Treasury and TIPS yields from the U.S. Treasury&rsquo;s par yield curves, at each day&rsquo;s close, refreshed daily.'],
+      ffr: ['The effective federal funds rate from the Federal Reserve Bank of New York. Not financial advice.',
+        'The New York Fed publishes each business day&rsquo;s rate at about 9 AM ET the next morning; days before July 2000 are FRED&rsquo;s daily series (DFF). A scheduled job downloads it once a day into a file this site serves; no relay is used and nothing you type is sent anywhere.',
+        'The effective federal funds rate from the Federal Reserve Bank of New York (FRED&rsquo;s DFF before July 2000), refreshed daily.']
+    };
+    function setEconFoot(k) {
+      var F = ECON_FOOT[k];
+      document.getElementById('tk-foot-econ').innerHTML = '<p>' + F[0] + '</p><details class="tk-about"><summary>About This Data</summary><p>' + F[1] + '</p></details>';
+      document.getElementById('tk-foot-econ-p').innerHTML = F[2];
+    }
     var macroLoad = null;
     function loadMacro() {
       if (!macroLoad) macroLoad = new Promise(function (resolve) {
@@ -1513,10 +1744,10 @@
       if (!macroRanges().some(function (x) { return x.id === state.range; })) state.range = '5Y';
       syncUrl(); setPop(false);
       document.title = V.name + ': Ticker Lookup: Composer Atlas';
-      root.innerHTML = '<p class="tk-asof">Loading ' + V.short + '...</p>';
+      root.innerHTML = skel('Loading ' + V.short + '...');
       loadMacro().then(function (M) {
         if (state.ticker !== key) return;
-        if (!M || !M.series || !M.series[V.fred]) { root.innerHTML = '<p class="tk-asof">The ' + V.short + ' data file (data/macro.js) could not be loaded.</p>'; return; }
+        if (!M || !M.series || !M.series[V.fred]) { root.innerHTML = '<p class="tk-asof" role="status">The ' + V.short + ' data file (data/macro.js) could not be loaded.</p>'; return; }
         var idx = fillGaps(M.series[V.fred]), a = yoyMap(idx);
         var months = idx.dates.filter(function (d) { return a[d] != null; });
         var O = MACRO_VIEWS[V.other], oth = M.series[O.fred] ? yoyMap(fillGaps(M.series[O.fred])) : null;
@@ -1534,19 +1765,21 @@
       var yearAgo = X.yoy[(+last.slice(0, 4) - 1) + last.slice(4)];
       var ten = m.slice(-120), hi = ten[0], lo = ten[0];
       ten.forEach(function (d) { if (X.yoy[d] > X.yoy[hi]) hi = d; if (X.yoy[d] < X.yoy[lo]) lo = d; });
-      function pts(v) { return (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(2) + ' pts'; }
+      function pts(v) { return (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(2) + ' pp'; }
       function stat(label, val) { return '<div class="tk-stat"><dt>' + label + '</dt><dd>' + val + '</dd></div>'; }
       function pct(v) { return v == null ? '-' : (v * 100).toFixed(2) + '%'; }
-      var estNote = function (mo) { return X.yoy.est[mo] ? ' (est.)' : ''; };
       var d = c0 - c1, gap = Object.keys(X.idx.est);
+      var estWhy = gap.length ? 'Estimated: ' + gap.map(function (g) { return monthName(g, true); }).join(', ') + ' had no published index' +
+        (gap.indexOf('2025-10') >= 0 ? ' (BLS collected no prices during the October 2025 federal shutdown)' : '') + ', so this rate is estimated from the months either side' : 'Estimated';
+      var estNote = function (mo) { return X.yoy.est[mo] ? ' <span class="tk-est" title="' + estWhy + '">(est.)</span>' : ''; };
       // As on a stock page: the headline follows the selected range, tiles
-      // give the change over each range (in points of the 12-month rate) and
-      // switch the chart, and Status reads the past month (the weekly
-      // report's rule: Rising or Falling on 0.10 points or more, else Steady).
+      // give the change over each range (in percentage points of the 12-month
+      // rate) and switch the chart, and Status reads the past month (the
+      // weekly report's rule: Rising or Falling on 0.10 pp or more, else Steady).
       var keys01 = m.map(function (k) { return k + '-01'; }), RGc = macroRanges();
       var rSel = RGc.filter(function (x) { return x.id === state.range; })[0] || RGc[RGc.length - 4];
       var hc = c0 - X.yoy[m[rangeStart(keys01, rSel)]];
-      var hl = rSel.all ? 'since ' + monthName(m[0]) : RANGE_WORDS[rSel.id] || '';
+      var hl = rSel.all ? 'since ' + monthName(m[0], true) : RANGE_WORDS[rSel.id] || '';
       var tiles = RGc.map(function (r) {
         var id = r.id, i = rangeStart(keys01, r);
         var ok = r.ytd || r.all || keys01[0] <= isoMinusMonths(keys01[n - 1], r.months);
@@ -1554,41 +1787,39 @@
       });
       function dcls(v) { return v == null ? 'na' : Math.round(v * 1e4) === 0 ? 'flat' : v > 0 ? 'down' : 'up'; } // rising inflation = red
       var st = d >= 0.001 ? ['Rising', 'r1'] : d <= -0.001 ? ['Falling', 'g1'] : ['Steady', 'n'];
-      var estLine = gap.length ? '<p class="tk-asof">Dotted: ' + gap.map(function (g) { return monthName(g); }).join(', ') +
+      var estLine = gap.length ? '<p class="tk-asof">Dotted: ' + gap.map(function (g) { return monthName(g, true); }).join(', ') +
         ' had no published index' + (gap.indexOf('2025-10') >= 0 ? ' (BLS collected no prices during the October 2025 federal shutdown)' : '') +
         ', so rates that use ' + (gap.length > 1 ? 'those months' : 'that month') + ', then or as the year-earlier base, are estimated from the months either side.</p>' : '';
       var O = MACRO_VIEWS[V.other], o0 = X.other ? X.other[last] : null;
+      var yaM = (+last.slice(0, 4) - 1) + last.slice(4);
       root.innerHTML = '<div>' +
         '<p class="tk-name">' + V.name + '</p>' +
-        '<p class="tk-sym">BLS via FRED: ' + V.fred + '<span class="tk-upd"> &middot; Monthly, seasonally adjusted, ' + V.note + ', through ' + monthName(last) + '</span></p>' +
+        '<p class="tk-sym"><span class="tk-src" title="U.S. Bureau of Labor Statistics via FRED, series ' + V.fred + ': monthly, seasonally adjusted, ' + V.note + ', through ' + monthName(last) + '">BLS</span>' +
+          ' &middot; ' + monthName(last, true) +
+          (o0 != null ? ' &middot; <a href="?t=' + encodeURIComponent(V.other) + '" data-macro="' + V.other + '">' + O.short + '</a> ' + pct(o0) : '') + '</p>' +
         '<div class="tk-price-row"><span class="tk-price">' + pct(c0) + '<small>12-month' + estNote(last) + '</small></span>' +
-          '<span class="tk-pill ' + dcls(hc) + '">' + (dcls(hc) === 'down' ? '&#9650;' : dcls(hc) === 'up' ? '&#9660;' : '') + ' ' + Math.abs(hc * 100).toFixed(2) + ' pts</span>' +
-          '<span class="tk-chg ' + dcls(hc) + '">' + hl + '</span></div>' +
-        '<p class="tk-status">Status <span class="tk-st ' + st[1] + '">' + st[0] + '</span> <span class="tk-st-why">' + pts(d) + ' from ' + monthName(prevM) + estNote(prevM) +
-          (o0 != null ? ' &middot; <a href="?t=' + encodeURIComponent(V.other) + '" data-macro="' + V.other + '" style="color:inherit;text-decoration:underline;text-underline-offset:3px">' + O.short + '</a> ' + pct(o0) : '') + '</span></p>' +
-        '<div class="tk-perf tk-perf-top" style="--n:' + tiles.length + '" aria-label="Change in the 12-month rate">' + tiles.map(function (p) {
-          var v = p[1];
-          return '<button type="button" data-r="' + p[0] + '" aria-pressed="' + (p[0] === state.range) + '" title="Change in the 12-month rate, ' + p[0] + '. Click to show it on the chart"><span>' + p[0] + '</span><b class="' + dcls(v) + '">' + (v == null ? '-' : pts(v)) + '</b></button>';
-        }).join('') + '</div>' +
-        '<div class="tk-tabs" role="tablist" aria-label="Chart range">' +
-          macroRanges().map(function (r) { return '<button type="button" role="tab" data-r="' + r.id + '" aria-selected="' + (r.id === state.range) + '">' + r.id + '</button>'; }).join('') +
-        '</div>' +
-        '<div class="tk-chart" id="tk-chart"></div>' + estLine +
+          '<span class="tk-pill ' + dcls(hc) + '">' + (dcls(hc) === 'down' ? '&#9650;' : dcls(hc) === 'up' ? '&#9660;' : '') + ' ' + Math.abs(hc * 100).toFixed(2) + ' pp</span>' +
+          '<span class="tk-chg">' + hl + '</span>' +
+          statusChip(st[0], st[1], pts(d) + ' from ' + monthName(prevM, true) + (X.yoy.est[prevM] ? ' (est.)' : ''),
+            'Rising or Falling when the 12-month rate moved 0.10 pp or more from the month before, otherwise Steady') + '</div>' +
+        tilesHtml(tiles, 'Chart range and change in the 12-month rate', function (v) { return v == null ? '-' : pts(v); }, dcls,
+          function (id) { return 'Change in the 12-month rate, ' + id; }) +
+        '<p class="tk-print-cap" id="tk-cap"></p>' +
+        '<div class="tk-chart" id="tk-chart"></div>' + dataBox() + estLine +
         '<div class="tk-section"><h2>Key Stats' + explain() + '</h2>' + explainP(EXPLAIN.cpi) + '<dl class="tk-stats">' +
-          stat(V.short + ', 12-month', pct(c0) + '<span class="note">' + monthName(last, true) + estNote(last) + '</span>') +
-          stat('Previous month', pct(c1) + '<span class="note">' + monthName(prevM, true) + estNote(prevM) + '</span>') +
-          stat('A year earlier', pct(yearAgo) + '<span class="note">' + (yearAgo != null ? pts(c0 - yearAgo) : '') + '</span>') +
-          stat('Last month', pct(mom) + '<span class="note">not annualized</span>') +
-          stat('Last 3 months, annualized', pct(ann3)) +
-          stat('10-year high', pct(X.yoy[hi]) + '<span class="note">' + monthName(hi, true) + '</span>') +
-          stat('10-year low', pct(X.yoy[lo]) + '<span class="note">' + monthName(lo, true) + '</span>') +
-          stat('Index level', lv[li].toFixed(3) + '<span class="note">1982-84 = 100</span>') +
-          stat('Data since', monthName(X.months[0], true)) +
+          stat('Previous Month', pct(c1) + '<span class="note">' + monthName(prevM, true) + estNote(prevM) + '</span>') +
+          stat('A Year Earlier', pct(yearAgo) + '<span class="note">' + monthName(yaM, true) + estNote(yaM) + '</span>') +
+          stat('Last Month', pct(mom) + '<span class="note">not annualized</span>') +
+          stat('Last 3 Months, Annualized', pct(ann3)) +
+          stat('10-Year High', pct(X.yoy[hi]) + '<span class="note">' + monthName(hi, true) + '</span>') +
+          stat('10-Year Low', pct(X.yoy[lo]) + '<span class="note">' + monthName(lo, true) + '</span>') +
+          stat('Index Level', lv[li].toFixed(3) + '<span class="note">1982-84 = 100</span>') +
+          stat('Data Since', monthName(X.months[0], true)) +
         '</dl></div>' +
       '</div>';
-      root.querySelectorAll('.tk-tabs button, .tk-perf button').forEach(function (bt) {
-        bt.addEventListener('click', function () { state.range = bt.getAttribute('data-r'); syncUrl(); renderMacro(); });
-      });
+      setEconFoot('cpi');
+      bindTiles(renderMacro, false);
+      bindData();
       root.querySelectorAll('a[data-macro]').forEach(function (a) {
         a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-macro')); });
       });
@@ -1605,11 +1836,11 @@
       if (!yieldRanges().some(function (x) { return x.id === state.range; })) state.range = '1Y';
       syncUrl(); setPop(false);
       document.title = V.name + ': Ticker Lookup: Composer Atlas';
-      root.innerHTML = '<p class="tk-asof">Loading the ' + V.short + (V.ffr ? '' : ' yield') + '...</p>';
+      root.innerHTML = skel('Loading the ' + V.short + (V.ffr ? '' : ' yield') + '...');
       Promise.all([loadYield(key), loadYieldsLatest()]).then(function (res) {
         if (state.ticker !== key) return;
         var Y = res[0];
-        if (!Y || !Y.dates || Y.dates.length < 2) { root.innerHTML = '<p class="tk-asof">The ' + V.short + (V.ffr ? '' : ' yield') + ' file (data/yields/' + key + '.js) could not be loaded.</p>'; return; }
+        if (!Y || !Y.dates || Y.dates.length < 2) { root.innerHTML = '<p class="tk-asof" role="status">The ' + V.short + (V.ffr ? '' : ' yield') + ' file (data/yields/' + key + '.js) could not be loaded.</p>'; return; }
         state.macro = { key: key, V: V, Yd: Y, L: res[1] || {}, daily: true, keys: Y.dates, vals: Y.values.map(function (v) { return v / 100; }), est: {}, goal: false };
         renderYield();
         renderPopular();
@@ -1635,7 +1866,7 @@
       // The headline follows the selected range, as on a stock page.
       var RGy = yieldRanges(), rSel = RGy.filter(function (x) { return x.id === state.range; })[0] || RGy[RGy.length - 4];
       var hs = rangeStart(D, rSel), hc = y0 - Vv[hs];
-      var hl = rSel.all ? 'since ' + fmtDate(D[0], true).replace(/^\w+, /, '') : RANGE_WORDS[rSel.id] || 'from ' + fmtDate(D[hs]);
+      var hl = rSel.all ? 'since ' + fmtShort(D[0]) : RANGE_WORDS[rSel.id] || 'from ' + fmtShort(D[hs]);
       var tiles = RGy.map(function (r) {
         var id = r.id, i = rangeStart(D, r);
         var from = r.days ? new Date(parseD(last).getTime() - r.days * 864e5).toISOString().slice(0, 10) : r.ytd || r.all ? D[0] : isoMinusMonths(last, r.months);
@@ -1657,37 +1888,34 @@
       for (var i = base; i < n; i++) { if (Vv[i] > Vv[base + hiI]) hiI = i - base; if (Vv[i] < Vv[base + loI]) loI = i - base; }
       var be = V.tips && X.key === 'TIPS10Y' && L.US10Y && L.US10Y[0] === last ? L.US10Y[1] - y0 : null;
       var tenTwo = !V.tips && !V.ffr && L.US10Y && L.US2Y && L.US10Y[0] === L.US2Y[0] ? L.US10Y[1] - L.US2Y[1] : null;
+      var YRULE = V.ffr ? 'Rising or Falling on a move of 10 bps or more over the past month, otherwise Steady'
+        : 'Inverted when this yield is below a shorter maturity&rsquo;s on the same curve; otherwise Rising or Falling on a move of 10 bps or more over the past month, else Steady';
       root.innerHTML = '<div>' +
         '<p class="tk-name">' + V.name + '</p>' +
-        (V.ffr ? '<p class="tk-sym">New York Fed: EFFR<span class="tk-upd" title="The effective federal funds rate for ' + fmtDate(last, true) + ', the volume-weighted median of overnight fed funds trades, published by the New York Fed at about 9 AM ET the next business day"> &middot; Rate for ' + fmtDate(last, true) + '</span></p>' :
-        '<p class="tk-sym">U.S. Treasury: ' + X.key + '<span class="tk-upd" title="The Treasury&rsquo;s daily ' + (V.tips ? 'par real yield curve' : 'par yield curve') + ', read from market quotes at about 3:30 PM ET (' + etTime(nyCloseSec(last)) + ')"> &middot; As of ' + localTime(nyCloseSec(last)) + '</span></p>') +
+        (V.ffr ? '<p class="tk-sym"><span class="tk-src" title="The effective federal funds rate (EFFR) for ' + fmtShort(last) + ', the volume-weighted median of overnight fed funds trades, published by the New York Fed at about 9 AM ET the next business day">New York Fed</span> &middot; Rate for ' + fmtShort(last) + '</p>' :
+        '<p class="tk-sym"><span class="tk-src" title="' + X.key + ', from the Treasury&rsquo;s daily ' + (V.tips ? 'par real yield curve' : 'par yield curve') + ', read from market quotes at about 3:30 PM ET (' + etTime(nyCloseSec(last)) + ')">U.S. Treasury</span> &middot; As of ' + localTime(nyCloseSec(last)) + '</p>') +
         '<div class="tk-price-row"><span class="tk-price">' + y0.toFixed(2) + '%</span>' +
           '<span class="tk-pill ' + cls(hc) + '">' + (Math.round(hc * 100) > 0 ? '&#9650;' : Math.round(hc * 100) < 0 ? '&#9660;' : '') + ' ' + Math.abs(Math.round(hc * 100)) + ' bps</span>' +
-          '<span class="tk-chg ' + cls(hc) + '">' + hl + '</span></div>' +
-        '<p class="tk-status">Status <span class="tk-st ' + st[1] + '">' + st[0] + '</span> <span class="tk-st-why">' + st[2] + '</span></p>' +
-        '<div class="tk-perf tk-perf-top" style="--n:' + tiles.length + '" aria-label="Changes in basis points">' + tiles.map(function (p) {
-          var v = p[1], c = v == null ? 'na' : Math.round(v * 100) === 0 ? '' : v > 0 ? 'down' : 'up';
-          return '<button type="button" data-r="' + p[0] + '" aria-pressed="' + (p[0] === state.range) + '" title="Change in the yield, ' + p[0] + '. Click to show it on the chart"><span>' + p[0] + '</span><b class="' + c + '">' + bps(v) + '</b></button>';
-        }).join('') + '</div>' +
-        '<div class="tk-tabs" role="tablist" aria-label="Chart range">' +
-          yieldRanges().map(function (r) { return '<button type="button" role="tab" data-r="' + r.id + '" aria-selected="' + (r.id === state.range) + '">' + r.id + '</button>'; }).join('') +
-        '</div>' +
-        '<div class="tk-chart" id="tk-chart"></div>' +
+          '<span class="tk-chg">' + hl + '</span>' + statusChip(st[0], st[1], st[2], YRULE) + '</div>' +
+        tilesHtml(tiles, 'Chart range and change in basis points', bps, function (v) { return v == null ? 'na' : Math.round(v * 100) === 0 ? 'flat' : v > 0 ? 'down' : 'up'; },
+          function (id) { return 'Change in the ' + (V.ffr ? 'rate' : 'yield') + ', ' + id; }) +
+        '<p class="tk-print-cap" id="tk-cap"></p>' +
+        '<div class="tk-chart" id="tk-chart"></div>' + dataBox() +
         '<div class="tk-section"><h2>Key Stats' + explain() + '</h2>' + explainP(V.ffr ? EXPLAIN.ffr : EXPLAIN.yield) + '<dl class="tk-stats">' +
-          (V.ffr && X.Yd.target ? stat('Target range', X.Yd.target[0].toFixed(2) + '% to ' + X.Yd.target[1].toFixed(2) + '%<span class="note">set by the FOMC</span>') : '') +
-          (V.ffr && L.US3M && L.US3M[0] >= last ? stat('3M Treasury gap', ((L.US3M[1] - y0) >= 0 ? '+' : '') + (L.US3M[1] - y0).toFixed(2) + ' pts<span class="note">' + (L.US3M[1] < y0 ? 'market sees cuts ahead' : 'market sees no cuts') + '</span>') : '') +
-          stat('Previous Close', Vv[n - 2].toFixed(2) + '%<span class="note">' + fmtDate(D[n - 2]) + '</span>') +
+          (V.ffr && X.Yd.target ? stat('Target Range', X.Yd.target[0].toFixed(2) + '% to ' + X.Yd.target[1].toFixed(2) + '%<span class="note">set by the FOMC</span>') : '') +
+          (V.ffr && L.US3M && L.US3M[0] >= last ? stat('3M Treasury Gap', bps(L.US3M[1] - y0) + '<span class="note">' + (L.US3M[1] < y0 ? 'market sees cuts ahead' : 'market sees no cuts') + '</span>') : '') +
+          stat('Previous Close', Vv[n - 2].toFixed(2) + '%<span class="note">' + fmtShort(D[n - 2]) + '</span>') +
           stat('Day Change', '<span class="tk-st-fig ' + (Math.round(d1 * 100) === 0 ? '' : d1 > 0 ? 'r1' : 'g1') + '">' + bps(d1) + '</span>') +
-          stat('52-week high', Vv[base + hiI].toFixed(2) + '%<span class="note">' + fmtDate(D[base + hiI], true).replace(/^\w+, /, '') + '</span>') +
-          stat('52-week low', Vv[base + loI].toFixed(2) + '%<span class="note">' + fmtDate(D[base + loI], true).replace(/^\w+, /, '') + '</span>') +
-          (tenTwo != null ? stat('10Y - 2Y gap', (tenTwo >= 0 ? '+' : '') + tenTwo.toFixed(2) + ' pts<span class="note">' + (tenTwo < 0 ? 'inverted' : 'not inverted') + '</span>') : '') +
-          (be != null ? stat('10Y breakeven', be.toFixed(2) + '%<span class="note">10Y Treasury minus 10Y TIPS</span>') : '') +
-          stat('Data since', fmtDate(D[0], true).replace(/^\w+, /, '')) +
+          stat('52-Week High', Vv[base + hiI].toFixed(2) + '%<span class="note">' + fmtShort(D[base + hiI]) + '</span>') +
+          stat('52-Week Low', Vv[base + loI].toFixed(2) + '%<span class="note">' + fmtShort(D[base + loI]) + '</span>') +
+          (tenTwo != null ? stat('10Y - 2Y Gap', bps(tenTwo) + '<span class="note">' + (tenTwo < 0 ? 'inverted' : 'not inverted') + '</span>') : '') +
+          (be != null ? stat('10Y Breakeven', be.toFixed(2) + '%<span class="note">10Y Treasury minus 10Y TIPS</span>') : '') +
+          stat('Data Since', fmtShort(D[0])) +
         '</dl></div>' +
       '</div>';
-      root.querySelectorAll('.tk-tabs button, .tk-perf button').forEach(function (bt) {
-        bt.addEventListener('click', function () { state.range = bt.getAttribute('data-r'); syncUrl(); renderYield(); });
-      });
+      setEconFoot(V.ffr ? 'ffr' : 'yield');
+      bindTiles(renderYield, false);
+      bindData();
       drawMacro();
     }
     function drawMacro() {
@@ -1709,31 +1937,31 @@
       // High and low of this window, dashed and labelled in the left gutter,
       // as on the ticker chart.
       var vals = a.filter(function (v) { return v != null; }), cHi = Math.max.apply(null, vals), cLo = Math.min.apply(null, vals), showHL = cHi > cLo;
-      var hiTxt = 'High ' + (cHi * 100).toFixed(2) + '%', loTxt = 'Low ' + (cLo * 100).toFixed(2) + '%';
-      var padL = 12 + Math.max(Math.max.apply(null, ticks.map(function (v) { return ((v * 100).toFixed(dec) + '%').length; })) * 6.6, showHL ? Math.max(hiTxt.length, loTxt.length) * 7 : 0, X.goal ? 7 * 7 : 0);
+      var hiTxt = 'High ' + (cHi * 100).toFixed(2) + '%', loTxt = 'Low ' + (cLo * 100).toFixed(2) + '%', inPlot = W < 560;
+      var padL = 12 + Math.max(Math.max.apply(null, ticks.map(function (v) { return ((v * 100).toFixed(dec) + '%').length; })) * 6.6, showHL && !inPlot ? Math.max(hiTxt.length, loTxt.length) * 7 : 0, X.goal ? 7 * 7 : 0);
       var Xp = function (i) { return padL + (n < 2 ? 0 : i / (n - 1)) * (W - padL - padR); };
       var Y = function (v) { return padT + (1 - (v - y0) / ((y1 - y0) || 1)) * (H - padT - padB); };
-      var grid = '', ax = '';
+      var grid = '', ax = '', gl = [];
       ticks.forEach(function (v) {
         grid += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"' + (Math.abs(v) < 1e-12 ? ' style="stroke-dasharray:none;stroke:var(--color-border-strong)"' : '') + '/>';
-        if (showHL && (Math.abs(Y(v) - Y(cHi)) < 13 || Math.abs(Y(v) - Y(cLo)) < 13)) return;
-        if (X.goal && Math.abs(Y(v) - Y(0.02)) < 13) return;
-        ax += '<text x="' + (padL - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + (v * 100).toFixed(dec) + '%</text>';
+        gl.push({ y: Y(v), txt: (v * 100).toFixed(dec) + '%', pri: 1 });
       });
       if (showHL) {
-        grid += '<line class="hl" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(cHi).toFixed(1) + '" y2="' + Y(cHi).toFixed(1) + '"/>' +
-                '<line class="hl" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(cLo).toFixed(1) + '" y2="' + Y(cLo).toFixed(1) + '"/>';
-        ax += '<text class="lbl" x="' + (padL - 8) + '" y="' + (Y(cHi) + 4).toFixed(1) + '" text-anchor="end">' + hiTxt + '</text>' +
-              '<text class="lbl" x="' + (padL - 8) + '" y="' + (Y(cLo) + 4).toFixed(1) + '" text-anchor="end">' + loTxt + '</text>';
+        var yH = Y(cHi), yL = Y(cLo);
+        grid += '<line class="hl" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yH.toFixed(1) + '" y2="' + yH.toFixed(1) + '"/>' +
+                '<line class="hl" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yL.toFixed(1) + '" y2="' + yL.toFixed(1) + '"/>';
+        if (yL - yH < 13) { yH -= (13 - (yL - yH)) / 2; yL = yH + 13; }
+        if (inPlot) ax += '<text class="lbl" x="' + (W - padR) + '" y="' + (yH - 6).toFixed(1) + '" text-anchor="end">' + hiTxt + '</text>' +
+              '<text class="lbl" x="' + (W - padR) + '" y="' + (yL - 6).toFixed(1) + '" text-anchor="end">' + loTxt + '</text>';
+        else gl.push({ y: yH, txt: hiTxt, cls: 'lbl', pri: 3, force: true }, { y: yL, txt: loTxt, cls: 'lbl', pri: 3, force: true });
       }
       if (X.goal) {
-        grid += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(0.02).toFixed(1) + '" y2="' + Y(0.02).toFixed(1) + '" style="stroke:var(--color-teal);stroke-dasharray:6 4;opacity:.7"/>';
-        // Labelled in the left gutter like High and Low; nudged off either
-        // label when the goal sits right beside it.
-        var gy = Y(0.02);
-        if (showHL) [Y(cLo), Y(cHi)].forEach(function (yy) { if (Math.abs(gy - yy) < 13) gy = yy + (gy >= yy ? 13 : -13); });
-        ax += '<text class="lbl" x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" style="fill:var(--color-teal)">Goal 2%</text>';
+        // The Fed's 2% goal: a grey dashed rule (a reference, not a status),
+        // labelled in the gutter, nudged off High or Low when it sits beside one.
+        grid += '<line class="goal" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(0.02).toFixed(1) + '" y2="' + Y(0.02).toFixed(1) + '"/>';
+        gl.push({ y: Y(0.02), txt: 'Goal 2%', cls: 'lbl goal', pri: 2, nudge: true });
       }
+      ax += gutter(gl, padL - 8);
       var spanDays = X.daily ? (parseD(months[n - 1]) - parseD(months[0])) / 864e5 : 0;
       var nt = Math.min(6, Math.max(2, Math.floor(W / 130)));
       for (var k = 0; k < nt; k++) {
@@ -1753,8 +1981,16 @@
         }
         return p;
       }
-      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + X.V.name + ', ' + r.id + '">' +
+      // Same shape as the price chart: a 2px line over a soft fill, in a
+      // neutral data colour (a rise in a rate is not a gain).
+      var fillP = '', fx0 = null, fx1 = null;
+      for (var q = 0; q < n; q++) if (a[q] != null) { fillP += (fillP ? 'L' : 'M') + Xp(q).toFixed(1) + ' ' + Y(a[q]).toFixed(1); if (fx0 == null) fx0 = Xp(q); fx1 = Xp(q); }
+      if (fillP) fillP += 'L' + fx1.toFixed(1) + ' ' + (H - padB) + 'L' + fx0.toFixed(1) + ' ' + (H - padB) + 'Z';
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + X.V.name + ', ' + r.id + '. Use the arrow keys to read each point.">' +
+        '<defs><linearGradient id="tk-mfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:rgb(var(--rgb-blue))" stop-opacity="0.24"/>' +
+          '<stop offset="1" style="stop-color:rgb(var(--rgb-blue))" stop-opacity="0"/></linearGradient></defs>' +
         '<g class="grid">' + grid + '</g>' +
+        '<path d="' + fillP + '" fill="url(#tk-mfill)"/>' +
         '<path d="' + path(false) + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
         '<path d="' + path(true) + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>' +
         '<g class="axis">' + ax + '</g>' +
@@ -1762,17 +1998,29 @@
           '<circle id="tk-hd" r="5" fill="var(--color-blue)" stroke="var(--color-bg)" stroke-width="2"/></g>' +
         '</svg><div class="tk-tip" id="tk-tip" hidden></div>';
       var svg = el.querySelector('svg'), hv = el.querySelector('#tk-hover'), hx = el.querySelector('#tk-hx'), hd = el.querySelector('#tk-hd'), tip = el.querySelector('#tk-tip');
-      el.onpointermove = function (e) {
-        var box = svg.getBoundingClientRect(), x = (e.clientX - box.left) * W / box.width;
-        var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * (n - 1)))), px = Xp(i);
+      function showI(i) {
+        var box = svg.getBoundingClientRect(), px = Xp(i);
         hx.setAttribute('x1', px); hx.setAttribute('x2', px); hd.setAttribute('cx', px); hd.setAttribute('cy', Y(a[i]));
         hv.setAttribute('visibility', 'visible');
-        tip.innerHTML = '<b>' + (X.daily ? fmtDate(months[i], true) : monthName(months[i])) + (X.est[months[i]] ? ' (est.)' : '') + '</b>' + X.V.short + ' ' + (a[i] * 100).toFixed(2) + '%';
+        tip.innerHTML = '<b>' + (X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : '') + '</b>' + X.V.short + ' ' + (a[i] * 100).toFixed(2) + '%';
         tip.hidden = false;
         var half = tip.offsetWidth / 2, left = px * box.width / W;
         tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
+      }
+      function hideM() { hv.setAttribute('visibility', 'hidden'); tip.hidden = true; }
+      el.onpointermove = function (e) {
+        var box = svg.getBoundingClientRect(), x = (e.clientX - box.left) * W / box.width;
+        showI(Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * (n - 1)))));
       };
-      el.onpointerleave = function () { hv.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+      el.onpointerleave = hideM;
+      chartKeys(svg, n, showI, hideM, tip);
+      setCap(CAP[r.id] || (r.all ? 'Since ' + (X.daily ? fmtShort(months[0]) : monthName(months[0], true)) : r.id));
+      var th = X.daily ? thinIdx(months, false) : { idx: months.map(function (x, i) { return i; }).reverse(), note: '' };
+      state.table = { caption: esc(X.V.name) + ', ' + r.id, head: [X.daily ? 'Date' : 'Month', X.V.yield ? (X.V.ffr ? 'Rate' : 'Yield') : '12-Month Rate'],
+        rows: th.idx.filter(function (i) { return a[i] != null; }).map(function (i) {
+          return [(X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : ''), (a[i] * 100).toFixed(2) + '%'];
+        }), note: th.note };
+      fillData();
       el.onpointerdown = el.onpointerup = el.onpointercancel = null;
     }
 
@@ -1828,8 +2076,13 @@
     ].forEach(function (x) { x[2].split(x[2].indexOf('|') >= 0 ? '|' : ' ').forEach(function (k) { MARKET_ALIAS[k] = [x[0], x[1]]; }); });
     Object.keys(MACRO_ALIAS).forEach(function (k) { var v = MACRO_VIEWS[MACRO_ALIAS[k]]; if (v.yield) MARKET_ALIAS[k] = [MACRO_ALIAS[k], v.name]; });
     function marketTag(t) { return MACRO_VIEWS[t] ? (MACRO_VIEWS[t].ffr ? 'Rate' : MACRO_VIEWS[t].yield ? 'Yield' : 'Economy') : t.slice(-4) === '-USD' ? 'Crypto' : t.slice(-2) === '=F' ? 'Futures' : 'Index'; }
+    // Phones and tablets have no Popular panel: the empty, focused search box
+    // lists the same 12 funds instead.
+    var narrowMQ = window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
     function build(raw) {
-      var q = raw.trim().toUpperCase().replace(/\s+/g, ' '); if (!q) return [];
+      var q = raw.trim().toUpperCase().replace(/\s+/g, ' ');
+      if (!q) return narrowMQ && narrowMQ.matches && document.activeElement === input
+        ? POPULAR.map(function (x) { return { t: x[0], name: x[1], tag: 'Popular' }; }) : [];
       var out = localMatches(q), seen = {};
       out.forEach(function (m) { seen[m.t] = 1; });
       // A coin Yahoo lists as <typed>-USD (SHIB -> SHIB-USD) leads like the
@@ -1913,10 +2166,17 @@
         yTimer = setTimeout(function () { yahooSearch(q); }, 350); // debounced: the free relay is rate-limited
       }
     }
+    var clearBtn = document.getElementById('tk-clear'), lastCount = -1;
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'false');
     function paint() {
       list.hidden = !matches.length;
+      clearBtn.hidden = !input.value;
+      input.setAttribute('aria-expanded', String(!list.hidden));
+      if (sel >= 0 && matches[sel]) input.setAttribute('aria-activedescendant', 'tk-opt-' + sel); else input.removeAttribute('aria-activedescendant');
+      if (matches.length !== lastCount && document.activeElement === input) live(matches.length ? matches.length + (matches.length === 1 ? ' suggestion' : ' suggestions') : '');
+      lastCount = matches.length;
       list.innerHTML = matches.map(function (m, i) {
-        return '<li role="option" data-t="' + esc(m.t) + '" aria-selected="' + (i === sel) + '"><b>' + esc(m.t) + '</b><span>' + esc(m.name) +
+        return '<li role="option" id="tk-opt-' + i + '" data-t="' + esc(m.t) + '" aria-selected="' + (i === sel) + '"><b>' + esc(m.t) + '</b><span>' + esc(m.name) +
           (m.tag ? ' <em class="tk-tag">' + esc(m.tag) + '</em>' : '') + '</span></li>';
       }).join('');
     }
@@ -1924,7 +2184,16 @@
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' && matches.length) { sel = (sel + 1) % matches.length; paint(); e.preventDefault(); }
       else if (e.key === 'ArrowUp' && matches.length) { sel = (sel - 1 + matches.length) % matches.length; paint(); e.preventDefault(); }
-      else if (e.key === 'Escape') { matches = []; paint(); }
+      else if (e.key === 'Escape') { if (!list.hidden) { matches = []; } else { input.value = ''; } paint(); }
+    });
+    input.addEventListener('focus', function () { if (!input.value.trim()) refresh(false); });
+    clearBtn.addEventListener('click', function () { input.value = ''; input.focus(); refresh(false); });
+    // "/" focuses the search box from anywhere but another field.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var a = document.activeElement, tg = a && a.tagName;
+      if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (a && a.isContentEditable)) return;
+      e.preventDefault(); input.focus();
     });
     input.addEventListener('blur', function () { setTimeout(function () { matches = []; paint(); }, 150); });
     list.addEventListener('mousedown', function (e) {
@@ -1953,23 +2222,27 @@
 
     // ---- Print ----
     // The chart is drawn in pixels for its container, so before printing the
-    // container is pinned to the printed width (7.5 in) and the chart redrawn;
-    // afterwards it is drawn again for the screen.
+    // container is pinned to the printed width (7.2in, inside Letter and A4)
+    // and the chart redrawn; afterwards it is drawn again for the screen. The
+    // header and footer are @page margin boxes, written here because their
+    // text depends on the page: brand, symbol, time; disclaimer, link, Page X of Y.
+    function cssStr(x) { return '"' + String(x).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/[\r\n]+/g, ' ') + '"'; }
     function preparePrint() {
       document.documentElement.classList.add('tk-printing');
-      var t = state.ticker || '';
-      var DISCORD = 'https://discord.com/invite/6bnZFtNd5p', page = 'https://composeratlas.com/ticker?t=' + encodeURIComponent(t);
-      var upd = state.macro ? (state.macro.daily ? state.macro.V.ffr ? 'Rate for ' + fmtDate(state.macro.keys[state.macro.keys.length - 1], true) : localTime(nyCloseSec(state.macro.keys[state.macro.keys.length - 1])) : 'Through ' + monthName(state.macro.months[state.macro.months.length - 1])) : state.series ? updatedLine().replace(/^(As of|Close) /, '') : '';
-      document.getElementById('tk-print-head').innerHTML =
-        // Every header line is a link, as in the weekly report: the brand to the
-        // site, the subtitle to this page, Discord and the price time to Discord.
-        '<div><a class="ph-brand" href="https://composeratlas.com/">Composer Atlas</a>' +
-          '<a class="ph-plain" href="' + page + '">Ticker Lookup</a></div>' +
-        '<div class="ph-c">' + esc(t) + '</div>' +
-        '<div class="ph-r"><a class="ph-brand" href="' + DISCORD + '">Discord</a><a class="ph-plain" href="' + DISCORD + '">' + upd + '</a></div>';
-      document.getElementById('tk-print-foot').innerHTML =
-        '<span>For information only. Not investment advice. Past performance does not guarantee future results.</span>' +
-        '<a class="ph-plain" href="' + page + '">composeratlas.com/ticker?t=' + encodeURIComponent(t) + '</a>';
+      var t = state.ticker || '', M = state.macro;
+      var upd = M ? (M.daily ? M.V.ffr ? 'Rate for ' + fmtShort(M.keys[M.keys.length - 1]) : localTime(nyCloseSec(M.keys[M.keys.length - 1]))
+        : 'Through ' + monthName(M.months[M.months.length - 1], true)) : state.series ? updatedLine().replace(/^(As of|Close) /, '') : '';
+      var box = document.getElementById('tk-page-css');
+      if (!box) { box = document.createElement('style'); box.id = 'tk-page-css'; document.head.appendChild(box); }
+      var f = "Inter, system-ui, sans-serif";
+      box.textContent = '@page {' +
+        ' @top-left { content: "Composer Atlas \\00B7  Ticker Lookup"; font: 700 9pt ' + f + '; color: #00712a; vertical-align: bottom; }' +
+        ' @top-center { content: ' + cssStr(t) + '; font: 800 14pt ' + f + '; color: #20252a; vertical-align: bottom; }' +
+        ' @top-right { content: ' + cssStr(upd) + '; font: 8.5pt ' + f + '; color: #20252a; vertical-align: bottom; }' +
+        ' @bottom-left { content: "For information only. Not investment advice."; font: 7.5pt ' + f + '; color: #454b53; vertical-align: top; }' +
+        ' @bottom-center { content: ' + cssStr('composeratlas.com/ticker?t=' + encodeURIComponent(t)) + '; font: 7.5pt ' + f + '; color: #454b53; vertical-align: top; }' +
+        ' @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt ' + f + '; color: #454b53; vertical-align: top; }' +
+        ' }';
       drawChart();
     }
     function finishPrint() { document.documentElement.classList.remove('tk-printing'); drawChart(); }
@@ -2000,22 +2273,23 @@
     // /ticker with no symbol: instructions where the stock would be.
     function landing() {
       state.ticker = null; state.series = null; state.meta = null; state.alias = null; state.liveStatus = null; state.macro = null; document.body.classList.remove('tk-econ');
-      document.title = 'Ticker Lookup: Composer Atlas';
+      document.title = 'Ticker Lookup: Composer Atlas'; state.table = null;
+      document.getElementById('tk-all').hidden = false;
+      document.getElementById('tk-foot-econ').innerHTML = document.getElementById('tk-foot-econ-p').innerHTML = '';
       var tryList = ['SPY', 'QQQ', 'TQQQ', 'NVDA', 'MSFT', 'LVMH', '7203.T'];
       root.innerHTML = '<div class="tk-land">' +
         '<h2>Look Up Any Ticker</h2>' +
-        '<p>Search above, or pick a fund from the Popular list. Every page shows the chart, key stats, technicals and performance for one symbol.</p>' +
+        '<p>Search above, or pick a fund from Popular (on a phone, tap the search box). Every page shows the chart, key stats, technicals and performance for one symbol.</p>' +
         '<ol>' +
           '<li><b>Search</b> by symbol or company name. Stocks, ETFs, funds and indices all work; the ' + universe.length + ' tickers the site tracks load instantly, and anything else comes from Yahoo Finance.</li>' +
           '<li><b>Foreign listings</b> use the exchange suffix, e.g. <code>7203.T</code> Tokyo, <code>MC.PA</code> Paris, <code>NESN.SW</code> Zurich, <code>005930.KS</code> Seoul. Or type the name (LVMH, Toyota) and pick the listing.</li>' +
           '<li><b>Prices</b> are live from Yahoo Finance when the relay answers, otherwise the site&rsquo;s last cached close. The line under the price says which.</li>' +
-          '<li><b>The chart</b> has ranges from 1D (the latest session, in 5-minute steps) to Max, optional 50-Day and 200-Day moving averages and a 10-Day RSI panel. Hover it for the close on any day; press and drag to measure a change.</li>' +
-          '<li><b>Technicals</b> cover RSI (10) and RSI (14), distance from the 20, 50 and 200-Day averages, drawdown from the high and 30-day volatility.</li>' +
-          '<li><b>Signals</b> score RSI (14), the 52-week range and the 200-day average as Strong, Neutral or Caution, as on the Azqato weekly report.</li>' +
+          '<li><b>The chart</b>: pick a range with the performance tiles above it, from 1D (the latest session, in 5-minute steps) to Max. Add the 50-Day and 200-Day moving averages or an RSI panel. Hover it, or focus it and use the arrow keys, for the close on any day; press and drag to measure a change. Show Data lists the numbers.</li>' +
+          '<li><b>Technicals</b> show RSI, with a switch between RSI (10) and RSI (14), the 52-week range, distance from the 20, 50 and 200-day averages and 30-day volatility. The count beside the heading scores RSI (14), the 52-week range and the 200-day average as Strong or Caution, as on the Azqato weekly report.</li>' +
           '<li><b>Inflation</b>: type <a href="?t=CPI" data-macro="CPI">CPI</a> or <a href="?t=CORE%20CPI" data-macro="CORE CPI">core CPI</a> for the 12-month rate since 1948, from BLS via FRED, refreshed daily.</li>' +
           '<li><b>Yields</b>: type <a href="?t=US10Y" data-t="US10Y">10Y</a>, <a href="?t=US2Y" data-t="US2Y">2Y</a>, <a href="?t=US3M" data-t="US3M">3M</a> or <a href="?t=TIPS10Y" data-t="TIPS10Y">10Y TIPS</a> for the daily Treasury and TIPS yields, from the U.S. Treasury since 1990.</li>' +
           '<li><b>Fed funds rate</b>: type <a href="?t=FEDFUNDS" data-t="FEDFUNDS">fed funds</a> or EFFR for the daily effective federal funds rate and the Fed&rsquo;s target range, since 1954.</li>' +
-          '<li><b>Print</b> with Ctrl+P for a one-page Letter summary.</li>' +
+          '<li><b>Print</b> with Ctrl+P for a one-page summary on any paper size.</li>' +
         '</ol>' +
         '<div class="tk-chips"><span class="tk-try">Try:</span>' + tryList.map(function (t) {
           return '<a href="?t=' + encodeURIComponent(t) + '" data-t="' + t + '">' + t + '</a>';

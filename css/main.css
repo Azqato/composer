@@ -782,7 +782,7 @@ p { color: var(--color-secondary); }
 }
 
 .card-metric-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -815,7 +815,7 @@ p { color: var(--color-secondary); }
   border-radius: 50%;
   background: var(--color-green);
   color: var(--color-bg);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-weight: 700;
   font-size: 0.8125rem;
   margin-bottom: 12px;
@@ -995,7 +995,7 @@ p { color: var(--color-secondary); }
 }
 
 .metrics-row dd {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -1066,7 +1066,7 @@ p { color: var(--color-secondary); }
 
 .hero-metric-value {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.2;
@@ -1115,7 +1115,7 @@ p { color: var(--color-secondary); }
 
 .metric-tile-value {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 1.0625rem;
   font-weight: 600;
   color: var(--color-primary);
@@ -1238,7 +1238,7 @@ p { color: var(--color-secondary); }
 .strategy-list-item:hover { background: var(--color-surface-raised); color: var(--color-primary); }
 
 .strategy-list-item .arr {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 0.8125rem;
   font-weight: 500;
   flex-shrink: 0;
@@ -1964,7 +1964,7 @@ code.signal-ind {
    below, which is the same component the K-1 and ETN notices use, so a reader
    meets one kind of ticker list on this page rather than two. ---- */
 .asset-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.asset-head-n { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; color: var(--color-primary); }
+.asset-head-n { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 1.25rem; font-weight: 600; color: var(--color-primary); }
 .asset-head-l { font-size: 0.8125rem; color: var(--color-secondary); }
 
 .hold-notice {
@@ -2050,7 +2050,7 @@ code.signal-ind {
 /* Deliberately large. The number is the argument, and the paragraph under it is
    the footnote, not the other way round. */
 .rc-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 1.75rem;
   line-height: 1.1;
   font-weight: 600;
@@ -2062,7 +2062,7 @@ code.signal-ind {
 .rc-sub {
   display: block;
   font-size: 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   color: var(--color-disabled);
   margin-top: 6px;
 }
@@ -2082,7 +2082,7 @@ code.signal-ind {
    not needs it to be there. */
 .rc-fine {
   font-size: 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   color: var(--color-disabled);
   line-height: 1.6;
   margin-top: 12px;
@@ -2260,7 +2260,7 @@ code.signal-ind {
 }
 
 .formula-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 0.875rem;
   color: var(--color-green);
 }
@@ -2621,7 +2621,7 @@ footer {
 .db-table td {
   padding: 10px 16px;
   color: var(--color-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -2841,7 +2841,7 @@ footer {
   min-width: 28px;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   font-weight: 700;
   border: 1px solid;
@@ -2984,7 +2984,7 @@ footer {
 .score-row-label { color: var(--color-secondary); }
 
 .score-row-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   color: var(--color-primary);
   flex-shrink: 0;
   margin-left: 12px;
@@ -3007,7 +3007,7 @@ footer {
   border: none;
   padding: 0;
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   font-size: inherit;
   color: var(--color-primary);
   cursor: pointer;
@@ -3035,7 +3035,7 @@ footer {
   width: 52px;
   max-width: 52px;
   min-width: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   white-space: nowrap;
   position: static;
   text-align: center;

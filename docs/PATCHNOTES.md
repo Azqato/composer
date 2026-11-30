@@ -10,6 +10,38 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.90.0] - 2026-11-29 - Ticker Lookup rebuilt to the design standards; numbers in Inter site-wide
+
+The whole Ticker Lookup page was audited against the owner's Web Design and Color standards (`docs/TICKER-DESIGN-REVIEW.md`, 60 items, 45 approved) and every approved item ships here together.
+
+**Layout and range selection**
+- The Performance tiles are now the only range selector; the separate tab row is gone. They sit in one row of 11 when the page column is 1150px or wider, two even rows below that, and a swipeable strip on phones that keeps the selected tile in view. Root cause of the clipped "+2,9..." figures in 1.89.4: a fixed one-row grid at every width. The layout now follows the page column's own width (container query), and long figures step down a size instead of being cut off.
+- Status moves onto the price row as one chip style for every word (Bear, Rising, Steady...), replacing three different styles. The change beside the price is in neutral text; the coloured pill carries the direction.
+- Popular is hidden on screens 900px and narrower; there it appears in the search dropdown when the empty search box is focused. "Browse Every Covered Ticker" shows only on the landing and not-found pages.
+- A loading skeleton replaces the bare "Loading prices..." line.
+
+**Say it once**
+- The Signals section is gone. Its scoring lives in the Technicals heading ("2 of 3 Strong, 1 of 3 Caution") and in badges on the rows it scores. Day Change and Drawdown are dropped from the lists (the headline and the 52-week rows already say them); All-Time High shows only when it differs from the 52-week high.
+- One RSI row with a visible 10/14 switch, remembered in this browser (`ca-ticker-rsi`). The chart's RSI panel and the Recently Viewed table follow it; the score stays on RSI (14), as in the weekly report.
+- CPI pages use pp for point changes, short source lines ("BLS · Oct 2026 · Core CPI 2.77%"), and the 2% goal line in grey. Yield pages show bps for the 10Y-2Y and 3M Treasury gaps.
+
+**Accessibility**
+- Search is a proper combobox: a search icon, a clear button, announced suggestion counts, arrow keys with `aria-activedescendant`, Escape closes the list then clears, and `/` focuses the box. New placeholder: "Search any ticker, company or economic indicator".
+- Chart overlays are real toggle buttons; the chart takes arrow keys to step through days; every chart has a caption and a Show Data table (thinned to weekly or monthly rows on long ranges).
+- Gains and losses on tinted pills and badges now pass 4.5:1 in both themes (new per-theme ink tokens). Measured: 5.3 to 8.8 in light, 5.7 to 12.3 in dark.
+- Targets are at least 24px; spacing is on the 4px grid; labels are Title Case; dates are short except where the time matters.
+
+**Chart**
+- High, Low, Goal and axis labels are placed by one routine so they never overlap; on phones High and Low sit inside the plot and the log-scale note moves to the left.
+
+**Print**
+- The printed header and footer are page margin boxes: brand (in green, per DESIGN.md), symbol and time on top; disclaimer, page URL and "Page 1 of 1" at the bottom. No fixed paper size. Tiles stay on one row, and long figures shrink to fit (NVDA Max "+402,613%" was cut off in testing). The header is no longer a link, because margin boxes cannot hold links.
+
+**Site-wide**
+- Metric values, table figures and tiles on every page use Inter with tabular figures instead of JetBrains Mono (`css/main.css` and the tool pages' inline styles). Mono stays for code, JSON, IDs, signal names and ticker symbols. DESIGN.md Section 3 updated.
+
+---
+
 ## [1.89.4] - 2026-11-25 - Ticker Lookup: a Performance tile for every chart range
 
 - Stock pages add 1D (change from the previous close) and Max (total return since the first close) tiles, so the Performance row reads 1D, 1W, 1M, 3M, 6M, YTD, 1Y, 3Y, 5Y, 10Y, Max, the same as the chart's range tabs.

@@ -52,12 +52,12 @@
 
     .rb-charthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
     .rb-seg { display: inline-flex; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
-    .rb-seg button { background: transparent; border: 0; color: var(--color-secondary); font-family: var(--font-mono); font-size: 0.75rem; padding: 5px 10px; cursor: pointer; }
+    .rb-seg button { background: transparent; border: 0; color: var(--color-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.75rem; padding: 5px 10px; cursor: pointer; }
     .rb-seg button + button { border-left: 1px solid var(--color-border); }
     .rb-seg button.is-on { background: var(--color-surface-raised); color: var(--color-primary); }
     .rb-chart { position: relative; }
     .rb-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .rb-chart text { fill: var(--color-disabled); font-size: 11px; font-family: var(--font-mono); }
+    .rb-chart text { fill: var(--color-disabled); font-size: 11px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
     .rb-tip { position: absolute; pointer-events: none; background: var(--color-surface-raised); border: 1px solid var(--color-border-strong); color: var(--color-primary); border-radius: 6px; padding: 6px 9px; font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; display: none; z-index: 3; }
     .rb-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.75rem; color: var(--color-secondary); margin-top: 6px; }
     .rb-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
@@ -78,7 +78,7 @@
     .rb-mode { margin-bottom: 16px; }
     .rb-mode button { font-size: 0.875rem; padding: 8px 16px; }
     .rc-row { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
-    .rc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-secondary); }
+    .rc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.75rem; color: var(--color-secondary); }
     .rc-x { background: transparent; border: 1px solid var(--color-border); color: var(--color-secondary); border-radius: 6px; width: 26px; height: 24px; margin-left: 6px; cursor: pointer; }
     .rc-x:hover { color: var(--color-primary); border-color: var(--color-border-strong); }
     .rc-wide { grid-column: span 2; }

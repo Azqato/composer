@@ -105,13 +105,13 @@
     .sl-field input:focus, .sl-field select:focus { outline: 2px solid var(--color-blue); outline-offset: -1px; }
 
     .sl-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
-    .sl-est { font-size: 0.8125rem; color: var(--color-secondary); font-family: var(--font-mono); }
+    .sl-est { font-size: 0.8125rem; color: var(--color-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
     .sl-est.warn { color: var(--color-yellow); }
     .sl-est.stop { color: var(--color-pink); }
 
     .sl-progress { height: 8px; border-radius: 6px; background: var(--color-bg); border: 1px solid var(--color-border); overflow: hidden; margin-top: 14px; display: none; }
     .sl-progress > div { height: 100%; width: 0; background: var(--color-green); transition: width .1s linear; }
-    .sl-status { font-size: 0.8125rem; color: var(--color-secondary); margin-top: 8px; min-height: 1.2em; font-family: var(--font-mono); }
+    .sl-status { font-size: 0.8125rem; color: var(--color-secondary); margin-top: 8px; min-height: 1.2em; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
     .sl-results-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sl-results-head h2 { margin: 0; }
@@ -145,7 +145,7 @@
     .sl-baseline-row { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: baseline;
       padding: .35rem 0; border-top: 1px solid var(--color-border); }
     .sl-baseline-row:first-child { border-top: 0; }
-    .sl-baseline-row > span { display: flex; flex-direction: column; font-family: var(--font-mono); font-size: .85rem; }
+    .sl-baseline-row > span { display: flex; flex-direction: column; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: .85rem; }
     .sl-baseline-row > span em { font-style: normal; font-family: var(--font-body, inherit);
       font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; color: var(--color-disabled); }
     .sl-baseline-row > .tgt { font-weight: 700; color: var(--color-primary); align-self: center; min-width: 3.5rem; }
@@ -178,7 +178,7 @@
     .sl-meta { font-size: 0.75rem; color: var(--color-disabled); margin-top: 10px; }
     .btn-ghost { background: transparent; border: 1px solid var(--color-border); color: var(--color-secondary); }
     .btn-ghost:hover { border-color: var(--color-disabled); color: var(--color-primary); }
-    .sl-refreshed { margin-top: 18px; font-size: 0.8125rem; color: var(--color-secondary); font-family: var(--font-mono); display: inline-flex; align-items: center; gap: 8px; }
+    .sl-refreshed { margin-top: 18px; font-size: 0.8125rem; color: var(--color-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 8px; }
     .sl-refreshed .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); display: inline-block; flex: none; }
   </style>
 </head>
