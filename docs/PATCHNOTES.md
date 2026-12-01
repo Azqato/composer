@@ -5,6 +5,22 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.91.0] - 2026-12-01 - Ticker Lookup: Fed meeting odds on the Federal Funds Rate page (V2.8)
+
+- **Fed Meeting Odds**, a new section under Key Stats on `ticker.html?t=FEDFUNDS`. It shows the market-implied odds for each upcoming FOMC meeting:
+  - a next-meeting line ("Next meeting Dec 9: 93% Hike 25 bps · 7% Hike 50 bps");
+  - a small chart of the market-expected path;
+  - a table with each meeting's own odds, its expected rate, the change from today and the most likely target range.
+
+  On phones the table keeps Meeting, Odds and Expected, with each outcome on its own line.
+- **On the main chart.** A dotted Market-Expected path continues the rate to the right of a Today rule, in a faintly shaded stretch, through each meeting. Hovering there reads the nearest meeting. The stretch is about 40% of the window's length (3Y shows every priced meeting, 1Y the next few), and ranges under 5 months have none. A Market-Expected chip turns it off and on, remembered in `ca-ticker-fw`. The rate, tiles, headline, Status and Show Data stay the published New York Fed figure.
+- **How the odds are computed.** `scripts/update_fedwatch.py` applies CME's published FedWatch method to the settlement prices of CME's 30-day fed funds futures, read from Yahoo's chart API. The output is `data/fedwatch.js`, about 2 KB. The page labels them "Implied by fed funds futures" with the prices' date. The Explain note and the footer say they are the site's own figures, not CME's, and a market price, not a forecast.
+- **Thinly traded meetings are left out.** A meeting is shown only when the contracts that price it average at least 5,000 a day over 5 sessions; a note says how many are left out.
+- **FOMC dates.** The script holds the meeting dates. For 2027 they come from the Fed's revised schedule of Nov 12, 2026: December moved to Nov 16-17, and Oct 26-27 is a strategy-only meeting with no rate decision, so it is not listed. The runbook explains how to add the next year's dates.
+- **Nightly run.** It runs in `refresh-macro.yml` right after `update_fedfunds.py`, whose latest rate is the starting point. It keeps the last file when prices look wrong, when fewer than 3 meetings can be priced, or when a meeting has passed that the published rate does not reflect yet.
+
+---
+
 ## [1.90.6] - 2026-12-01 - Ticker Lookup: broken axis down to 0, breadcrumbs that follow the URL
 
 - Every linear chart now reaches 0, without the dead space. When 0 is far below the data (it would take more than a quarter of the plot), the axis is broken:

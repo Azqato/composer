@@ -53,23 +53,31 @@ jobs:
         continue-on-error: true
         run: python scripts/update_fedfunds.py
 
+      # Market-implied Fed meeting odds (PRD V2.8) from the 30-day fed funds
+      # futures on Yahoo, starting from the EFFR the step above just wrote,
+      # into data/fedwatch.js. Keeps the last file if the prices look wrong.
+      - name: Run update_fedwatch.py
+        id: fw
+        continue-on-error: true
+        run: python scripts/update_fedwatch.py
+
       # Commits whatever the steps wrote, even if one of them failed.
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/macro.json data/macro.js data/yields/
+          git add data/macro.json data/macro.js data/yields/ data/fedwatch.js
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: refresh CPI, Treasury yield and fed funds data"
+            git commit -m "chore: refresh CPI, Treasury yield, fed funds and Fed meeting odds data"
             git pull --rebase
             git push
           fi
 
       # A failed download still fails the run, so it shows red in Actions.
       - name: Report a failed download
-        if: steps.cpi.outcome == 'failure' || steps.yields.outcome == 'failure' || steps.ffr.outcome == 'failure'
+        if: steps.cpi.outcome == 'failure' || steps.yields.outcome == 'failure' || steps.ffr.outcome == 'failure' || steps.fw.outcome == 'failure'
         run: |
-          echo "CPI: ${{ steps.cpi.outcome }}, yields: ${{ steps.yields.outcome }}, fed funds: ${{ steps.ffr.outcome }}"
+          echo "CPI: ${{ steps.cpi.outcome }}, yields: ${{ steps.yields.outcome }}, fed funds: ${{ steps.ffr.outcome }}, meeting odds: ${{ steps.fw.outcome }}"
           exit 1

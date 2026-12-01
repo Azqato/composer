@@ -176,6 +176,33 @@
     .tk-recent-t tr.cur td { background: var(--color-surface); }
     .tk-recent-t small { color: var(--color-secondary); font-size: 0.75rem; }
     .tk-section .tk-sub { color: var(--color-secondary); font-size: 0.8125rem; margin: 0 0 12px; line-height: 1.6; }
+    /* Fed Meeting Odds (v1.91.0): the next-meeting line, the market-expected
+       path chart and the meetings table, on the Federal Funds Rate page. */
+    .tk-fw-next { margin: 0 0 4px; font-size: 0.9375rem; color: var(--color-primary); line-height: 1.6; }
+    .tk-fw-next b { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tk-fw-next .sep { color: var(--color-secondary); margin: 0 6px; }
+    .tk-fw-next .fw-o { white-space: nowrap; }
+    .tk-chart .fw-zone { fill: var(--color-primary); fill-opacity: 0.035; }
+    .tk-chart .axis text.fw-cap { fill: var(--color-secondary); font-size: 11px; }
+    .tk-chart.tk-fw-chart { height: 200px; cursor: default; margin: 4px 0 12px; }
+    .tk-fw-chart .fw-dot { fill: var(--color-blue); stroke: var(--color-bg); stroke-width: 2; }
+    .tk-fw-chart .fw-now { fill: var(--color-primary); stroke: var(--color-bg); stroke-width: 2; }
+    .tk-fw-chart .axis text.fw-v { fill: var(--color-primary); font-weight: 600; paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; stroke-linejoin: round; }
+    .tk-recent-t td.fw-odds { text-align: left; } .tk-recent-t td.fw-odds b { font-weight: 600; }
+    .tk-recent-t td.fw-odds .sep { color: var(--color-secondary); margin: 0 6px; }
+    .tk-fw-t th:nth-child(2) { text-align: left; }
+    .tk-fw-t .fw-sm { display: none; }
+    /* Phones: each outcome on its own line, short dates, and the table keeps
+       Meeting, Odds and Expected Rate (vs Today and the range are in the
+       chart and the Explain note). */
+    @media (max-width: 560px) {
+      .tk-fw-t th:nth-child(n+4), .tk-fw-t td:nth-child(n+4) { display: none; }
+      .tk-fw-t .fw-lg, .tk-fw-t td.fw-odds .sep { display: none; }
+      .tk-fw-t .fw-sm, .tk-fw-t td.fw-odds .fw-o { display: block; }
+      .tk-fw-t th, .tk-fw-t td { padding-left: 8px; padding-right: 8px; }
+      .tk-fw-t th, .tk-fw-t td { vertical-align: top; }
+    }
+    .tk-fw-note { color: var(--color-secondary); font-size: 0.75rem; margin: 8px 0 0; line-height: 1.6; }
     .tk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; }
     @media (max-width: 560px) { .tk-stats { grid-template-columns: minmax(0, 1fr); } }
     .tk-stat { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; min-height: 24px; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; }
@@ -517,6 +544,10 @@
     // RSI period shown in Technicals, the chart panel and print (10 or 14,
     // default 14). Signals always score RSI (14), as the weekly report does.
     var RSI_KEY = 'ca-ticker-rsi';
+    // The fed funds chart's Market-Expected path chip (v1.91.0): on unless
+    // the reader turned it off.
+    var FW_KEY = 'ca-ticker-fw';
+    function fwOn() { return readPref(FW_KEY) !== 'off'; }
     var state = { ticker: null, series: null, range: '1D', ma50: false, ma200: false, rsi: false,
       rsiP: (function () { try { return localStorage.getItem(RSI_KEY) === '10' ? 10 : 14; } catch (e) { return 14; } })() };
     var universe = [];
@@ -1712,9 +1743,9 @@
       yield: ['Treasury and TIPS yields from the U.S. Treasury&rsquo;s daily par yield curves. Not financial advice.',
         'The curves (home.treasury.gov) are read from market quotes at about 3:30 PM ET each business day. They cannot be read from a browser, so a scheduled job downloads them once a day into a file this site serves; no relay is used and nothing you type is sent anywhere.',
         'Daily Treasury and TIPS yields from the U.S. Treasury&rsquo;s par yield curves, at each day&rsquo;s close, refreshed daily.'],
-      ffr: ['The effective federal funds rate from the Federal Reserve Bank of New York. Not financial advice.',
-        'The New York Fed publishes each business day&rsquo;s rate at about 9 AM ET the next morning; days before July 2000 are FRED&rsquo;s daily series (DFF). A scheduled job downloads it once a day into a file this site serves; no relay is used and nothing you type is sent anywhere.',
-        'The effective federal funds rate from the Federal Reserve Bank of New York (FRED&rsquo;s DFF before July 2000), refreshed daily.']
+      ffr: ['The effective federal funds rate from the Federal Reserve Bank of New York. Meeting odds are implied by fed funds futures, not a forecast. Not financial advice.',
+        'The New York Fed publishes each business day&rsquo;s rate at about 9 AM ET the next morning; days before July 2000 are FRED&rsquo;s daily series (DFF). The Fed Meeting Odds come from the settlement prices of CME&rsquo;s 30-day fed funds futures (via Yahoo Finance), computed with CME&rsquo;s published FedWatch method; they are this site&rsquo;s own figures, not CME&rsquo;s. A scheduled job downloads both once a day into files this site serves; no relay is used and nothing you type is sent anywhere.',
+        'The effective federal funds rate from the Federal Reserve Bank of New York (FRED&rsquo;s DFF before July 2000), refreshed daily. Meeting odds implied by 30-day fed funds futures settlement prices (CME, via Yahoo Finance).']
     };
     function setEconFoot(k) {
       var F = ECON_FOOT[k];
@@ -1975,6 +2006,7 @@
           '<span class="tk-chg">' + hl + '</span>' + statusChip(st[0], st[1], st[2], YRULE) + '</div>' +
         tilesHtml(tiles, 'Chart range and change in basis points', bps, function (v) { return v == null ? 'na' : Math.round(v * 100) === 0 ? 'flat' : v > 0 ? 'down' : 'up'; },
           function (id) { return 'Change in the ' + (V.ffr ? 'rate' : 'yield') + ', ' + id; }) +
+        (V.ffr ? '<div class="tk-overlays">' + chip('tk-fwc', fwOn(), 'repeating-linear-gradient(90deg, var(--color-blue) 0 3px, transparent 3px 6px)', 'Market-Expected') + '</div>' : '') +
         '<p class="tk-print-cap" id="tk-cap"></p>' +
         '<div class="tk-chart" id="tk-chart"></div>' + dataBox() +
         '<div class="tk-section"><h2>Key Stats' + explain() + '</h2>' + explainP(V.ffr ? EXPLAIN.ffr : EXPLAIN.yield) + '<dl class="tk-stats">' +
@@ -1988,11 +2020,126 @@
           (be != null ? stat('10Y Breakeven', be.toFixed(2) + '%<span class="note">10Y Treasury minus 10Y TIPS</span>') : '') +
           stat('Data Since', fmtShort(D[0])) +
         '</dl></div>' +
+        (V.ffr ? '<div class="tk-section" id="tk-fw" hidden></div>' : '') +
       '</div>';
       setEconFoot(V.ffr ? 'ffr' : 'yield');
       bindTiles(renderYield, false);
       bindData();
+      var fwc = document.getElementById('tk-fwc');
+      if (fwc) fwc.addEventListener('click', function () {
+        var on = fwc.getAttribute('aria-pressed') !== 'true'; fwc.setAttribute('aria-pressed', String(on));
+        savePref(FW_KEY, on ? 'on' : 'off'); drawMacro();
+      });
       drawMacro();
+      if (V.ffr) renderFedwatch();
+    }
+    // Fed Meeting Odds (PRD V2.8, v1.91.0): market-implied odds for each
+    // upcoming FOMC meeting, from data/fedwatch.js, which
+    // scripts/update_fedwatch.py computes daily from 30-day fed funds futures
+    // with CME's published method. Shown beside the published rate, never
+    // mixed into it. Meetings priced from thinly traded contracts (5-day
+    // average volume under FW_MIN_VOL) are left out.
+    var FW_MIN_VOL = 5000, fwLoad = null;
+    function renderFedwatch() {
+      var box = document.getElementById('tk-fw'); if (!box) return;
+      var W = window.__FEDWATCH__;
+      if (!W) {
+        if (!fwLoad) fwLoad = loadFile('data/fedwatch.js');
+        fwLoad.then(function (ok) { if (ok && window.__FEDWATCH__) { renderFedwatch(); drawMacro(); } });
+        return;
+      }
+      var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+      var all = W.meetings.filter(function (m) { return m.date >= today; });
+      var ms = all.filter(function (m) { return m.vol >= FW_MIN_VOL; });
+      if (!ms.length) { box.hidden = true; return; }
+      var lo0 = W.target[0];
+      function rangeTxt(lo) { return lo.toFixed(2) + '% to ' + (lo + 0.25).toFixed(2) + '%'; }
+      function moveB(b) { return b === 0 ? 'Hold' : (b > 0 ? 'Hike ' : 'Cut ') + Math.abs(b) + ' bps'; }
+      function move(lo) { return moveB(Math.round((lo - lo0) * 100)); }
+      // A meeting's own odds, most likely first, dropping outcomes under 1%.
+      function odds(m) {
+        return (m.move || []).filter(function (x) { return x[1] >= 0.005; }).sort(function (a, b) { return b[1] - a[1]; })
+          .map(function (x) { return '<span class="fw-o"><b>' + pct(x[1]) + '</b> ' + moveB(x[0]) + '</span>'; }).join('<span class="sep" aria-hidden="true">&middot;</span>');
+      }
+      function pct(q) { return q < 0.0005 ? '0%' : q < 0.005 ? '&lt;1%' : Math.round(q * 100) + '%'; }
+      function md(iso) { var d = parseD(iso); return MO[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+      function bpsTxt(v) { var b = Math.round(v * 100); return (b > 0 ? '+' : b < 0 ? '-' : '') + Math.abs(b) + ' bps'; }
+      // The next meeting's likely outcomes, most likely first.
+      var nx = ms[0], top = nx.probs.slice().sort(function (a, b) { return b[1] - a[1]; }).filter(function (x, i) { return i < 3 && x[1] >= 0.01; });
+      var lead = '<p class="tk-fw-next">Next meeting <b>' + md(nx.date) + '</b>: ' +
+        top.map(function (x) { return '<span class="fw-o"><b>' + pct(x[1]) + '</b> ' + move(x[0]) + '</span>'; }).join('<span class="sep" aria-hidden="true">&middot;</span>') + '</p>';
+      // Each meeting: the expected rate, its own odds (the move at that
+      // meeting), and the most likely target range after it.
+      var rows = ms.map(function (m) { return { m: m, best: m.probs.reduce(function (a, b) { return b[1] > a[1] ? b : a; }) }; });
+      var tbl = '<div class="tk-recent-wrap" tabindex="0" role="region" aria-label="Upcoming Fed meetings"><table class="tk-recent-t tk-fw-t"><caption class="tk-vh">Market-implied odds for each upcoming FOMC meeting</caption><thead><tr>' +
+        '<th scope="col">Meeting</th><th scope="col" title="The odds of each move at this meeting"><span class="fw-lg">Odds at This Meeting</span><span class="fw-sm">Odds</span></th><th scope="col"><span class="fw-lg">Expected Rate</span><span class="fw-sm">Expected</span></th><th scope="col">vs Today</th>' +
+        '<th scope="col" title="The most likely FOMC target range after this meeting, and its odds">Most Likely Range</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><td class="dt"><span class="fw-lg">' + fmtShort(r.m.date) + '</span><span class="fw-sm">' + md(r.m.date) + ' ’' + r.m.date.slice(2, 4) + '</span></td><td class="fw-odds">' + odds(r.m) + '</td><td>' + r.m.rate.toFixed(2) + '%</td><td>' + bpsTxt(r.m.rate - W.effr) + '</td>' +
+            '<td>' + rangeTxt(r.best[0]) + ' <small>' + pct(r.best[1]) + '</small></td></tr>';
+        }).join('') + '</tbody></table></div>';
+      var hidden = all.length - ms.length;
+      var EXP = 'Each 30-day fed funds futures contract settles on the average effective fed funds rate for its month, so its price tells you the average rate traders expect. ' +
+        'Working through the FOMC meetings in date order, the rate expected after each meeting is solved from those monthly averages, and the expected move, in 25 bps steps, splits into odds between the two nearest outcomes (for example, +0.3 of a step reads as 30% one hike, 70% hold). ' +
+        'This is CME&rsquo;s published method, the one behind its FedWatch Tool, applied to the futures&rsquo; settlement prices; these are this site&rsquo;s own figures, not CME&rsquo;s, and can differ from them by a few points through timing and rounding. ' +
+        'Odds at This Meeting are the chances of each move at that meeting alone. The Expected Rate is the odds-weighted effective rate after it, and vs Today compares that with today&rsquo;s effective rate. Most Likely Range is the single most likely target range after the meeting, counting every meeting before it (today&rsquo;s range is ' + rangeTxt(lo0) + '). ' +
+        'It is a market price, not a forecast: it carries a small risk premium and moves with every data release. Odds further out rest on fewer trades, so meetings priced from thinly traded contracts are not shown. The October 26 to 27, 2027 meeting is for strategy only, with no rate decision, so it is not listed.';
+      box.innerHTML = '<h2>Fed Meeting Odds' + explain() + '</h2>' + explainP(EXP) +
+        '<p class="tk-sub">Implied by fed funds futures &middot; Prices as of ' + fmtShort(W.asOf) + '</p>' + lead +
+        '<div class="tk-chart tk-fw-chart" id="tk-fw-chart" role="img" aria-label="Market-expected fed funds rate after each upcoming meeting, from ' + W.effr.toFixed(2) + '% today to ' + ms[ms.length - 1].rate.toFixed(2) + '% after ' + fmtShort(ms[ms.length - 1].date) + '"></div>' +
+        tbl + (hidden > 0 ? '<p class="tk-fw-note">' + hidden + (hidden === 1 ? ' later meeting is' : ' later meetings are') + ' not shown: too few contracts traded to price ' + (hidden === 1 ? 'it' : 'them') + ' reliably.</p>' : '');
+      box.hidden = false;
+      state.fw = { W: W, ms: ms, today: today };
+      drawFedwatch();
+    }
+    // The market-expected path: today's effective rate, then a dotted step
+    // to the expected rate after each meeting. Same axis rule as the main
+    // chart: a true scale from just below the low to the high, broken to 0.
+    function drawFedwatch() {
+      var el = document.getElementById('tk-fw-chart'), F = state.fw; if (!el || !F) return;
+      var Wd = F.W, ms = F.ms, today = F.today;
+      var pts = [[today, Wd.effr]].concat(ms.map(function (m) { return [m.date, m.rate]; }));
+      var vals = pts.map(function (p) { return p[1]; }), dlo = Math.min.apply(null, vals), dhi = Math.max.apply(null, vals);
+      var raw = Math.max(dhi - dlo, 0.1) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      var step = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (v) { return v >= raw - 1e-12; })[0];
+      var y0 = Math.floor(dlo / step) * step, y1 = Math.ceil(dhi / step) * step; if (y1 === y0) y1 = y0 + step;
+      var brk = y0 > 0.25 * y1, ticks = brk ? [0] : [];
+      if (!brk) y0 = 0;
+      for (var t = y0; t <= y1 + step / 2; t += step) ticks.push(+t.toFixed(6));
+      var dec = 0; while (dec < 3 && Math.abs(step * Math.pow(10, dec) - Math.round(step * Math.pow(10, dec))) > 1e-6) dec++;
+      var W = Math.max(280, el.clientWidth), H = el.getBoundingClientRect().height || 200, padT = 22, padB = 24, padR = 18, padL = 48;
+      var bh = brk ? Math.max(22, Math.round(0.14 * (H - padT - padB))) : 0, yB = H - padB;
+      function Y(v) { if (brk && v < y0) return yB - Math.max(0, v) / y0 * bh; return padT + (1 - (v - y0) / ((y1 - y0) || 1)) * (H - padT - padB - bh); }
+      var t0 = parseD(today).getTime(), t1 = parseD(ms[ms.length - 1].date).getTime() + 20 * 864e5;
+      function X(iso) { return padL + (parseD(iso).getTime() - t0) / (t1 - t0) * (W - padL - padR); }
+      var grid = '', axis = '';
+      ticks.forEach(function (v) {
+        grid += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>';
+        axis += '<text x="' + (padL - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + (v === 0 ? '0%' : v.toFixed(dec) + '%') + '</text>';
+      });
+      // A step path: flat until each meeting, then the move.
+      var d = 'M' + X(pts[0][0]).toFixed(1) + ' ' + Y(pts[0][1]).toFixed(1);
+      for (var i = 1; i < pts.length; i++) d += 'H' + X(pts[i][0]).toFixed(1) + 'V' + Y(pts[i][1]).toFixed(1);
+      d += 'H' + (W - padR).toFixed(1);
+      var narrow = W < 520, dots = '', labels = '', lastX = -1e9;
+      pts.forEach(function (p, i) {
+        var x = X(p[0]), y = Y(p[1]), end = i === pts.length - 1, anc = i === 0 ? 'start' : end ? 'end' : 'middle';
+        var tip = i === 0 ? 'Today: ' + p[1].toFixed(2) + '% effective rate' : 'After ' + fmtShort(p[0]) + ': ' + p[1].toFixed(2) + '% expected';
+        dots += '<circle class="' + (i === 0 ? 'fw-now' : 'fw-dot') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"><title>' + tip + '</title></circle>';
+        // Values on every point when there is room, else on the two ends.
+        if (!narrow || i === 0 || end) labels += '<text class="fw-v" x="' + x.toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" text-anchor="' + anc + '">' + p[1].toFixed(2) + '%</text>';
+        // A date label is kept only when it clears the previous one by 8px
+        // (about 44px wide; Today is left-aligned, the last right-aligned).
+        var L0 = i === 0 ? x : end ? x - 44 : x - 22;
+        if (L0 >= lastX + 8) {
+          lastX = i === 0 ? x + 36 : end ? x : x + 22;
+          labels += '<text x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anc + '">' + (i === 0 ? 'Today' : MO[parseD(p[0]).getUTCMonth()] + ' \u2019' + p[0].slice(2, 4)) + '</text>';
+        }
+      });
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+        '<g class="grid">' + grid + '</g>' + zigzag(brk, padL, W - padR, yB - bh / 2) +
+        '<path d="' + d + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>' +
+        '<g class="axis">' + axis + labels + '</g>' + dots + '</svg>';
     }
     function drawMacro() {
       var el = document.getElementById('tk-chart'), X = state.macro; if (!el || !X) return;
@@ -2007,7 +2154,20 @@
       // the plot would be empty), the axis is broken (v1.90.6): the scale is
       // fitted from just below the low to the high, true to scale, and a thin
       // band under it, cut by a zigzag gap, leads down to 0.
-      var all = a.filter(function (v) { return v != null; }).concat(X.goal ? [0.02] : []);
+      // Fed funds: the market-expected path (V2.8) continues the line to the
+      // right of today, dotted, through each upcoming meeting. It gets about
+      // 40% of the window's length (a 3Y chart shows every priced meeting, a
+      // 1Y chart the next few); windows under 5 months get none.
+      var FW = null;
+      if (X.V.ffr && X.daily && window.__FEDWATCH__ && n > 1 && fwOn()) {
+        var spanD0 = (parseD(months[n - 1]) - parseD(months[0])) / 864e5;
+        if (spanD0 >= 150) {
+          var lastT = parseD(months[n - 1]).getTime(), horizon = lastT + spanD0 * 0.4 * 864e5;
+          var fm = window.__FEDWATCH__.meetings.filter(function (m) { return m.date > months[n - 1] && m.vol >= FW_MIN_VOL && parseD(m.date).getTime() <= horizon; });
+          if (fm.length) FW = { m: fm, dpi: spanD0 / (n - 1), lastT: lastT, endT: parseD(fm[fm.length - 1].date).getTime() + Math.max(20, spanD0 * 0.03) * 864e5 };
+        }
+      }
+      var all = a.filter(function (v) { return v != null; }).concat(X.goal ? [0.02] : [], FW ? FW.m.map(function (m) { return m.rate / 100; }) : []);
       var dlo = Math.min.apply(null, all), dhi = Math.max.apply(null, all);
       // Steps of 1, 2 or 5 (no 2.5, which printed 7.5% and 0.0%), up to six intervals.
       function niceStep(span) {
@@ -2033,7 +2193,15 @@
       var vals = a.filter(function (v) { return v != null; }), cHi = Math.max.apply(null, vals), cLo = Math.min.apply(null, vals), showHL = cHi > cLo;
       var hiTxt = 'High ' + (cHi * 100).toFixed(2) + '%', loTxt = 'Low ' + (cLo * 100).toFixed(2) + '%', inPlot = W < 560;
       var padL = 12 + Math.max(Math.max.apply(null, ticks.map(function (v) { return ((v * 100).toFixed(dec) + '%').length; })) * 6.6, showHL && !inPlot ? Math.max(hiTxt.length, loTxt.length) * 7 : 0, X.goal ? 7 * 7 : 0);
-      var Xp = function (i) { return padL + (n < 2 ? 0 : i / (n - 1)) * (W - padL - padR); };
+      // Positions are point indexes; the future stretch adds indexes at the
+      // window's average calendar days per point.
+      var nSpan = FW ? (n - 1) + (FW.endT - FW.lastT) / 864e5 / FW.dpi : n - 1;
+      var Xp = function (i) { return padL + (n < 2 ? 0 : i / nSpan) * (W - padL - padR); };
+      var Xt = function (iso) { return Xp((n - 1) + (parseD(iso).getTime() - FW.lastT) / 864e5 / FW.dpi); };
+      function posDate(pos) {
+        if (pos <= n - 1) return months[Math.round(pos)];
+        return new Date(FW.lastT + (pos - (n - 1)) * FW.dpi * 864e5).toISOString().slice(0, 10);
+      }
       // With a break, the bottom band (0 to y0) is a fixed 14% of the plot
       // (at least 22px); the scale above it is linear from y0 to y1.
       var bh = brk ? Math.max(22, Math.round(0.14 * (H - padT - padB))) : 0, yB = H - padB;
@@ -2062,10 +2230,10 @@
         gl.push({ y: Y(0.02), txt: 'Goal 2%', cls: 'lbl goal', pri: 2, nudge: true });
       }
       ax += gutter(gl, padL - 8);
-      var spanDays = X.daily ? (parseD(months[n - 1]) - parseD(months[0])) / 864e5 : 0;
+      var spanDays = X.daily ? ((FW ? FW.endT : parseD(months[n - 1]).getTime()) - parseD(months[0])) / 864e5 : 0;
       var nt = Math.min(6, Math.max(2, Math.floor(W / 130)));
       for (var k = 0; k < nt; k++) {
-        var i = Math.round(k * (n - 1) / (nt - 1)), dd = months[i];
+        var i = FW ? k * nSpan / (nt - 1) : Math.round(k * (n - 1) / (nt - 1)), dd = FW ? posDate(i) : months[i];
         var lab = X.daily
           ? (spanDays / Math.max(1, nt - 1) >= 365 ? dd.slice(0, 4) : spanDays > 200 ? MO[+dd.slice(5, 7) - 1] + ' &rsquo;' + dd.slice(2, 4) : MO[+dd.slice(5, 7) - 1] + ' ' + (+dd.slice(8, 10)))
           : r.months && r.months <= 36 || r.ytd ? monthName(dd, true).replace(/ (\d\d)(\d\d)$/, ' &rsquo;$2') : dd.slice(0, 4);
@@ -2088,7 +2256,22 @@
       var yZ = Y(0).toFixed(1); // the fill closes on the 0 line
       if (fillP) fillP += 'L' + fx1.toFixed(1) + ' ' + yZ + 'L' + fx0.toFixed(1) + ' ' + yZ + 'Z';
       var zig = zigzag(brk, padL, W - padR, yB - bh / 2);
-      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + X.V.name + ', ' + r.id + '. Use the arrow keys to read each point.">' +
+      // The future stretch: a faint band, a Today rule, and the dotted step
+      // path from the last published rate through each meeting.
+      var fwSvg = '';
+      if (FW) {
+        var xN = Xp(n - 1), fp = 'M' + xN.toFixed(1) + ' ' + Y(a[n - 1]).toFixed(1);
+        FW.m.forEach(function (m) { fp += 'H' + Xt(m.date).toFixed(1) + 'V' + Y(m.rate / 100).toFixed(1); });
+        fp += 'H' + (W - padR).toFixed(1);
+        var lm = FW.m[FW.m.length - 1], lx = Xt(lm.date), ly = Y(lm.rate / 100);
+        fwSvg = '<rect class="fw-zone" x="' + xN.toFixed(1) + '" y="' + padT + '" width="' + (W - padR - xN).toFixed(1) + '" height="' + (yB - padT) + '"/>' +
+          '<line x1="' + xN.toFixed(1) + '" x2="' + xN.toFixed(1) + '" y1="' + (padT - 4) + '" y2="' + yB + '" stroke="var(--color-border-strong)" stroke-dasharray="2 3"/>' +
+          '<path d="' + fp + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>' +
+          FW.m.map(function (m) { return '<circle cx="' + Xt(m.date).toFixed(1) + '" cy="' + Y(m.rate / 100).toFixed(1) + '" r="3.5" fill="var(--color-blue)" stroke="var(--color-bg)" stroke-width="1.5"/>'; }).join('') +
+          '<g class="axis"><text class="fw-cap" x="' + (xN + 6).toFixed(1) + '" y="' + (padT - 8) + '">Market-Expected</text>' +
+          '<text class="lbl" x="' + lx.toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" text-anchor="' + (W - padR - lx < 24 ? 'end' : 'middle') + '">' + lm.rate.toFixed(2) + '%</text></g>';
+      }
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + X.V.name + ', ' + r.id + (FW ? ', then the market-expected rate after each upcoming Fed meeting, to ' + lm.rate.toFixed(2) + '% after ' + fmtShort(lm.date) : '') + '. Use the arrow keys to read each point.">' +
         '<defs><linearGradient id="tk-mfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:rgb(var(--rgb-blue))" stop-opacity="0.24"/>' +
           '<stop offset="1" style="stop-color:rgb(var(--rgb-blue))" stop-opacity="0"/></linearGradient></defs>' +
         '<g class="grid">' + grid + '</g>' +
@@ -2096,6 +2279,7 @@
         zig +
         '<path d="' + path(false) + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
         '<path d="' + path(true) + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>' +
+        fwSvg +
         '<g class="axis">' + ax + '</g>' +
         '<g id="tk-hover" visibility="hidden"><line id="tk-hx" y1="' + padT + '" y2="' + (H - padB) + '" stroke="var(--color-border-strong)" stroke-dasharray="3 3"/>' +
           '<circle id="tk-hd" r="5" fill="var(--color-blue)" stroke="var(--color-bg)" stroke-width="2"/></g>' +
@@ -2111,9 +2295,23 @@
         tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
       }
       function hideM() { hv.setAttribute('visibility', 'hidden'); tip.hidden = true; }
+      function showF(m) {
+        var box = svg.getBoundingClientRect(), px = Xt(m.date);
+        hx.setAttribute('x1', px); hx.setAttribute('x2', px); hd.setAttribute('cx', px); hd.setAttribute('cy', Y(m.rate / 100));
+        hv.setAttribute('visibility', 'visible');
+        tip.innerHTML = '<b>After ' + fmtShort(m.date) + '</b>Market-expected ' + m.rate.toFixed(2) + '%';
+        tip.hidden = false;
+        var half = tip.offsetWidth / 2, left = px * box.width / W;
+        tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
+      }
       el.onpointermove = function (e) {
         var box = svg.getBoundingClientRect(), x = (e.clientX - box.left) * W / box.width;
-        showI(Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * (n - 1)))));
+        if (FW && x > Xp(n - 1) + 4) {
+          var best = FW.m[0];
+          FW.m.forEach(function (m) { if (Math.abs(Xt(m.date) - x) < Math.abs(Xt(best.date) - x)) best = m; });
+          return showF(best);
+        }
+        showI(Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * nSpan))));
       };
       el.onpointerleave = hideM;
       chartKeys(svg, n, showI, hideM, tip);
@@ -2334,7 +2532,7 @@
       var a = e.target.closest('a[data-t]'); if (!a) return;
       e.preventDefault(); go(a.getAttribute('data-t'));
     });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawChart, 120); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawChart(); drawFedwatch(); }, 120); });
 
     // ---- Print ----
     // The chart is drawn in pixels for its container, so before printing the
