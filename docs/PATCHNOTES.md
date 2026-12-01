@@ -3,10 +3,27 @@
 All notable changes to Composer Atlas are documented in this file.
 Format: `[VERSION] - YYYY-MM-DD`
 
-# Composer Atlas: Changelog
+---
 
-All notable changes to Composer Atlas are documented in this file.
-Format: `[VERSION] - YYYY-MM-DD`
+## [1.90.6] - 2026-12-01 - Ticker Lookup: broken axis down to 0, breadcrumbs that follow the URL
+
+- Every linear chart now reaches 0, without the dead space. When 0 is far below the data (it would take more than a quarter of the plot), the axis is broken:
+  - the scale from just below the low to the high is fitted and true to scale;
+  - a thin band under it (14% of the plot, at least 22px) leads down to 0;
+  - a zigzag break mark (`.tk-brk`) across the band shows the skipped stretch.
+- When 0 is close to the data (CPI 5Y), the axis simply starts at 0 as in 1.90.5.
+- This applies to the economy charts (fed funds 3Y, the Treasury yields) and, newly, to stock, fund and crypto charts, which before kept an axis that stopped at the data. Log-scale charts (NVDA Max) have no 0 and are unchanged.
+- Year-only date labels repeated (2025, 2025, 2026, 2026) when labels were less than a year apart. Root cause: the year-only format was chosen by the window's length (over two years), not by the spacing of the labels. It is now used only when labels are at least a year apart; otherwise they read "Dec ’23", "Sep ’24".
+- Breadcrumbs follow the URL, and every crumb is a link. `ticker.html?t=DIA&r=5Y` reads Home / Ticker Lookup / DIA / 5Y. Ticker Lookup opens the landing page, DIA opens DIA on its default range, and 5Y is the current page (`aria-current="page"`). They update on every search, range change and Back/Forward. `renderBreadcrumb` in `js/app.js` now accepts a current crumb with a link.
+- Changelog: removed a duplicated title block at the top of this file.
+
+---
+
+## [1.90.5] - 2026-12-01 - Ticker Lookup: economy charts start at 0
+
+- CPI, Core CPI, Treasury and TIPS yield, and fed funds charts always include 0 on the axis, and the blue fill closes on the 0 line. Root cause: the axis was fitted to the data, so the fill shaded down to an arbitrary floor (2% on CPI 5Y) and read as if that floor were zero. Rates that went negative (CPI deflation, as in 1949 and 2009; 10-year TIPS yields in 2012 to 2013 and 2020 to 2022) sit below the solid 0 line.
+- Axis steps are 1, 2 or 5 (no more 2.5, which printed 7.5% and 0.0%), with up to six gridlines.
+- Stock, fund and crypto charts are unchanged: they keep an axis fitted to the data. (Superseded in 1.90.6, which brings them to 0 too, with a broken axis.)
 
 ---
 

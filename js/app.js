@@ -432,6 +432,9 @@ function renderBreadcrumb(containerId, crumbs) {
   if (!el) return;
   const parts = crumbs.map(c => {
     if (!c.href) return `<span class="current">${c.label}</span>`;
+    // A current crumb with an href stays a working link (Ticker Lookup's
+    // range crumb), styled as current and marked for assistive tech.
+    if (c.current) return `<a class="current" href="${c.href}" aria-current="page">${c.label}</a>`;
     return `<a href="${c.href}">${c.label}</a>`;
   });
   const joined = parts.join('<span class="breadcrumb-sep">/</span>');
