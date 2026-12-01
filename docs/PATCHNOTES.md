@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.91.1] - 2026-12-01 - Ticker Lookup: rate charts keep small moves small; the expected path mirrors the range
+
+- Rate charts have a minimum axis span: 100 bps (1 percentage point) for fed funds, and 50 bps for Treasury yields and CPI, centred on the data. Root cause: the axis was fitted to the data alone. On fed funds 6M, where the rate only moved between 3.62% and 3.89%, the scale covered about 30 bps, so one 25 bps hike filled the whole chart height. It now fills about a quarter. Windows that already span more (3Y and up) are unchanged.
+- The Market-Expected stretch on the fed funds chart mirrors the selected range, up to 12 months: 6M shows the next 6 months, and 1Y and longer show the next 12. Before, it was about 40% of the window's length, and ranges under 5 months had none. A window with no meeting in its stretch (1W, and 1M between meetings) shows no path.
+
+---
+
 ## [1.91.0] - 2026-12-01 - Ticker Lookup: Fed meeting odds on the Federal Funds Rate page (V2.8)
 
 - **Fed Meeting Odds**, a new section under Key Stats on `ticker.html?t=FEDFUNDS`. It shows the market-implied odds for each upcoming FOMC meeting:

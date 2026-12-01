@@ -2155,20 +2155,29 @@
       // fitted from just below the low to the high, true to scale, and a thin
       // band under it, cut by a zigzag gap, leads down to 0.
       // Fed funds: the market-expected path (V2.8) continues the line to the
-      // right of today, dotted, through each upcoming meeting. It gets about
-      // 40% of the window's length (a 3Y chart shows every priced meeting, a
-      // 1Y chart the next few); windows under 5 months get none.
+      // right of today, dotted, through each upcoming meeting. The future
+      // stretch mirrors the selected range, capped at 12 months (v1.91.1):
+      // 6M shows the next 6 months, 1Y and longer the next 12. A window with
+      // no meeting ahead in it (1W, often 1M) shows no path.
       var FW = null;
       if (X.V.ffr && X.daily && window.__FEDWATCH__ && n > 1 && fwOn()) {
         var spanD0 = (parseD(months[n - 1]) - parseD(months[0])) / 864e5;
-        if (spanD0 >= 150) {
-          var lastT = parseD(months[n - 1]).getTime(), horizon = lastT + spanD0 * 0.4 * 864e5;
-          var fm = window.__FEDWATCH__.meetings.filter(function (m) { return m.date > months[n - 1] && m.vol >= FW_MIN_VOL && parseD(m.date).getTime() <= horizon; });
-          if (fm.length) FW = { m: fm, dpi: spanD0 / (n - 1), lastT: lastT, endT: parseD(fm[fm.length - 1].date).getTime() + Math.max(20, spanD0 * 0.03) * 864e5 };
-        }
+        var lastT = parseD(months[n - 1]).getTime(), endT = lastT + Math.min(spanD0, 365) * 864e5;
+        var fm = window.__FEDWATCH__.meetings.filter(function (m) { return m.date > months[n - 1] && m.vol >= FW_MIN_VOL && parseD(m.date).getTime() <= endT; });
+        if (fm.length) FW = { m: fm, dpi: spanD0 / (n - 1), lastT: lastT, endT: endT };
       }
       var all = a.filter(function (v) { return v != null; }).concat(X.goal ? [0.02] : [], FW ? FW.m.map(function (m) { return m.rate / 100; }) : []);
       var dlo = Math.min.apply(null, all), dhi = Math.max.apply(null, all);
+      // A minimum span (v1.91.1), so a small move is drawn small: 1
+      // percentage point for fed funds (a 25 bps Fed move fills a quarter of
+      // the height, not all of it), 0.5 for yields and CPI. Centred on the
+      // data, and never pushed below 0 when the data is not.
+      var minSpan = X.V.ffr ? 0.01 : 0.005;
+      if (dhi - dlo < minSpan) {
+        var mid = (dlo + dhi) / 2; dlo = mid - minSpan / 2; dhi = mid + minSpan / 2;
+        var dmin = Math.min.apply(null, all);
+        if (dmin >= 0 && dlo < 0) { dhi -= dlo; dlo = 0; }
+      }
       // Steps of 1, 2 or 5 (no 2.5, which printed 7.5% and 0.0%), up to six intervals.
       function niceStep(span) {
         var raw = (span || 0.01) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw)));
