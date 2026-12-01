@@ -764,7 +764,7 @@
         'Status, beside the price, is a different reading: Bear 20% or more below the 52-week closing high, Correction 10% or more below it, Bull 20% or more above the 52-week closing low, otherwise Rising or Falling when the price is more than 5% from its 200-day average, else Steady.',
       cpi: 'CPI, the Consumer Price Index from the Bureau of Labor Statistics, tracks the prices of a basket of things households buy. Inflation here is each month&rsquo;s index against the same month a year earlier (the 12-month rate the news reports). ' +
         'Core CPI leaves out food and energy, whose prices jump around, so it shows the underlying trend more steadily. Both are seasonally adjusted (FRED series CPIAUCSL and CPILFESL). ' +
-        'Changes are in pp (percentage points): a move from 3.00% to 3.25% is +0.25 pp. ' +
+        'Changes are in bps (basis points, hundredths of a percentage point): a move from 3.00% to 3.25% is +25 bps. ' +
         'The grey dashed line (Goal 2%) is 2%, the Federal Reserve&rsquo;s inflation goal (the Fed measures it with PCE, a broader index, so CPI tends to run a little higher). ' +
         'The 3-month annualized rates show the recent pace: the last three months&rsquo; rise, compounded to a year. Each month&rsquo;s figure comes out about two weeks after the month ends.',
       ffr: 'The federal funds rate is what banks charge each other to lend reserves overnight. The Federal Reserve&rsquo;s FOMC sets a target range for it at its meetings, and the effective rate shown here, published daily by the New York Fed, trades inside that range. It anchors short-term borrowing costs across the economy, from T-bills to savings accounts. ' +
@@ -1317,7 +1317,7 @@
     // An economy row: the latest reading and its change, red when it rose
     // (a higher yield, rate or inflation), as on those pages. Yields and fed
     // funds compare the last two readings in bps; CPI compares the 12-month
-    // rate with the month before in pp.
+    // rate with the month before, also in bps.
     function econRow(key, desc, shown, full) {
       var V = MACRO_VIEWS[key], cur = null, d = null, unit = '';
       if (V.yield) {
@@ -1325,9 +1325,9 @@
         if (l) { cur = l[1]; d = Math.round((l[1] - l[3]) * 100); unit = ' bps'; }
       } else if (window.__MACRO__ && window.__MACRO__.series && window.__MACRO__.series[V.fred]) {
         var a = yoyMap(fillGaps(window.__MACRO__.series[V.fred])), ks = Object.keys(a).filter(function (k) { return k !== 'est'; }).sort();
-        if (ks.length > 1) { cur = a[ks[ks.length - 1]] * 100; d = Math.round((a[ks[ks.length - 1]] - a[ks[ks.length - 2]]) * 10000) / 100; unit = ' pp'; }
+        if (ks.length > 1) { cur = a[ks[ks.length - 1]] * 100; d = Math.round((a[ks[ks.length - 1]] - a[ks[ks.length - 2]]) * 10000); unit = ' bps'; }
       }
-      var amt = d == null ? '' : unit === ' bps' ? String(Math.abs(d)) : Math.abs(d).toFixed(2);
+      var amt = d == null ? '' : String(Math.abs(d));
       return '<li><a href="?t=' + encodeURIComponent(key) + '" data-t="' + esc(key) + '" title="' + esc(full) + '"' + (key === state.ticker ? ' aria-current="true"' : '') + '>' +
         '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + esc(desc) + '</span></span>' +
         (cur != null ? '<span class="tk-rel-px">' + cur.toFixed(2) + '%</span><span class="tk-pill ' + (d === 0 ? 'flat' : d > 0 ? 'down' : 'up') + '">' +
@@ -1796,7 +1796,8 @@
       var yearAgo = X.yoy[(+last.slice(0, 4) - 1) + last.slice(4)];
       var ten = m.slice(-120), hi = ten[0], lo = ten[0];
       ten.forEach(function (d) { if (X.yoy[d] > X.yoy[hi]) hi = d; if (X.yoy[d] < X.yoy[lo]) lo = d; });
-      function pts(v) { return (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(2) + ' pp'; }
+      // Changes in the 12-month rate, in basis points (v1.90.3; was pp).
+      function pts(v) { var b = Math.round(v * 1e4); return (b > 0 ? '+' : b < 0 ? '-' : '') + Math.abs(b) + ' bps'; }
       function stat(label, val) { return '<div class="tk-stat"><dt>' + label + '</dt><dd>' + val + '</dd></div>'; }
       function pct(v) { return v == null ? '-' : (v * 100).toFixed(2) + '%'; }
       var d = c0 - c1, gap = Object.keys(X.idx.est);
@@ -1804,9 +1805,9 @@
         (gap.indexOf('2025-10') >= 0 ? ' (BLS collected no prices during the October 2025 federal shutdown)' : '') + ', so this rate is estimated from the months either side' : 'Estimated';
       var estNote = function (mo) { return X.yoy.est[mo] ? ' <span class="tk-est" title="' + estWhy + '">(est.)</span>' : ''; };
       // As on a stock page: the headline follows the selected range, tiles
-      // give the change over each range (in percentage points of the 12-month
+      // give the change over each range (in basis points of the 12-month
       // rate) and switch the chart, and Status reads the past month (the
-      // weekly report's rule: Rising or Falling on 0.10 pp or more, else Steady).
+      // weekly report's rule: Rising or Falling on 10 bps or more, else Steady).
       var keys01 = m.map(function (k) { return k + '-01'; }), RGc = macroRanges();
       var rSel = RGc.filter(function (x) { return x.id === state.range; })[0] || RGc[RGc.length - 4];
       var hc = c0 - X.yoy[m[rangeStart(keys01, rSel)]];
@@ -1829,10 +1830,10 @@
           ' &middot; ' + monthName(last, true) +
           (o0 != null ? ' &middot; <a href="?t=' + encodeURIComponent(V.other) + '" data-macro="' + V.other + '">' + O.short + '</a> ' + pct(o0) : '') + '</p>' +
         '<div class="tk-price-row"><span class="tk-price">' + pct(c0) + '<small>12-month' + estNote(last) + '</small></span>' +
-          '<span class="tk-pill ' + dcls(hc) + '">' + (dcls(hc) === 'down' ? '&#9650;' : dcls(hc) === 'up' ? '&#9660;' : '') + ' ' + Math.abs(hc * 100).toFixed(2) + ' pp</span>' +
+          '<span class="tk-pill ' + dcls(hc) + '">' + (dcls(hc) === 'down' ? '&#9650;' : dcls(hc) === 'up' ? '&#9660;' : '') + ' ' + Math.abs(Math.round(hc * 1e4)) + ' bps</span>' +
           '<span class="tk-chg">' + hl + '</span>' +
           statusChip(st[0], st[1], pts(d) + ' from ' + monthName(prevM, true) + (X.yoy.est[prevM] ? ' (est.)' : ''),
-            'Rising or Falling when the 12-month rate moved 0.10 pp or more from the month before, otherwise Steady') + '</div>' +
+            'Rising or Falling when the 12-month rate moved 10 bps or more from the month before, otherwise Steady') + '</div>' +
         tilesHtml(tiles, 'Chart range and change in the 12-month rate', function (v) { return v == null ? '-' : pts(v); }, dcls,
           function (id) { return 'Change in the 12-month rate, ' + id; }) +
         '<p class="tk-print-cap" id="tk-cap"></p>' +

@@ -10,6 +10,12 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.90.3] - 2026-12-01 - Ticker Lookup: CPI changes in bps
+
+- CPI and Core CPI changes are in basis points instead of percentage points, the same unit as the yield and fed funds pages: the change tiles (for example +23 bps, not +0.23 pp), the headline change, the Status reason ("+23 bps from Sep 2026"), the Status rule (10 bps), the Popular CPI row and the Explain note ("a move from 3.00% to 3.25% is +25 bps").
+
+---
+
 ## [1.90.2] - 2026-12-01 - Ticker Lookup: Popular labels that fit
 
 - Popular's labels are shorter, so none is cut off any more ("Volatility Ind...", "Small-Cap ...", "2-Year Trea..." and "Federal..." were): Volatility, Small Value, Crude Oil, 2-Year, 10-Year, 30-Year and Inflation. Each row's full name (for example "Vanguard Small-Cap Value ETF", "10-Year Treasury Yield") is its hover title.
