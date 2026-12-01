@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.90.1
+**Version:** 1.90.2
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -553,7 +553,7 @@ Detects GitHub Pages by hostname (`*.github.io`) rather than matching the repo n
 | `/composer/k1.html` | `k1.html` | Tool: type a ticker, get whether it issues a Schedule K-1 or a 1099, plus the structure that decides it. Answers come from `data/k1.json`, shipped with the site, so the lookup is local and works offline. Indexable; in the nav **Tools** dropdown, footer sitemap, and homepage Explore card (v1.27.0) |
 | `/composer/etf-cloner.html` | `etf-cloner.html` | Tool: ETF → Composer holdings-clone generator. Live top-holdings fetch by ticker + full-basket upload of an issuer CSV/xlsx. Indexable; in the footer sitemap + homepage Explore card, but intentionally **not** in the primary nav (v1.16.3) |
 | `/composer/overfit.html` | `overfit.html` | Tool: paste a symphony and read a 0 to 100 **Overfit Score** against the population of 5,228 symphonies whose logic has gone a year unedited. Leads with the score as of v1.76.0. Indexable; in the nav **Tools** dropdown and the footer sitemap (V2.4 Tier 1, v1.75.0; substantially corrected v1.76.0; Tier 2 v1.77.0) |
-| `/composer/ticker.html` | `ticker.html` | Tool: **Ticker Lookup**. Search any ticker in the Backtester price cache (`backtest/price-cache/`, indexed by `_recent.js`) for a daily chart with range tabs (1D intraday from Yahoo 5-minute bars, the previous session and pre-market squeezed into the left quarter, or the last 24 hours for 24-hour markets such as crypto (v1.87.7), 1W, 1M, 3M, 6M, YTD, 1Y, 3Y, 5Y, 10Y, Max since v1.87.2; MA overlays offered only when the window holds that many trading days; dashed High/Low lines for the window, labelled at the left) and optional 50/200-day MA overlays, a 10-Day RSI panel under the chart (v1.87.4) and click-and-drag to measure the change between two days (v1.87.2), a Status line (Bear/Correction/Bull/Rising/Falling/Steady, the Azqato weekly report rule; v1.87.2), key stats, technicals (RSI 10/14 with the weekly report's bands Oversold/Pullback/Neutral/Elevated/Overbought, v1.87.4; distance from 20/50/200-day MA, drawdown, 30-day volatility), cumulative trailing returns whose tiles switch the chart range (v1.87.4), a Signals scorecard (RSI 14, 52-week range position, vs 200-day, Strong/Neutral/Caution as on the weekly report's Signals page, this ticker only), Explain notes on each section, a Recently Viewed comparison table of the tickers opened in this browser (`ca-ticker-recent`, newest 5 since v1.87.9) (v1.87.5), and a Popular panel with the ticker's related peers. `?t=TICKER&r=RANGE` deep-links; with no `?t` the page opens a landing page with instructions and Popular expanded, which folds once a search starts or a ticker opens (v1.87.2). A ticker opens on 1D, or on the last range the reader picked; a hand toggle of Popular is remembered and then overrides the automatic open/fold (`ca-ticker-range`, `ca-ticker-popular`; v1.87.3). Then tries Yahoo Finance for a newer price through the Backtester's relay (Settings CORS proxy, else r.jina.ai), saves it in localStorage (newest 40 tickers, reused for ten minutes, then re-checked; an older saved answer stays the fallback while it is newer than the site), and falls back to the site's close; uncached tickers are fetched from Yahoo in full. Search accepts any symbol and adds Yahoo's symbol search to the suggestions (v1.87.1). Market shorthands (BTC, GOLD, OIL, VIX, DXY, SPX...) lead with Yahoo's crypto, futures or index symbol (v1.87.9). A collapsible Popular panel (on every page including the economy pages; since v1.90.1 the owner's 19 entries in order: DIA, SPY, QQQ, IWM, VIX, VUG, VTV, VIG, VBR, VTI, VXUS, crude oil, GLD, Bitcoin, then US2Y, US10Y, US30Y, CPI and FEDFUNDS) takes Yahoo prices from one batched spark call and the economy rows from the site's own yield and CPI files; the empty, focused search box lists the same entries at every width, and while typing the matching Popular entries lead the suggestions (v1.90.1); collapsed, the chart goes full width. Prints on one US Letter page with a report-style header (brand, symbol, prices-as-of time) and a pinned disclaimer footer; on screen the as-of time sits beside the exchange. Names that are not symbols (LVMH, Toyota) resolve through Yahoo search to the best listing by exchange (US majors, then London, then other home markets, regional venues, US OTC last; v1.87.4), with the other listings linked; foreign quotes show their own currency (v1.87.2); all displayed times are in the reader's time zone, with the exchange time in the hover title (v1.87.8). Economy views (v1.88.0): `?t=CPI` and `?t=CORE%20CPI` (also typed as inflation, core inflation, CPIAUCSL, CPILFESL) show 12-month CPI or core CPI inflation from `data/macro.js`, written from FRED's public CSV by `scripts/update_macro.py` and refreshed daily by `refresh-macro.yml` (03:17 UTC; no commit when unchanged); months BLS never published (October 2025) are filled log-linearly and drawn dotted; they use the ticker range tabs from 3M up and its High/Low lines (v1.88.1). The crypto 1D chart marks midnight with a dotted rule (v1.88.1). Yield views (v1.89.0): the weekly report's 13 Treasury and TIPS yields (`?t=US10Y`, `?t=TIPS10Y`...) from the Treasury's daily par yield curves via `scripts/update_yields.py` into `data/yields/` (per-yield files plus `_latest.js`), refreshed by the same `refresh-macro.yml`; report-rule Status, bps change tiles that switch the range (the headline follows the range, v1.89.1), found by search (TIPS, TREASURY, YIELD list them), each also reachable by search. A Federal Funds Rate page (FEDFUNDS, NY Fed EFFR, daily refresh) works the same way, and CPI pages have the same tiles, headline and Status (v1.89.2). Stock pages show the Performance tiles under Status, above the chart (v1.89.1). On every page the tiles are generated from that page's range tab list (RANGES, yieldRanges(), macroRanges()), one tile per tab in the same order, so tiles and tabs always match (v1.89.4). v1.90.0 rebuilt the page to the design standards (docs/TICKER-DESIGN-REVIEW.md): the tiles became the only range selector (the tab row is gone), Status moved onto the price row as one chip, the Signals section folded into Technicals, one RSI row with a 10/14 switch (`ca-ticker-rsi`), Popular moves into the search dropdown at 900px and narrower, every chart gets a caption and a Show Data table, and print uses `@page` margin boxes. No fundamentals. Indexable; in the nav **Tools** dropdown and the footer sitemap (v1.87.0) |
+| `/composer/ticker.html` | `ticker.html` | Tool: **Ticker Lookup**. Search any ticker in the Backtester price cache (`backtest/price-cache/`, indexed by `_recent.js`) for a daily chart with range tabs (1D intraday from Yahoo 5-minute bars, the previous session and pre-market squeezed into the left quarter, or the last 24 hours for 24-hour markets such as crypto (v1.87.7), 1W, 1M, 3M, 6M, YTD, 1Y, 3Y, 5Y, 10Y, Max since v1.87.2; MA overlays offered only when the window holds that many trading days; dashed High/Low lines for the window, labelled at the left) and optional 50/200-day MA overlays, a 10-Day RSI panel under the chart (v1.87.4) and click-and-drag to measure the change between two days (v1.87.2), a Status line (Bear/Correction/Bull/Rising/Falling/Steady, the Azqato weekly report rule; v1.87.2), key stats, technicals (RSI 10/14 with the weekly report's bands Oversold/Pullback/Neutral/Elevated/Overbought, v1.87.4; distance from 20/50/200-day MA, drawdown, 30-day volatility), cumulative trailing returns whose tiles switch the chart range (v1.87.4), a Signals scorecard (RSI 14, 52-week range position, vs 200-day, Strong/Neutral/Caution as on the weekly report's Signals page, this ticker only), Explain notes on each section, a Recently Viewed comparison table of the tickers opened in this browser (`ca-ticker-recent`, newest 5 since v1.87.9) (v1.87.5), and a Popular panel with the ticker's related peers. `?t=TICKER&r=RANGE` deep-links; with no `?t` the page opens a landing page with instructions and Popular expanded, which folds once a search starts or a ticker opens (v1.87.2). A ticker opens on 1D, or on the last range the reader picked; a hand toggle of Popular is remembered and then overrides the automatic open/fold (`ca-ticker-range`, `ca-ticker-popular`; v1.87.3). Then tries Yahoo Finance for a newer price through the Backtester's relay (Settings CORS proxy, else r.jina.ai), saves it in localStorage (newest 40 tickers, reused for ten minutes, then re-checked; an older saved answer stays the fallback while it is newer than the site), and falls back to the site's close; uncached tickers are fetched from Yahoo in full. Search accepts any symbol and adds Yahoo's symbol search to the suggestions (v1.87.1). Market shorthands (BTC, GOLD, OIL, VIX, DXY, SPX...) lead with Yahoo's crypto, futures or index symbol (v1.87.9). A collapsible Popular panel (on every page including the economy pages; since v1.90.1 the owner's 19 entries in order: DIA, SPY, QQQ, IWM, VIX, VUG, VTV, VIG, VBR, VTI, VXUS, crude oil, GLD, Bitcoin, then US2Y, US10Y, US30Y, CPI and FEDFUNDS, shown as FFR; since v1.90.2 short labels with the full name on hover, so no row is cut off) takes Yahoo prices from one batched spark call and the economy rows from the site's own yield and CPI files; the empty, focused search box lists the same entries at every width, and while typing the matching Popular entries lead the suggestions (v1.90.1); collapsed, the chart goes full width. Prints on one US Letter page with a report-style header (brand, symbol, prices-as-of time) and a pinned disclaimer footer; on screen the as-of time sits beside the exchange. Names that are not symbols (LVMH, Toyota) resolve through Yahoo search to the best listing by exchange (US majors, then London, then other home markets, regional venues, US OTC last; v1.87.4), with the other listings linked; foreign quotes show their own currency (v1.87.2); all displayed times are in the reader's time zone, with the exchange time in the hover title (v1.87.8). Economy views (v1.88.0): `?t=CPI` and `?t=CORE%20CPI` (also typed as inflation, core inflation, CPIAUCSL, CPILFESL) show 12-month CPI or core CPI inflation from `data/macro.js`, written from FRED's public CSV by `scripts/update_macro.py` and refreshed daily by `refresh-macro.yml` (03:17 UTC; no commit when unchanged); months BLS never published (October 2025) are filled log-linearly and drawn dotted; they use the ticker range tabs from 3M up and its High/Low lines (v1.88.1). The crypto 1D chart marks midnight with a dotted rule (v1.88.1). Yield views (v1.89.0): the weekly report's 13 Treasury and TIPS yields (`?t=US10Y`, `?t=TIPS10Y`...) from the Treasury's daily par yield curves via `scripts/update_yields.py` into `data/yields/` (per-yield files plus `_latest.js`), refreshed by the same `refresh-macro.yml`; report-rule Status, bps change tiles that switch the range (the headline follows the range, v1.89.1), found by search (TIPS, TREASURY, YIELD list them), each also reachable by search. A Federal Funds Rate page (FEDFUNDS, NY Fed EFFR, daily refresh) works the same way, and CPI pages have the same tiles, headline and Status (v1.89.2). Stock pages show the Performance tiles under Status, above the chart (v1.89.1). On every page the tiles are generated from that page's range tab list (RANGES, yieldRanges(), macroRanges()), one tile per tab in the same order, so tiles and tabs always match (v1.89.4). v1.90.0 rebuilt the page to the design standards (docs/TICKER-DESIGN-REVIEW.md): the tiles became the only range selector (the tab row is gone), Status moved onto the price row as one chip, the Signals section folded into Technicals, one RSI row with a 10/14 switch (`ca-ticker-rsi`), Popular moves into the search dropdown at 900px and narrower, every chart gets a caption and a Show Data table, and print uses `@page` margin boxes. No fundamentals. Indexable; in the nav **Tools** dropdown and the footer sitemap (v1.87.0) |
 | `/composer/about.html` | `about.html` | Static HTML |
 | `/composer/404.html` | `404.html` | GitHub Pages error page |
 
@@ -3061,6 +3061,7 @@ numbering schemes; they answer different questions.
 | V1.20 | Strategy page rebuild: database join, outlier and out-of-sample disclosure, K-1 cross-link, regime and risk sections | **Complete.** All 19 items shipped; 13, 14, 15 complete on all 24 visible strategies (v1.68.0); item 16 stores the daily series and the features it unblocks are tracked in Section 14 C3 | v1.72.0 |
 | V2.0 | Full database goes public | Complete | v1.12.0 |
 | V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 24 of 500** | v1.84.0 |
+| V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | **Planned, added to the roadmap by the owner 2026-12-01.** Step 1, the data-source check, comes first | Not started |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
 | V2.3 | Community signals: external submission form, curator notes, related strategies | Backlog, lowest priority | Not started |
@@ -6656,6 +6657,85 @@ pages or an edge worker, which is a structural change to how the site is built a
 change. Recorded here so a later reader does not mistake the single shared card for an oversight.
 
 ---
+
+### V2.8: Fed Meeting Odds on the Federal Funds Rate Page
+
+**Status:** planned. The owner added it to the roadmap on 2026-12-01. Nothing is built.
+
+**What it is.** The Federal Funds Rate page (`ticker.html?t=FEDFUNDS`) shows where the rate is.
+This adds where the market expects it to go:
+
+- the odds of a hold, a cut or a hike at each upcoming FOMC meeting;
+- the rate the market expects after each meeting.
+
+The idea comes from the CME FedWatch Tool.
+
+**Why not CME's own numbers.** FedWatch cannot be embedded or copied:
+
+- the page is built by scripts;
+- its data feed is a paid API;
+- "FedWatch" is CME's name.
+
+The odds themselves come from a published method applied to public futures prices, so the site
+computes its own. The page labels them "Implied by fed funds futures" and never calls them FedWatch.
+
+**Method (CME's published approach).**
+
+1. **Implied average rate.** Each 30-day fed funds futures contract settles on the average
+   effective rate for its calendar month, so 100 minus its price is that average.
+2. **Rate after each meeting.** Work through the meetings in date order:
+   - A meeting month's average mixes the rate before the meeting (days up to it) with the rate
+     after it (the rest of the month).
+   - Knowing the rate going in, solve for the rate after.
+   - A month with no meeting pins the rate between meetings.
+3. **Odds.** The move from the rate before to the rate after, in 25 bp steps, splits into odds
+   between the two nearest outcomes. Chaining meetings gives the odds of each target range.
+
+**The expected-rate path is the probability-weighted rate.** The owner asked (2026-12-01) whether
+the expected fed funds rate could be adjusted by the odds of future hikes and cuts. That adjusted
+figure is what the futures already price:
+
+- The odds are derived from it, so it comes free with the calculation.
+- Weighting each outcome by its odds gives back the same number.
+
+It is shown as **a separate dotted "Market-Expected" path**, beside the actual rate, never
+mixed into it. The rate shown, its tiles and its Status stay the published New York Fed figure.
+
+Caveats, stated on the page:
+
+- **Not a forecast.** It is a market price. It carries a small risk premium, and it moves with
+  every data release.
+- **Less reliable further out.** Odds more than about a year ahead rest on thinly traded
+  contracts. Only meetings with enough trading are shown.
+
+**Plan.**
+
+1. **Data-source check, before any build.**
+   - Confirm that Yahoo serves daily settlements for at least the next 8 to 12 monthly contracts
+     (symbols like `ZQZ26.CBT`), from a GitHub runner.
+   - If not, report the alternatives to the owner before going further.
+2. **FOMC calendar.**
+   - A small list of 2026 and 2027 meeting dates from federalreserve.gov, in the repo.
+   - The runbook gets a note to update it each year, when the Fed publishes the next year's dates.
+3. **Daily job.**
+   - `scripts/update_fedwatch.py` runs in `refresh-macro.yml` after `update_fedfunds.py`, so it
+     can use the latest effective rate as its starting point.
+   - It writes a small static file (`data/fedwatch.js`): per meeting, the date, the expected rate
+     and the odds of each outcome, plus an as-of date.
+   - The site stays static; the reader's browser fetches nothing.
+4. **Page.**
+   - A "Next Fed Meeting" block under the Key Stats, for example "Dec 10: 72% hold, 28% cut
+     25 bps".
+   - A compact table of the upcoming meetings: expected rate and most likely outcome.
+   - The dotted market-expected path, drawn on the chart to the right of today.
+   - All held to the site standards: Show Data, keyboard access, both themes, print on one
+     page, and the "Implied by fed funds futures" source line with its As Of date.
+5. **Check against CME.** Compare once by hand against CME's public FedWatch page on the same
+   day. Gaps of a few points are expected from timing and rounding; larger ones are a bug.
+6. **Docs.** This section, PATCHNOTES, the Section 10 page row, DESIGN.md (any new `.tk-*`
+   classes) and the runbook entry for the calendar.
+
+**Release:** v1.91.0 (a new page feature and a new data file).
 
 ### V3.0: Removed (2026-08-15)
 

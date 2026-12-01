@@ -1256,13 +1256,20 @@
       fillData();
     }
 
-    // Popular, in the owner's order (v1.90.1): [page symbol, description,
-    // shown symbol]. Yahoo symbols get prices from the spark batch below; the
-    // economy pages (FEDFUNDS, yields, CPI) read the site's own data files.
-    var POPULAR = [['DIA','Dow 30'],['SPY','S&P 500'],['QQQ','Nasdaq 100'],['IWM','Russell 2000'],['^VIX','Volatility Index','VIX'],
-      ['VUG','Growth'],['VTV','Value'],['VIG','Dividend'],['VBR','Small-Cap Value'],['VTI','Domestic'],['VXUS','International'],
-      ['CL=F','Crude Oil (WTI)','CL'],['GLD','Gold'],['BTC-USD','Bitcoin','BTC'],
-      ['US2Y','2-Year Treasury'],['US10Y','10-Year Treasury'],['US30Y','30-Year Treasury'],['CPI','CPI Inflation'],['FEDFUNDS','Federal Funds Rate']];
+    // Popular, in the owner's order (v1.90.1): [page symbol, short label,
+    // shown symbol, full name]. Labels are kept short so no row is cut off
+    // (v1.90.2); the full name is the row's hover title. Yahoo symbols get
+    // prices from the spark batch below; the economy pages (yields, CPI,
+    // FEDFUNDS) read the site's own data files.
+    var POPULAR = [['DIA','Dow 30',0,'SPDR Dow Jones Industrial Average ETF'],['SPY','S&P 500',0,'SPDR S&P 500 ETF'],
+      ['QQQ','Nasdaq 100',0,'Invesco QQQ (Nasdaq-100)'],['IWM','Russell 2000',0,'iShares Russell 2000 ETF'],
+      ['^VIX','Volatility','VIX','CBOE Volatility Index'],['VUG','Growth',0,'Vanguard Growth ETF'],['VTV','Value',0,'Vanguard Value ETF'],
+      ['VIG','Dividend',0,'Vanguard Dividend Appreciation ETF'],['VBR','Small Value',0,'Vanguard Small-Cap Value ETF'],
+      ['VTI','Domestic',0,'Vanguard Total Stock Market ETF'],['VXUS','International',0,'Vanguard Total International Stock ETF'],
+      ['CL=F','Crude Oil','CL','Crude Oil (WTI) Futures'],['GLD','Gold',0,'SPDR Gold Shares'],['BTC-USD','Bitcoin','BTC','Bitcoin (USD)'],
+      ['US2Y','2-Year',0,'2-Year Treasury Yield'],['US10Y','10-Year',0,'10-Year Treasury Yield'],['US30Y','30-Year',0,'30-Year Treasury Yield'],
+      ['CPI','Inflation',0,'CPI Inflation (12-Month)'],['FEDFUNDS','Fed Funds','FFR','Federal Funds Rate']];
+    function popShown(x) { return x[2] || x[0]; }
     function popSymbols() { return POPULAR.filter(function (x) { return !MACRO_VIEWS[x[0]]; }).map(function (x) { return x[0]; }); }
     // Side-panel prices. Batched Yahoo calls (v8 spark, 20 symbols a call)
     // cover the Popular panel's three lists, through the same relay, saved in
@@ -1300,9 +1307,9 @@
       if (site && site.closes.length > 1) take(site.dates[site.dates.length - 1], site.closes[site.closes.length - 1], site.closes[site.closes.length - 2]);
       return best;
     }
-    function sideRow(p, nameHtml, symHtml) {
+    function sideRow(p, nameHtml, symHtml, full) {
       var q = quote(p);
-      return '<li><a href="?t=' + encodeURIComponent(p) + '" data-t="' + esc(p) + '"' + (p === state.ticker ? ' aria-current="true"' : '') + '>' +
+      return '<li><a href="?t=' + encodeURIComponent(p) + '" data-t="' + esc(p) + '"' + (full ? ' title="' + esc(full) + '"' : '') + (p === state.ticker ? ' aria-current="true"' : '') + '>' +
         '<span class="tk-rel-main"><span class="tk-rel-name">' + nameHtml + '</span><span class="tk-rel-sym">' + symHtml + '</span></span>' +
         (q ? '<span class="tk-rel-px">' + fmtPx(q.px) + '</span><span class="tk-pill ' + dir(q.d) + '">' + arrow(q.d) + ' ' + fmtPct(Math.abs(q.d)) + '</span>'
            : '<span class="tk-rel-px">-</span>') + '</a></li>';
@@ -1311,7 +1318,7 @@
     // (a higher yield, rate or inflation), as on those pages. Yields and fed
     // funds compare the last two readings in bps; CPI compares the 12-month
     // rate with the month before in pp.
-    function econRow(key, desc) {
+    function econRow(key, desc, shown, full) {
       var V = MACRO_VIEWS[key], cur = null, d = null, unit = '';
       if (V.yield) {
         var l = (window.__YIELDS_LATEST__ || {})[key];
@@ -1321,8 +1328,8 @@
         if (ks.length > 1) { cur = a[ks[ks.length - 1]] * 100; d = Math.round((a[ks[ks.length - 1]] - a[ks[ks.length - 2]]) * 10000) / 100; unit = ' pp'; }
       }
       var amt = d == null ? '' : unit === ' bps' ? String(Math.abs(d)) : Math.abs(d).toFixed(2);
-      return '<li><a href="?t=' + encodeURIComponent(key) + '" data-t="' + esc(key) + '"' + (key === state.ticker ? ' aria-current="true"' : '') + '>' +
-        '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(key) + '</span><span class="tk-rel-sym">' + esc(desc) + '</span></span>' +
+      return '<li><a href="?t=' + encodeURIComponent(key) + '" data-t="' + esc(key) + '" title="' + esc(full) + '"' + (key === state.ticker ? ' aria-current="true"' : '') + '>' +
+        '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + esc(desc) + '</span></span>' +
         (cur != null ? '<span class="tk-rel-px">' + cur.toFixed(2) + '%</span><span class="tk-pill ' + (d === 0 ? 'flat' : d > 0 ? 'down' : 'up') + '">' +
           (d > 0 ? '&#9650;' : d < 0 ? '&#9660;' : '') + ' ' + amt + unit + '</span>' : '<span class="tk-rel-px">-</span>') + '</a></li>';
     }
@@ -1332,7 +1339,7 @@
       if (!window.__MACRO__) loadMacro().then(function (M) { if (M) renderPopular(); });
       sparkFetch(popSymbols()); // skipped while every price is under ten minutes old
       ul.innerHTML = POPULAR.map(function (x) {
-        return MACRO_VIEWS[x[0]] ? econRow(x[0], x[1]) : sideRow(x[0], esc(x[2] || x[0]), esc(x[1]));
+        return MACRO_VIEWS[x[0]] ? econRow(x[0], x[1], popShown(x), x[3]) : sideRow(x[0], esc(popShown(x)), esc(x[1]), x[3]);
       }).join('');
     }
 
@@ -2104,18 +2111,19 @@
     // (phones and tablets have no Popular panel). While typing, the Popular
     // entries that match lead the suggestions, tagged Popular (v1.90.1).
     // A match: the shown or page symbol starts with the text, or, from two
-    // letters, a word of the description does (GOLD -> GLD, OIL -> CL, DOW -> DIA).
+    // letters, a word of the label or full name does (GOLD -> GLD, DOW -> DIA,
+    // TREAS -> the Treasuries).
     function popMatches(q) {
       return POPULAR.filter(function (x) {
         var shown = (x[2] || x[0]).toUpperCase();
         return shown.indexOf(q) === 0 || x[0].replace(/^\^/, '').indexOf(q) === 0 ||
-          (q.length > 1 && x[1].toUpperCase().split(/[^A-Z0-9]+/).some(function (w) { return w && w.indexOf(q) === 0; }));
-      }).map(function (x) { return { t: x[0], name: x[1], tag: 'Popular' }; });
+          (q.length > 1 && (x[1] + ' ' + x[3]).toUpperCase().split(/[^A-Z0-9]+/).some(function (w) { return w && w.indexOf(q) === 0; }));
+      }).map(function (x) { return { t: x[0], show: popShown(x), name: x[3], tag: 'Popular' }; });
     }
     function build(raw) {
       var q = raw.trim().toUpperCase().replace(/\s+/g, ' ');
       if (!q) return document.activeElement === input
-        ? POPULAR.map(function (x) { return { t: x[0], name: x[1], tag: 'Popular' }; }) : [];
+        ? POPULAR.map(function (x) { return { t: x[0], show: popShown(x), name: x[3], tag: 'Popular' }; }) : [];
       var out = localMatches(q), seen = {};
       out.forEach(function (m) { seen[m.t] = 1; });
       // A coin Yahoo lists as <typed>-USD (SHIB -> SHIB-USD) leads like the
@@ -2211,7 +2219,7 @@
       if (matches.length !== lastCount && document.activeElement === input) live(matches.length ? matches.length + (matches.length === 1 ? ' suggestion' : ' suggestions') : '');
       lastCount = matches.length;
       list.innerHTML = matches.map(function (m, i) {
-        return '<li role="option" id="tk-opt-' + i + '" data-t="' + esc(m.t) + '" aria-selected="' + (i === sel) + '"><b>' + esc(m.t) + '</b><span>' + esc(m.name) +
+        return '<li role="option" id="tk-opt-' + i + '" data-t="' + esc(m.t) + '" aria-selected="' + (i === sel) + '"><b>' + esc(m.show || m.t) + '</b><span>' + esc(m.name) +
           (m.tag ? ' <em class="tk-tag">' + esc(m.tag) + '</em>' : '') + '</span></li>';
       }).join('');
     }

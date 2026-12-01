@@ -35,13 +35,10 @@ Nothing here has been changed yet. Each item is a suggestion to accept, change o
 
 **Every item now has a decision, and every approved item is built (v1.90.0).**
 
-**Open follow-ups (raised 2026-12-01, not yet decided):**
+**Follow-ups raised 2026-12-01:**
 
-- **Popular labels are cut off.** In v1.90.1, four descriptions are cut off in the side panel ("Volatility Ind...", "Small-Cap ...", "2-Year Trea...", "Federal..."), which breaks the never-cut-off rule.
-  - Proposal: short descriptions with the full name on hover: Volatility, Small Value, Crude Oil, 2-Year, 10-Year, 30-Year, Inflation.
-  - FEDFUNDS would show as FFR with "Fed Funds"; FFR is already a search alias.
-  - Add a harness check for cut-off labels.
-- **Market-implied Fed meeting odds on the FEDFUNDS page.** CME FedWatch itself cannot be used: its data feed is a paid API and the name is CME's. The same odds can be computed from 30-day fed funds futures with CME's published method.
+- **Popular labels are cut off.** **Done in v1.90.2:** short labels with the full name on hover, and FEDFUNDS shown as FFR.
+- **Market-implied Fed meeting odds on the FEDFUNDS page.** **On the roadmap as V2.8 (PRD Section 14), 2026-12-01.** CME FedWatch itself cannot be used: its data feed is a paid API and the name is CME's. The same odds can be computed from 30-day fed funds futures with CME's published method.
   - Data: monthly futures prices from Yahoo, plus the FOMC calendar.
   - A daily scheduled job writes a static data file, like the existing economy refresh.
   - Shown as "Implied by fed funds futures".

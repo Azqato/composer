@@ -10,6 +10,16 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.90.2] - 2026-12-01 - Ticker Lookup: Popular labels that fit
+
+- Popular's labels are shorter, so none is cut off any more ("Volatility Ind...", "Small-Cap ...", "2-Year Trea..." and "Federal..." were): Volatility, Small Value, Crude Oil, 2-Year, 10-Year, 30-Year and Inflation. Each row's full name (for example "Vanguard Small-Cap Value ETF", "10-Year Treasury Yield") is its hover title.
+- The fed funds row shows as FFR with "Fed Funds"; it still opens the FEDFUNDS page, and FFR was already a search alias.
+- The search dropdown's Popular rows show the same symbols as the panel (VIX, CL, BTC, FFR) with the full name beside them. Typed search also matches words of the full name, so TREAS still finds the Popular Treasuries. When a market shortcut leads (typing BTC, OIL, VIX or FFR), that row keeps its full symbol (BTC-USD, CL=F, ^VIX, FEDFUNDS) so it cannot be confused with the plain listing below it.
+- Checked with a measurement of every label's text against its box at 960, 1024, 1150, 1440 and 1920px: nothing cut off.
+- Roadmap: V2.8, market-implied Fed meeting odds on the Federal Funds Rate page, added to PRD Section 14.
+
+---
+
 ## [1.90.1] - 2026-12-01 - Ticker Lookup: new Popular list, Popular in search at every width
 
 - Popular now lists, in this order: DIA, SPY, QQQ, IWM, VIX, VUG, VTV, VIG, VBR, VTI, VXUS, crude oil (CL), GLD and Bitcoin (BTC), then the 2-, 10- and 30-year Treasury yields, CPI and the Federal Funds Rate. RSP and VT are dropped. The phone search dropdown shows the same list.
