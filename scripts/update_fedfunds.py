@@ -8,8 +8,10 @@ starts in July 2000, so the first run also takes FRED's DFF series (the same
 rate, from 1954) for the years before that, weekdays only.
 
 Also stores the FOMC target range on the latest day and adds the rate's last
-two readings to data/yields/_latest.js. Files are left untouched when nothing
-changed.
+two readings, plus the reading one month before the latest, to
+data/yields/_latest.js (the Popular panel shows the one-month move, since the
+rate only steps at FOMC meetings and the daily change is nearly always 0).
+Files are left untouched when nothing changed.
 
     python scripts/update_fedfunds.py           # update (last 30 readings)
     python scripts/update_fedfunds.py --full    # rebuild the whole history
@@ -75,6 +77,22 @@ def read_js(path, marker):
         return None
 
 
+def month_before(iso):
+    """The same day one month earlier, clamped to the month's length."""
+    y, m, d = int(iso[:4]), int(iso[5:7]) - 1, int(iso[8:10])
+    if m == 0:
+        y, m = y - 1, 12
+    days = [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+    return f'{y:04d}-{m:02d}-{min(d, days):02d}'
+
+
+def latest_entry(dates, values):
+    """[latest date, value, previous date, value, name, month-ago date, value]."""
+    cut = month_before(dates[-1])
+    i = max(k for k, d in enumerate(dates) if d <= cut)
+    return [dates[-1], values[-1], dates[-2], values[-2], NAME, dates[i], values[i]]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, KEY + '.js')
@@ -101,7 +119,7 @@ def main():
         f.write(PREFIX + json.dumps(data, separators=(',', ':')) + ';\n')
     lp = os.path.join(OUT, '_latest.js')
     latest = read_js(lp, '__YIELDS_LATEST__=') or {}
-    latest[KEY] = [dates[-1], data['values'][-1], dates[-2], data['values'][-2], NAME]
+    latest[KEY] = latest_entry(dates, data['values'])
     with open(lp, 'w', encoding='utf-8') as f:
         f.write('window.__YIELDS_LATEST__=' + json.dumps(latest, separators=(',', ':')) + ';\n')
     print(f'{KEY}: {len(dates)} days, {dates[0]} to {dates[-1]}, latest {data["values"][-1]}%, target {data["target"]}')

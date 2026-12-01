@@ -10,6 +10,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.90.4] - 2026-12-01 - Ticker Lookup: fed funds shows its one-month move in Popular
+
+- The FFR row in Popular shows the change over the past month instead of the change from the day before. The rate only steps at FOMC meetings, so the daily change read 0 bps almost every day; the one-month move shows a cut or hike for about a month after the meeting (as -25 bps in green), then returns to 0. The pill's hover title says so ("Change over the past month, since Oct 23, 2026"). Yields and CPI rows are unchanged.
+- `scripts/update_fedfunds.py` adds the reading from one month before the latest (the last business day on or before the same date a month earlier) to the FEDFUNDS entry in `data/yields/_latest.js`, so the page needs no extra download. The entry is regenerated from the existing history in this release, so the row is right before the next nightly run.
+
+---
+
 ## [1.90.3] - 2026-12-01 - Ticker Lookup: CPI changes in bps
 
 - CPI and Core CPI changes are in basis points instead of percentage points, the same unit as the yield and fed funds pages: the change tiles (for example +23 bps, not +0.23 pp), the headline change, the Status reason ("+23 bps from Sep 2026"), the Status rule (10 bps), the Popular CPI row and the Explain note ("a move from 3.00% to 3.25% is +25 bps").

@@ -1315,14 +1315,19 @@
            : '<span class="tk-rel-px">-</span>') + '</a></li>';
     }
     // An economy row: the latest reading and its change, red when it rose
-    // (a higher yield, rate or inflation), as on those pages. Yields and fed
-    // funds compare the last two readings in bps; CPI compares the 12-month
-    // rate with the month before, also in bps.
+    // (a higher yield, rate or inflation), as on those pages. Yields compare
+    // the last two readings in bps; fed funds the reading a month before
+    // (v1.90.4: it only steps at FOMC meetings, so a daily change is nearly
+    // always 0); CPI the 12-month rate with the month before, also in bps.
     function econRow(key, desc, shown, full) {
-      var V = MACRO_VIEWS[key], cur = null, d = null, unit = '';
+      var V = MACRO_VIEWS[key], cur = null, d = null, unit = '', why = '';
       if (V.yield) {
         var l = (window.__YIELDS_LATEST__ || {})[key];
-        if (l) { cur = l[1]; d = Math.round((l[1] - l[3]) * 100); unit = ' bps'; }
+        if (l) {
+          var mo = V.ffr && l.length > 6; // [.., name, month-ago date, value] since v1.90.4
+          cur = l[1]; d = Math.round((l[1] - (mo ? l[6] : l[3])) * 100); unit = ' bps';
+          if (mo) why = 'Change over the past month, since ' + fmtShort(l[5]);
+        }
       } else if (window.__MACRO__ && window.__MACRO__.series && window.__MACRO__.series[V.fred]) {
         var a = yoyMap(fillGaps(window.__MACRO__.series[V.fred])), ks = Object.keys(a).filter(function (k) { return k !== 'est'; }).sort();
         if (ks.length > 1) { cur = a[ks[ks.length - 1]] * 100; d = Math.round((a[ks[ks.length - 1]] - a[ks[ks.length - 2]]) * 10000); unit = ' bps'; }
@@ -1330,7 +1335,7 @@
       var amt = d == null ? '' : String(Math.abs(d));
       return '<li><a href="?t=' + encodeURIComponent(key) + '" data-t="' + esc(key) + '" title="' + esc(full) + '"' + (key === state.ticker ? ' aria-current="true"' : '') + '>' +
         '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + esc(desc) + '</span></span>' +
-        (cur != null ? '<span class="tk-rel-px">' + cur.toFixed(2) + '%</span><span class="tk-pill ' + (d === 0 ? 'flat' : d > 0 ? 'down' : 'up') + '">' +
+        (cur != null ? '<span class="tk-rel-px">' + cur.toFixed(2) + '%</span><span class="tk-pill ' + (d === 0 ? 'flat' : d > 0 ? 'down' : 'up') + '"' + (why ? ' title="' + why + '"' : '') + '>' +
           (d > 0 ? '&#9650;' : d < 0 ? '&#9660;' : '') + ' ' + amt + unit + '</span>' : '<span class="tk-rel-px">-</span>') + '</a></li>';
     }
     function renderPopular() {
