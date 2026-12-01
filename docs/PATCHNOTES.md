@@ -10,6 +10,15 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.90.1] - 2026-12-01 - Ticker Lookup: new Popular list, Popular in search at every width
+
+- Popular now lists, in this order: DIA, SPY, QQQ, IWM, VIX, VUG, VTV, VIG, VBR, VTI, VXUS, crude oil (CL), GLD and Bitcoin (BTC), then the 2-, 10- and 30-year Treasury yields, CPI and the Federal Funds Rate. RSP and VT are dropped. The phone search dropdown shows the same list.
+- Search shows Popular at every width: focusing the empty search box lists the Popular entries on desktop too (before, only on screens 900px and narrower). While typing, the Popular entries that match lead the suggestions, tagged Popular: the symbol starts with the text, or from two letters a word of the description does (V lists VIX, VUG, VTV, VIG, VBR, VTI and VXUS first; GOLD finds GLD; TREAS the three Popular Treasuries). A market shorthand that already leads (BTC, OIL, GOLD) keeps first place, and Enter still opens the typed text unless a row is selected.
+- The rate and CPI rows show the latest reading with its change (bps for rates, pp for CPI against the month before), red when it rose, as on those pages.
+- Fix: the economy pages and the landing page never asked Yahoo for Popular prices, so any entry outside the site's price cache (VIX, oil, Bitcoin) showed "-" there. Popular now requests its own prices wherever it is drawn.
+
+---
+
 ## [1.90.0] - 2026-11-29 - Ticker Lookup rebuilt to the design standards; numbers in Inter site-wide
 
 The whole Ticker Lookup page was audited against the owner's Web Design and Color standards (`docs/TICKER-DESIGN-REVIEW.md`, 60 items, 45 approved) and every approved item ships here together.

@@ -30,9 +30,22 @@ Nothing here has been changed yet. Each item is a suggestion to accept, change o
 | 45 | **Rejected:** keep the landing instructions as they are. | 2026-11-29 |
 | 46 (wording) | **Confirmed:** "Search any ticker, company or economic indicator". "Economic indicator" is the general term covering CPI (inflation), the fed funds rate and Treasury yields. | 2026-11-29 |
 
+| 43 (revised) | **Changed by the owner after the build:** Popular shows in the empty search dropdown on desktop too, not only on phones, and matching Popular entries lead the suggestions while typing. The desktop Popular panel stays. Popular itself is now the owner's 19-entry list. Built in v1.90.1. | 2026-12-01 |
 | All 45 approved items | **Built in v1.90.0** in one release, tested at the end (widths 320 to 1920 in both themes, contrast measured, print to PDF on six pages). | 2026-11-29 |
 
 **Every item now has a decision, and every approved item is built (v1.90.0).**
+
+**Open follow-ups (raised 2026-12-01, not yet decided):**
+
+- **Popular labels are cut off.** In v1.90.1, four descriptions are cut off in the side panel ("Volatility Ind...", "Small-Cap ...", "2-Year Trea...", "Federal..."), which breaks the never-cut-off rule.
+  - Proposal: short descriptions with the full name on hover: Volatility, Small Value, Crude Oil, 2-Year, 10-Year, 30-Year, Inflation.
+  - FEDFUNDS would show as FFR with "Fed Funds"; FFR is already a search alias.
+  - Add a harness check for cut-off labels.
+- **Market-implied Fed meeting odds on the FEDFUNDS page.** CME FedWatch itself cannot be used: its data feed is a paid API and the name is CME's. The same odds can be computed from 30-day fed funds futures with CME's published method.
+  - Data: monthly futures prices from Yahoo, plus the FOMC calendar.
+  - A daily scheduled job writes a static data file, like the existing economy refresh.
+  - Shown as "Implied by fed funds futures".
+  - First step: confirm Yahoo carries enough monthly contracts.
 
 - **Approved: 45 items.**
   - Standards fixes: 1 to 15, 17 and 58.
