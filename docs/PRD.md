@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.104.1
+**Version:** 1.104.2
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -7066,7 +7066,7 @@ numbers, e.g. "zoop · Solarwolf #49 · Composer #184672". `scripts/build_creato
 with `--solarwolf <export.csv>` whenever the owner drops in a newer export, then
 `export_summary.py`. `pull_public_records.py` keeps `creator_number` current, and
 `check_database_keys.py` fails the deploy if a creator's label differs between rows or two
-creators share one. Both spreadsheets, `data/Full Database.xlsx` and `data/Public Database.xlsx`, carry the same label in a `creator_label` column right after `symphony_id` (v1.104.1; `export_full_database_to_xlsx.py`, and its `--public-creators` flag for the hand-edited public sheet, which touches only that column). The analysis below is kept for the record. The original recommendation was: It is automatic, cannot misattribute work, and does not
+creators share one. Both spreadsheets, `data/Full Database.xlsx` and `data/Public Database.xlsx`, carry the same label in a `creator` column right after `symphony_id` (v1.104.1, renamed from `creator_label` in v1.104.2, when the full sheet's raw 28-character id column became `creator_id`; `export_full_database_to_xlsx.py`, and its `--public-creators` flag for the hand-edited public sheet, which touches only that column). The analysis below is kept for the record. The original recommendation was: It is automatic, cannot misattribute work, and does not
 go stale. Option B reads better in the table above only because each slug was cleaned by hand; at 518
 creators and growing, that review never ends, and in more than half the cases the name it is built
 from belongs to someone else's idea.

@@ -5,6 +5,12 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.104.2] - 2026-12-03 - Spreadsheet column renamed to `creator`
+
+- The label column in both database spreadsheets is now called `creator` (was `creator_label`), at the owner's request. In `Full Database.xlsx` the raw 28-character Composer creator id column is now headed `creator_id`, so the two never share a name. Field names inside the database are unchanged.
+
+---
+
 ## [1.104.1] - 2026-12-03 - Creator labels in both database spreadsheets
 
 - **`Full Database.xlsx` and `Public Database.xlsx` now have a `creator_label` column** right after `symphony_id`, using the same priority as the Database page: the Atlas name (zoop), else the solarwolf number, else Composer's number. It is blank for Composer's own symphonies, which have no creator.

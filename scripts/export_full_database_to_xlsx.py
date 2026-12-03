@@ -23,9 +23,9 @@ Usage:
     python scripts/export_full_database_to_xlsx.py
     python scripts/export_full_database_to_xlsx.py --public-creators
 
---public-creators (v1.104.1) fills only the creator_label column of the hand-edited
+--public-creators (v1.104.1) fills only the creator column of the hand-edited
 data/Public Database.xlsx (inserted after symphony_id if missing) and leaves every
-other cell alone. Both files carry creator_label: the Atlas name, else the solarwolf
+other cell alone. Both files carry `creator`: the Atlas name, else the solarwolf
 number, else Composer's number (docs/PRD.md V2.11).
     python scripts/export_full_database_to_xlsx.py --seed-public
 
@@ -53,6 +53,7 @@ JSON_PATH = BASE_DIR / "data" / "database.json"
 XLSX_PATH = BASE_DIR / "data" / "Full Database.xlsx"
 
 JSON_FIELDS = {"last_market_days_holdings", "active_asset_nodes"}
+SHEET_NAMES = {"creator_label": "creator", "creator": "creator_id"}
 
 
 def main():
@@ -62,7 +63,7 @@ def main():
         return
 
     # Every field any row has, in first-seen order (rows gain fields over time,
-    # so the first row alone is not enough), plus creator_label (V2.11) right
+    # so the first row alone is not enough), plus the creator label (V2.11) right
     # after symphony_id: the Atlas name, else solarwolf number, else Composer's.
     headers = list(dict.fromkeys(k for e in entries for k in e))
     headers.insert(headers.index("symphony_id") + 1, "creator_label")
@@ -79,7 +80,9 @@ def main():
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Sheet1"
-    ws.append(headers)
+    # The sheet's `creator` column is the readable label; the database's raw
+    # 28-character creator field is shown as `creator_id` (v1.104.2).
+    ws.append([SHEET_NAMES.get(h, h) for h in headers])
 
     for entry in entries:
         row = []
@@ -99,7 +102,7 @@ def main():
 
 
 def update_public_creators(entries):
-    """Fill the creator_label column of the hand-edited Public Database.xlsx,
+    """Fill the creator column of the hand-edited Public Database.xlsx,
     inserting it after symphony_id if absent. Touches nothing else in the sheet."""
     path = pdb.PUBLIC_XLSX
     if not path.exists():
@@ -108,12 +111,15 @@ def update_public_creators(entries):
     wb = openpyxl.load_workbook(path)
     ws = wb.worksheets[0]
     header = [c.value for c in ws[1]]
-    if "creator_label" in header:
-        col = header.index("creator_label") + 1
+    if "creator_label" in header:  # renamed in v1.104.2
+        ws.cell(row=1, column=header.index("creator_label") + 1, value="creator")
+        header = [c.value for c in ws[1]]
+    if "creator" in header:
+        col = header.index("creator") + 1
     else:
         col = header.index("symphony_id") + 2
         ws.insert_cols(col)
-        ws.cell(row=1, column=col, value="creator_label")
+        ws.cell(row=1, column=col, value="creator")
     id_col = [c.value for c in ws[1]].index("symphony_id") + 1
     filled = blank = 0
     for r in range(2, ws.max_row + 1):
@@ -125,7 +131,7 @@ def update_public_creators(entries):
         filled += val is not None
         blank += val is None
     wb.save(path)
-    print(f"{path.name}: creator_label filled on {filled} rows, blank on {blank} (no creator: Composer's own symphonies)")
+    print(f"{path.name}: creator filled on {filled} rows, blank on {blank} (no creator: Composer's own symphonies)")
 
 
 if __name__ == "__main__":
