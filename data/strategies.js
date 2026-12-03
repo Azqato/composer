@@ -6591,5 +6591,135 @@ window.STRATEGIES_DATA = [
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights, reset on the first trading day of each month, with no fees, no slippage and trades at the close. The reconstruction starts in February 2011 and so covers almost the whole record; it matches the record and Composer's own out-of-sample figures closely. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "the-timeless-60-40",
+    "name": "The Timeless 60/40",
+    "symphony_url": "https://app.composer.trade/symphony/cqC4cMTAZt6Jrp3Cehuy/details",
+    "symphony_id": "cqC4cMTAZt6Jrp3Cehuy",
+    "annualized_rate_of_return": 0.07820928774291191,
+    "max_drawdown": -0.35180008622828607,
+    "cumulative_return": 3.376067,
+    "calmar_ratio": 0.22231173556950534,
+    "sharpe_ratio": 0.6989536177163144,
+    "standard_deviation": 0.11768518486216242,
+    "min": -0.07806798057239894,
+    "mean": 0.0003264146258373875,
+    "median": 0.0005424158449871541,
+    "max": 0.08928831157939987,
+    "trailing_one_month_return": -0.0325627409713134,
+    "trailing_three_month_return": -0.036358203249554855,
+    "trailing_one_year_return": 0.053921873216295824,
+    "backtest_days": 4939,
+    "description": "The Timeless 60/40 is published on Composer without a named creator, and its own description says the classic strategy was adapted into a symphony by Composer. It holds 60% in the whole US stock market and 40% in the whole US investment-grade bond market, and resets those weights every quarter. On 2 December 2026 it was the twenty-ninth most-watched symphony in this site's database. It suits someone who wants the standard balanced portfolio, the yardstick most other strategies here are measured against.",
+    "tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "The Timeless 60/40 is the textbook balanced portfolio: 60% VTI, the whole US stock market, and 40% BND, the whole US investment-grade bond market. Stocks are there for growth and bonds to cushion the falls, and once a quarter the weights are reset so that a strong run in either one does not take over. There are no signals and nothing to tune except the split itself. It is worth having in the library as the benchmark: when other pages compare a strategy with a 60/40 mix, this is essentially that mix.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record starts in 2007, when BND launched, so its deepest loss is from the 2008 crisis; our reconstruction from January 2010 did about 9.3% a year and its worst fall from a peak was the COVID crash. The portfolio's behaviour changed in 2022. Before that, US stocks and bonds tended to move in opposite directions day to day, so the bonds cushioned most stock falls. Since 2022 they have tended to move together: in the 2022 bear market BND fell 14.5% alongside stocks and the portfolio lost 21.0%. Over the years since the logic was last changed it did about 7.7% a year, against 10.7% a year from 2010 to 2021."
+    ],
+    "how_it_works": [
+      "The tree is a single fixed-weight block with two assets: VTI at 60% and BND at 40%. Composer counts the tree at 4 nodes.",
+      "The rebalance setting is quarterly. On the first trading day of each quarter the weights are reset to 60/40; in between they drift. In our reconstruction the stock share drifted between about 50% and 66% before each reset.",
+      "The split is the only real decision. In our reconstruction each extra ten points in stocks added about one point a year: 40% stocks gave about 7.1% a year, 50% about 8.2%, 60% about 9.3%, 70% about 10.4% and 80% about 11.4%, with larger falls at each step."
+    ],
+    "signals": [
+      {
+        "name": "60/40 Fixed Allocation",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "60% VTI and 40% BND at all times, give or take a quarter of drift. No signal changes these weights; they are the strategy."
+      },
+      {
+        "name": "Quarterly Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "On the first trading day of each quarter the weights are reset to 60/40, trimming whichever side rose more."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Two plain Vanguard total-market index funds.",
+      "hedge": "The 40% bond sleeve. It cushions stock falls when bonds hold steady or rise, as in most selloffs before 2022, but not when rising rates push both down together.",
+      "concentration": "None to speak of. VTI holds the whole US stock market and BND the whole US investment-grade bond market. The only concentration is the stock index's own lean toward its largest companies.",
+      "signal": "There is no signal. The weights never change except through drift and the quarterly reset.",
+      "backtest_limits": "The record starts in 2007 and includes the 2008 crisis, the source of its max drawdown, which our reconstruction does not cover. The logic was last changed on 13 February 2022."
+    },
+    "author_note": "The symphony's own description reads: 'Traditional. Classic. Timeless. Call it what you will, the 60/40 portfolio has endured for decades as a popular investing strategy. It consists of 60% equities and 40% bonds. Equities are intended to provide growth while bonds to smooth out the bumps along the way. This enduring strategy was adapted into a symphony by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold 60% US stocks and 40% US bonds, reset quarterly. In our reconstruction from January 2010 it did about 9.3% a year, the same as the 60/40 benchmark used across this site. It shines in stock selloffs when bonds hold up and suffers when rising rates hit stocks and bonds together.",
+      "works_well_in": [
+        "Corrections with stable bonds. In the 2025 spring drawdown it lost 11.6% while SPY fell 18.8%.",
+        "Flat stock years with falling rates. In 2011 it gained 4.2% while SPY gained 0.9%, with BND up 8.1%.",
+        "Recoveries. Through the COVID recovery it gained 35.9%, holding 60% stocks that rose 59.9%.",
+        "Long, steady markets. From 2010 to 2021 it did about 10.7% a year."
+      ],
+      "struggles_in": [
+        "Rising interest rates. In 2022 it lost 16.9% while BND lost 12.5%; stocks and bonds fell together.",
+        "Strong bull markets. In 2021 it gained 15.2% while SPY gained 30.5%.",
+        "Fast crashes. Across the COVID crash it lost 21.8% while SPY fell 33.7%; BND fell 1.4% rather than rising.",
+        "Years when both sides are flat. In 2015 it gained 0.5%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Stocks grow over time.** The 60% stock sleeve is assumed to provide most of the long-run return.",
+        "**Bonds cushion stock falls.** The 40% bond sleeve is assumed to hold steady or rise when stocks fall, which depends on stocks and bonds not falling together.",
+        "**Rebalancing helps.** Selling the winner and buying the loser each quarter is assumed to keep the risk steady without giving up much return.",
+        "**Simple is enough.** Two total-market funds are assumed to capture the return of the market without any need to pick or time."
+      ],
+      "structural": [
+        "**It is the benchmark.** In our reconstruction it did about 9.3% a year from January 2010, against 9.4% for 60% SPY and 40% BND, the 60/40 mix other pages here compare with.",
+        "**The stock-bond relationship changed in 2022.** Daily returns of VTI and BND had a correlation of about -0.10 from 2010 to 2021, negative in most years, and about +0.22 from 2022 to November 2026, positive in every year.",
+        "**The bond fund matters less than the split.** Using IEF, TLT or SHY instead of BND gave between about 8.9% and 9.8% a year in our reconstruction; changing the stock share by ten points moved the return by about one point.",
+        "**The years since the logic was set were weaker.** From 14 February 2022 to 27 November 2026 the reconstruction gained 42.3%, about 7.7% a year, against 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is tiny**: four small resets a year in two of the largest index funds in the world."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Correction with stable bonds",
+        "expected": "Strong",
+        "why": "Only 60% of the money is in stocks, and the bonds hold their value.",
+        "example": "2025 spring drawdown, 19 Feb to 8 Apr: SPY -18.8%, BND +0.8%. The reconstruction lost 11.6%."
+      },
+      {
+        "regime": "Flat stocks, falling rates",
+        "expected": "Strong",
+        "why": "Bonds gain when rates fall, carrying the portfolio through a year when stocks go nowhere.",
+        "example": "2011: SPY +0.9%, BND +8.1%. The reconstruction gained 4.2%."
+      },
+      {
+        "regime": "Strong bull market",
+        "expected": "Mixed",
+        "why": "It earns about 60% of the stock rally, plus whatever bonds add, and the quarterly reset trims stocks as they rise.",
+        "example": "2021: SPY +30.5%, BND -1.7%. The reconstruction gained 15.2%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Mixed",
+        "why": "The bond sleeve dilutes the loss, but in a liquidity panic bonds may not rise at all.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, BND -1.4%. The reconstruction lost 21.8%."
+      },
+      {
+        "regime": "Stagnant year",
+        "expected": "Mixed",
+        "why": "With little movement in stocks or bonds there is nothing to earn and nothing for rebalancing to exploit.",
+        "example": "2015: SPY +1.3%, BND +0.2%. The reconstruction gained 0.5%."
+      },
+      {
+        "regime": "Rising interest rates",
+        "expected": "Poor",
+        "why": "Higher rates push down bond prices and stock valuations at the same time, so the cushion becomes a second source of loss.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, BND -14.5%. The reconstruction lost 21.0%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights, reset on the first trading day of each quarter, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first three years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ];

@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.110.0] - 2026-12-03 - New strategy: The Timeless 60/40 (V2.10, 15 of 20)
+
+- **The Timeless 60/40 joins the curated library** (39 strategies). 60% VTI and 40% BND, reset quarterly. Its own description says the classic strategy was adapted by Composer. The twenty-ninth most-watched symphony in the database. This completes V2.10 batch 3.
+- What the reconstruction shows: it is the benchmark itself, about 9.3% a year from 2010 against 9.4% for the SPY/BND 60/40 mix other pages compare with. Its behaviour changed in 2022: US stocks and bonds had a slightly negative daily correlation from 2010 to 2021 and a positive one in every year since, so the bonds stopped cushioning stock falls.
+
+---
+
 ## [1.109.0] - 2026-12-03 - New strategy: Copy David Swensen (V2.10, 14 of 20)
 
 - **Copy David Swensen joins the curated library** (38 strategies). Six funds at fixed weights, reset monthly: 30% VTI, 15% VXUS, 5% VWO, 20% VNQ, 15% TIP and 15% VGIT. Its own description says it embodies David Swensen's philosophy and was adapted by Composer. The twenty-eighth most-watched symphony in the database.

@@ -1985,6 +1985,41 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 22446.149999999998,
     "win_rate": 0.5554225520708642
   },
+  "the-timeless-60-40": {
+    "annualized_turnover": 0.5785981281549797,
+    "backtest_floor": {
+      "date": "2007-04-10",
+      "dated": 2,
+      "tickers": [
+        "BND"
+      ],
+      "total": 2
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.5216166334323302,
+    "holdings": {
+      "BND": 257.17013742020663,
+      "VTI": 71.80929288239287
+    },
+    "holdings_inception": {
+      "BND": "2007-04-10",
+      "VTI": "2001-06-15"
+    },
+    "k1_holdings": [],
+    "kurtosis": 14.529605869882465,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.11508949757531649,
+    "sortino_ratio": 0.9864494347697597,
+    "spy_best_day_baseline": null,
+    "symphony_id": "cqC4cMTAZt6Jrp3Cehuy",
+    "tail_ratio": 0.9448296266983971,
+    "top_five_percent_day_contribution": 2.733449274333555,
+    "top_one_day_contribution": 0.05793756465386642,
+    "top_ten_percent_day_contribution": 4.232295165008058,
+    "total_costs": 35.11,
+    "win_rate": 0.5543632314233651
+  },
   "top-cap-ma-rsi": {
     "annualized_turnover": 105.05815732149293,
     "backtest_floor": {
