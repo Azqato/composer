@@ -923,17 +923,19 @@ A "Filter" button sits directly above each tab's result-count line. Clicking it 
 
 ### Symphony Details (database.html, V2.9, v1.92.0)
 
-Every row of All Strategies and the Screener ends in a **Details** button (`.db-detail-btn` in `.db-detail-cell`, right-aligned, after the caution icon when there is one). It opens the shared modal with Composer's public record for that symphony, built from the existing `.score-row` label/value rows under `h3` headings: Community (watchers, remixes, size in nodes, created, logic last changed, Remixed From), Since the Last Logic Change (Composer's out-of-sample figures and a source note), Summary by Composer (AI-Written), and More From This Creator.
+Every row of All Strategies and the Screener has a **Details** button (`.db-detail-btn`) in its name cell (`.db-name-cell`, a flex row: the name, which truncates, then the caution icon when there is one, then Details). In All Strategies the name column is pinned (sticky), so Details stays on screen however far the table scrolls (v1.92.1; in v1.92.0 it was a trailing column and was cut off). It opens the shared modal with Composer's public record for that symphony, built from the existing `.score-row` label/value rows under `h3` headings: Community (watchers, remixes, size in nodes, created, logic last changed, Remixed From), Since the Last Logic Change (Composer's out-of-sample figures and a source note), Summary by Composer (AI-Written), and More From This Creator.
 
 ```css
-.db-detail-cell { white-space: nowrap; text-align: right; }
-.db-detail-btn { min-height: 32px; padding: 4px 10px; font-size: 0.75rem; }
+.db-name-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.db-detail-btn { flex-shrink: 0; min-height: 24px; padding: 2px 8px; font-size: 0.75rem; font-weight: 500; }
 .db-detail-link { background: none; border: none; padding: 0; font: inherit; color: var(--color-green); text-decoration: underline; }  /* in-dialog links that open another row's Details */
 .db-detail-note { border-left: 3px solid var(--color-yellow); background: rgba(var(--rgb-yellow), 0.08); padding: 8px 12px; }  /* deleted/private, REJECTED */
 .db-detail-small { font-size: 0.8125rem; }
 .db-detail-list { list-style: none; padding: 0; }  /* More From This Creator */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }  /* the Details column header */
 ```
+
+**Wide tables (v1.92.1).** The Database page's All Strategies, Leaderboard and Screener panels (`.db-tab-panel.db-wide` inside `.page-db`) break out of the site's 1280px column to up to 1680px (1632px of content), centred, sized with `100cqw` (`.page-db` is an inline-size container) so they never exceed the window less its side padding and never cause a page-level horizontal scroll. Title, tabs and the nav keep the 1280px column. Table cells are 10px each side (was 16), headers use 0.05em letter-spacing (was 0.08em) and the pinned name column is 245px. All 13 All Strategies columns need 1,344px, so they fit from a 1440px window up; narrower windows scroll inside `.db-table-wrap`, which is `position: relative` so an absolutely placed child cannot escape it and widen the page.
 
 Rules: the AI text is always credited to Composer and kept apart from the site's own curated prose; Remixed From opens the source row's Details when it is in the database, else links to Composer; community counts are shown and filterable but never scored. The Creator filter's value is a select, each option labelled "Creator of <best-known symphony> (+N more)", because Composer publishes no creator names.
 

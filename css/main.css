@@ -2574,6 +2574,10 @@ footer {
 
 /* ---- Database table (database.html) ---- */
 .db-table-wrap {
+  /* Positioned so an absolutely placed child (the .sr-only header label) is
+     clipped by this scroller; without it the label escaped to the page and
+     widened the document by the table's overflow (found v1.92.1). */
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -2588,13 +2592,13 @@ footer {
 
 .db-table th {
   text-align: left;
-  padding: 10px 16px;
+  padding: 10px 10px;
   background: var(--color-surface-raised);
   color: var(--color-disabled);
   font-size: 0.6875rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
 }
@@ -2619,7 +2623,7 @@ footer {
 }
 
 .db-table td {
-  padding: 10px 16px;
+  padding: 10px 10px;
   color: var(--color-primary);
   font-family: var(--font-sans); font-variant-numeric: tabular-nums;
   border-bottom: 1px solid var(--color-border);
@@ -2639,9 +2643,9 @@ footer {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  width: 220px;
-  min-width: 220px;
-  max-width: 220px;
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
   position: sticky;
   left: 0;
   z-index: 1;
@@ -2673,10 +2677,25 @@ footer {
   cursor: help;
 }
 
-/* V2.9 Symphony Details: the trailing cell of the Database tables, and the
-   dialog it opens (Composer's public record). */
-.db-detail-cell { white-space: nowrap; text-align: right; }
-.db-detail-btn { min-height: 32px; padding: 4px 10px; font-size: 0.75rem; }
+/* V2.9 Symphony Details: a button in each row's name cell, and the dialog it
+   opens (Composer's public record). Beside the name so it stays visible in
+   the sticky first column however far the table scrolls (v1.92.1). */
+.db-name-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.db-name-cell a { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.db-name-cell .db-warning { flex-shrink: 0; }
+.db-detail-btn { flex-shrink: 0; min-height: 24px; padding: 2px 8px; font-size: 0.75rem; font-weight: 500; }
+
+/* v1.92.1: the Database tables are wider than the site's 1280px column, so
+   on this page the table tabs break out to up to 1680px (1632px of content),
+   centred, never wider than the window less its side padding, never narrower
+   than the column. 100cqw is .page's width, which excludes the scrollbar, so
+   this cannot cause a horizontal page scroll the way 100vw would. */
+.page-db { container-type: inline-size; }
+.db-tab-panel.db-wide {
+  --db-w: max(100%, min(1632px, 100cqw - 2 * var(--page-px)));
+  width: var(--db-w);
+  margin-left: calc((100% - var(--db-w)) / 2);
+}
 .db-detail-link {
   background: none; border: none; padding: 0; font: inherit; text-align: left;
   color: var(--color-green); cursor: pointer; text-decoration: underline;

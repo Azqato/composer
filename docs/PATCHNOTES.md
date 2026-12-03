@@ -5,6 +5,15 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.92.1] - 2026-12-02 - Database: Details no longer cut off; the tables use more of the screen
+
+- **Details sits beside each symphony's name**, with the caution icon, instead of in a last column. The name column is pinned, so Details is always on screen even when the table scrolls sideways. Root cause: v1.92.0 took All Strategies from 10 to 13 columns plus Details, 1,591px wide, in a 1,230px space, so Details and the last columns were cut off.
+- **The tables use more of the screen.** All Strategies, the Leaderboard and the Screener now widen past the site's 1,280px column, up to 1,680px, while the heading, tabs and nav stay where they were. Cells are a little tighter (10px padding instead of 16px) and the name column is 245px. All 13 columns now fit from a 1440px window up; narrower windows scroll inside the table as before.
+- **Fixed a sideways page scroll.** v1.92.0's hidden label on the last header escaped the table's scroll box and widened the whole page by up to 770px on narrower windows. The table box now contains it, and that label is gone anyway. Measured: no page-level sideways scroll on any tab at 700, 900, 1023, 1150, 1440 or 1920px.
+- The search placeholder is shorter ("Search names, summaries") so it is no longer cut off; the full description is in its tooltip.
+
+---
+
 ## [1.92.0] - 2026-12-02 - Database: Composer's public symphony record, Details for every row, and a rate-limit check (V2.9)
 
 - **Composer's public record for each symphony.** A new script, `scripts/pull_public_records.py`, reads Composer's keyless public endpoint for every row: watchers, remixes, size in nodes, creator, created date, last logic change, the symphony it was remixed from, community review status, Composer's AI-written description and Composer's own out-of-sample stats. A symphony that returns 404 (deleted or made private) moves to Broken with the reason "Deleted or private on Composer".

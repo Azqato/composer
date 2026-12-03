@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.92.0
+**Version:** 1.92.1
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -6906,7 +6906,7 @@ fields; Section 13 ("Rate Limits") its limit, 250 calls per one-minute window.
 Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge checks on the page
 (sort by Watchers, Details, Remixed From, creator filter count, AI-summary search, Community view).
 
-**Release:** v1.92.0.
+**Release:** v1.92.0. **Follow-up v1.92.1:** Details was cut off (13 columns plus Details needed 1,591px in a 1,230px space). By owner choice Details moved into the pinned name cell, the table panels widen to up to 1,680px on this page only, and cells were tightened, so all columns fit from a 1440px window up (DESIGN.md, Symphony Details).
 
 ### V3.0: Removed (2026-08-15)
 
