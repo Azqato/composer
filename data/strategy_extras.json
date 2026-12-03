@@ -608,6 +608,41 @@
     "total_costs": 387163999.96000004,
     "win_rate": 0.5647151483328958
   },
+  "lever-up-sp-with-a-bond-hedge": {
+    "annualized_turnover": 4.314083094181836,
+    "backtest_floor": {
+      "date": "2009-06-25",
+      "dated": 2,
+      "tickers": [
+        "UPRO"
+      ],
+      "total": 2
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.9999996648944125,
+    "holdings": {
+      "IEF": 3098.5675763836034,
+      "UPRO": 0.0
+    },
+    "holdings_inception": {
+      "IEF": "2002-07-30",
+      "UPRO": "2009-06-25"
+    },
+    "k1_holdings": [],
+    "kurtosis": 4.721036715767784,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.7446873679214024,
+    "sortino_ratio": 0.9947675217793345,
+    "spy_best_day_baseline": null,
+    "symphony_id": "4En6mV5Km5pfgUDouCIF",
+    "tail_ratio": 0.9916864556816571,
+    "top_five_percent_day_contribution": 3.0667563499391064,
+    "top_one_day_contribution": 0.036438499046214344,
+    "top_ten_percent_day_contribution": 5.02227744558843,
+    "total_costs": 6028.62,
+    "win_rate": 0.53891805523853
+  },
   "mean-reversion-py": {
     "annualized_turnover": 7.277500135820963,
     "backtest_floor": {

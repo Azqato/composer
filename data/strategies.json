@@ -5209,5 +5209,147 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes each day. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. Across the record it runs about 1.6 points a year above the recorded {annualized_rate_of_return}, which is what costs on full switches into a 3x fund on volatile days would plausibly take away, and it reproduces the recorded {max_drawdown_abs} max drawdown. Its figures are best read as ranking the regimes, not as returns. The reconstruction covers the whole record, from TQQQ's launch in February 2010."
+  },
+  {
+    "slug": "lever-up-sp-with-a-bond-hedge",
+    "name": "Lever Up S&P with a Bond Hedge",
+    "symphony_url": "https://app.composer.trade/symphony/4En6mV5Km5pfgUDouCIF/details",
+    "symphony_id": "4En6mV5Km5pfgUDouCIF",
+    "annualized_rate_of_return": 0.21219715518183668,
+    "max_drawdown": -0.6333229977365042,
+    "cumulative_return": 27.395279,
+    "calmar_ratio": 0.33505360762238084,
+    "sharpe_ratio": 0.7265342867142792,
+    "standard_deviation": 0.35059832393922796,
+    "min": -0.1746962633129484,
+    "mean": 0.0010108004095492414,
+    "median": 0.001150955239017426,
+    "max": 0.1296765354271363,
+    "trailing_one_month_return": -0.1344372089518463,
+    "trailing_three_month_return": -0.14184681032625435,
+    "trailing_one_year_return": 0.09213502048555156,
+    "backtest_days": 4381,
+    "description": "Lever Up S&P with a Bond Hedge is published on Composer without a named creator, and its own description calls it an adaptation of #ROROMO. It holds UPRO, the 3x S&P 500 fund, while the market is trending up, and moves into intermediate Treasuries when the trend breaks. On 2 December 2026 it was the fifth most-watched symphony in this site's database. It suits someone who wants leveraged index exposure with a simple trend exit, and who can live with whipsaws and deep losses when the exit is late.",
+    "tags": [
+      "leveraged-etfs",
+      "200d-ma"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Lever Up S&P with a Bond Hedge is a one-switch trend follower on the S&P 500. When SPY's 5-day average price is above its 100-day average, it holds UPRO, which aims for three times the index's daily move; when the short average falls below the long one, it holds IEF, a 7 to 10 year Treasury fund, and waits. The bet is the classic trend-following one: sustained uptrends are where leverage pays, and stepping aside when the trend turns avoids the worst of the leveraged fund's collapses. It is in UPRO about 80% of the time, so in practice it is a leveraged index fund with an exit door.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Three cautions matter. First, the exit door is slow: in our reconstruction the strategy still lost 31.6% across the COVID crash and 53.0% across the 2022 bear market, when it was whipsawed in and out of UPRO on bear-market rallies while IEF fell too. Second, the filter costs return as well as saving it: holding UPRO the whole time did about 29.6% a year over the same span, against about 20.1% for the strategy, and the same rule applied to unleveraged SPY lagged simply holding SPY. Third, the years since its logic was last changed, in February 2022, were weak: our reconstruction gained 55.8% in total, about 9.7% a year, against 76.8% for SPY. The 5 and 100 day windows are not a fragile peak; nearby choices land on both sides of it."
+    ],
+    "how_it_works": [
+      "Each day the tree asks one question: is SPY's 5-day moving average of price above its 100-day moving average? If yes, the strategy holds the group Risk ON, which is UPRO (ProShares UltraPro S&P500, 3x the S&P 500). If no, it holds the group Risk OFF, which is IEF (iShares 7-10 Year Treasury Bond ETF). Composer counts the tree at 10 nodes.",
+      "The rebalance setting is none with a 10% corridor. With a single holding on each side, that means the strategy trades only when the answer to the question changes. In our reconstruction that happened 72 times from June 2010 to November 2026, about once every 57 trading days, and UPRO was held on 79.7% of days.",
+      "The two sides of the switch behave very differently. UPRO stretches were long, with a median of about 62 trading days and a longest of 343. IEF stretches were short, with a median of 13 trading days, and 12 of the 37 lasted five days or fewer, which is the signature of a filter that steps out and is pulled back in before a decline develops."
+    ],
+    "signals": [
+      {
+        "name": "SPY 5-Day vs 100-Day Moving Average",
+        "tag": "200d-ma",
+        "type": "Trend",
+        "indicator": [
+          "SMA(5)",
+          "SMA(100)"
+        ],
+        "description": "The only signal. While the 5-day average price of SPY is above its 100-day average the strategy holds UPRO; otherwise it holds IEF. The 5-day average smooths out single-day noise, so the switch needs a few days below the long average to trigger."
+      },
+      {
+        "name": "UPRO Risk On",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Three times the daily move of the S&P 500, held on about 80% of reconstructed days. Those days compounded +1,773.9% in our reconstruction."
+      },
+      {
+        "name": "IEF Risk Off",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Intermediate Treasuries while the trend is down. Across all the days it was held, IEF compounded +8.7% in our reconstruction, so the risk-off side is a waiting room, not a source of return."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Aggressive",
+      "leverage": "Three times the S&P 500 on about 80% of days, through a daily-reset fund whose value decays in choppy markets. The worst single day in the record was {worst_day}.",
+      "hedge": "IEF, intermediate Treasuries, once the trend has broken. It is a hedge only when bonds rise as stocks fall. In 2022 they did not: IEF fell 15.4% from 3 January to 12 October, and the strategy lost 53.0% in our reconstruction across that window.",
+      "concentration": "One holding at a time, either a 3x S&P 500 fund or an intermediate Treasury fund.",
+      "signal": "A single moving-average crossover on SPY. It reacts in days to weeks, so a crash faster than that is taken in full, and choppy markets produce repeated false exits and re-entries. In our reconstruction 20 of the 36 UPRO stretches lost money; a handful of long uptrends carried the rest.",
+      "backtest_limits": "The record begins in 2009, shortly after UPRO launched, and spans one of the strongest periods for US stocks on record. The logic was last changed on 13 February 2022, and the years since have been weak for it relative to the index."
+    },
+    "author_note": "The symphony's own description reads: 'Know when to hold 'em, know when to fold 'em. This strategy uses 100-day moving average to decide what to do. When the market is doing well, the strategy takes on more risk by holding a leveraged S&P 500 ETF. When the market is shaky, it folds into treasury bonds. This strategy is an adaptation of #ROROMO.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold UPRO while SPY's 5-day average is above its 100-day average, hold IEF otherwise. In our reconstruction it was in UPRO on about 80% of days, and those days compounded +1,773.9% while the IEF days added +8.7%. It does best in long, steady uptrends and worst in fast crashes and choppy declines, where the crossover is late out and early back in.",
+      "works_well_in": [
+        "Long steady bull markets. Through 2021 the reconstruction gained 92.2% while SPY gained 30.5%, in UPRO on 99% of days.",
+        "Strong trending years. Through 2024 it gained 47.8% while SPY gained 25.6%.",
+        "Recoveries once the trend is re-established. From 8 April to 31 December 2025 it gained 44.4% while SPY gained 38.5%.",
+        "Slow selloffs that give the crossover time. In the late 2018 selloff it lost 12.8% while SPY fell 19.2% and UPRO 49.9%."
+      ],
+      "struggles_in": [
+        "Bear markets with sharp rallies and falling bonds. Across the 2022 decline it lost 53.0% while SPY fell 24.5%, whipsawed back into UPRO three times and holding a falling IEF in between.",
+        "Fast crashes. Across the COVID crash it lost 31.6%, nearly as much as SPY's 33.7%, because UPRO fell hard in the days before the crossover triggered.",
+        "V-shaped recoveries. Through the COVID recovery it gained 57.5%, level with SPY's 57.4% but far below UPRO's 242.8%, because it stayed in IEF until 26 May 2020.",
+        "Sideways years. In 2026 through 27 November it gained 3.3% while SPY gained 7.4%, after three switches."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Uptrends persist.** The strategy holds three times the index on the view that once the short average is above the long one, the rise tends to continue long enough for leverage to pay.",
+        "**Downtrends are where leveraged funds are destroyed.** Stepping out when the trend breaks is assumed to avoid most of a 3x fund's collapse. Holding UPRO throughout had a worst fall from a peak of about 76.8% in our reconstruction, against about 62.9% for the strategy.",
+        "**Intermediate Treasuries are a safe place to wait.** IEF is assumed to hold its value or rise when stocks fall. That held in 2018 and 2020 and failed in 2022.",
+        "**Trends turn slowly enough to catch.** A 5-day against 100-day crossover needs days to weeks to react, so the strategy assumes declines unfold over that kind of horizon."
+      ],
+      "structural": [
+        "**The return comes from a few long uptrends.** Of 36 reconstructed UPRO stretches, 20 lost money; the four best, starting in September 2010, November 2012, November 2016 and May 2020, gained between 54.9% and 176.9% each.",
+        "**The filter trades return for drawdown.** Holding UPRO throughout gave about 29.6% a year in our reconstruction, against about 20.1% for the strategy. The same rule on unleveraged SPY gave about 9.5% a year against 14.3% for simply holding SPY.",
+        "**The windows are not a fragile peak.** In our reconstruction 5 against 150 days gave about 22.3% a year, 5 against 200 about 22.7%, 10 against 100 about 23.1%, and 5 against 50 about 14.3%, against about 20.1% for the chosen 5 against 100.",
+        "**The years since the logic was set were weak.** From 14 February 2022 to 27 November 2026 the reconstruction gained 55.8%, about 9.7% a year, against 76.8% for SPY.",
+        "**{max_drawdown_abs} is the {deepest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is low**: 72 switches in our reconstruction, about one every 57 trading days, each a full move between two very liquid funds.",
+        "**Our reconstruction starts in June 2010**, about a year after the record does, and gives about 20.1% a year with a worst fall from a peak of about 62.9%, close to the record over a slightly shorter span."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Long steady bull market",
+        "expected": "Strong",
+        "why": "The short average stays above the long one for months, so the strategy holds three times the index through the whole rise.",
+        "example": "2021: SPY +30.5%, UPRO +107.1%. The reconstruction gained 92.2%, in UPRO on 99% of days."
+      },
+      {
+        "regime": "Trending recovery",
+        "expected": "Strong",
+        "why": "Once the crossover turns up, the strategy rides the rest of the recovery at three times the index.",
+        "example": "8 Apr to 31 Dec 2025: SPY +38.5%, UPRO +130.3%. The reconstruction gained 44.4%, in UPRO on 86% of days."
+      },
+      {
+        "regime": "Slow correction",
+        "expected": "Mixed",
+        "why": "A decline that builds over weeks gives the crossover time to move the strategy into bonds before the worst of it.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, UPRO -49.9%, IEF +3.4%. The reconstruction lost 12.8%, in IEF on 84% of days."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "The 5-day average needs several down days to cross below the 100-day, and UPRO can lose a large share of its value in that time.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, UPRO -76.8%, IEF +6.4%. The reconstruction lost 31.6%, moving to IEF at the end of February."
+      },
+      {
+        "regime": "V-shaped recovery",
+        "expected": "Poor",
+        "why": "The crossover turns back up only after the rebound is well under way, so the steepest leveraged gains are missed.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: SPY +57.4%, UPRO +242.8%. The reconstruction gained 57.5%, back in UPRO from 26 May."
+      },
+      {
+        "regime": "Choppy bear market, bonds falling",
+        "expected": "Poor",
+        "why": "Bear-market rallies pull the short average back above the long one, so the strategy buys UPRO near local highs, and the bond side gives no shelter when rates are rising.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, UPRO -63.9%, IEF -15.4%. The reconstruction lost 53.0%, with three separate UPRO stretches."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes each day. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. Across its span the reconstruction gives about 20.1% a year against the recorded {annualized_rate_of_return}, over a slightly shorter period, and a similar worst fall from a peak. Its figures are best read as ranking the regimes, not as returns. The reconstruction starts in June 2010, about a year after the record begins."
   }
 ]

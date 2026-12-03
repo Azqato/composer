@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.98.0] - 2026-12-02 - New strategy: Lever Up S&P with a Bond Hedge (V2.10, 5 of 20)
+
+- **Lever Up S&P with a Bond Hedge joins the curated library** (29 strategies). UPRO, the 3x S&P 500 fund, while SPY's 5-day average price is above its 100-day average, and IEF, intermediate Treasuries, otherwise. Its own description calls it an adaptation of #ROROMO. The fifth most-watched symphony in the database. This completes V2.10 batch 1.
+- What the reconstruction shows: it holds UPRO about 80% of the time and earns its return in a few long uptrends; 20 of its 36 UPRO stretches lost money. The crossover is slow, so it still lost 31.6% across the COVID crash and 53.0% across 2022, when it was whipsawed back into UPRO three times while IEF fell too. Since its logic was last changed in February 2022 it gained about 9.7% a year against about 12.6% for SPY.
+
+---
+
 ## [1.97.0] - 2026-12-02 - New strategy: Buy the Dips: Nasdaq 100 (V2.10, 4 of 20)
 
 - **Buy the Dips: Nasdaq 100 joins the curated library** (28 strategies). Short-term bonds almost all the time, TQQQ for a day or two after the Nasdaq-100 falls more than 5% in a week. Its own description says it was developed by Composer. The fourth most-watched symphony in the database.
