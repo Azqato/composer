@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.108.0] - 2026-12-03 - New strategy: Ride the Oil Trend (V2.10, 13 of 20)
+
+- **Ride the Oil Trend joins the curated library** (37 strategies). Once a month it holds the oil fund DBO if DBO rose over the last 21 trading days, and otherwise an inverse-volatility mix of TIP, IEI and GLD. Its own description says it was developed by Composer. The twenty-third most-watched symphony in the database.
+- What the reconstruction shows: the timing beat holding oil (about 5.8% a year against roughly zero for DBO from March 2010), but almost all of it came in the 2021-22 and 2026 oil booms; from 2010 to 2021 it made about 1.9% a year. Other lookbacks from 10 to 200 days did worse, so the 21-day choice is fragile. The page notes that its description calls IEI short-term when it holds 3 to 7 year Treasuries.
+
+---
+
 ## [1.107.0] - 2026-12-03 - New strategy: Copy Ray Dalio (V2.10, 12 of 20)
 
 - **Copy Ray Dalio joins the curated library** (36 strategies). Five funds at fixed weights, reset yearly: 30% VTI, 40% TLT, 15% IEF, 7.5% DBC and 7.5% GLD. Its own description says it is modeled after Bridgewater's All Weather Fund and was adapted by Composer. The sixteenth most-watched symphony in the database.

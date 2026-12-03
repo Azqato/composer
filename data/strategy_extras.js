@@ -1230,6 +1230,52 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 20946402.78,
     "win_rate": 0.5686537173476223
   },
+  "ride-the-oil-trend": {
+    "annualized_turnover": 5.444444350007308,
+    "backtest_floor": {
+      "date": "2007-01-11",
+      "dated": 4,
+      "tickers": [
+        "IEI"
+      ],
+      "total": 4
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.7423550916156787,
+    "holdings": {
+      "DBO": 1789.4827925270404,
+      "GLD": 0.0,
+      "IEI": 0.0,
+      "TIP": 0.0
+    },
+    "holdings_inception": {
+      "DBO": "2007-01-05",
+      "GLD": "2004-11-18",
+      "IEI": "2007-01-11",
+      "TIP": "2003-12-05"
+    },
+    "k1_holdings": [
+      {
+        "held": true,
+        "name": "Invesco DB Oil Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBO"
+      }
+    ],
+    "kurtosis": 6.897756336611675,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.3527202165765513,
+    "sortino_ratio": 0.5984031883844141,
+    "spy_best_day_baseline": null,
+    "symphony_id": "aw42jPNspqEl3RklAoPe",
+    "tail_ratio": 0.9645758177857351,
+    "top_five_percent_day_contribution": 5.964161248275606,
+    "top_one_day_contribution": 0.07063116171525353,
+    "top_ten_percent_day_contribution": 9.187056016179941,
+    "total_costs": 1878.09,
+    "win_rate": 0.5230243313895033
+  },
   "s90-half-low-catch": {
     "annualized_turnover": 75.62714224072144,
     "backtest_floor": {

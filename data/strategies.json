@@ -6327,5 +6327,137 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights, reset on the first trading day of each year, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first four years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "ride-the-oil-trend",
+    "name": "Ride the Oil Trend",
+    "symphony_url": "https://app.composer.trade/symphony/aw42jPNspqEl3RklAoPe/details",
+    "symphony_id": "aw42jPNspqEl3RklAoPe",
+    "annualized_rate_of_return": 0.07196930160024162,
+    "max_drawdown": -0.44818980571177147,
+    "cumulative_return": 2.9422309999999996,
+    "calmar_ratio": 0.16057772997747455,
+    "sharpe_ratio": 0.4275100317236069,
+    "standard_deviation": 0.21881961200478947,
+    "min": -0.11878449410064806,
+    "mean": 0.0003712205526583925,
+    "median": 0.0003564157727755646,
+    "max": 0.10173704988306698,
+    "trailing_one_month_return": -0.1671076666817376,
+    "trailing_three_month_return": 0.012873427016494299,
+    "trailing_one_year_return": 0.7679434398880636,
+    "backtest_days": 4973,
+    "description": "Ride the Oil Trend is published on Composer without a named creator, and its own description says it was developed by Composer. Once a month it checks whether the oil fund DBO has risen over the last 21 trading days: if so it holds DBO, and if not it holds a mix of inflation-protected Treasuries, intermediate Treasuries and gold. On 2 December 2026 it was the twenty-third most-watched symphony in this site's database. It suits someone who wants tactical oil exposure and accepts long flat years between oil booms.",
+    "tags": [
+      "momentum"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Ride the Oil Trend is a one-month trend filter on oil. On the first trading day of each month it looks at DBO, a fund that holds crude oil futures, and asks one question: is it up over the last 21 trading days? If yes, the whole portfolio goes into DBO for the month. If no, it goes into a hedge of TIP (inflation-protected Treasuries), IEI (3 to 7 year Treasuries) and GLD (gold), weighted so that the calmest fund gets the most money. The idea, in its own description, is that holding an oil fund outright suffers from the cost of rolling futures, and timing can avoid the worst of the declines.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from March 2010 says the timing does add value against oil itself: holding DBO throughout returned about -0.1% a year, the strategy about 5.8%. But almost all of that came in two oil booms. From March 2010 to the end of 2021 it made about 1.9% a year, and its worst fall from a peak, from January 2012 to December 2015, took until February 2021 to recover. Since then oil has rallied twice, and from February 2022 to November 2026 it did about 13.3% a year, most of it in 2026. The one-month lookback is also a fragile choice: other lookbacks from 10 to 200 days gave between about -0.1% and 5.6% a year in our reconstruction."
+    ],
+    "how_it_works": [
+      "The tree is one condition. If DBO's cumulative return over the last 21 trading days is above zero, the strategy holds DBO alone, in a group called Long oil. Otherwise it holds the Hedge group: TIP, GLD and IEI, weighted by the inverse of their volatility over the last 26 trading days. Composer counts the tree at 12 nodes.",
+      "The rebalance setting is monthly, so the test is run on the first trading day of each month, and the holdings, and the hedge weights, are fixed until the next month begins. A sharp oil fall in the middle of a month is held through.",
+      "In our reconstruction from March 2010 it held DBO in 109 of 201 months and switched between oil and the hedge 84 times. In the hedge, inverse volatility put on average about 52% in IEI, 35% in TIP and 13% in gold, because gold moves the most of the three."
+    ],
+    "signals": [
+      {
+        "name": "DBO 21-Day Return Above Zero",
+        "tag": "momentum",
+        "type": "Threshold",
+        "indicator": [
+          "Return(21)"
+        ],
+        "description": "The only test. If the oil fund is up over the last 21 trading days, hold it for the month; otherwise move to the hedge. Checked on the first trading day of each month."
+      },
+      {
+        "name": "Inverse Volatility Hedge (26 Days)",
+        "tag": "momentum",
+        "type": "Composition",
+        "indicator": [],
+        "description": "When oil is not trending up, TIP, IEI and GLD are weighted by the inverse of their volatility over the last 26 trading days, so the calmest bond fund gets about half the money and gold the least."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Aggressive",
+      "leverage": "None. DBO holds oil futures without leverage; the hedge is three plain bond and gold funds.",
+      "hedge": "The hedge group is a place to wait, not a hedge against oil. While the strategy holds DBO, nothing protects it, and a month-long test cannot exit a crash that starts mid-month.",
+      "concentration": "Total when it is in oil: 100% in a single commodity futures fund. Oil can lose a large share of its value in weeks, as it did in early 2020.",
+      "signal": "A single one-month momentum test on a volatile commodity, so it often switches on noise: 84 switches in 201 months in our reconstruction. The result depends heavily on the 21-day lookback and on checking monthly rather than quarterly, which in our reconstruction cut the return to about 0.6% a year.",
+      "backtest_limits": "The record starts in 2007, when DBO launched, and includes the 2008 oil spike and collapse, which our reconstruction does not cover. The logic was last changed on 13 February 2022, and the years since contain two strong oil rallies, which flatter it relative to the decade before."
+    },
+    "author_note": "The symphony's own description reads: 'Oil, but smarter. Buying and holding an oil ETF can be less than ideal because oil ETFs typically invest in oil futures and can suffer from negative roll yields. To help, this symphony adds in smart timing. If oil has recently been doing well, it holds an oil futures ETF. If not, it takes it easy with low-risk assets like gold and short-term treasury bonds. This symphony was developed by Composer.' The bond funds in the tree are TIP and IEI, which holds 3 to 7 year Treasuries rather than short-term ones. Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Each month, hold the oil fund DBO if it rose over the last 21 trading days, and otherwise a mix of Treasuries and gold. In our reconstruction from March 2010 it did about 5.8% a year against roughly zero for holding DBO. It shines in long oil rallies and suffers when oil chops sideways or collapses in steps.",
+      "works_well_in": [
+        "Oil booms. From January 2021 to June 2022 the reconstruction gained 102.4% while DBO gained 155.2%, holding oil on 82% of days.",
+        "Stock bear markets driven by inflation. Across the 2022 decline it gained 26.5% while SPY fell 24.5%.",
+        "Crashes that begin after oil has already turned down. Through the COVID crash it was in the hedge throughout and gained 1.3% while SPY fell 33.7%.",
+        "Sharp new oil rallies. In 2026 through 27 November it gained 78.6% against DBO's 83.3%."
+      ],
+      "struggles_in": [
+        "Choppy oil prices. In 2012 it lost 20.7% while DBO lost 12.6%, as monthly switches bought rallies after they had run and sold dips after they had fallen.",
+        "Long oil collapses. From June 2014 to February 2016 it lost 21.7% while a 60/40 mix was flat; DBO fell 77.2%.",
+        "Stock bull markets. In 2024 it gained 3.3% while SPY gained 25.6%, and in 2019 it lost 4.0% while SPY gained 31.1%.",
+        "Sudden oil crashes mid-month. In the 2025 spring drawdown it lost 19.0%, more than DBO's 17.2% fall."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Oil trends persist for at least a month.** A rise over the last 21 trading days is assumed to say something about the next month.",
+        "**Holding oil futures outright is costly.** Rolling futures contracts can lose money even when the oil price is flat, so time out of oil is assumed to save that cost.",
+        "**Treasuries and gold are a safe place to wait.** The hedge is assumed to hold its value while oil is out of favour.",
+        "**One commodity is enough.** All the risk sits in oil when the test is passed, on the view that a trend filter makes that concentration acceptable."
+      ],
+      "structural": [
+        "**Timing beat holding oil.** In our reconstruction from March 2010, holding DBO throughout returned about -0.1% a year and holding the hedge throughout about 3.1%, against 5.8% for the strategy.",
+        "**Almost all of the return came in two oil booms.** From March 2010 to the end of 2021 the reconstruction made about 1.9% a year. Oil days multiplied the money by about 2.3 over the whole span and hedge days by only about 1.1.",
+        "**The settings are fragile.** In our reconstruction lookbacks of 10, 42, 63, 126 and 200 days gave between about -0.1% and 5.6% a year, against 5.8% for 21 days. Thresholds from minus 5% to plus 5% gave between about 4.8% and 9.2%, and checking quarterly instead of monthly gave about 0.6%.",
+        "**The years since the logic was set were its best.** From 14 February 2022 to 27 November 2026 the reconstruction gained 81.3%, about 13.3% a year, against 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is moderate**: at most one switch a month, 84 in 201 reconstructed months, in liquid funds, though DBO itself trades futures with roll costs inside the fund."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Oil boom",
+        "expected": "Strong",
+        "why": "Oil stays above its level of a month earlier for months at a time, so the strategy holds DBO through most of the rally.",
+        "example": "2021 to mid 2022, 4 Jan 2021 to 8 Jun 2022: DBO +155.2%. The reconstruction gained 102.4%, holding DBO on 82% of days."
+      },
+      {
+        "regime": "Inflationary stock bear market",
+        "expected": "Strong",
+        "why": "Oil rises while stocks and bonds fall, and the strategy is in oil.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, DBO +20.2%. The reconstruction gained 26.5%, holding DBO on 64% of days."
+      },
+      {
+        "regime": "Crash after oil has turned",
+        "expected": "Strong",
+        "why": "If oil was already falling at the start of the month, the strategy sits in Treasuries and gold through the crash.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, DBO -36.6%. The reconstruction gained 1.3%, in the hedge throughout."
+      },
+      {
+        "regime": "Stock bull market, flat oil",
+        "expected": "Poor",
+        "why": "The strategy never holds stocks, so a stock rally passes it by, and flat oil gives the trend test nothing to follow.",
+        "example": "2024: SPY +25.6%, DBO +8.6%. The reconstruction gained 3.3%, in the hedge on 67% of days."
+      },
+      {
+        "regime": "Choppy oil",
+        "expected": "Poor",
+        "why": "A one-month test switches into oil after a rise and out after a fall, so a sideways market costs it on both legs.",
+        "example": "2012: DBO -12.6%. The reconstruction lost 20.7%, holding DBO on 59% of days."
+      },
+      {
+        "regime": "Long oil collapse",
+        "expected": "Poor",
+        "why": "The test steps out of oil after each leg down, but each brief rebound pulls it back in before the next leg.",
+        "example": "Oil collapse, 20 Jun 2014 to 11 Feb 2016: DBO -77.2%. The reconstruction lost 21.7%, holding DBO on 22% of days."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, on the first trading day of each month. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. The reconstruction starts in March 2010, so it does not cover the record's first three years or the 2008 oil collapse; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ]
