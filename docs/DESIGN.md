@@ -430,8 +430,9 @@ Mobile-first. Base styles target the smallest viewport; media queries add comple
 | `0px` (base) | All elements | Single-column layout; mobile nav visible; hamburger shown |
 | `480px` | `.nav-logo-text` | Site name text appears next to 🗺️ emoji in nav |
 | `640px` | `.grid-3` | Strategy/glossary card grid changes from 1-column to 2-column |
-| `768px` | `.nav-links`, `.nav-cta`, `.nav-hamburger` | Desktop nav links appear; hamburger hides; nav CTA appears |
-| `1024px` | `.grid-3`, `.grid-2`, `.detail-sidebar-sticky` | Grid-3 goes to 3-column; Grid-2 (detail layout) goes to `2fr 1fr`; sidebar becomes sticky |
+| `768px` | `.nav-cta` | The nav's Open Composer button appears beside the hamburger |
+| `1024px` | `.grid-3`, `.grid-2`, `.detail-sidebar-sticky`, `.nav-links`, `.nav-hamburger` | Grid-3 goes to 3-column; Grid-2 (detail layout) goes to `2fr 1fr`; sidebar becomes sticky; desktop nav links appear and the hamburger hides (v1.92.2; was 768px) |
+| `1024px` to `1199.98px` | `.nav-links`, `.nav-link`, `.nav-logo-text` | Compact nav band: link gap 2px, link padding `6px 8px`, wordmark hidden (the 🗺️ mark stays) |
 
 **One max-width query also exists**, and it is the only rule in the stylesheet that runs the other
 direction:
@@ -454,7 +455,7 @@ break `position: sticky` and `position: fixed` inside it.
 
 ### Navigation
 
-**Desktop nav (768px+):**
+**Desktop nav (1024px+; compact from 1024px to 1199px):**
 
 - Fixed to top of viewport; `z-index: 100`; height: `56px` (`--nav-height`)
 - Background: `rgba(22, 25, 31, 0.95)` with `backdrop-filter: blur(8px)` and `border-bottom: 1px solid var(--color-border)`
@@ -464,7 +465,9 @@ break `position: sticky` and `position: fixed` inside it.
 - "Open Composer ↗" button: `.btn-outline-green`: green border, green text; switches to green bg on hover
 - Active route detection: `isActive()` function in `renderNav()` in `js/app.js`
 
-**Mobile nav (< 768px):**
+**Why 1024px (v1.92.2).** The nine top-level links need about 690px. From 768px to about 1,100px the links, theme toggle and Open Composer button did not fit, and the button was clipped off the right edge (by up to 252px at 860px). Measured after the change: no clipping and no sideways scroll from 800px to 1440px, with 45px to spare at 1024px.
+
+**Mobile nav (< 1024px; the Open Composer button also shows beside the hamburger from 768px):**
 
 - Hamburger button: `36x36px`, `border-radius: --radius-md`; three `1.5px` bars
 - Hamburger animates to X when open: bar 1 → `translateY(6.5px) rotate(45deg)`, bar 2 → `opacity: 0`, bar 3 → `translateY(-6.5px) rotate(-45deg)`

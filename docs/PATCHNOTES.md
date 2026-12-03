@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.92.2] - 2026-12-02 - Nav: the Open Composer button is no longer cut off on mid-size windows
+
+- **The nav fits at every width.** Between 768px and about 1,100px the nine nav links, the theme toggle and the Open Composer button needed more room than the bar had, so the button was clipped off the right edge (by up to 252px at 860px). The links now move into the hamburger menu below 1024px, with the Open Composer button beside it. From 1024px to 1199px the links are slightly tighter and the "Composer Atlas" wordmark hides (the map mark stays). Measured in headless Edge: no clipping and no sideways scroll from 800px to 1440px.
+- **Public database: 3 duplicates swapped out.** A manual check of the 224 public symphonies found three duplicate pairs (one identical tree; two whose trees differ only in description text or a category tag). The owner kept the original or oldest of each; the copies are flagged duplicate and the rankings were backfilled, so the public set is still 224.
+
+---
+
 ## [1.92.1] - 2026-12-02 - Database: Details no longer cut off; the tables use more of the screen
 
 - **Details sits beside each symphony's name**, with the caution icon, instead of in a last column. The name column is pinned, so Details is always on screen even when the table scrolls sideways. Root cause: v1.92.0 took All Strategies from 10 to 13 columns plus Details, 1,591px wide, in a 1,230px space, so Details and the last columns were cut off.

@@ -471,8 +471,18 @@ p { color: var(--color-secondary); }
   gap: 4px;
 }
 
-@media (min-width: 768px) {
+/* The nine top-level links need about 690px, so they share the bar with the
+   theme toggle and the Open Composer button only from 1024px; below that they
+   live in the hamburger drawer. 1024-1199px is a compact band: tighter links
+   and the wordmark hidden (the map mark stays), or the button is clipped. */
+@media (min-width: 1024px) {
   .nav-links { display: flex; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .nav-links { gap: 2px; }
+  .nav-link { padding: 6px 8px; }
+  .nav-logo-text { display: none; }
 }
 
 .nav-link {
@@ -609,7 +619,7 @@ p { color: var(--color-secondary); }
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-hamburger { display: none; }
 }
 
