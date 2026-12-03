@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.104.1] - 2026-12-03 - Creator labels in both database spreadsheets
+
+- **`Full Database.xlsx` and `Public Database.xlsx` now have a `creator_label` column** right after `symphony_id`, using the same priority as the Database page: the Atlas name (zoop), else the solarwolf number, else Composer's number. It is blank for Composer's own symphonies, which have no creator.
+- `export_full_database_to_xlsx.py --public-creators` fills that one column in the hand-edited public sheet and leaves every other cell alone. The full export now includes every field any row has (it used to take its columns from the first row only) and writes all nested values as JSON text.
+
+---
+
 ## [1.104.0] - 2026-12-03 - Readable creator labels on the Database page (V2.11)
 
 - **The Creator filter now shows each creator by a short label instead of "Creator of X (+N more)".** In priority order: a name set by hand in Atlas (zoop), the solarwolf database's creator number (502 of 518 creators), or Composer's own numeric creator id (the other 16). Atlas never invents a number, so nothing can collide. The list is ordered names first, then solarwolf numbers, then Composer numbers.

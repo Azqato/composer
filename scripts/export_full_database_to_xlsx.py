@@ -21,6 +21,12 @@ when its value is actually a dict/list.
 
 Usage:
     python scripts/export_full_database_to_xlsx.py
+    python scripts/export_full_database_to_xlsx.py --public-creators
+
+--public-creators (v1.104.1) fills only the creator_label column of the hand-edited
+data/Public Database.xlsx (inserted after symphony_id if missing) and leaves every
+other cell alone. Both files carry creator_label: the Atlas name, else the solarwolf
+number, else Composer's number (docs/PRD.md V2.11).
     python scripts/export_full_database_to_xlsx.py --seed-public
 
 --seed-public (v1.84.0) creates data/Public Database.xlsx instead: the same
@@ -55,7 +61,13 @@ def main():
         print("No entries in database.json, nothing to export.")
         return
 
-    headers = list(entries[0].keys())
+    # Every field any row has, in first-seen order (rows gain fields over time,
+    # so the first row alone is not enough), plus creator_label (V2.11) right
+    # after symphony_id: the Atlas name, else solarwolf number, else Composer's.
+    headers = list(dict.fromkeys(k for e in entries for k in e))
+    headers.insert(headers.index("symphony_id") + 1, "creator_label")
+    if "--public-creators" in sys.argv[1:]:
+        return update_public_creators(entries)
     out_path = XLSX_PATH
     if "--seed-public" in sys.argv[1:]:
         out_path = pdb.PUBLIC_XLSX
@@ -72,10 +84,10 @@ def main():
     for entry in entries:
         row = []
         for key in headers:
-            val = entry.get(key)
+            val = pdb.creator_label(entry) if key == "creator_label" else entry.get(key)
             if key in JSON_FIELDS and val is not None:
                 val = json.dumps(val, ensure_ascii=False)
-            elif key == "error" and isinstance(val, (dict, list)):
+            elif isinstance(val, (dict, list)):  # error, composer_oos, ai_summary, ...
                 val = json.dumps(val, ensure_ascii=False)
             elif key == "refresh_date" and val:
                 val = date.fromisoformat(val)
@@ -84,6 +96,36 @@ def main():
 
     wb.save(out_path)
     print(f"Wrote {len(entries)} rows ({len(headers)} columns) to {out_path.name}")
+
+
+def update_public_creators(entries):
+    """Fill the creator_label column of the hand-edited Public Database.xlsx,
+    inserting it after symphony_id if absent. Touches nothing else in the sheet."""
+    path = pdb.PUBLIC_XLSX
+    if not path.exists():
+        raise SystemExit(f"{path.name} not found.")
+    labels = {e.get("symphony_id"): pdb.creator_label(e) for e in entries}
+    wb = openpyxl.load_workbook(path)
+    ws = wb.worksheets[0]
+    header = [c.value for c in ws[1]]
+    if "creator_label" in header:
+        col = header.index("creator_label") + 1
+    else:
+        col = header.index("symphony_id") + 2
+        ws.insert_cols(col)
+        ws.cell(row=1, column=col, value="creator_label")
+    id_col = [c.value for c in ws[1]].index("symphony_id") + 1
+    filled = blank = 0
+    for r in range(2, ws.max_row + 1):
+        sid = ws.cell(row=r, column=id_col).value
+        if not sid:
+            continue
+        val = labels.get(str(sid).strip())
+        ws.cell(row=r, column=col, value=val)
+        filled += val is not None
+        blank += val is None
+    wb.save(path)
+    print(f"{path.name}: creator_label filled on {filled} rows, blank on {blank} (no creator: Composer's own symphonies)")
 
 
 if __name__ == "__main__":

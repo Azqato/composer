@@ -110,6 +110,17 @@ def hidden_curated_ids():
     return [s["symphony_id"] for s in strategies() if s.get("symphony_id") and s.get("hidden")]
 
 
+def creator_label(entry):
+    """A row's creator label in the owner's priority order (PRD V2.11): the
+    Atlas name, else the solarwolf number, else Composer's number; None when the
+    row has no creator (Composer's own symphonies). Numbers stay ints."""
+    for key in ("creator_name", "creator_sw", "creator_number"):
+        v = entry.get(key)
+        if v not in (None, ""):
+            return v
+    return None
+
+
 def read_xlsx_ids():
     """symphony_ids listed in data/Public Database.xlsx, in sheet order.
 
