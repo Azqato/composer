@@ -4925,5 +4925,146 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction is this symphony's fixed 90/10 mix evaluated over those closes with a yearly reset. It has no fees and no slippage, but for two index funds traded once a year those are negligible, and across the whole record it matches the recorded {annualized_rate_of_return} annualized return and {max_drawdown_abs} max drawdown to within a hundredth of a point. The reconstruction covers the whole record, from VOO's first trading day on 9 September 2010."
+  },
+  {
+    "slug": "hedgefundies-refined-leveraged-stocks-and-bonds-with-a-hedge",
+    "name": "Hedgefundies Refined: Leveraged Stocks and Bonds with a Hedge",
+    "symphony_url": "https://app.composer.trade/symphony/GRJDa5zW93bZJwPDijdu/details",
+    "symphony_id": "GRJDa5zW93bZJwPDijdu",
+    "annualized_rate_of_return": 0.18799371666375464,
+    "max_drawdown": -0.587306480384468,
+    "cumulative_return": 18.995618,
+    "calmar_ratio": 0.3200947425962139,
+    "sharpe_ratio": 0.8241294578015741,
+    "standard_deviation": 0.24589870261915,
+    "min": -0.0724000468868129,
+    "mean": 0.0008041760494588516,
+    "median": 0.0012450706268405387,
+    "max": 0.14082134020616177,
+    "trailing_one_month_return": -0.17510231694819656,
+    "trailing_three_month_return": -0.1917060732305813,
+    "trailing_one_year_return": -0.15826272311084022,
+    "backtest_days": 4381,
+    "description": "Hedgefundies Refined is published on Composer without a named creator, and its own description says it was developed by Composer as a responsive adaptation of #HFEA, the leveraged stock-and-bond mix popularised on the Bogleheads forum by a member known as Hedgefundie. Most of the time it holds that mix of 3x S&P 500 and 3x long Treasury funds; when the S&P 500 has just dropped sharply it steps into gold and short and intermediate Treasuries instead. On 2 December 2026 it was the third most-watched symphony in this site's database. It suits an investor who wants the leveraged risk-parity idea with an emergency exit, and who understands that the exit does not cover every kind of decline.",
+    "tags": [
+      "leveraged-etfs",
+      "max-drawdown"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Hedgefundies Refined is a bet that leveraged stocks and leveraged long bonds will keep offsetting each other, with one tripwire for the moments they do not. It holds 55% UPRO and 45% TMF, both 3x funds, on about nine days in ten, and only when the S&P 500 has fallen more than 5% within the last ten trading days does it move into a four-way basket of intermediate Treasuries, gold, inflation-protected Treasuries and short-term bonds. That tripwire is built for fast shocks, and in a fast shock it works beautifully. What it cannot do is protect against a slow decline in which stocks and bonds fall together, because a market can lose a great deal without ever dropping 5% in ten days. It is best understood as the original leveraged mix with a crash detector bolted on, not as a different strategy.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Four cautions matter. First, the entire result depends on stocks and long bonds moving in opposite directions, which held for most of the record and broke in 2022, when the reconstruction lost 53.0% as both legs fell more than 60%. Second, the years since the logic was last changed, in February 2022, are its honest test, and across them the reconstruction lost 6.4% while SPY gained 76.8%. Third, the 5% threshold sets the trade-off between return and drawdown almost mechanically: tighter thresholds cut both, looser ones raise both, so the chosen value is a point on a curve rather than a discovery. Fourth, everything here is 3x leveraged and the record begins in 2009, so it has never seen a long period of rising rates before 2022."
+    ],
+    "how_it_works": [
+      "The tree has one test. Each day it computes SPY's maximum drawdown over the last 10 trading days, the largest fall from a high to a later low inside that window. If it is under 5%, the strategy is in its Risk ON group: 55% UPRO (3x S&P 500) and 45% TMF (3x 20+ year Treasuries), the #HFEA mix. Otherwise it is in its Risk OFF group: equal quarters of IEI (3 to 7 year Treasuries), GLD (gold), TIP (inflation-protected Treasuries) and BSV (short-term bonds). Composer counts the tree at 14 nodes.",
+      "The rebalance setting is none with a 5% corridor. The strategy trades when the test flips between the two groups, and otherwise lets the weights drift until one strays more than five percentage points from its target, at which point the whole mix is reset. In our reconstruction that produced one change of holdings every 42.8 trading days.",
+      "The exit is quick and the return to risk is slow by construction. The test looks back only ten days, so it trips on the first sharp drop, and it releases as soon as the last ten days no longer contain a 5% fall. In our reconstruction the strategy spent 91.5% of days in Risk ON. Its 50 stretches in Risk OFF had a median length of 7 trading days, 19 of them lasted five days or fewer, and the longest lasted 34."
+    ],
+    "signals": [
+      {
+        "name": "SPY 10-Day Max Drawdown Under 5%",
+        "tag": "max-drawdown",
+        "type": "Threshold",
+        "indicator": [
+          "Max Drawdown(10)"
+        ],
+        "description": "The only test in the tree. A drop of 5% or more inside the last ten trading days switches the whole portfolio from the leveraged mix to the defensive basket; when the window no longer contains such a drop it switches back. It responds to speed, not to the size of a decline, so a slow bear market can pass underneath it."
+      },
+      {
+        "name": "Risk ON: 55/45 UPRO and TMF",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "The #HFEA mix: 3x S&P 500 and 3x long Treasuries, relying on stocks and long bonds offsetting each other. Held on 91.5% of reconstructed days."
+      },
+      {
+        "name": "Risk OFF: IEI, GLD, TIP, BSV",
+        "tag": "max-drawdown",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Equal quarters of intermediate Treasuries, gold, inflation-protected Treasuries and short-term bonds, none leveraged. It is a parking place, not a source of return: across all its days in the reconstruction it compounded +5.1% in total."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Aggressive",
+      "leverage": "Both Risk ON holdings are 3x funds and they make up 91.5% of the capital deployed in our reconstruction. Leverage on both legs is what produces the return, and the {max_drawdown_abs} max drawdown when the legs fall together.",
+      "hedge": "Two layers. The intended one is TMF offsetting UPRO, which works when bonds rally as stocks fall. The second is the 10-day drawdown test, which moves the portfolio into unleveraged defensive assets after a sharp drop. Neither protects against a slow decline with rising rates, which is what 2022 was.",
+      "concentration": "Two funds most of the time, both leveraged, covering US large caps and long Treasuries. The defensive basket is more diversified but rarely held.",
+      "signal": "A single speed-of-decline test with a fixed 5% threshold and a 10-day window. Changing either moves the result a lot: in our reconstruction a 3% threshold gave about 12.0% a year with a 45.3% drawdown and a 10% threshold about 20.2% with a 70.2% drawdown.",
+      "backtest_limits": "The record begins in 2009, after TMF and UPRO launched, and covers a period in which long bonds mostly rallied whenever stocks fell. The logic was last changed on 13 February 2022, so the years before that are a backtest of a design chosen afterwards. Our reconstruction starts in February 2010 because of the price history available, covering 4,233 of the record's {backtest_days} days."
+    },
+    "author_note": "The symphony's own description reads: 'A responsive adaptation of #HFEA to weather the inevitable storms. This strategy uses drops in the S&P 500 to decide what to do. When the market is steady, it takes on risk by following #HFEA to invest in leveraged equity and bond funds. When the market is shaky, the strategy instead invests in safer assets like gold and short-term bonds. This symphony was developed by Composer.' Composer's public record lists no creator for it. The plain 55/45 mix it adapts is published separately on Composer as Hedgefundies: Leveraged Stocks and Bonds.",
+    "tldr": {
+      "thesis": "The #HFEA mix of 55% UPRO and 45% TMF, both 3x funds, with a crash detector: when SPY drops 5% inside ten trading days it moves into gold and unleveraged Treasuries until the drop clears. It sat in the leveraged mix on 91.5% of days in our reconstruction. Against the plain 55/45 mix the detector cost about 3.7 points a year and cut the max drawdown by about 13 points. It did nothing for 2022, when stocks and bonds fell together.",
+      "works_well_in": [
+        "Fast crashes, which the 10-day test catches within days. Across the COVID crash the reconstruction lost 8.6% while SPY fell 33.7% and UPRO 76.8%, holding the defensive basket on 83% of days.",
+        "Steady bull markets with stable or falling rates. Through 2021 the reconstruction gained 40.4% against SPY's 30.5%, in the leveraged mix on every day.",
+        "Selloffs where Treasuries rally. In the late 2018 selloff TMF gained 14.4% while UPRO fell 49.9%, and the reconstruction lost 16.5% against SPY's 19.2%.",
+        "Long uninterrupted uptrends, where UPRO carries the portfolio. Its longest stretch in the leveraged mix lasted 397 trading days."
+      ],
+      "struggles_in": [
+        "Slow bear markets with rising rates. Across the 2022 decline the reconstruction lost 53.0% while SPY fell 24.5%, because UPRO fell 63.9% and TMF 68.8% and the test was tripped on only about a third of days.",
+        "Years when stocks rise and long bonds fall. Through 2024 UPRO gained 66.6% and TMF lost 34.6%, and the reconstruction gained only 6.0% against SPY's 25.6%.",
+        "The period since its logic was set. From 14 February 2022 to 27 November 2026 the reconstruction lost 6.4% while SPY gained 76.8%, and TMF lost 84.6%.",
+        "Choppy markets. Of its 50 stretches in the defensive basket, 19 lasted five trading days or fewer, each one a round trip out of and back into both leveraged funds."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Leveraged stocks and leveraged long bonds offset each other.** The Risk ON mix only makes sense if long Treasuries rally when stocks fall. That held through most of the record and failed in 2022.",
+        "**A sharp short-term drop warns of a larger one.** The exit fires on a 5% fall inside ten trading days, on the view that speed signals danger.",
+        "**Gold and unleveraged Treasuries are safe to wait in.** The defensive basket is assumed to hold its value through the stretches it is used. Across all its days in our reconstruction it compounded +5.1%.",
+        "**Daily-reset leverage is survivable at this mix.** Both legs are 3x funds that lose ground in volatile, directionless markets, and the strategy assumes the offsetting between them keeps that decay manageable."
+      ],
+      "structural": [
+        "**The leveraged mix is the strategy.** Risk ON was held on 91.5% of reconstructed days, and UPRO and TMF are 91.5% of all capital deployed. The four defensive funds share the remaining 8.5%.",
+        "**The detector trades return for drawdown.** The plain 55/45 mix rebalanced quarterly returned about 22.3% a year in our reconstruction, about 3.7 points more than with the detector, and its worst fall from a peak was about 13 points deeper.",
+        "**The threshold is a dial, not a discovery.** In our reconstruction a 3% threshold gave about 12.0% a year and a 45.3% drawdown, 4% about 15.0% and 52.8%, 6% about 20.1% and 67.4%, and 10% about 20.2% and 70.2%. A 20-day window instead of 10 gave about 12.3% and 45.1%.",
+        "**The logic was last changed on 13 February 2022.** Everything before that date is a backtest of a design chosen afterwards, and from that date to 27 November 2026 the reconstruction lost 6.4% while SPY gained 76.8%.",
+        "**The record covers an unusually bond-friendly era.** It begins in 2009, after both leveraged funds launched, and until 2022 long Treasuries mostly rose when stocks fell.",
+        "**{max_drawdown_abs} is the {deepest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is moderate**, at one change of holdings every 42.8 trading days in our reconstruction, though each switch moves the whole portfolio and none of the figures here carries a commission, a spread or a slippage assumption."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Fast crash",
+        "expected": "Strong",
+        "why": "A 5% drop inside ten days trips the test almost immediately and moves the whole portfolio out of both leveraged funds.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, UPRO -76.8%, TMF +35.7%. The reconstruction lost 8.6%, in the defensive basket on 83% of days."
+      },
+      {
+        "regime": "Steady bull market",
+        "expected": "Strong",
+        "why": "With no sharp drops the strategy stays in 3x stocks and bonds throughout, and leveraged equity carries it.",
+        "example": "2021: SPY +30.5%, UPRO +107.1%, TMF -19.5%. The reconstruction gained 40.4%, in the leveraged mix on every day."
+      },
+      {
+        "regime": "Recovery off a low",
+        "expected": "Mixed",
+        "why": "The test releases only once the last ten days are free of a 5% drop, so the strategy misses part of the first rebound.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: SPY +57.4%, UPRO +242.8%. The reconstruction gained 46.1%, still in the defensive basket on 21% of days."
+      },
+      {
+        "regime": "Slow bear market with rising rates",
+        "expected": "Poor",
+        "why": "A grinding decline rarely drops 5% in ten days, so the strategy stays leveraged while both of its legs fall.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, UPRO -63.9%, TMF -68.8%. The reconstruction lost 53.0%, in the leveraged mix on 66% of days."
+      },
+      {
+        "regime": "Stocks up, long bonds down",
+        "expected": "Poor",
+        "why": "TMF's losses eat UPRO's gains, and the test never fires because stocks are not falling.",
+        "example": "2024: SPY +25.6%, UPRO +66.6%, TMF -34.6%. The reconstruction gained 6.0%."
+      },
+      {
+        "regime": "Choppy market with short, sharp dips",
+        "expected": "Poor",
+        "why": "Each 5% dip pulls the whole portfolio out of the leveraged funds and the next calm week puts it back, often at a worse price.",
+        "example": "Across the reconstruction, 19 of the 50 stretches in the defensive basket lasted five trading days or fewer."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, trading when the test flips or a weight drifts past the 5% corridor. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and no rebalance timing. Across its span it gives about 18.7% a year and a 57.8% max drawdown against a recorded {annualized_rate_of_return} and {max_drawdown_abs}, and at one change every 42.8 trading days the costs it leaves out are modest. **It begins in February 2010**, so it covers 4,233 of the record's {backtest_days} trading days and misses the first months after the leveraged funds launched."
   }
 ]

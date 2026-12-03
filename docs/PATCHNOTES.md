@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.96.0] - 2026-12-02 - New strategy: Hedgefundies Refined (V2.10, 3 of 20)
+
+- **Hedgefundies Refined joins the curated library** (27 strategies). The #HFEA mix of 55% 3x S&P 500 and 45% 3x long Treasuries, with a crash detector: a 5% drop in SPY inside ten trading days moves it into gold and unleveraged Treasuries. Its own description says it was developed by Composer. The third most-watched symphony in the database.
+- What the reconstruction shows: the detector caught the COVID crash (down 8.6% while SPY fell 33.7%) and missed 2022, a slow decline in which stocks and bonds fell together (down 53.0%). Against the plain 55/45 mix it cost about 3.7 points a year and cut the worst drawdown by about 13 points. Since its logic was last changed in February 2022 it lost 6.4% while SPY gained 76.8%.
+
+---
+
 ## [1.95.0] - 2026-12-02 - New strategy: Copy Warren Buffett; new glossary concept: Static Allocation (V2.10, 2 of 20)
 
 - **Copy Warren Buffett joins the curated library** (26 strategies). Ninety percent in an S&P 500 fund and ten percent in short-term Treasuries, reset once a year. Its own description attributes the mix to Warren Buffett's will and says Composer adapted it. The second most-watched symphony in the database.
