@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.115.0] - 2026-12-03 - New strategy: Diversification at its Best (V2.10 complete, 20 of 20)
+
+- **Diversification at its Best joins the curated library** (44 strategies). Meb Faber's model, per its own description: SPY, EFA, IEF, DBC and VNQ in equal fifths, each moved to SHV for the month when its 20-day average is below its 200-day average. Joint eighty-ninth most-watched in the database. **This completes V2.10: all 20 Composer-published symphonies now have curated pages.**
+- What the reconstruction shows: from November 2010 the timing cost more than it saved, about 4.5% a year against 7.0% for the same five funds held without it. It worked in the slow 2022 decline (down 3.9% against 16.8% untimed) and failed in the fast 2020 crash and rebound. The record includes 2008, yet its max drawdown matches the COVID fall, so the rule appears to have sidestepped most of 2008.
+- Fix: Opus-12 and Copy the Dragon Portfolio called themselves the ninth and tenth most-watched symphonies. That ranking left out three already-curated symphonies; in the full database they are eleventh and thirteenth, now corrected. All 20 V2.10 rank claims were checked against the database, and the PRD's V2.10 table carries a note on the difference.
+
+---
+
 ## [1.114.0] - 2026-12-03 - New strategy: Spread Across the Market (V2.10, 19 of 20)
 
 - **Spread Across the Market joins the curated library** (43 strategies). The Golden Butterfly: VTI, VBR, TLH, SHY and GLD in equal fifths within a 5% corridor. Its own description says it was developed by Composer. The forty-first most-watched symphony in the database.

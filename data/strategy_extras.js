@@ -547,6 +547,56 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 20942.14,
     "win_rate": 0.5407152089616545
   },
+  "diversification-at-its-best": {
+    "annualized_turnover": 1.9549606397016808,
+    "backtest_floor": {
+      "date": "2007-01-11",
+      "dated": 6,
+      "tickers": [
+        "SHV"
+      ],
+      "total": 6
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.3062649576222529,
+    "holdings": {
+      "DBC": 149.78853697549695,
+      "EFA": 46.88705050813672,
+      "IEF": 0.0,
+      "SHV": 88.35508281407174,
+      "SPY": 6.464703456103071,
+      "VNQ": 0.0
+    },
+    "holdings_inception": {
+      "DBC": "2006-02-06",
+      "EFA": "2001-08-27",
+      "IEF": "2002-07-30",
+      "SHV": "2007-01-11",
+      "SPY": "1993-01-29",
+      "VNQ": "2004-09-29"
+    },
+    "k1_holdings": [
+      {
+        "held": true,
+        "name": "Invesco DB Commodity Index Tracking Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBC"
+      }
+    ],
+    "kurtosis": 15.752309405140304,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.9946655617796274,
+    "sortino_ratio": 0.7289550008881772,
+    "spy_best_day_baseline": null,
+    "symphony_id": "kULEdknQwUoefsGpQKsT",
+    "tail_ratio": 0.9668814800968316,
+    "top_five_percent_day_contribution": 3.456562964769185,
+    "top_one_day_contribution": 0.049802790390478927,
+    "top_ten_percent_day_contribution": 5.369965810200675,
+    "total_costs": 439.81,
+    "win_rate": 0.5475095019003801
+  },
   "diversify-with-gold-the-dollar": {
     "annualized_turnover": 1.1420711774682986,
     "backtest_floor": {

@@ -5779,7 +5779,7 @@ window.STRATEGIES_DATA = [
     "trailing_three_month_return": -0.06821796871869923,
     "trailing_one_year_return": 0.0722059066066596,
     "backtest_days": 1868,
-    "description": "Opus-12 is published on Composer without a named creator, and its own description says it is managed by the Composer Investment Committee. It is a multi-strategy portfolio of five fixed sleeves: an efficient core, a gold and managed futures hedge, sector momentum, large-cap value and commodity trend following. On 2 December 2026 it was the ninth most-watched symphony in this site's database. It suits someone who wants a diversified, unleveraged alternative to a 60/40 portfolio and accepts trailing the stock market in strong bull years.",
+    "description": "Opus-12 is published on Composer without a named creator, and its own description says it is managed by the Composer Investment Committee. It is a multi-strategy portfolio of five fixed sleeves: an efficient core, a gold and managed futures hedge, sector momentum, large-cap value and commodity trend following. On 2 December 2026 it was the eleventh most-watched symphony in this site's database. It suits someone who wants a diversified, unleveraged alternative to a 60/40 portfolio and accepts trailing the stock market in strong bull years.",
     "tags": [
       "momentum",
       "managed-futures"
@@ -5928,7 +5928,7 @@ window.STRATEGIES_DATA = [
     "trailing_three_month_return": -0.09192593840537056,
     "trailing_one_year_return": -0.0067054302865418025,
     "backtest_days": 3970,
-    "description": "Copy the Dragon Portfolio is published on Composer without a named creator. Its own description says it was inspired by the Artemis Dragon Portfolio and developed by Composer, with some creative license. It splits the money across five fixed sleeves: long volatility, trend following, gold, a 3x S&P 500 fund and a 3x long Treasury fund. On 2 December 2026 it was the tenth most-watched symphony in this site's database. It suits someone who wants an all-weather mix with a leveraged core and accepts that its stock and bond legs can fall together.",
+    "description": "Copy the Dragon Portfolio is published on Composer without a named creator. Its own description says it was inspired by the Artemis Dragon Portfolio and developed by Composer, with some creative license. It splits the money across five fixed sleeves: long volatility, trend following, gold, a 3x S&P 500 fund and a 3x long Treasury fund. On 2 December 2026 it was the thirteenth most-watched symphony in this site's database. It suits someone who wants an all-weather mix with a leveraged core and accepts that its stock and bond legs can fall together.",
     "tags": [
       "leveraged-etfs",
       "momentum"
@@ -7261,5 +7261,138 @@ window.STRATEGIES_DATA = [
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's equal weights within their 5% corridor, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first three years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "diversification-at-its-best",
+    "name": "Diversification at its Best",
+    "symphony_url": "https://app.composer.trade/symphony/kULEdknQwUoefsGpQKsT/details",
+    "symphony_id": "kULEdknQwUoefsGpQKsT",
+    "annualized_rate_of_return": 0.043724678826042584,
+    "max_drawdown": -0.22134096972593853,
+    "cumulative_return": 1.337593,
+    "calmar_ratio": 0.19754444412248626,
+    "sharpe_ratio": 0.5367734091875075,
+    "standard_deviation": 0.08679192220370976,
+    "min": -0.06772108066302229,
+    "mean": 0.00018487141258421514,
+    "median": 0.0003398275987018806,
+    "max": 0.043195536377723,
+    "trailing_one_month_return": -0.04759822996806973,
+    "trailing_three_month_return": -0.05501971746718981,
+    "trailing_one_year_return": 0.11477558969878654,
+    "backtest_days": 4999,
+    "description": "Diversification at its Best is published on Composer without a named creator, and its own description says it is Meb Faber's strategy, adapted into a symphony by Composer. It splits the money equally across US stocks, foreign developed stocks, intermediate Treasuries, commodities and real estate, and once a month moves any of the five into short-term Treasuries when its 20-day average price is below its 200-day average. On 2 December 2026 it was the joint eighty-ninth most-watched symphony in this site's database. It suits someone who wants trend-following discipline across asset classes and accepts missing sharp rebounds.",
+    "tags": [
+      "200d-ma"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Diversification at its Best is a version of Meb Faber's well-known tactical asset allocation model: five asset classes in equal fifths, each with its own trend switch. The five are SPY (US stocks), EFA (foreign developed stocks), IEF (7 to 10 year Treasuries), DBC (commodities) and VNQ (US real estate). Once a month, each one is held only if its average price over the last 20 trading days is above its average over the last 200; if not, that fifth sits in SHV (very short-term Treasuries) until the trend turns back up. The aim is to keep most of the return of a diversified portfolio while stepping aside from long bear markets in any one asset.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record starts in 2007 and so includes 2008, yet its max drawdown is about the size of the fall our reconstruction shows in the 2020 COVID crash, which suggests the trend rule stepped aside for most of 2008. Over the years our reconstruction covers, November 2010 to November 2026, the timing cost more than it saved: about 4.5% a year against 7.0% for holding the same five funds in equal fifths. It worked in slow declines, losing 3.9% across the 2022 bear market while the untimed mix lost 16.8%. It failed in the fast COVID crash and rebound, falling about as far as 60/40 and then gaining 9.3% in the recovery while the untimed mix gained 31.7%."
+    ],
+    "how_it_works": [
+      "The tree is an equal-weight block of five groups: US Large Cap, Foreign Developed, US Government Bonds, Commodities and Real Estate Investment Trusts. Each group holds one condition: if the asset's 20-day moving average price is above its 200-day moving average, hold the asset (SPY, EFA, IEF, DBC or VNQ); otherwise hold SHV. Composer counts the tree at 32 nodes.",
+      "The rebalance setting is monthly, so the five tests are run on the first trading day of each month, and each fifth is reset to 20% then. A trend that breaks mid-month is held until the next month begins.",
+      "In our reconstruction from November 2010, on average 31.1% of the money sat in SHV. SPY was held on 85.0% of days, VNQ on 71.6%, EFA on 70.5%, IEF on 63.2% and DBC on 53.9%. The line-up changed in 89 of 193 months; all five were held in 42 months and all five were out in 3."
+    ],
+    "signals": [
+      {
+        "name": "20-Day vs 200-Day Average, Per Asset",
+        "tag": "200d-ma",
+        "type": "Trend",
+        "indicator": [
+          "MA(20)",
+          "MA(200)"
+        ],
+        "description": "Five separate tests, one per asset class. Each asset is held while its 20-day average price is above its 200-day average, and its fifth moves to SHV otherwise. Checked on the first trading day of each month."
+      },
+      {
+        "name": "Equal Fifths",
+        "tag": "200d-ma",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Each asset class gets 20% whether it is invested or in SHV, so the portfolio is fully invested only when all five trends are up."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Five plain index ETFs and a short-term Treasury fund.",
+      "hedge": "The trend switches are the hedge: each asset class steps into short-term Treasuries after its trend breaks. That protects well in slow declines and poorly in fast ones, because a 200-day average turns only after much of a sharp fall has happened.",
+      "concentration": "Low. Five asset classes in equal fifths, about a third of the money in short-term Treasuries on average.",
+      "signal": "One moving-average test per asset, run monthly. In our reconstruction other fast and slow averages, and daily or quarterly checks, gave between about 3.8% and 5.0% a year, against 4.5% as built; none matched holding the five funds without timing.",
+      "backtest_limits": "The record starts in 2007, when SHV launched, and includes the 2008 crisis, the kind of long decline this rule is built for. The years our reconstruction covers had few such declines and several sharp rebounds, the kind it handles worst. The logic was last changed on 13 February 2022."
+    },
+    "author_note": "The symphony's own description calls it 'a strategy built on a classic trading indicator', the 200 day moving average, and goes on: 'The strategy is made up of assets representing five categories of stocks, bonds, real estate, and commodities. Each month, the strategy buys an asset if its monthly average price is higher than its 200 day average. If the price falls below that average, the strategy moves into short-term U.S. government bonds, our proxy for holding cash. This popular strategy was developed by Meb Faber and adapted into a symphony by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold five asset classes in equal fifths, and each month move any whose 20-day average is below its 200-day average into short-term Treasuries. In our reconstruction from November 2010 it did about 4.5% a year, against 7.0% for the same five funds without timing. It shines in slow bear markets and suffers in fast crashes followed by sharp rebounds.",
+      "works_well_in": [
+        "Slow bear markets. Across the 2022 decline it lost 3.9% while a 60/40 mix lost 20.5% and the untimed five-fund mix lost 16.8%.",
+        "Corrections that follow a turn in trend. In the late 2018 selloff it lost 4.9% while SPY fell 19.2%.",
+        "Rallies in real assets. In 2021 it gained 24.3% while 60/40 gained 16.9%, with DBC up 42.1% and VNQ up 45.3%.",
+        "Commodity booms. In 2026 through 27 November it gained 10.4% while 60/40 gained 4.6%, with DBC up 32.0%."
+      ],
+      "struggles_in": [
+        "V-shaped recoveries. Through the COVID recovery it gained 9.3% while SPY gained 57.4%, still partly in short-term Treasuries.",
+        "Fast crashes. Across the COVID crash it lost 22.1%, slightly more than 60/40's 21.0%.",
+        "Choppy markets. In 2012 it gained 0.1% while the untimed five-fund mix gained 10.7%.",
+        "Bull years after a scare. In 2023 it gained 3.6% while SPY gained 26.7%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Long bear markets happen in every asset class.** Stocks, bonds, commodities and real estate each have multi-year declines, and the rule is assumed to step aside from most of them.",
+        "**Trends persist.** An asset trading above its 200-day average is assumed to keep rising for at least another month.",
+        "**Missing a rebound is a fair price.** The rule waits for confirmation before getting back in, accepting that it will miss the start of recoveries.",
+        "**Diversification and timing add up.** Spreading across five assets and timing each one is assumed to beat doing either alone."
+      ],
+      "structural": [
+        "**Timing cost return in these years.** In our reconstruction holding the five funds in equal fifths, rebalanced monthly, did about 7.0% a year against 4.5% with the trend switches, and 60/40 about 9.4%.",
+        "**It helped only the commodity sleeve.** Timed on its own, DBC did about 3.1% a year against 2.0% untimed. SPY did about 10.3% timed against 13.9%, EFA 3.6% against 6.7%, and VNQ 1.6% against 7.7%.",
+        "**The 2020 whipsaw did the most damage.** In 2020 the reconstruction lost 7.2% while the untimed mix gained 5.5%: it fell with the crash and was still partly out for the rebound.",
+        "**The years since the logic was set were better but still behind.** From 14 February 2022 to 27 November 2026 the reconstruction gained 31.9%, about 6.0% a year, against 38.1% for the untimed mix and 44.2% for 60/40. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is low**: a few switches a year, each moving a fifth of the money between a liquid ETF and SHV."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Slow bear market",
+        "expected": "Strong",
+        "why": "Each asset's trend breaks one by one as the decline spreads, and the rule moves it into short-term Treasuries, while any asset still rising stays in.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, IEF -15.4%, DBC +21.4%. The reconstruction lost 3.9%."
+      },
+      {
+        "regime": "Correction after trends turn",
+        "expected": "Strong",
+        "why": "If trends have already weakened before the fall, part of the money is in short-term Treasuries when it comes.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, DBC -20.4%. The reconstruction lost 4.9%."
+      },
+      {
+        "regime": "Real asset rally",
+        "expected": "Strong",
+        "why": "Commodities and real estate in clear uptrends are held in full while weaker assets sit out.",
+        "example": "2021: DBC +42.1%, VNQ +45.3%, SPY +30.5%. The reconstruction gained 24.3%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "The 200-day average turns only after much of a sudden fall has happened, and the test runs only once a month.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, VNQ -41.5%. The reconstruction lost 22.1%."
+      },
+      {
+        "regime": "V-shaped recovery",
+        "expected": "Poor",
+        "why": "After a crash the 20-day average stays below the 200-day for months, so the rule is still out as prices rebound.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: SPY +57.4%, VNQ +45.1%. The reconstruction gained 9.3%."
+      },
+      {
+        "regime": "Choppy market",
+        "expected": "Poor",
+        "why": "Prices crossing back and forth over their 200-day averages trigger exits after dips and re-entries after rallies.",
+        "example": "2012: SPY +14.2%. The reconstruction gained 0.1%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's own symphony tree over those closes, tested on the first trading day of each month, with no fees, no slippage and trades at the close. The reconstruction starts in November 2010, so it does not cover the record's first four years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ];

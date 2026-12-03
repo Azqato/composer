@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.114.0
+**Version:** 1.115.0
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -2923,6 +2923,7 @@ data file needs a check, not a caveat. Nothing generates or validates this table
 | Diversify with Gold & the Dollar | `0dKcj7cKmeHhafQKlrHM` |
 | Stoic Finance Presents: Inflation Spiral Hedge | `c1bWgoNRaiff8ZZwBGD0` |
 | Spread Across the Market | `7k87CXDkH0QCPHz5Infu` |
+| Diversification at its Best | `kULEdknQwUoefsGpQKsT` |
 
 Use these IDs with `/backtest`, `/score`, `/versions`, and portfolio endpoints.
 
@@ -3214,7 +3215,7 @@ numbering schemes; they answer different questions.
 | V2.0 | Full database goes public | Complete | v1.12.0 |
 | V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 224 of 500** (2026-12-02: the top 100 by Watchers and the next 100 by Remixes added) | v1.84.0 |
 | V2.9 | **Composer's public symphony record.** Watchers, remixes, size in nodes, creator, created and logic-changed dates, remix lineage, community review status, deleted/private detection, Composer's AI summary and Composer's own out-of-sample stats, from a keyless public endpoint; a Details dialog on the Database page; Composer's OOS replaces our re-run; a shared rate-limit check for every Composer API script | Found by the owner on icdb.solarwolf.xyz 2026-12-02; every decision asked one at a time the same day | **Shipped v1.92.0** (demo on the public 36; the full pull runs in the next full refresh) |
-| V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | **In progress.** Prerequisite shipped v1.93.0: library rank claims are live tokens |
+| V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | **Complete.** All 20 pages shipped, v1.94.0 to v1.115.0, one per release; the library is 44 visible strategies. Prerequisite shipped v1.93.0: library rank claims are live tokens |
 | V2.11 | **Readable creator labels in the Creator filter.** Composer publishes only an opaque 28-character creator id (e.g. `2r5zAgdhpTb54nK2P3AsJPFpzQw1`), so the Database page's Creator filter and the Details dialog currently label each creator by their best-known symphony ("Creator of X (+N more)"). Replace that with a short label assigned to each id, with no "Creator" prefix. **Owner decisions 2026-12-03: labels in priority order (1) a name set by hand in Atlas, e.g. `zoop` for the owner's creator id `2r5zAgdhpTb54nK2P3AsJPFpzQw1`; (2) the solarwolf database's short creator number (icdb.solarwolf.xyz export, `strategy_id,user_id`, 1 to 615, covers 502 of our 518 creators); (3) Composer's own numeric `user_id` from the public record (e.g. 184672) for anyone without either. The Details dialog shows both numbers.** Numbers are never invented by Atlas, so nothing can collide. Supersedes the stored-numbers-by-watchers plan below. Analysis written 2026-12-03 (V2.11 section): both options, how each would be built, 10 real examples each; recommends stored numbers | Requested by the owner 2026-12-02, revised the same evening | **Shipped v1.104.0** |
 | V2.12 | **Creator overview page.** A page listing creators ranked by how many symphonies they have in the database (with their label from V2.11: Atlas name, else solarwolf number, else Composer number), each linking to the Database page filtered to that creator. The link is the shareable All Strategies URL from v1.105.0, e.g. `database.html?f=creator:is:<creator_id>`. To settle when it is built: public set only or full database counts, extra columns (total watchers, best symphony, average stats), and where it sits in the nav | Requested by the owner 2026-12-03 | Not started |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
@@ -6970,7 +6971,7 @@ Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge 
 | Order | Most-watched first, in batches of about five |
 | Slugs | The name lowercased and hyphenated, except `lever-up-sp-with-a-bond-hedge` and `stoic-inflation-spiral-hedge` |
 
-**Shipped:** Believe in Big Tech (v1.94.0), Copy Warren Buffett (v1.95.0), Hedgefundies Refined (v1.96.0), Buy the Dips: Nasdaq 100 (v1.97.0), Lever Up S&P with a Bond Hedge (v1.98.0). Batch 1 complete. Batch 2: Pick the Trending Sector (v1.99.0), The Not Boring (v1.100.0), Hedgefundies (v1.101.0), Opus-12 (v1.102.0), Copy the Dragon Portfolio (v1.103.0). Batch 2 complete. Batch 3: The Anti-ESG Portfolio (v1.106.0). Copy Ray Dalio (v1.107.0). Ride the Oil Trend (v1.108.0). Copy David Swensen (v1.109.0). The Timeless 60/40 (v1.110.0). Batch 3 complete. Batch 4: Opus-14 (v1.111.0). Diversify with Gold & the Dollar (v1.112.0). Stoic Finance Presents: Inflation Spiral Hedge (v1.113.0). Spread Across the Market (v1.114.0).
+**Shipped:** Believe in Big Tech (v1.94.0), Copy Warren Buffett (v1.95.0), Hedgefundies Refined (v1.96.0), Buy the Dips: Nasdaq 100 (v1.97.0), Lever Up S&P with a Bond Hedge (v1.98.0). Batch 1 complete. Batch 2: Pick the Trending Sector (v1.99.0), The Not Boring (v1.100.0), Hedgefundies (v1.101.0), Opus-12 (v1.102.0), Copy the Dragon Portfolio (v1.103.0). Batch 2 complete. Batch 3: The Anti-ESG Portfolio (v1.106.0). Copy Ray Dalio (v1.107.0). Ride the Oil Trend (v1.108.0). Copy David Swensen (v1.109.0). The Timeless 60/40 (v1.110.0). Batch 3 complete. Batch 4: Opus-14 (v1.111.0). Diversify with Gold & the Dollar (v1.112.0). Stoic Finance Presents: Inflation Spiral Hedge (v1.113.0). Spread Across the Market (v1.114.0). Diversification at its Best (v1.115.0). Batch 4 complete; V2.10 complete.
 
 **New tag, owner's decision 2026-12-02:** the fixed-weight portfolios among the 20 (Copy Warren Buffett, the Hedgefundies pair, The Timeless 60/40, Diversify with Gold & the Dollar, the Stoic inflation hedge, Copy Ray Dalio, Spread Across the Market, Copy David Swensen) carry a new `static-allocation` tag with its own glossary concept, Static Allocation, added in v1.95.0.
 
@@ -7013,6 +7014,8 @@ every claim factual, the three prose blocks in their distinct roles. These are n
 | 33 | Stoic Finance Presents: Inflation Spiral Hedge | `c1bWgoNRaiff8ZZwBGD0` | 345 |
 | 35 | Spread Across the Market | `7k87CXDkH0QCPHz5Infu` | 333 |
 | 81 | Diversification at its Best | `kULEdknQwUoefsGpQKsT` | 150 |
+
+**Rank note (2026-12-03).** The Watchers ranks in this table leave out symphonies that were already curated (Mean Reversion Comparison, The Holy Grail and TQQQ For The Long Term rank 9th, 10th and 12th in the full database). The pages quote rank in the full database, so from Opus-12 on they differ from this column: Opus-12 is 11th, Copy the Dragon Portfolio 13th, The Anti-ESG Portfolio 14th, and Diversification at its Best joint 89th. The first eight are unaffected.
 
 ### V2.11: Readable Creator Labels (analysis, owner to decide)
 
