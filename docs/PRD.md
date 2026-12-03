@@ -3170,6 +3170,7 @@ numbering schemes; they answer different questions.
 | V2.0 | Full database goes public | Complete | v1.12.0 |
 | V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 24 of 500** | v1.84.0 |
 | V2.9 | **Composer's public symphony record.** Watchers, remixes, size in nodes, creator, created and logic-changed dates, remix lineage, community review status, deleted/private detection, Composer's AI summary and Composer's own out-of-sample stats, from a keyless public endpoint; a Details dialog on the Database page; Composer's OOS replaces our re-run; a shared rate-limit check for every Composer API script | Found by the owner on icdb.solarwolf.xyz 2026-12-02; every decision asked one at a time the same day | **Shipped v1.92.0** (demo on the public 36; the full pull runs in the next full refresh) |
+| V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | Not started |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
@@ -6907,6 +6908,46 @@ Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge 
 (sort by Watchers, Details, Remixed From, creator filter count, AI-summary search, Community view).
 
 **Release:** v1.92.0. **Follow-up v1.92.1:** Details was cut off (13 columns plus Details needed 1,591px in a 1,230px space). By owner choice Details moved into the pinned name cell, the table panels widen to up to 1,680px on this page only, and cells were tightened, so all columns fit from a 1440px window up (DESIGN.md, Symphony Details).
+
+### V2.10: Composer's Own Symphonies as Curated Strategies
+
+**Status:** not started. Requested by the owner 2026-12-02.
+
+**What.** Add every Composer-created symphony in the top 100 by Watchers to the curated strategy
+list (`data/strategies.json`), so each gets a full strategy page on the main site. There are 20.
+They are recognisable in the public record by having no creator id, a creation date of 2023-08-13
+and a logic-changed date of 2022-02-13; they look like Composer's starter examples, which is why they
+lead the Watchers ranking.
+
+**Context.** The owner chose on 2026-12-02 to include them in the public database's top 100 by
+Watchers (V2.7). The first 10 were published there the same day. This item goes further: curated
+pages, not just database rows.
+
+**How to do it.** Follow the curated content rules: read each logic tree end to end before writing,
+every claim factual, the three prose blocks in their distinct roles. These are not zoop-tagged.
+
+| Watchers rank | Name | symphony_id | Watchers (2026-12-02) |
+|---|---|---|---|
+| 1 | Believe in Big Tech | `HAx2CLC7knePDxP4PlXQ` | 4,460 |
+| 2 | Copy Warren Buffett | `aaHtRCvsjPXEsM60s3XT` | 3,166 |
+| 3 | Hedgefundies Refined: Leveraged Stocks and Bonds with a Hedge | `GRJDa5zW93bZJwPDijdu` | 3,144 |
+| 4 | Buy the Dips: Nasdaq 100 | `ltYJfAbjNyUjIrA2TQyS` | 2,930 |
+| 5 | Lever Up S&P with a Bond Hedge | `4En6mV5Km5pfgUDouCIF` | 2,535 |
+| 6 | Pick the Trending Sector | `r3qLHM97G5JlMPvXlj7Z` | 2,141 |
+| 7 | The Not Boring: Rising Rates with Vol Switch | `GgJ8sChXZn6IXmiylDNw` | 2,123 |
+| 8 | Hedgefundies: Leveraged Stocks and Bonds | `ugS2TJ8Ko9rcgScpYIFC` | 1,994 |
+| 9 | Opus-12 | `jbmgniwubCEFBt1aClhM` | 1,443 |
+| 10 | Copy the Dragon Portfolio | `vWMM10oxpSNOXY6vPuJ6` | 1,319 |
+| 11 | The Anti-ESG Portfolio | `6lLWbBtodpMpQjZlP1Od` | 1,243 |
+| 13 | Copy Ray Dalio | `6oGqcHPz8hb9s93lIeD2` | 1,136 |
+| 19 | Ride the Oil Trend | `aw42jPNspqEl3RklAoPe` | 639 |
+| 22 | Copy David Swensen | `u4G9ZR0PQzMcg1oJlUVu` | 471 |
+| 23 | The Timeless 60/40 | `cqC4cMTAZt6Jrp3Cehuy` | 453 |
+| 27 | Opus-14 | `S2upNguFd69jPjHYuFa8` | 415 |
+| 31 | Diversify with Gold & the Dollar | `0dKcj7cKmeHhafQKlrHM` | 373 |
+| 33 | Stoic Finance Presents: Inflation Spiral Hedge | `c1bWgoNRaiff8ZZwBGD0` | 345 |
+| 35 | Spread Across the Market | `7k87CXDkH0QCPHz5Infu` | 333 |
+| 81 | Diversification at its Best | `kULEdknQwUoefsGpQKsT` | 150 |
 
 ### V3.0: Removed (2026-08-15)
 
