@@ -1859,6 +1859,47 @@
     "total_costs": 83060316.84,
     "win_rate": 0.5079194630872483
   },
+  "spread-across-the-market": {
+    "annualized_turnover": 0.7804382910501765,
+    "backtest_floor": {
+      "date": "2007-01-11",
+      "dated": 5,
+      "tickers": [
+        "TLH"
+      ],
+      "total": 5
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.20152881679124676,
+    "holdings": {
+      "GLD": 20.659087043714823,
+      "SHY": 108.46384012618903,
+      "TLH": 88.68034640618065,
+      "VBR": 39.89889827035954,
+      "VTI": 25.646496241628487
+    },
+    "holdings_inception": {
+      "GLD": "2004-11-18",
+      "SHY": "2002-07-30",
+      "TLH": "2007-01-11",
+      "VBR": "2004-01-30",
+      "VTI": "2001-06-15"
+    },
+    "k1_holdings": [],
+    "kurtosis": 7.446998440144112,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.30189789207134843,
+    "sortino_ratio": 1.1829358838057293,
+    "spy_best_day_baseline": null,
+    "symphony_id": "7k87CXDkH0QCPHz5Infu",
+    "tail_ratio": 0.9487483548136003,
+    "top_five_percent_day_contribution": 2.234635828813048,
+    "top_one_day_contribution": 0.028926497087194223,
+    "top_ten_percent_day_contribution": 3.5071205779847525,
+    "total_costs": 27.0,
+    "win_rate": 0.5555111022204441
+  },
   "spy-energy-chips": {
     "annualized_turnover": 19.06117699990154,
     "backtest_floor": {

@@ -7129,5 +7129,135 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights within their 5% corridor, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first months; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "spread-across-the-market",
+    "name": "Spread Across the Market",
+    "symphony_url": "https://app.composer.trade/symphony/7k87CXDkH0QCPHz5Infu/details",
+    "symphony_id": "7k87CXDkH0QCPHz5Infu",
+    "annualized_rate_of_return": 0.07583712921225771,
+    "max_drawdown": -0.2182561548514711,
+    "cumulative_return": 3.264729,
+    "calmar_ratio": 0.3474684563368526,
+    "sharpe_ratio": 0.8333654994635619,
+    "standard_deviation": 0.09293173069785078,
+    "min": -0.04957904969450566,
+    "mean": 0.00030732578638503034,
+    "median": 0.0005568433295355391,
+    "max": 0.042846896170993576,
+    "trailing_one_month_return": -0.03308904716149952,
+    "trailing_three_month_return": -0.0659605186099208,
+    "trailing_one_year_return": 0.027952441704884867,
+    "backtest_days": 4999,
+    "description": "Spread Across the Market is published on Composer without a named creator, and its own description says it was developed by Composer, inspired by the Golden Butterfly portfolio. It holds five funds in equal fifths: US stocks, US small-cap value stocks, long-term Treasuries, short-term Treasuries and gold. On 2 December 2026 it was the forty-first most-watched symphony in this site's database. It suits someone who wants a calm, balanced mix that holds up in downturns and accepts trailing stocks in bull markets.",
+    "tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Spread Across the Market is the Golden Butterfly: a portfolio split into five equal parts, each meant to do well in a different economic climate. VTI (the whole US stock market) and VBR (US small-cap value stocks) are for growth; TLH (10 to 20 year Treasuries) is for recessions and falling rates; SHY (1 to 3 year Treasuries) is close to cash; and GLD (gold) is for inflation and crises. Because the parts rarely all fall at once, the whole is much calmer than its stock half. The weights are held at one fifth each and reset only when one drifts more than five points.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from January 2010 matches the record closely and shows it doing what it promises. It fell less than a 60/40 mix of SPY and BND in every stress window we tested: in the COVID crash it lost 15.5% against 21.0%, and in the 2022 bear market 16.3% against 20.5%. In return it gave up growth: about 7.8% a year against 9.4% for 60/40, for about the same return per unit of volatility. Most of that gap is the fifth held in short-term Treasuries, which returned about 1.4% a year."
+    ],
+    "how_it_works": [
+      "The tree is a single equal-weight block with five assets: VTI, VBR, TLH, SHY and GLD, each at 20%. Composer counts the tree at 7 nodes.",
+      "The rebalance setting is none with a 5% corridor: the weights drift with prices and are reset to equal fifths only when one moves more than five points from 20%. In our reconstruction each weight stayed between about 15% and 25%.",
+      "How it rebalances barely matters. Daily, monthly, quarterly or yearly resets gave between about 7.5% and 7.8% a year in our reconstruction, against 7.8% for the corridor. Using TLT (20+ year Treasuries) instead of TLH gave about 8.0%."
+    ],
+    "signals": [
+      {
+        "name": "Five-Fund Equal Allocation",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "20% each in VTI, VBR, TLH, SHY and GLD, held within a 5% corridor. No signal changes these weights; they are the strategy."
+      },
+      {
+        "name": "5% Corridor Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "The portfolio trades only when a weight drifts more than five points from 20%, then resets all five to equal fifths."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Five plain index ETFs.",
+      "hedge": "The structure is the hedge. Long Treasuries usually rise in a stock crash, gold often holds up, and short-term Treasuries barely move, so 60% of the portfolio tends to cushion the 40% in stocks. The weak spot is rising rates, when long Treasuries fall with stocks.",
+      "concentration": "Low. Five funds across stocks, bonds and gold. The stock half leans toward small-cap value, which fell harder than the market in the COVID crash.",
+      "signal": "There is no signal. The weights never change except through drift and the 5% corridor.",
+      "backtest_limits": "The record starts in 2007, when TLH launched, and includes the 2008 crisis, which our reconstruction does not cover. The logic was last changed on 13 February 2022."
+    },
+    "author_note": "The symphony's own description reads: 'We would have called it the bullion butterfly, but nobody asked us. The Golden Butterfly symphony is inspired by the popular equal-weight portfolio combining stocks, short- and long-term Treasuries, and gold. It's simple, balanced, and should float through up and down markets. This symphony was developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold US stocks, small-cap value stocks, long-term Treasuries, short-term Treasuries and gold in equal fifths. In our reconstruction from January 2010 it did about 7.8% a year against 9.4% for a 60/40 mix, losing less than 60/40 in every downturn tested. It shines in crashes and corrections and trails in stock bull markets.",
+      "works_well_in": [
+        "Stock crashes with falling rates. Across the COVID crash it lost 15.5% while SPY fell 33.7%, as TLH gained 11.3%.",
+        "Corrections. In the late 2018 selloff it lost 6.5% while SPY fell 19.2%, and in the 2025 spring drawdown it lost 7.0% while SPY fell 18.8%.",
+        "Gold rallies. In 2025 it gained 19.7% while SPY gained 18.0%, with GLD up 61.5%.",
+        "Flat stock years with falling rates. In 2011 it gained 6.5% while SPY gained 0.9%."
+      ],
+      "struggles_in": [
+        "Strong bull markets. In 2021 it gained 9.3% while SPY gained 30.5%.",
+        "Bull markets in which gold and bonds fall. In 2013 it gained 4.6% while SPY gained 29.0%, with GLD down 28.8%.",
+        "Rising interest rates. In 2022 it lost 11.3%, less than 60/40's 16.1%, with TLH down 23.8%.",
+        "Years when gold falls. In 2026 through 27 November it gained 1.3% while SPY gained 7.4%, with GLD down 16.0%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**No one can predict the economy.** Each fifth is meant for a different climate, so the portfolio is assumed to hold something that works whatever happens.",
+        "**Small-cap value earns a premium.** Half of the stock sleeve is in small-cap value, on the view that these stocks outperform the market over long periods.",
+        "**Long Treasuries rally in crashes.** TLH is the main crash protection and relies on investors buying government bonds in a panic.",
+        "**Gold holds value in crises and inflation.** A fifth in gold is assumed to cover scenarios that bonds do not."
+      ],
+      "structural": [
+        "**It fell less than 60/40 in every stress window tested.** In our reconstruction: late 2018, 6.5% against 11.0%; COVID crash, 15.5% against 21.0%; 2022 bear market, 16.3% against 20.5%; 2025 spring, 7.0% against 11.3%.",
+        "**It traded return for calm, at about the market rate.** About 7.8% a year against 9.4% for 60/40, with noticeably lower volatility, so about the same return per unit of risk.",
+        "**The cash-like fifth is the main drag.** In our reconstruction SHY returned about 1.4% a year; without it the portfolio returned about 9.3%, with larger falls. Small-cap value, at about 11.4% a year, lagged VTI's 13.4%.",
+        "**The years since the logic was set were level with 60/40.** From 14 February 2022 to 27 November 2026 the reconstruction gained 42.5%, about 7.7% a year, against 44.2% for 60/40 and 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is tiny**: trades happen only when a weight drifts five points, in five of the most liquid ETFs available."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Stock crash with falling rates",
+        "expected": "Strong",
+        "why": "Long Treasuries rally and short Treasuries hold steady, cushioning the 40% in stocks.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, VBR -44.5%, TLH +11.3%. The reconstruction lost 15.5%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Strong",
+        "why": "Bonds and gold rise or hold while stocks fall, so the loss is a fraction of the market's.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, TLH +4.3%, GLD +6.6%. The reconstruction lost 6.5%."
+      },
+      {
+        "regime": "Gold rally",
+        "expected": "Strong",
+        "why": "A fifth in gold is enough for a big gold year to lift the whole portfolio.",
+        "example": "2025: GLD +61.5%, SPY +18.0%. The reconstruction gained 19.7%."
+      },
+      {
+        "regime": "Rising interest rates",
+        "expected": "Mixed",
+        "why": "Long Treasuries fall with stocks, but short Treasuries and gold hold close to flat, so the loss is smaller than 60/40's.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, TLH -25.3%, GLD -7.3%. The reconstruction lost 16.3%."
+      },
+      {
+        "regime": "Strong bull market",
+        "expected": "Poor",
+        "why": "Only 40% is in stocks, and the other 60% rarely keeps pace with a stock rally.",
+        "example": "2021: SPY +30.5%, TLH -5.3%, GLD -6.2%. The reconstruction gained 9.3%."
+      },
+      {
+        "regime": "Bull market with falling gold",
+        "expected": "Poor",
+        "why": "The defensive 60% loses ground while the stock 40% rises, so the portfolio gains a fraction of the market.",
+        "example": "2013: SPY +29.0%, GLD -28.8%, TLH -7.6%. The reconstruction gained 4.6%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's equal weights within their 5% corridor, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first three years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

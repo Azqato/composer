@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.114.0] - 2026-12-03 - New strategy: Spread Across the Market (V2.10, 19 of 20)
+
+- **Spread Across the Market joins the curated library** (43 strategies). The Golden Butterfly: VTI, VBR, TLH, SHY and GLD in equal fifths within a 5% corridor. Its own description says it was developed by Composer. The forty-first most-watched symphony in the database.
+- What the reconstruction shows: it lost less than a 60/40 mix in every stress window tested (late 2018, the COVID crash, 2022, spring 2025), and returned about 7.8% a year against 60/40's 9.4%, for about the same return per unit of risk. The fifth in short-term Treasuries is most of the gap.
+
+---
+
 ## [1.113.0] - 2026-12-03 - New strategy: Stoic Finance Presents: Inflation Spiral Hedge (V2.10, 18 of 20)
 
 - **Stoic Finance Presents: Inflation Spiral Hedge joins the curated library** (42 strategies), at `stoic-inflation-spiral-hedge`. Four funds at fixed weights within a 5% corridor: 30% VDC, 30% DBC, 20% GLD and 20% TBF (inverse long Treasuries). Its own description says it was developed by Stoic Finance and Composer. The thirty-ninth most-watched symphony in the database.
