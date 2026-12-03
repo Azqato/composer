@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.98.1] - 2026-12-02 - Fixes: hidden strategies out of the sidebar; Rain's stale component figures
+
+- **The "Other Strategies" sidebar on strategy pages no longer lists hidden strategies.** The detail page loads the full set so a hidden page can still render by its own link, and the sidebar was built from that same set, so the hidden zoop 2026 editions appeared in it. It now filters them out, like every other list on the site.
+- **Rain's Unified Best Signals no longer quotes its components' Sharpe ratios as typed numbers.** Three of the four had already drifted (1.77, 1.83 and 2.90 were now 1.74, 1.75 and 2.69). The sentence now points to each component's own page, where the figure is always live. The PRD's rule that another strategy's figures "do not drift" is corrected.
+
+---
+
 ## [1.98.0] - 2026-12-02 - New strategy: Lever Up S&P with a Bond Hedge (V2.10, 5 of 20)
 
 - **Lever Up S&P with a Bond Hedge joins the curated library** (29 strategies). UPRO, the 3x S&P 500 fund, while SPY's 5-day average price is above its 100-day average, and IEF, intermediate Treasuries, otherwise. Its own description calls it an adaptation of #ROROMO. The fifth most-watched symphony in the database. This completes V2.10 batch 1.

@@ -818,7 +818,9 @@
            </section>`
         : '';
 
-      const others = strategies.filter(x => x.slug !== s.slug).slice(0, 10);
+      // strategies here is the full set (a hidden page must still render by slug),
+      // but a hidden entry must never be listed, so filter it out of the sidebar.
+      const others = strategies.filter(x => !x.hidden && x.slug !== s.slug).slice(0, 10);
       const metricsHtml = renderMetricsTable(s);
 
       document.getElementById('content').innerHTML = `

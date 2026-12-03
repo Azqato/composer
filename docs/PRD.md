@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.98.0
+**Version:** 1.98.1
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -1799,9 +1799,11 @@ including a Sharpe of 2.63 advertised against a database value of 2.56. A token 
 a live metric is now the *safest* number to put in a sentence.
 
 **Numbers that are not live metrics still must be historical facts about fixed date windows**, for
-example "GDXU rose 695.2% during 2025", or a figure belonging to a different strategy in a
-comparative sentence. Those stay literals: they do not drift, and there is nothing on this strategy
-to resolve them from.
+example "GDXU rose 695.2% during 2025". Those stay literals: they do not drift, and there is
+nothing on this strategy to resolve them from. **A figure belonging to a different strategy is not
+one of these:** another strategy's live metric drifts at every refresh (Rain's Unified Best Signals
+quoted four component Sharpe ratios, and three had moved by v1.98.1). Do not type it; name the other
+strategy and point to its own page instead.
 
 **Metric calculation notes:**
 - `calmar_ratio` = `annualized_rate_of_return` / abs(`max_drawdown`)
