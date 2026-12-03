@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.105.0] - 2026-12-03 - Shareable links for the Database page's All Strategies tab
+
+- **Filtering the All Strategies tab now updates the address bar,** like the Ticker page's `?t=&r=`, so the URL can be copied and pasted to show exactly the same view. It carries the search box (`q`), every filter (`f=field:operator:value`, repeatable), the Working/Broken/Duplicates/All toggle (`show`), the sort (`sort`, `dir`) and the page (`page`). Example: `database.html?f=creator:is:2r5zAgdhpTb54nK2P3AsJPFpzQw1&sort=watchers&dir=desc`.
+- Only non-default state is written, and a link is validated as it is read, so a stale or hand-edited link falls back to the default instead of breaking. Switching tabs rewrites the URL for the tab now showing; the Screener keeps its own `#screener` links, unchanged.
+- Roadmap: **V2.12, a creator overview page** ranking creators by symphony count, each linking to the Database filtered to that creator.
+
+---
+
 ## [1.104.4] - 2026-12-03 - Standard creator field names
 
 - **The creator fields follow one pattern, approved by the owner: a key plus one label per source.** `creator` is now `creator_id` (Composer's 28-character id, the key), `creator_name` is `creator_atlas`, `creator_sw` is `creator_solarwolf`, and `creator_number` is `creator_composer`. Renamed in every script, the Database page and all database rows; the labels shown on the site are unchanged.

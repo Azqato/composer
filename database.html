@@ -189,8 +189,9 @@
       tabs.forEach(tab => {
         tab.addEventListener('click', () => {
           activateDbTab(tab.dataset.tab);
-          // Switching away from the Screener clears its state from the URL, so
-          // a link copied while on another tab never carries stale filters.
+          // Switching tabs rewrites the URL for the tab now showing, so a link
+          // copied while on another tab never carries stale filters.
+          writeAllQuery();
           writeScreenerHash();
         });
       });
@@ -462,7 +463,11 @@
         // Replace the applied filters from outside (the Details view's
         // "Show all in All Strategies" button) and run the caller's onApply.
         setApplied: (list) => { applied = list.map(f => ({ ...f })); open = false; renderPanel(); opts.onApply(applied); },
+        // Restore filters from a shared link before the first render, without
+        // running onApply (the caller renders once afterwards).
+        restore: (list) => { applied = list.map(f => ({ ...f })); },
         activeCount: () => applied.length,
+        applied: () => applied.map(f => ({ ...f })),
         filterFn: (e) => matchesAllFilters(e, applied),
       };
     }
@@ -540,6 +545,72 @@
         renderTablePage();
       },
     });
+
+    // ---- Shareable All Strategies links (v1.105.0) ----
+    // The tab's state lives in the query string, like the Ticker page's ?t=&r=,
+    // so the address bar is always a link to exactly what is on screen:
+    //   ?q=volatility&f=creator_id:is:<id>&f=max_drawdown:>:-0.3&show=all&sort=watchers&dir=desc&page=2
+    // Each filter is one f=field:operator:value (the value may itself contain
+    // colons or commas). Only non-default state is written, and every value is
+    // validated on the way in, so a stale or hand-edited link degrades to the
+    // default instead of throwing. The Screener keeps its own #screener fragment.
+    let allUrlReady = false; // set once a shared link has been read on load
+
+    function allStateQuery() {
+      const p = new URLSearchParams();
+      if (allNameQuery) p.append('q', allNameQuery);
+      allFilterController.applied().forEach(f => p.append('f', [f.field, f.operator, f.value].join(':')));
+      if (allFlagMode !== 'default') p.append('show', allFlagMode);
+      if (sortField) { p.append('sort', sortField); p.append('dir', sortDir); }
+      if (currentPage > 1) p.append('page', String(currentPage));
+      const q = p.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
+      return q ? '?' + q : '';
+    }
+
+    // replaceState, not pushState, for the same reason as the Screener: the
+    // search box re-renders on every keystroke.
+    function writeAllQuery() {
+      if (!allUrlReady || !window.history || !history.replaceState) return;
+      const allActive = !document.getElementById('tab-all').hidden;
+      const next = allActive ? location.pathname + allStateQuery() : location.pathname + location.hash;
+      if (location.pathname + location.search + location.hash === next) return;
+      history.replaceState(null, '', next);
+    }
+
+    // Reads ?q / f / show / sort / dir / page into the tab's state. Returns true
+    // if the link held any All Strategies state.
+    function applyAllQuery() {
+      const p = new URLSearchParams(location.search);
+      let found = false;
+      const q = (p.get('q') || '').trim();
+      if (q) { allNameQuery = q.toLowerCase(); found = true; }
+      const filters = [];
+      p.getAll('f').forEach(raw => {
+        const a = raw.indexOf(':'), b = raw.indexOf(':', a + 1);
+        if (a < 1 || b < 0) return;
+        const field = raw.slice(0, a), op = raw.slice(a + 1, b), value = raw.slice(b + 1);
+        const def = FILTER_FIELDS.find(d => d.key === field);
+        if (!def || value === '') return;
+        const ops = def.type === 'number' ? NUMBER_OPS
+          : def.type === 'holding' || def.type === 'anyticker' ? HOLDING_OPS
+          : def.type === 'creator' ? ['is'] : ['contains'];
+        if (!ops.includes(op)) return;
+        if (def.type === 'creator' && !creatorIndex.has(value)) return;
+        filters.push({ field, operator: op, value });
+      });
+      if (filters.length) { allFilterController.restore(filters); found = true; }
+      const show = p.get('show');
+      if (show && FLAG_MODES.includes(show)) { allFlagMode = show; found = true; }
+      const sort = p.get('sort');
+      if (sort && COLUMNS.some(c => c.key === sort && c.sortable !== false)) {
+        sortField = sort;
+        sortDir = p.get('dir') === 'asc' ? 'asc' : 'desc';
+        found = true;
+      }
+      const page = parseInt(p.get('page'), 10);
+      if (page > 1) { currentPage = page; found = true; } // renderTablePage clamps it
+      return found;
+    }
 
     // key: field on entry object | label: column header | fmt: value formatter
     const COLUMNS = [
@@ -730,6 +801,7 @@
       });
 
       allFilterController.rewire();
+      writeAllQuery();
     }
 
     // ---- Screener tab (V1.12): Finviz-style always-visible bucketed filter
@@ -2128,7 +2200,11 @@
       dbEntries.forEach(e => { if (e.symphony_id) entryById.set(e.symphony_id, e); });
       buildCreatorIndex();
       renderUpdatedBadge(dbEntries);
+      // A shared All Strategies link (?q=&f=...) is read before the first
+      // render, which would otherwise draw the default state.
+      applyAllQuery();
       recomputeAllEntries();
+      applySort();
       renderTablePage();
       buildBucketOptions();
 
@@ -2141,6 +2217,8 @@
       // first render, which would otherwise overwrite the fragment with the
       // default state.
       if (applyScreenerHash()) activateDbTab('screener');
+      allUrlReady = true;
+      writeAllQuery();
 
       recomputeScreenerEntries();
       applyScreenerSort();
