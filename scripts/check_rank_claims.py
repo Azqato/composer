@@ -102,9 +102,16 @@ SUPERLATIVE_RE = "|".join(HIGH_FIRST)
 # A sentence only counts as a library-wide claim if it says so. Without this the
 # checker would try to rank a strategy's own holdings against the library.
 LIBRARY_RE = re.compile(
-    r"\b(?:of|among|in|across)\s+(?:the\s+)?(?:24|twenty-four)\b"
+    r"\b(?:of|among|in|across)\s+(?:the\s+)?(?:24\b|twenty-four\b|\{library_count\})"
     r"|\bin this library\b|\bof any strategy\b|\bof the strategies\b"
     r"|\bof any other strategy\b|\banywhere in this library\b", re.I)
+
+# Rank tokens (v1.93.0) resolve at render from the live library, so they are
+# counted, not checked: only a literal claim can go stale.
+RANK_TOKEN_RE = re.compile(
+    r"\{(?:(?:highest|lowest)_(?:sharpe|calmar|return|volatility)"
+    r"|(?:deepest|shallowest)_drawdown|(?:longest|shortest)_record"
+    r"|(?:best|worst)_trailing_year|worst_single_day|rank_(?:sharpe|calmar|return))\}")
 
 HEDGE_RE = re.compile(r"\bamong the (?:%s)\b|\bone of the\b" % SUPERLATIVE_RE, re.I)
 
@@ -268,12 +275,13 @@ def main():
     visible = [s for s in data if not s.get("hidden")]
     rank = rankings(visible)
 
-    checked = hedged = 0
+    checked = hedged = tokens = 0
     problems = []
 
     for s in visible:
         for path, text in prose_fields(s):
             for sentence in re.split(r"(?<=[.!?])\s+", text):
+                tokens += len(RANK_TOKEN_RE.findall(sentence))
                 if not LIBRARY_RE.search(sentence):
                     continue
                 if HEDGE_RE.search(sentence) and not re.search(
@@ -297,6 +305,8 @@ def main():
         print("  " + p)
     print("Checked %d library-wide rank claims across %d strategies "
           "(%d hedged comparatives not checkable)." % (checked, len(visible), hedged))
+    print("%d rank claims are live tokens (js/app.js computes them at render, so they "
+          "cannot drift)." % tokens)
     if problems:
         print("FAIL: %d rank claims disagree with the live metrics." % len(problems))
         return 1

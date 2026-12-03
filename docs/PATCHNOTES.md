@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.93.0] - 2026-12-02 - Strategy pages: library rankings are always current
+
+- **Every "ranks Nth of 24" claim is now computed when the page loads.** The 24 strategy pages made 74 comparisons with the rest of the library, such as "the third deepest drawdown among the 24 strategies here" or "a Sharpe that ranks 12th of 24". Weekly metric refreshes had already made 23 of them wrong. They now read the live rank, and the library size, from the current list of public strategies, so they stay right after every refresh and as new strategies are added (V2.10 takes the library to 44).
+- **Corrections that fell out of it.** Simon's KMLM Switcher said its drawdown was 19th deepest of 24; it is 14th. Beta Ballers said its trailing year was the worst here; it is third worst. Sentences that named the strategy ranked ahead ("behind SOXL Growth") or claimed two metrics "both rank" the same now give each metric its own rank, because a name or a shared rank cannot be kept true automatically.
+- For maintainers: 19 new prose tokens (`{deepest_drawdown}`, `{rank_sharpe}`, `{library_count}` and others), documented in the PRD's Strategy JSON Schema section. The token checker validates them and the rank checker counts them.
+
+---
+
 ## [1.92.2] - 2026-12-02 - Nav: the Open Composer button is no longer cut off on mid-size windows
 
 - **The nav fits at every width.** Between 768px and about 1,100px the nine nav links, the theme toggle and the Open Composer button needed more room than the bar had, so the button was clipped off the right edge (by up to 252px at 860px). The links now move into the hamburger menu below 1024px, with the Open Composer button beside it. From 1024px to 1199px the links are slightly tighter and the "Composer Atlas" wordmark hides (the map mark stays). Measured in headless Edge: no clipping and no sideways scroll from 800px to 1440px.

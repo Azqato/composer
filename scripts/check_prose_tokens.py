@@ -66,6 +66,18 @@ TOKEN_FIELD = {
     "median_day": "median",
     "backtest_days": "backtest_days",
     "backtest_years": "backtest_days",
+    # Library rank tokens (v1.93.0): each reads one field on this strategy and
+    # ranks it against the visible library at render time.
+    "highest_sharpe": "sharpe_ratio", "lowest_sharpe": "sharpe_ratio", "rank_sharpe": "sharpe_ratio",
+    "highest_calmar": "calmar_ratio", "lowest_calmar": "calmar_ratio", "rank_calmar": "calmar_ratio",
+    "highest_return": "annualized_rate_of_return", "lowest_return": "annualized_rate_of_return",
+    "rank_return": "annualized_rate_of_return",
+    "highest_volatility": "standard_deviation", "lowest_volatility": "standard_deviation",
+    "deepest_drawdown": "max_drawdown", "shallowest_drawdown": "max_drawdown",
+    "longest_record": "backtest_days", "shortest_record": "backtest_days",
+    "best_trailing_year": "trailing_one_year_return", "worst_trailing_year": "trailing_one_year_return",
+    "worst_single_day": "min",
+    "library_count": "slug",
 }
 
 # Fields update_metrics.py rewrites: how a literal quote of one would look, and a

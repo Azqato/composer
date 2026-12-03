@@ -524,7 +524,76 @@ function renderConceptCard(concept, strategyCount) {
 // citations want :0; the default is the fuller figure, so leaving the precision
 // off never quietly loses information. Each token picks its own default, because
 // two decimals is right for a Sharpe and absurd for a cumulative return.
+// ---- Library rank tokens (v1.93.0, V2.10) ----
+//
+// "The third deepest drawdown among the 24 strategies here" is a fact about the
+// whole visible library, so a weekly metrics refresh or one new curated page can
+// falsify it on a page nobody touched. In v1.92.2, 23 of 74 such claims were
+// already wrong. These tokens compute the rank when the page renders, from the
+// same visible set loadStrategies() lists, so the claim cannot drift.
+//
+// Ranking matches scripts/check_rank_claims.py: competition ranking, so tied
+// strategies share a position and neither is the one after. Drawdowns are stored
+// negative, so "deepest" is the smallest stored value.
+//
+// Two forms. A phrase token ({deepest_drawdown}) reads "deepest" at #1 and
+// "third deepest" at #3, for sentences shaped "the ___ drawdown". An ordinal
+// token ({rank_sharpe}) reads "12th", for sentences shaped "ranks ___ of N",
+// always counting best first. {library_count} is N.
+const RANK_WORDS = ['', '', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth',
+  'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth',
+  'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
+
+function ordinalSuffix(n) {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return `${n}th`;
+  return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th'}`;
+}
+
+function rankLibrary() {
+  return (window.STRATEGIES_DATA || []).filter(x => !x.hidden);
+}
+
+// 1-based competition rank of s on field; highFirst puts the largest value at #1.
+function libraryRank(s, field, highFirst) {
+  const v = s[field];
+  if (typeof v !== 'number') return null;
+  const others = rankLibrary().filter(x => x.slug !== s.slug && typeof x[field] === 'number');
+  return 1 + others.filter(x => (highFirst ? x[field] > v : x[field] < v)).length;
+}
+
+const rankPhrase = (field, highFirst, word) => s => {
+  const r = libraryRank(s, field, highFirst);
+  if (r === null) return null;
+  if (r === 1) return word;
+  return `${RANK_WORDS[r] || ordinalSuffix(r)} ${word}`;
+};
+
+const rankOrdinal = (field, highFirst) => s => {
+  const r = libraryRank(s, field, highFirst);
+  return r === null ? null : ordinalSuffix(r);
+};
+
 const PROSE_TOKENS = {
+  library_count:             () => String(rankLibrary().length),
+  highest_sharpe:            rankPhrase('sharpe_ratio', true, 'highest'),
+  lowest_sharpe:             rankPhrase('sharpe_ratio', false, 'lowest'),
+  highest_calmar:            rankPhrase('calmar_ratio', true, 'highest'),
+  lowest_calmar:             rankPhrase('calmar_ratio', false, 'lowest'),
+  highest_return:            rankPhrase('annualized_rate_of_return', true, 'highest'),
+  lowest_return:             rankPhrase('annualized_rate_of_return', false, 'lowest'),
+  highest_volatility:        rankPhrase('standard_deviation', true, 'highest'),
+  lowest_volatility:         rankPhrase('standard_deviation', false, 'lowest'),
+  deepest_drawdown:          rankPhrase('max_drawdown', false, 'deepest'),
+  shallowest_drawdown:       rankPhrase('max_drawdown', true, 'shallowest'),
+  longest_record:            rankPhrase('backtest_days', true, 'longest'),
+  shortest_record:           rankPhrase('backtest_days', false, 'shortest'),
+  best_trailing_year:        rankPhrase('trailing_one_year_return', true, 'best'),
+  worst_trailing_year:       rankPhrase('trailing_one_year_return', false, 'worst'),
+  worst_single_day:          rankPhrase('min', false, 'worst'),
+  rank_sharpe:               rankOrdinal('sharpe_ratio', true),
+  rank_calmar:               rankOrdinal('calmar_ratio', true),
+  rank_return:               rankOrdinal('annualized_rate_of_return', true),
   sharpe_ratio:              (s, d = 2) => s.sharpe_ratio.toFixed(d),
   calmar_ratio:              (s, d = 2) => s.calmar_ratio.toFixed(d),
   annualized_rate_of_return: (s, d = 1) => `${(s.annualized_rate_of_return * 100).toFixed(d)}%`,

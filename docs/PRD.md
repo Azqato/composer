@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.92.2
+**Version:** 1.93.0
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -1771,6 +1771,27 @@ A token may carry a precision, because the library's prose voice rounds: `{max_d
 `78.3%` and `{max_drawdown_abs:0}` is `78%`. `max_drawdown` is stored negative, so use
 `{max_drawdown_abs}` for the magnitude and `{max_drawdown}` when the sign is wanted.
 
+**A library rank must be a token too (v1.93.0, V2.10).** "The third deepest drawdown among the 24
+strategies here" is a fact about every visible strategy at once, so a weekly refresh or one new
+curated page falsifies it on a page nobody touched: in v1.92.2, 23 of 74 such claims were already
+wrong, and V2.10 takes the library from 24 to 44. The tokens rank the strategy against the visible
+library when the page renders (competition ranking, ties share a position, the same rule as
+`check_rank_claims.py`):
+
+| Form | Tokens | Renders |
+|---|---|---|
+| Phrase, for "the ___ drawdown" | `{deepest_drawdown}` `{shallowest_drawdown}` `{highest_volatility}` `{lowest_volatility}` `{highest_sharpe}` `{lowest_sharpe}` `{highest_calmar}` `{lowest_calmar}` `{highest_return}` `{lowest_return}` `{longest_record}` `{shortest_record}` `{best_trailing_year}` `{worst_trailing_year}` `{worst_single_day}` | `deepest` at #1, `third deepest` at #3, `21st deepest` past twentieth |
+| Ordinal, for "ranks ___ of N", best first | `{rank_sharpe}` `{rank_calmar}` `{rank_return}` | `12th` |
+| Library size | `{library_count}` | `24` |
+
+Write each metric its own rank: "a {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} and
+a {calmar_ratio} Calmar ranks {rank_calmar}", never "both rank 12th", which breaks the day the two
+diverge. Do not name the strategy ahead ("behind SOXL Growth"), since no token can keep that true.
+`check_rank_claims.py` now counts these tokens and checks only literal claims, of which there are
+none as of v1.93.0. Hedged comparatives ("among the deepest") and claims about things that are not
+metrics (turnover, tree size, single stocks) cannot be tokens and still need re-checking whenever the
+library changes.
+
 **This reverses the previous rule, which was to keep live metrics out of prose entirely.** That was
 right while a quoted figure could only be typed by hand: a restated metric went stale on the next
 refresh with nothing to catch it, and by v1.45.0 that had happened to 37 figures across 12 pages,
@@ -3170,7 +3191,7 @@ numbering schemes; they answer different questions.
 | V2.0 | Full database goes public | Complete | v1.12.0 |
 | V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 224 of 500** (2026-12-02: the top 100 by Watchers and the next 100 by Remixes added) | v1.84.0 |
 | V2.9 | **Composer's public symphony record.** Watchers, remixes, size in nodes, creator, created and logic-changed dates, remix lineage, community review status, deleted/private detection, Composer's AI summary and Composer's own out-of-sample stats, from a keyless public endpoint; a Details dialog on the Database page; Composer's OOS replaces our re-run; a shared rate-limit check for every Composer API script | Found by the owner on icdb.solarwolf.xyz 2026-12-02; every decision asked one at a time the same day | **Shipped v1.92.0** (demo on the public 36; the full pull runs in the next full refresh) |
-| V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | Not started |
+| V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | **In progress.** Prerequisite shipped v1.93.0: library rank claims are live tokens |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
@@ -6911,7 +6932,20 @@ Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge 
 
 ### V2.10: Composer's Own Symphonies as Curated Strategies
 
-**Status:** not started. Requested by the owner 2026-12-02.
+**Status:** in progress. Requested by the owner 2026-12-02.
+
+**Owner's decisions (2026-12-02, asked one at a time).**
+
+| Topic | Decision |
+|---|---|
+| Library rank claims | Make them live tokens first (shipped v1.93.0, Section 12 Strategy JSON Schema), before any new page lands, because 24 to 44 strategies falsifies every "Nth of 24" |
+| Provenance wording | Stick to the record: say the symphony is published on Composer without a named creator. Do not say Composer made it, and do not call it a starter or template symphony |
+| Order | Most-watched first, in batches of about five |
+| Slugs | The name lowercased and hyphenated, except `lever-up-sp-with-a-bond-hedge` and `stoic-inflation-spiral-hedge` |
+
+**Batch 1:** Believe in Big Tech, Copy Warren Buffett, Hedgefundies Refined, Buy the Dips: Nasdaq 100,
+Lever Up S&P with a Bond Hedge. Tree sizes for all 20 range from 4 to 111 Composer nodes; 16 are 14
+or fewer.
 
 **What.** Add every Composer-created symphony in the top 100 by Watchers to the curated strategy
 list (`data/strategies.json`), so each gets a full strategy page on the main site. There are 20.
