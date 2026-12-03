@@ -3199,7 +3199,7 @@ numbering schemes; they answer different questions.
 | V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 224 of 500** (2026-12-02: the top 100 by Watchers and the next 100 by Remixes added) | v1.84.0 |
 | V2.9 | **Composer's public symphony record.** Watchers, remixes, size in nodes, creator, created and logic-changed dates, remix lineage, community review status, deleted/private detection, Composer's AI summary and Composer's own out-of-sample stats, from a keyless public endpoint; a Details dialog on the Database page; Composer's OOS replaces our re-run; a shared rate-limit check for every Composer API script | Found by the owner on icdb.solarwolf.xyz 2026-12-02; every decision asked one at a time the same day | **Shipped v1.92.0** (demo on the public 36; the full pull runs in the next full refresh) |
 | V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | **In progress.** Prerequisite shipped v1.93.0: library rank claims are live tokens |
-| V2.11 | **Readable creator labels in the Creator filter.** Composer publishes only an opaque 28-character creator id (e.g. `2r5zAgdhpTb54nK2P3AsJPFpzQw1`), so the Database page's Creator filter and the Details dialog currently label each creator by their best-known symphony ("Creator of X (+N more)"). Replace that with a short label assigned to each id, with no "Creator" prefix. **Label type TBD (owner, 2026-12-02): stored numbers or slugs based on what the creator made.** Before building: write an analysis of each option, how each would be implemented, and 10 real examples of each, and show the owner to decide | Requested by the owner 2026-12-02, revised the same evening | Not started; analysis first, later session |
+| V2.11 | **Readable creator labels in the Creator filter.** Composer publishes only an opaque 28-character creator id (e.g. `2r5zAgdhpTb54nK2P3AsJPFpzQw1`), so the Database page's Creator filter and the Details dialog currently label each creator by their best-known symphony ("Creator of X (+N more)"). Replace that with a short label assigned to each id, with no "Creator" prefix. **Label type TBD (owner, 2026-12-02): stored numbers or slugs based on what the creator made.** Analysis written 2026-12-03 (V2.11 section): both options, how each would be built, 10 real examples each; recommends stored numbers | Requested by the owner 2026-12-02, revised the same evening | Not started; waits for the owner's choice |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
@@ -6994,6 +6994,64 @@ every claim factual, the three prose blocks in their distinct roles. These are n
 | 33 | Stoic Finance Presents: Inflation Spiral Hedge | `c1bWgoNRaiff8ZZwBGD0` | 345 |
 | 35 | Spread Across the Market | `7k87CXDkH0QCPHz5Infu` | 333 |
 | 81 | Diversification at its Best | `kULEdknQwUoefsGpQKsT` | 150 |
+
+### V2.11: Readable Creator Labels (analysis, owner to decide)
+
+Composer gives each creator only a 28-character id. The Creator filter and the Details dialog need a
+short label instead. The owner narrowed it to two options on 2026-12-02 and asked for this analysis
+before deciding. Figures are from the full database on 2026-12-03: **518 creators** across 6,574
+symphonies with a creator id, 82 of them in the public set; 217 creators have a single symphony.
+
+**Option A: stored numbers.** Each creator id gets a number, saved once and never changed.
+
+- *How it would be built:* a committed file `data/creator_labels.json` mapping id to number. A small
+  script, run as a step of the full refresh and of the weekly public refresh, gives any id not yet in
+  the file the next free number; existing numbers are never touched. The first run numbers all 518 by
+  total watchers, so the best-known creators get the lowest numbers. The export writes the number into
+  each row; the Database page shows it in the filter and the dialog, sorted by number. A gate in
+  `check_database_keys.py` fails the deploy if any creator lacks a number or any number changed.
+- *For:* neutral, short, never wrong, and attributes nothing to anyone. Fully automatic for new
+  creators.
+- *Against:* a number means nothing on its own, so the filter becomes a lookup rather than something a
+  reader recognises. The public set will show gaps (its 82 creators are spread across 1 to 518).
+
+**Option B: stored slugs from what the creator made.** Each creator id gets a slug based on their
+best-known symphony, saved once and never changed.
+
+- *How it would be built:* the same committed mapping file, holding slugs. A script proposes a slug
+  for each new id from their most-watched symphony's name, cleaned (emoji, version numbers, dates,
+  backtest figures, "invest copy" and similar removed, then cut to about four words), with "-2" added
+  on a clash. Because names are noisy, every proposal needs the owner's review before it is saved:
+  all 518 for the first run, then each new creator as they appear. Same gate as Option A.
+- *For:* recognisable at a glance, and closer to how people talk about creators.
+- *Against:* three real problems in the data. (1) **Attribution:** for 285 of the 518 creators the
+  best-known symphony is a remix or copy of someone else's work, so a slug would credit them with
+  another person's idea (creator 9 below is labelled by a "Mod of ... The Manhattan Project").
+  (2) **Raw names do not make usable slugs:** median 31 characters, longest 202, one is emoji only,
+  and 8 clash outright, so hand cleaning is not optional. (3) **Frozen slugs go stale:** if a
+  creator's later symphony becomes their best known, the stored slug still names the old one, and it
+  is the "Creator of X" label in a different form, which is what the owner set out to replace.
+
+**Ten real examples** (the ten most-watched creators in the full database; ids shortened to their
+first 8 characters here only):
+
+| Creator id | Symphonies | Watchers | Best-known symphony (raw name) | A: number | B: slug (hand-cleaned) |
+|---|---|---|---|---|---|
+| i97p4ua2 | 184 | 8,110 | The Holy Grail | 1 | the-holy-grail |
+| AeJDSk9Q | 436 | 7,702 | SSO, Energy, Chips, Commodities (swan emoji) | 2 | sso-energy-chips |
+| RqNFvX2d | 167 | 4,231 | V 4.20-69 \| TFTLT \| Simple \| Reason - Deez - Mod | 3 | tftlt-simple |
+| VEEogAMF | 241 | 3,898 | SOXX Group | 4 | soxx-group |
+| FhU8RKmw | 100 | 3,220 | Inside Nancy Pelosi's Chips- V3 | 5 | nancy-pelosis-chips |
+| 3XNUbsjL | 196 | 3,053 | Hedged Sector Rotator | 6 | hedged-sector-rotator |
+| Gf8NXgJV | 124 | 2,421 | 2007 @ 2.0+ Sharp ETF's combined equal WM74 | 7 | sharp-etfs-combined |
+| pWb9uF2w | 145 | 2,285 | Simons KMLM switcher (single pops)\| BT 4/13/22 = A.R. 466% / D.D. 22% V2 | 8 | simons-kmlm-switcher |
+| cKh8pwqp | 95 | 2,106 | E$[NO K-1 50/50] Mod of V1.11 The Manhattan Project \| 50% TQQQ Minimal \| ... | 9 | manhattan-project-mod |
+| 7xQE18U6 | 64 | 1,939 | [PUB] WAM + Colonel Sanders [RSI 20d SPY TFLO] \| V2.2 | 10 | wam-colonel-sanders |
+
+**Recommendation: Option A, stored numbers.** It is automatic, cannot misattribute work, and does not
+go stale. Option B reads better in the table above only because each slug was cleaned by hand; at 518
+creators and growing, that review never ends, and in more than half the cases the name it is built
+from belongs to someone else's idea. **Not started; waits for the owner's choice.**
 
 ### V3.0: Removed (2026-08-15)
 
