@@ -53,7 +53,10 @@ JSON_PATH = BASE_DIR / "data" / "database.json"
 XLSX_PATH = BASE_DIR / "data" / "Full Database.xlsx"
 
 JSON_FIELDS = {"last_market_days_holdings", "active_asset_nodes"}
-SHEET_NAMES = {"creator_label": "creator", "creator": "creator_id"}
+SHEET_NAMES = {"creator_label": "creator"}
+# The raw creator id and the three label ingredients stay in the JSON only; the
+# sheet shows just the combined `creator` label (owner, 2026-12-03, v1.104.3).
+JSON_ONLY = {"creator", "creator_name", "creator_sw", "creator_number"}
 
 
 def main():
@@ -65,7 +68,7 @@ def main():
     # Every field any row has, in first-seen order (rows gain fields over time,
     # so the first row alone is not enough), plus the creator label (V2.11) right
     # after symphony_id: the Atlas name, else solarwolf number, else Composer's.
-    headers = list(dict.fromkeys(k for e in entries for k in e))
+    headers = [k for k in dict.fromkeys(k for e in entries for k in e) if k not in JSON_ONLY]
     headers.insert(headers.index("symphony_id") + 1, "creator_label")
     if "--public-creators" in sys.argv[1:]:
         return update_public_creators(entries)
@@ -80,8 +83,7 @@ def main():
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Sheet1"
-    # The sheet's `creator` column is the readable label; the database's raw
-    # 28-character creator field is shown as `creator_id` (v1.104.2).
+    # The sheet's `creator` column is the readable label (V2.11).
     ws.append([SHEET_NAMES.get(h, h) for h in headers])
 
     for entry in entries:

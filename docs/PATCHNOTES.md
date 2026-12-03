@@ -5,6 +5,12 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.104.3] - 2026-12-03 - One creator column in the spreadsheets
+
+- `Full Database.xlsx` now shows a single `creator` column, the combined label. The raw 28-character Composer id and the three label ingredients (hand-set name, solarwolf number, Composer number) stay in the JSON files only, at the owner's request. `Public Database.xlsx` already had just the one column.
+
+---
+
 ## [1.104.2] - 2026-12-03 - Spreadsheet column renamed to `creator`
 
 - The label column in both database spreadsheets is now called `creator` (was `creator_label`), at the owner's request. In `Full Database.xlsx` the raw 28-character Composer creator id column is now headed `creator_id`, so the two never share a name. Field names inside the database are unchanged.
