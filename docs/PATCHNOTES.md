@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.112.0] - 2026-12-03 - New strategy: Diversify with Gold & the Dollar (V2.10, 17 of 20)
+
+- **Diversify with Gold & the Dollar joins the curated library** (41 strategies). GLD and UUP, weighted monthly by the inverse of their 26-day volatility, so the dollar fund usually holds about two thirds. Its own description says it was developed by Composer as a volatility hedge without VIX futures. The thirty-seventh most-watched symphony in the database. It now has the library's shallowest drawdown and lowest volatility.
+- What the reconstruction shows: the hedging claim holds up. It gained in the late 2018 selloff, the COVID crash and the 2022 bear market, and as a 20% sleeve beside SPY it did a little better than bonds or cash. Its return came late: about 2.9% a year from 2010 to 2021 and about 10.0% since February 2022.
+
+---
+
 ## [1.111.0] - 2026-12-03 - New strategy: Opus-14 (V2.10, 16 of 20)
 
 - **Opus-14 joins the curated library** (40 strategies). The same five sleeves, funds and rules as Opus-12, reweighted: Efficient Core (NTSX) 30%, gold and managed futures 23.2%, sector momentum 16.8%, large-cap value 15% and commodity trend following 15%. Its own description says the Composer Investment Committee manages it. The thirty-third most-watched symphony in the database. This starts V2.10 batch 4.

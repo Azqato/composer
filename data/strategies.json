@@ -6868,5 +6868,135 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's own symphony tree over those closes, evaluated every day with its 2% corridor, with no fees, no slippage and trades at the close. The reconstruction starts in July 2019 and so covers almost the whole record; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "diversify-with-gold-the-dollar",
+    "name": "Diversify with Gold & the Dollar",
+    "symphony_url": "https://app.composer.trade/symphony/0dKcj7cKmeHhafQKlrHM/details",
+    "symphony_id": "0dKcj7cKmeHhafQKlrHM",
+    "annualized_rate_of_return": 0.05027101356602959,
+    "max_drawdown": -0.12998603538171127,
+    "cumulative_return": 1.6196959999999998,
+    "calmar_ratio": 0.3867416481963308,
+    "sharpe_ratio": 0.8482142719886832,
+    "standard_deviation": 0.05996110684689148,
+    "min": -0.03269431826710234,
+    "mean": 0.0002018248674276655,
+    "median": 0.0002131574223660504,
+    "max": 0.0332038406372992,
+    "trailing_one_month_return": -0.001759697962972484,
+    "trailing_three_month_return": -0.00015686382273705224,
+    "trailing_one_year_return": 0.04137480606118671,
+    "backtest_days": 4947,
+    "description": "Diversify with Gold & the Dollar is published on Composer without a named creator, and its own description says it was developed by Composer. It holds gold and the US dollar, weighted each month by the inverse of their recent volatility, so the steadier dollar fund usually gets about two thirds of the money. On 2 December 2026 it was the thirty-seventh most-watched symphony in this site's database. It suits someone looking for a calm sleeve that tends to hold up when stocks fall, and who accepts low returns in years when stocks rally.",
+    "tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Diversify with Gold & the Dollar is a two-fund safe-haven blend: GLD (gold) and UUP (a fund that tracks the US dollar against a basket of major currencies). Both tend to attract money in a crisis, for different reasons, and they often move against each other the rest of the time, so together they are much calmer than either alone. Once a month the strategy weights them by the inverse of their volatility over the last 26 trading days, which in practice gives the dollar fund most of the money. Its own description pitches it as a simple volatility hedge that avoids the steady losses of holding VIX futures.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from March 2010 matches the record closely and supports the hedging claim: it rose in the late 2018 selloff, the COVID crash and the 2022 bear market, and on SPY's worst 5% of days it gained 0.15% on average. Its return, though, has come late. From March 2010 to the end of 2021 it made about 2.9% a year; from February 2022 to November 2026, with a strong dollar and then a strong gold market, about 10.0%. Its worst stretch was gold's fall from September 2011 to December 2013, and it took until January 2015 to recover."
+    ],
+    "how_it_works": [
+      "The tree is a single inverse-volatility block with two assets, GLD and UUP, using a 26-trading-day window. Each fund's weight is proportional to one over the standard deviation of its daily returns over that window. Composer counts the tree at 4 nodes.",
+      "The rebalance setting is monthly, so the weights are recalculated and reset on the first trading day of each month and drift in between. In our reconstruction GLD's weight ranged from about 11% to 57%, averaging about 32%; UUP held the rest.",
+      "The inverse-volatility weighting is what makes it calm. In our reconstruction a fixed 50/50 split gave about the same return, roughly 5.0% a year, but with a worst fall from a peak about half as large again. The window length hardly matters: 10, 20, 60 or 126 days all gave between about 4.8% and 4.9% a year."
+    ],
+    "signals": [
+      {
+        "name": "Inverse Volatility Weighting (26 Days)",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "GLD and UUP are weighted by the inverse of their volatility over the last 26 trading days, so the steadier fund, usually the dollar, gets the larger share. The two funds never change; only their weights do."
+      },
+      {
+        "name": "Monthly Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "On the first trading day of each month the weights are recalculated and reset. This is the only trading the strategy does."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Two plain ETFs, one holding gold bullion and one holding dollar index futures.",
+      "hedge": "The strategy is itself a hedge. Its daily returns had a correlation of about -0.10 with SPY in our reconstruction, and it gained on average on SPY's worst days. It is not a substitute for volatility products in a panic: it rose 2.2% in the COVID crash rather than multiplying.",
+      "concentration": "Two assets, usually about two thirds in the dollar. Its fortunes depend on the dollar's direction against other major currencies and on gold, and on nothing else.",
+      "signal": "There is no market signal. The only moving part is the volatility weighting, which in our reconstruction behaved the same across windows from 10 to 126 days.",
+      "backtest_limits": "The record starts in 2007, when UUP launched, and includes the 2008 crisis, which our reconstruction does not cover. The logic was last changed on 13 February 2022, and the years since have been its best by a wide margin, helped first by a strong dollar and then by a gold rally."
+    },
+    "author_note": "The symphony's own description reads: 'It takes two to tango. Or in this case to create a simple volatility hedge without using VIX futures. The challenge with VIX futures is that the constant rolling forward of the contracts is expensive. This symphony offers an alternative without the expected long-term negative return. The US dollar and gold are safe havens during times of market and geopolitical turbulence and may offer a ballast during volatility spikes. This symphony was developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold gold and the US dollar, weighted monthly by inverse volatility so the dollar usually gets about two thirds. In our reconstruction from March 2010 it did about 4.9% a year and rose in most stock selloffs. It shines in crises and strong-dollar years and lags when stocks rally and the dollar weakens.",
+      "works_well_in": [
+        "Stock crashes. Across the COVID crash it gained 2.2% while SPY fell 33.7%.",
+        "Inflationary bear markets with a strong dollar. Across the 2022 decline it gained 8.4% while SPY fell 24.5%, as UUP rose 18.1%.",
+        "Corrections. In the late 2018 selloff it gained 4.0% while SPY fell 19.2%.",
+        "Years when gold and the dollar rise together. In 2024 it gained 16.6%, with GLD up 27.0% and UUP up 12.5%."
+      ],
+      "struggles_in": [
+        "Stock rallies with a weakening dollar. In 2017 it lost 1.4% while SPY gained 20.8%, as UUP fell 9.9%.",
+        "Gold crashes. In 2013 it lost 10.5% as GLD fell 28.8%.",
+        "Strong recoveries. Through the COVID recovery it lost 0.5% while SPY gained 57.4%.",
+        "Big gold rallies, which it holds only partly. Through the 2025 recovery it gained 11.3% while GLD gained 44.0%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Gold and the dollar are safe havens.** Both are assumed to attract money when markets are stressed, so the strategy should hold up when stocks fall.",
+        "**They balance each other.** Gold often rises when the dollar weakens, so a blend of the two is assumed to be far calmer than either.",
+        "**Steadier is better.** Giving more weight to the less volatile fund is assumed to keep the risk of each roughly equal.",
+        "**A small positive return beats a steady loss.** The description's comparison is with VIX futures, which tend to lose value over time; this blend is assumed to hedge without that cost."
+      ],
+      "structural": [
+        "**It hedged as claimed.** In our reconstruction it gained in the late 2018 selloff, the COVID crash and the 2022 bear market, and on SPY's worst 5% of days, when SPY fell 2.61% on average, it rose on 63% of them.",
+        "**As a sleeve it beat bonds and cash over this span.** In our reconstruction 80% SPY with 20% of this strategy, rebalanced monthly, did about 12.3% a year, against about 11.7% with 20% BND and 11.5% with 20% SHV, with a similar worst fall from a peak.",
+        "**The return arrived late.** About 2.9% a year from March 2010 to the end of 2021, and about 10.0% from 14 February 2022 to 27 November 2026, matching Composer's own out-of-sample figure for those years.",
+        "**The weighting matters more than its settings.** Rebalancing daily, quarterly or yearly instead of monthly gave between about 4.6% and 5.1% a year, and inverse-volatility windows from 10 to 126 days about 4.8% to 4.9%.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is tiny**: one small reweighting a month between two very liquid funds."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Stock crash",
+        "expected": "Strong",
+        "why": "Money runs to the dollar in a panic, and the dollar is most of the portfolio.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, UUP +3.9%, GLD -3.6%. The reconstruction gained 2.2%."
+      },
+      {
+        "regime": "Inflationary bear market",
+        "expected": "Strong",
+        "why": "Rising US rates pull money into the dollar while stocks and bonds fall.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, UUP +18.1%, GLD -7.3%. The reconstruction gained 8.4%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Strong",
+        "why": "Both safe havens tend to hold or rise in an ordinary stock selloff.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, GLD +6.6%, UUP +2.1%. The reconstruction gained 4.0%."
+      },
+      {
+        "regime": "Gold bull market",
+        "expected": "Mixed",
+        "why": "Gold usually has the smaller weight because it is more volatile, so the strategy catches only part of a gold rally.",
+        "example": "2025 recovery, 8 Apr to 31 Dec: GLD +44.0%, UUP -1.1%. The reconstruction gained 11.3%."
+      },
+      {
+        "regime": "Stock rally, weak dollar",
+        "expected": "Poor",
+        "why": "The largest holding falls and the strategy owns no stocks.",
+        "example": "2017: SPY +20.8%, UUP -9.9%, GLD +11.9%. The reconstruction lost 1.4%."
+      },
+      {
+        "regime": "Gold crash",
+        "expected": "Poor",
+        "why": "The dollar fund is too steady to offset a large fall in gold, even at a third of the money.",
+        "example": "2013: GLD -28.8%, UUP -1.4%. The reconstruction lost 10.5%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's inverse-volatility weights, reset on the first trading day of each month, with no fees, no slippage and trades at the close. The reconstruction starts in March 2010, so it does not cover the record's first three years or the 2008 crisis; over the years since the logic was last changed it matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

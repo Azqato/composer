@@ -543,6 +543,48 @@
     "total_costs": 20942.14,
     "win_rate": 0.5407152089616545
   },
+  "diversify-with-gold-the-dollar": {
+    "annualized_turnover": 1.1420711774682986,
+    "backtest_floor": {
+      "date": "2007-03-01",
+      "dated": 2,
+      "tickers": [
+        "UUP"
+      ],
+      "total": 2
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.5788453466720521,
+    "holdings": {
+      "GLD": 12.169533883594173,
+      "UUP": 750.4690705533102
+    },
+    "holdings_inception": {
+      "GLD": "2004-11-18",
+      "UUP": "2007-03-01"
+    },
+    "k1_holdings": [
+      {
+        "held": true,
+        "name": "Invesco DB US Dollar Index Bullish Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "UUP"
+      }
+    ],
+    "kurtosis": 8.717559769868085,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": 0.03261973363421082,
+    "sortino_ratio": 1.2516328637071925,
+    "spy_best_day_baseline": null,
+    "symphony_id": "0dKcj7cKmeHhafQKlrHM",
+    "tail_ratio": 1.0853061128853458,
+    "top_five_percent_day_contribution": 2.3162951529711617,
+    "top_one_day_contribution": 0.033917469086992884,
+    "top_ten_percent_day_contribution": 3.554324649396381,
+    "total_costs": 200.4,
+    "win_rate": 0.5284010511421063
+  },
   "four-horsemen": {
     "annualized_turnover": 60.18487630963138,
     "backtest_floor": {
