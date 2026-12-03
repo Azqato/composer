@@ -1,7 +1,7 @@
 // Out-of-sample statistics, loaded as a script tag so database.html works
 // with the file:// protocol. To update: run scripts/refresh_oos.py
 window.OOS_DATA = {
-  "generated": "2026-12-03T04:06:32Z",
+  "generated": "2026-12-03T05:06:25Z",
   "protect_top": 250,
   "pillar_weight": 300,
   "min_oos_days": 90,
@@ -576,25 +576,6 @@ window.OOS_DATA = {
       "excess_return": 0.8755603207877056,
       "source": "composer"
     },
-    "2Jbph7DrhfBvRoCZgaKW": {
-      "requested_start": "2024-07-22",
-      "requested_end": "2026-12-01",
-      "start": "2024-07-22",
-      "end": "2026-12-01",
-      "oos_calendar_days": 862,
-      "annualized_rate_of_return": 1.6367231979977293,
-      "cumulative_return": 8.8289986,
-      "max_drawdown": -0.6074375600326504,
-      "standard_deviation": 0.8694560807966841,
-      "sharpe_ratio": 1.5607199483344494,
-      "sortino_ratio": 2.402282,
-      "calmar_ratio": 2.69447150734267,
-      "win_rate": 0.531197,
-      "size": 593,
-      "spy_return": 0.3475401822561419,
-      "excess_return": 8.481458417743859,
-      "source": "composer"
-    },
     "syMn9OgFREE0wo8LtYsG": {
       "requested_start": "2024-07-22",
       "requested_end": "2026-12-01",
@@ -726,6 +707,25 @@ window.OOS_DATA = {
       "size": 412,
       "spy_return": 0.41141652096834913,
       "excess_return": 2.271376879031651,
+      "source": "composer"
+    },
+    "vQAAG5AiSpcqtVVelDm0": {
+      "requested_start": "2022-10-27",
+      "requested_end": "2026-12-01",
+      "start": "2022-10-27",
+      "end": "2026-12-01",
+      "oos_calendar_days": 1496,
+      "annualized_rate_of_return": 0.4219590905983135,
+      "cumulative_return": 3.1983207,
+      "max_drawdown": -0.634234754132069,
+      "standard_deviation": 0.6611141416106896,
+      "sharpe_ratio": 0.852565002574999,
+      "sortino_ratio": 1.32845,
+      "calmar_ratio": 0.6653042707754981,
+      "win_rate": 0.547758,
+      "size": 1026,
+      "spy_return": 1.0187696348574815,
+      "excess_return": 2.1795510651425185,
       "source": "composer"
     },
     "gtOlKCViWEiqAFyZeB6N": {
@@ -1203,25 +1203,6 @@ window.OOS_DATA = {
       "excess_return": 4.674110715493708,
       "source": "composer"
     },
-    "rK0k16GLnmhNHuTYu2gz": {
-      "requested_start": "2023-01-24",
-      "requested_end": "2026-12-01",
-      "start": "2023-01-24",
-      "end": "2026-12-01",
-      "oos_calendar_days": 1407,
-      "annualized_rate_of_return": 0.6332236815819237,
-      "cumulative_return": 5.582121600000001,
-      "max_drawdown": -0.5667429022727958,
-      "standard_deviation": 0.6322816274153148,
-      "sharpe_ratio": 1.0898050334136256,
-      "sortino_ratio": 1.639419,
-      "calmar_ratio": 1.1173032411037203,
-      "win_rate": 0.554292,
-      "size": 967,
-      "spy_return": 0.9080108845062926,
-      "excess_return": 4.674110715493708,
-      "source": "composer"
-    },
     "kl2dR0Rlp4RgZUHAJY2k": {
       "requested_start": "2023-04-22",
       "requested_end": "2026-12-01",
@@ -1258,6 +1239,25 @@ window.OOS_DATA = {
       "size": 948,
       "spy_return": 0.9133175116154073,
       "excess_return": 3.6428307883845923,
+      "source": "composer"
+    },
+    "0NBc3VHJF051reKx5Gdq": {
+      "requested_start": "2022-11-16",
+      "requested_end": "2026-12-01",
+      "start": "2022-11-16",
+      "end": "2026-12-01",
+      "oos_calendar_days": 1476,
+      "annualized_rate_of_return": 0.5340287795630205,
+      "cumulative_return": 4.5849746,
+      "max_drawdown": -0.509984802315939,
+      "standard_deviation": 0.5415463728604599,
+      "sharpe_ratio": 1.0601438423362695,
+      "sortino_ratio": 1.5927,
+      "calmar_ratio": 1.0471464583609025,
+      "win_rate": 0.549407,
+      "size": 1012,
+      "spy_return": 0.9397958036787726,
+      "excess_return": 3.645178796321227,
       "source": "composer"
     },
     "g0J87gnk7SausotpUoCt": {
@@ -1372,25 +1372,6 @@ window.OOS_DATA = {
       "size": 210,
       "spy_return": 0.06075221185449453,
       "excess_return": 13.661101988145505,
-      "source": "composer"
-    },
-    "cH7lV9dslF2sMHkglLC1": {
-      "requested_start": "2022-10-31",
-      "requested_end": "2026-12-01",
-      "start": "2022-10-31",
-      "end": "2026-12-01",
-      "oos_calendar_days": 1492,
-      "annualized_rate_of_return": 0.5599789396561252,
-      "cumulative_return": 5.1024297999999995,
-      "max_drawdown": -0.5440907227051712,
-      "standard_deviation": 0.5893669969544988,
-      "sharpe_ratio": 1.0488737693570513,
-      "sortino_ratio": 1.556997,
-      "calmar_ratio": 1.0292014112498724,
-      "win_rate": 0.549805,
-      "size": 1024,
-      "spy_return": 0.9862052113888273,
-      "excess_return": 4.116224588611172,
       "source": "composer"
     },
     "ENIv7HRFOYK5q7CW91NX": {
@@ -2265,6 +2246,25 @@ window.OOS_DATA = {
       "size": 665,
       "spy_return": 0.4455282245379766,
       "excess_return": -1.1463339245379767,
+      "source": "composer"
+    },
+    "5o9sNxjW2TWSC3CjWK7V": {
+      "requested_start": "2023-05-03",
+      "requested_end": "2026-12-01",
+      "start": "2023-05-03",
+      "end": "2026-12-01",
+      "oos_calendar_days": 1308,
+      "annualized_rate_of_return": 0.2899323801914828,
+      "cumulative_return": 1.4799514999999999,
+      "max_drawdown": -0.10172463474056315,
+      "standard_deviation": 0.1564652030404509,
+      "sharpe_ratio": 1.7063888879666818,
+      "sortino_ratio": 2.958798,
+      "calmar_ratio": 2.8501688006147345,
+      "win_rate": 0.562361,
+      "size": 898,
+      "spy_return": 0.8643269063646217,
+      "excess_return": 0.6156245936353781,
       "source": "composer"
     },
     "8BylZDFWbNBy8jfO0meZ": {
