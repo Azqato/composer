@@ -1133,6 +1133,115 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 954.3499999999999,
     "win_rate": 0.5663811563169164
   },
+  "opus-14": {
+    "annualized_turnover": 6.340188098824321,
+    "backtest_floor": {
+      "date": "2019-05-08",
+      "dated": 25,
+      "tickers": [
+        "DBMF"
+      ],
+      "total": 25
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.1486773216211655,
+    "holdings": {
+      "DBA": 0.0,
+      "DBB": 0.0,
+      "DBE": 0.0,
+      "DBMF": 111.4592469073555,
+      "DBO": 0.0,
+      "FNDX": 29.895733308483784,
+      "GLD": 5.193277225499797,
+      "NTSX": 119.89943600005616,
+      "RWL": 7.342954619446632,
+      "SHV": 30.5430134424493,
+      "URA": 0.0,
+      "VAW": 0.0,
+      "VCR": 0.0,
+      "VDC": 0.0,
+      "VDE": 11.261742560057368,
+      "VFH": 0.0,
+      "VGT": 0.0,
+      "VHT": 5.514662304822906,
+      "VIS": 0.0,
+      "VLUE": 2.9118676721028107,
+      "VNQ": 0.0,
+      "VOX": 0.0,
+      "VPU": 0.0,
+      "VTV": 4.273245636510616,
+      "WOOD": 0.0
+    },
+    "holdings_inception": {
+      "DBA": "2007-01-05",
+      "DBB": "2007-01-05",
+      "DBE": "2007-01-05",
+      "DBMF": "2019-05-08",
+      "DBO": "2007-01-05",
+      "FNDX": "2013-08-15",
+      "GLD": "2004-11-18",
+      "NTSX": "2018-08-02",
+      "RWL": "2008-03-07",
+      "SHV": "2007-01-11",
+      "URA": "2010-11-05",
+      "VAW": "2004-01-30",
+      "VCR": "2004-01-30",
+      "VDC": "2004-01-30",
+      "VDE": "2004-09-29",
+      "VFH": "2004-01-30",
+      "VGT": "2004-01-30",
+      "VHT": "2004-01-30",
+      "VIS": "2004-09-29",
+      "VLUE": "2013-04-18",
+      "VNQ": "2004-09-29",
+      "VOX": "2004-09-29",
+      "VPU": "2004-01-30",
+      "VTV": "2004-01-30",
+      "WOOD": "2008-06-25"
+    },
+    "k1_holdings": [
+      {
+        "held": false,
+        "name": "Invesco DB Agriculture Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBA"
+      },
+      {
+        "held": false,
+        "name": "Invesco DB Base Metals Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBB"
+      },
+      {
+        "held": false,
+        "name": "Invesco DB Energy Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBE"
+      },
+      {
+        "held": false,
+        "name": "Invesco DB Oil Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBO"
+      }
+    ],
+    "kurtosis": 12.463648320840143,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.7149637896640169,
+    "sortino_ratio": 1.2714495027897619,
+    "spy_best_day_baseline": {
+      "days": 1868,
+      "top_five_percent_day_contribution": 2.187192
+    },
+    "symphony_id": "S2upNguFd69jPjHYuFa8",
+    "tail_ratio": 0.9325152091648886,
+    "top_five_percent_day_contribution": 1.916831752492718,
+    "top_one_day_contribution": 0.07006299931082606,
+    "top_ten_percent_day_contribution": 3.017288779074297,
+    "total_costs": 763.38,
+    "win_rate": 0.5599571734475375
+  },
   "pick-the-trending-sector": {
     "annualized_turnover": 3.5003941768163105,
     "backtest_floor": {

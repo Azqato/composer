@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.111.0] - 2026-12-03 - New strategy: Opus-14 (V2.10, 16 of 20)
+
+- **Opus-14 joins the curated library** (40 strategies). The same five sleeves, funds and rules as Opus-12, reweighted: Efficient Core (NTSX) 30%, gold and managed futures 23.2%, sector momentum 16.8%, large-cap value 15% and commodity trend following 15%. Its own description says the Composer Investment Committee manages it. The thirty-third most-watched symphony in the database. This starts V2.10 batch 4.
+- What the reconstruction shows: about 12.4% a year from July 2019 against 9.4% for 60/40, on almost the same volatility, with most of the edge from 2022. Its worst fall matched 60/40's rather than beating it. Against Opus-12 the reweighting barely mattered: worse in 2022, better in 2023 and 2024, level since the logic was last changed.
+
+---
+
 ## [1.110.0] - 2026-12-03 - New strategy: The Timeless 60/40 (V2.10, 15 of 20)
 
 - **The Timeless 60/40 joins the curated library** (39 strategies). 60% VTI and 40% BND, reset quarterly. Its own description says the classic strategy was adapted by Composer. The twenty-ninth most-watched symphony in the database. This completes V2.10 batch 3.
