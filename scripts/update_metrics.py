@@ -20,6 +20,7 @@ so this script can be run daily and will only refresh what's actually due
 """
 
 import json
+import sys
 import time
 import urllib.request
 from datetime import date, timedelta
@@ -44,8 +45,13 @@ BACKTEST_PARAMS = {
 
 API_BASE = "https://api.composer.trade"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from composer_pacer import BACKTEST_LADDER, SCORE_LADDER, Pacer, RateLimitStop  # noqa: E402
+BACKTEST_PACER = Pacer("backtest", BACKTEST_LADDER, after=True)
+SCORE_PACER = Pacer("score", SCORE_LADDER, after=True)
+
 STALE_AFTER_DAYS = 7
-API_CALL_DELAY_SECONDS = 2
+API_CALL_DELAY_SECONDS = 2  # kept for reference; pacing is composer_pacer's ladders now
 
 # V1.20 item 16. The backtest response carries a full daily portfolio-value
 # series in `dvm_capital` that this script used to read straight past. Keeping
@@ -197,16 +203,16 @@ def update_strategies():
         if fresh and (has_series or not wants_series):
             continue
 
-        if calls_made > 0:
-            time.sleep(API_CALL_DELAY_SECONDS)
         calls_made += 1
 
         print(f"  {s['name']} ... ", end="", flush=True)
         try:
-            result = post(
+            # Rate-limit check: the backtest ladder, waits out a 429 and
+            # retries the same strategy (composer_pacer.py, PRD Section 13).
+            result = BACKTEST_PACER.call(lambda: post(
                 f"{API_BASE}/api/v0.1/symphonies/{sym_id}/backtest",
                 BACKTEST_PARAMS,
-            )
+            ))
             stats = result["stats"]
 
             for field in DIRECT_FIELDS:
@@ -241,6 +247,11 @@ def update_strategies():
                 f"Sharpe {stats['sharpe_ratio']:.2f}"
             )
 
+        except RateLimitStop as exc:
+            # Refused at the slowest rung: stop; what is fetched is kept and
+            # the rest is still due on the next run.
+            print(f"STOPPED: {exc}")
+            break
         except Exception as exc:
             print(f"FAILED: {exc}")
             failed.append(s["name"])
@@ -300,16 +311,19 @@ def update_scores(strategies):
         slug   = s["slug"]
         sym_id = s["symphony_id"]
 
-        if i > 0:
-            time.sleep(API_CALL_DELAY_SECONDS)
-
         print(f"  {s['name']} ... ", end="", flush=True)
         try:
-            score = get(
+            # Score ladder: 0.5 s, then the backtest ladder on a 429.
+            score = SCORE_PACER.call(lambda: get(
                 f"{API_BASE}/api/v0.1/symphonies/{sym_id}/score?score_version=v1"
-            )
+            ))
             scores[slug] = score
             print("OK")
+        except RateLimitStop as exc:
+            # Refused at the slowest rung: stop; what is fetched is kept and
+            # the rest is still due on the next run.
+            print(f"STOPPED: {exc}")
+            break
         except Exception as exc:
             print(f"FAILED: {exc}")
             failed.append(s["name"])

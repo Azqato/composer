@@ -147,7 +147,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "win_rate": 0.5516458569807038
   },
   "bnd-vs-sphb": {
-    "annualized_turnover": 42.43161537395062,
+    "annualized_turnover": 42.40926530001324,
     "backtest_floor": {
       "date": "2010-03-11",
       "dated": 2,
@@ -157,7 +157,7 @@ window.STRATEGY_EXTRAS_DATA = {
       "total": 2
     },
     "etn_holdings": [],
-    "herfindahl_index": 0.9999997939363202,
+    "herfindahl_index": 0.9999997940447292,
     "holdings": {
       "SHV": 0.0,
       "SOXL": 2757265.483344097
@@ -167,22 +167,22 @@ window.STRATEGY_EXTRAS_DATA = {
       "SOXL": "2010-03-11"
     },
     "k1_holdings": [],
-    "kurtosis": 17.72125146680292,
+    "kurtosis": 18.70960705711882,
     "oos_date": "2024-01-11",
-    "refresh_date": "2026-11-22",
-    "skewness": 0.5487887948668937,
-    "sortino_ratio": 1.9088801098825061,
+    "refresh_date": "2026-11-24",
+    "skewness": 0.6793832221651006,
+    "sortino_ratio": 1.9115700048990414,
     "spy_best_day_baseline": {
       "days": 3798,
       "top_five_percent_day_contribution": 1.946667
     },
     "symphony_id": "0HCtnEKGw1PRt8Om77a3",
-    "tail_ratio": 1.23676381358234,
-    "top_five_percent_day_contribution": 2.2136214605428606,
-    "top_one_day_contribution": 0.048164375480036076,
-    "top_ten_percent_day_contribution": 3.358773823440842,
+    "tail_ratio": 1.2380096586331415,
+    "top_five_percent_day_contribution": 2.2298653100321935,
+    "top_one_day_contribution": 0.04787760477240225,
+    "top_ten_percent_day_contribution": 3.3708022845023304,
     "total_costs": 12658245.49,
-    "win_rate": 0.4927536231884058
+    "win_rate": 0.4927574400842771
   },
   "dip-buying-tech": {
     "annualized_turnover": 12.305039631872697,

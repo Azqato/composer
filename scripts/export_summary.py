@@ -73,6 +73,11 @@ OOS_FULL_JS = BASE_DIR / "data" / "oos_full.js"
 
 FLOAT_DIGITS = 4
 
+# Fields pull_public_records.py writes (V2.9), dated by record_date.
+RECORD_FIELDS = ("watchers", "remixes", "node_count", "created_date", "logic_changed",
+                 "remixed_from", "creator", "review_status", "ai_summary", "composer_oos",
+                 "record_date", "oos_date", "flag", "error")
+
 DROPPED_FIELDS = {
     "cumulative_return",
     "mean",
@@ -86,6 +91,11 @@ DROPPED_FIELDS = {
     "leaderboard_rank",
     "leaderboard_score",
     "leaderboard_scored_at",
+    # V2.9 public record (pull_public_records.py): Composer's out-of-sample
+    # stats go to data/oos*.json through build_oos.py, not into the summary;
+    # record_date is bookkeeping.
+    "composer_oos",
+    "record_date",
 }
 
 
@@ -165,6 +175,11 @@ def build_local():
             if newer(row, entries[i]):
                 # The slice never carries the local leaderboard stamp; keep it.
                 keep = {k: entries[i][k] for k in pdb.LEADERBOARD_FIELDS if k in entries[i]}
+                # V2.9: the public record has its own date. A newer local read
+                # (pull_public_records.py in the full refresh) must survive a
+                # backtest-newer CI row, or the fields just pulled are lost.
+                if str(entries[i].get("record_date") or "") > str(row.get("record_date") or ""):
+                    keep.update({k: entries[i][k] for k in RECORD_FIELDS if k in entries[i]})
                 entries[i] = {**row, **keep}
                 merged += 1
     if merged:

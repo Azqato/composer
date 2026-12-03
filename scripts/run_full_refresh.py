@@ -5,25 +5,31 @@ Local only (needs data/database.json), manual, never in CI. Does not commit.
 The order is forced by what each step reads:
 
   1. refresh_full_database.py --priority   database.json (in-sample backtests)
-  2. export_summary.py                     summaries <- database.json; merges CI rows back
-  3. refresh_oos.py                        picks candidates from the SUMMARY's in-sample
-                                           scores, so it must follow step 2
-  4. stamp_leaderboard_scores.py           the page's score gives 35 of 100 points to
-                                           out-of-sample, so it must follow step 3
-  5. build_strategy_extras.py              reads database.json
-  6. build_overfit.py                      reads the summary and oos_full
-  7. check_database_keys.py                the deploy gate; must PASS before committing
+  2. pull_public_records.py                Composer's public record for every row:
+                                           watchers, remixes, nodes, creator, AI
+                                           summary, deleted/private, and Composer's
+                                           out-of-sample stats (V2.9)
+  3. export_summary.py                     summaries <- database.json; merges CI rows back
+  4. build_oos.py                          oos.json / oos_full.json from Composer's stats;
+                                           follows step 3 (the public cut). Replaced
+                                           refresh_oos.py on 2026-12-02 (owner's decision)
+  5. stamp_leaderboard_scores.py           the page's score gives 35 of 100 points to
+                                           out-of-sample, so it must follow step 4
+  6. build_strategy_extras.py              reads database.json
+  7. build_overfit.py                      reads the summary and oos_full
+  8. check_database_keys.py                the deploy gate; must PASS before committing
 
-The GitHub workflows are unchanged: they still refresh the public set on their
-own days (docs/PRD.md Section 11). Both API steps keep the proven 2-second pause.
-Expect about 5 hours for step 1 and about 3 for step 3 when nearly every row is
-due (a fresh week of prices makes every out-of-sample row due).
+The GitHub workflows refresh the public set on their own days (docs/PRD.md
+Section 11). Every API step paces itself with composer_pacer.py: on a refusal
+it waits out Composer's window, slows one rung and retries the same symphony
+(PRD Section 13, Rate Limits). Expect about 5 hours for step 1 and about 30
+minutes for step 2 (6,800 records at 250 a minute).
 
     python scripts/run_full_refresh.py                 # everything
     python scripts/run_full_refresh.py --from export   # resume after a finished step 1
     python scripts/run_full_refresh.py --from stamp    # e.g. after a manual OOS run
 
-A step that exits non-zero stops the routine; rerun with --from that step. Both
+A step that exits non-zero stops the routine; rerun with --from that step. The
 API steps checkpoint, so a resumed step picks up where it stopped.
 """
 import subprocess
@@ -43,8 +49,9 @@ SCRATCH = str(Path.home() / "Downloads" / "composer-refresh-work")
 
 STEPS = [
     ("refresh", ["refresh_full_database.py", "--priority", "--scratch", SCRATCH]),
+    ("records", ["pull_public_records.py", "--scratch", SCRATCH]),
     ("export", ["export_summary.py"]),
-    ("oos", ["refresh_oos.py", "--scratch", SCRATCH]),
+    ("oos", ["build_oos.py"]),
     ("stamp", ["stamp_leaderboard_scores.py"]),
     ("extras", ["build_strategy_extras.py"]),
     ("overfit", ["build_overfit.py"]),

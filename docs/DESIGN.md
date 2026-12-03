@@ -921,6 +921,22 @@ Shared component reused by both the All Strategies tab and the Screener tab (V1.
 
 A "Filter" button sits directly above each tab's result-count line. Clicking it toggles a panel below the toolbar: an empty state ("No filters applied") until at least one row exists, each row a field-picker + operator dropdown + value input + delete icon, an "Add filter" button to stack more rows (AND logic between them), and Cancel/Apply. Apply closes the panel and re-filters the table in place; Cancel discards unsaved edits back to the last-applied state. Field list is restricted to real fields in `database_summary.json` (see PRD.md Section 12), never fabricated columns.
 
+### Symphony Details (database.html, V2.9, v1.92.0)
+
+Every row of All Strategies and the Screener ends in a **Details** button (`.db-detail-btn` in `.db-detail-cell`, right-aligned, after the caution icon when there is one). It opens the shared modal with Composer's public record for that symphony, built from the existing `.score-row` label/value rows under `h3` headings: Community (watchers, remixes, size in nodes, created, logic last changed, Remixed From), Since the Last Logic Change (Composer's out-of-sample figures and a source note), Summary by Composer (AI-Written), and More From This Creator.
+
+```css
+.db-detail-cell { white-space: nowrap; text-align: right; }
+.db-detail-btn { min-height: 32px; padding: 4px 10px; font-size: 0.75rem; }
+.db-detail-link { background: none; border: none; padding: 0; font: inherit; color: var(--color-green); text-decoration: underline; }  /* in-dialog links that open another row's Details */
+.db-detail-note { border-left: 3px solid var(--color-yellow); background: rgba(var(--rgb-yellow), 0.08); padding: 8px 12px; }  /* deleted/private, REJECTED */
+.db-detail-small { font-size: 0.8125rem; }
+.db-detail-list { list-style: none; padding: 0; }  /* More From This Creator */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }  /* the Details column header */
+```
+
+Rules: the AI text is always credited to Composer and kept apart from the site's own curated prose; Remixed From opens the source row's Details when it is in the database, else links to Composer; community counts are shown and filterable but never scored. The Creator filter's value is a select, each option labelled "Creator of <best-known symphony> (+N more)", because Composer publishes no creator names.
+
 ### Tier Badge (Leaderboard, database.html, V1.13)
 
 ```css

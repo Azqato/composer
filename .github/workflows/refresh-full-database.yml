@@ -60,6 +60,17 @@ jobs:
         continue-on-error: true
         run: python scripts/refresh_full_database.py
 
+      # V2.9 (docs/PRD.md): Composer's public record for each row (watchers,
+      # remixes, nodes, creator, AI summary, deleted/private, Composer's
+      # out-of-sample stats). A separate host and a separate 250-a-minute
+      # quota, paced by composer_pacer.RECORD_LADDER; the public set takes
+      # seconds. A failure must not cost the refresh above its commit.
+      - name: Pull Composer's public records
+        if: always()
+        timeout-minutes: 30
+        continue-on-error: true
+        run: python scripts/pull_public_records.py
+
       # The live site fetches database_summary.json, not database.json
       # directly - this step must run even if the refresh above was cut
       # short, or the summary silently falls out of sync with whatever
@@ -67,6 +78,13 @@ jobs:
       - name: Regenerate database_summary.json/.js
         if: always()
         run: python scripts/export_summary.py
+
+      # Out-of-sample rows come from Composer's stats (owner's decision,
+      # 2026-12-02); after export_summary because oos.json keeps the rows in
+      # the public summary.
+      - name: Rebuild oos.json/.js from Composer's stats
+        if: always()
+        run: python scripts/build_oos.py
 
       # database.json is one of three inputs to a build-time join the strategy
       # pages read directly (the others are strategies.json and k1.json).
@@ -96,7 +114,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/database_public.json data/database_public.js data/database_summary.json data/database_summary.js data/strategy_extras.json data/strategy_extras.js data/overfit.json data/overfit.js
+          git add data/database_public.json data/database_public.js data/database_summary.json data/database_summary.js data/oos.json data/oos.js data/strategy_extras.json data/strategy_extras.js data/overfit.json data/overfit.js
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

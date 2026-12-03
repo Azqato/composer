@@ -56,6 +56,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from composer_pacer import BACKTEST_LADDER, Pacer, RateLimitStop  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 # database.json is local only since v1.84.0 (docs/PRD.md Section 12). On the
@@ -79,12 +81,12 @@ BODY = {
 }
 
 STALE_AFTER_DAYS = 7
-# The GitHub workflow always runs at this default. A local run may pass
-# `--delay SECONDS` to try a shorter pause (PRD.md Section 13, Rate Limits);
-# with an override, the run stops after MAX_CONSECUTIVE_429 rate-limit
-# failures in a row so a too-fast pace never hammers the API.
-API_CALL_DELAY_SECONDS = 2
-MAX_CONSECUTIVE_429 = 3
+# The first rung of the backtest ladder (composer_pacer.BACKTEST_LADDER, PRD.md
+# Section 13, Rate Limits). A local run may pass `--delay SECONDS` (pause after
+# each response) or `--gap SECONDS` (start to start) to set a different first
+# rung; a 429 always steps down the ladder, and the run stops cleanly when
+# refused at its slowest rung.
+API_CALL_DELAY_SECONDS = BACKTEST_LADDER[0]
 CHECKPOINT_EVERY = 10
 
 # `flag` classification (PRD.md Section 12 / V1.14 Part B). Permanent
@@ -304,37 +306,33 @@ def main():
             print(f"  {e.get('sharpe_ratio')!s:>8}  {e.get('flag')!s:>8}  {e.get('name')}")
         return
 
-    pace = f"a {gap:g}s start-to-start gap" if gap is not None else f"a {delay:g}s pause"
-    print(f"Processing {len(due)} rows at {pace} between calls...")
+    # The rate-limit check (composer_pacer.py, PRD Section 13): the owner's
+    # ladder 2 > 2.25 > ... > 4 s after each response. A 429 waits for
+    # Composer's one-minute window to reset, steps down a rung and retries the
+    # same row; refused at the slowest rung, the run stops and keeps its
+    # progress. --delay / --gap set the first rung for a local test.
+    first = gap if gap is not None else delay
+    ladder = (first,) + tuple(x for x in BACKTEST_LADDER if x > first)
+    pacer = Pacer("backtest", ladder, after=gap is None)
+    print(f"Processing {len(due)} rows. {pacer.describe()}")
     ok = fail = 0
-    streak_429 = 0
     started = time.time()
-    last_start = None
 
     try:
         for i, entry in enumerate(due):
-            if delay_overridden and streak_429 >= MAX_CONSECUTIVE_429:
-                print(f"\nStopping: {streak_429} consecutive HTTP 429s at {pace}. "
-                      f"Remaining rows stay due for the next run.")
-                break
-            if i > 0:
-                if gap is not None:
-                    time.sleep(max(0.0, gap - (time.time() - last_start)))
-                else:
-                    time.sleep(delay)
-            last_start = time.time()
-
             name = entry.get("name") or entry["symphony_id"]
             print(f"[{i + 1}/{len(due)}] {name} ({entry['symphony_id']}) ... ", end="", flush=True)
             try:
-                result = post(f"{API_BASE}/api/v0.1/symphonies/{entry['symphony_id']}/backtest", BODY)
+                url = f"{API_BASE}/api/v0.1/symphonies/{entry['symphony_id']}/backtest"
+                result = pacer.call(lambda: post(url, BODY))
                 apply_backtest_result(entry, result)
                 entry["refresh_date"] = today
                 ok += 1
-                streak_429 = 0
                 print("OK")
+            except RateLimitStop as e:
+                print(f"\nStopping: {e}. Remaining rows stay due for the next run.")
+                break
             except urllib.error.HTTPError as e:
-                streak_429 = streak_429 + 1 if e.code == 429 else 0
                 reason = f"HTTPError {e.code}: {e.reason}"
                 entry["flag"] = classify_error(reason)
                 entry["error"] = reason
@@ -356,7 +354,7 @@ def main():
         if work and work.exists():
             work.unlink()  # its contents are now in the repo file
         mins = (time.time() - started) / 60
-        print(f"\nSaved. OK={ok} FAIL={fail} in {mins:.1f} min")
+        print(f"\nSaved. OK={ok} FAIL={fail} in {mins:.1f} min, {pacer.refusals} rate-limit refusal(s)")
 
 
 if __name__ == "__main__":

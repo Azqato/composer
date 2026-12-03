@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.91.1
+**Version:** 1.92.0
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -372,7 +372,10 @@ composer/
 │   ├── run_full_refresh.py      # Local: the whole full refresh routine in order, incl. full OOS; checkpoints outside OneDrive (v1.86.0)
 │   ├── refresh_prices.py        # Full Yahoo Finance daily-close history for the Signal Miner universe (v1.15.0)
 │   ├── refresh_rsi.py           # Yahoo Finance daily bars → Wilder's RSI(10) (V2.1)
-│   ├── refresh_oos.py           # True out-of-sample statistics for the Leaderboard candidates (V1.18)
+│   ├── refresh_oos.py           # RETIRED from the pipeline v1.92.0 (V2.9); kept for its helpers, which build_oos.py imports
+│   ├── pull_public_records.py   # Composer's public record per row: watchers, remixes, nodes, creator, AI summary, 404s, Composer's OOS stats (V2.9)
+│   ├── build_oos.py             # oos.json / oos_full.json from Composer's OOS stats; replaces refresh_oos.py (V2.9)
+│   ├── composer_pacer.py        # The shared rate-limit check: per-endpoint pace ladders, wait out a 429, retry the same row (V2.9)
 │   ├── refresh_k1.py            # Reads each fund's Structure field, derives its tax form (v1.27.0)
 │   ├── refresh_ticker_inception.py # Real first-trade date per ticker
 │   ├── export_summary.py        # Makes the public/full split: slice, public + full summaries, oos cut (v1.16, v1.84.0); run after EVERY refresh
@@ -541,7 +544,7 @@ Detects GitHub Pages by hostname (`*.github.io`) rather than matching the repo n
 | `/composer/strategies.html?slug=foo` | `strategies.html` | Detail view for `foo` |
 | `/composer/glossary.html` | `glossary.html` | Listing view (no slug) |
 | `/composer/glossary.html?slug=foo` | `glossary.html` | Detail view for `foo` |
-| `/composer/database.html` | `database.html` | Tabs: All Strategies, Leaderboard (V1.13/V1.17 scoring), and Screener (bucket filters + 3 column views, plus Leaderboard Rank/Tier/Score columns and a tier filter as of v1.17.0). All three are built and live |
+| `/composer/database.html` | `database.html` | Tabs: All Strategies, Leaderboard (V1.13/V1.17 scoring), and Screener (bucket filters + 3 column views, plus Leaderboard Rank/Tier/Score columns and a tier filter as of v1.17.0). All three are built and live. Since v1.92.0 (V2.9) Composer's public record adds Watchers, Remixes and Size (Nodes) columns and filters (All Strategies and a Screener Community view, never scored), a Creator filter (labelled by each creator's best-known symphony), search over Composer's AI summary, and a Details dialog per row (community counts, created and logic-changed dates, Remixed From link, Composer's out-of-sample figures, the credited AI summary, More From This Creator) |
 | `/composer/rsi.html` | `rsi.html` | Sortable RSI signals table (V2.1) |
 | `/composer/rsi-backtest.html` | `rsi-backtest.html` | RSI Backtester, simple view: one Composer-rule table across levels with Sharpe; cascade (`?mode=cascade`) gets the same table across nearby setups, plus time in each fund |
 | `/composer/rsi-backtest-advanced.html` | `rsi-backtest-advanced.html` | RSI Backtester, advanced view: verdict, Sharpe, equity curve, level-nudge and year-by-year tables; same URL parameters |
@@ -1000,6 +1003,12 @@ reason.
 | 2 | `refresh-full-database.yml` | `7 1 * * 0` Sun 01:07 | Sat 6:07pm | minutes (public slice, v1.84.0) | `database_public.json`, `database_summary.json` | the site, `refresh_oos.py` |
 | 3 | `refresh-oos.yml` | `7 3 * * 1` Mon 03:07 | Sun 8:07pm | minutes (public set, v1.84.0) | `data/oos.json` | the Leaderboard, `build_overfit.py` |
 
+**Since v1.92.0 (V2.9) job 3 no longer re-runs backtests.** It reads Composer's public record for
+the public set (`pull_public_records.py`), re-exports the summary, rebuilds `oos.json` from
+Composer's out-of-sample stats (`build_oos.py`), then rebuilds `strategy_extras` and `overfit`, and
+commits the public slice, summary, oos, extras and overfit files. Job 2 also reads the public records
+after its refresh and runs `build_oos.py` after `export_summary.py`.
+
 **Since v1.84.0 the scheduled jobs refresh only the public set** (Section 12, "Public and Full
 Database"). The full ~6,800-row refresh and the full out-of-sample run are local runs on the owner's
 machine; the runtimes and overlap notes below describe those runs, and still apply to them.
@@ -1044,15 +1053,16 @@ one command (v1.86.0). It runs the steps below in order, stops at the first fail
 nothing:
 
 ```bash
-python scripts/run_full_refresh.py              # everything, about 8 hours when nearly all rows are due
-python scripts/run_full_refresh.py --from oos   # resume at a step: refresh|export|oos|stamp|extras|overfit|check
+python scripts/run_full_refresh.py              # everything, about 5.5 hours when nearly all rows are due
+python scripts/run_full_refresh.py --from oos   # resume at a step: refresh|records|export|oos|stamp|extras|overfit|check
 ```
 
 | Step | Script | Why it sits here |
 |---|---|---|
 | refresh | `refresh_full_database.py --priority` | in-sample backtests into `database.json`, about 5 h |
-| export | `export_summary.py` | merges CI rows back, writes public + full summaries |
-| oos | `refresh_oos.py` | picks candidates from the summary's in-sample scores, so after export; about 3 h when a fresh week of prices makes every row due |
+| records | `pull_public_records.py --scratch ...` | Composer's public record for every row (V2.9), about 30 min at 250 a minute |
+| export | `export_summary.py` | merges CI rows back (a newer local public record survives the merge), writes public + full summaries |
+| oos | `build_oos.py` | out-of-sample rows from Composer's stats, seconds; after export because `oos.json` keeps the public rows. Replaced `refresh_oos.py` (3 h of backtests) in v1.92.0 |
 | stamp | `stamp_leaderboard_scores.py` | the page's score gives 35 of 100 points to out-of-sample, so after oos |
 | extras | `build_strategy_extras.py` | |
 | overfit | `build_overfit.py` | rebuilds the population findings from the full set |
@@ -1066,8 +1076,16 @@ git commit -m "data: local full database refresh - YYYY-MM-DD"
 git push origin main
 ```
 
-The full out-of-sample run used to be a separate local job; it is now step 3. The GitHub
-`refresh-oos.yml` job is unchanged and still covers the public set on Mondays.
+The full out-of-sample run used to be a separate local job, then step 3 (`refresh_oos.py`); since
+v1.92.0 it is `build_oos.py`, reading the stats the `records` step pulled. The GitHub
+`refresh-oos.yml` job still covers the public set on Mondays, now the same way.
+
+**Rate limits during the full refresh (v1.92.0).** Every API step paces itself with
+`scripts/composer_pacer.py` (Section 13, Rate Limits, has each endpoint's limit and ladder). On a
+refusal (HTTP 429) the step waits 65 seconds for Composer's window to reset, slows one rung and
+retries the same symphony, so a refusal never costs a row; the log shows `[rate limit]`. Refused
+again at the slowest rung, the step saves its progress and exits non-zero: rerun
+`run_full_refresh.py --from <step>` later and it resumes from its scratch checkpoint.
 
 **Checkpoints stay out of OneDrive.** The repo lives in a OneDrive-synced folder, and a checkpoint
 rewrites the 20 MB `database.json` every 10 rows (about every 30 s, roughly 13 GB over a full run).
@@ -2598,32 +2616,85 @@ authorization: Bearer <key-secret>
 
 Get credentials: Composer.trade → Settings → API Access → Generate New API Key.
 
-Composer Atlas uses only the two unauthenticated endpoints listed below. No credentials are stored or required.
+Composer Atlas uses only unauthenticated endpoints: the backtest and score endpoints on `api.composer.trade`, and the public symphony record on `backtest-api.composer.trade` (planned for the full refresh, 2026-12-02). No credentials are stored or required.
 
 ### Rate Limits
 
-| Endpoint | Documented Limit |
-|---|---|
-| All endpoints (default) | 1 req/sec |
-| `POST /symphonies/{id}/backtest` | 500 req/sec |
+Composer documents 1 req/sec for most endpoints and 500 req/sec for backtests. Neither matches what
+the servers actually enforce. Each endpoint below has its own measured limit, and they do not share
+a quota with each other. All limits were measured from a home connection, one call at a time.
 
-**Empirically observed (v1.9.4-v1.9.5):** the documented 500 req/sec ceiling does not hold in practice. Four one-time tests against `/backtest`, at four different rates:
+**What a refusal looks like, for every endpoint:**
+
+- `HTTP 429 Too Many Requests`, returned in about 0.15 s;
+- no `Retry-After`, `X-RateLimit-*` or reset header, so the client cannot read when it will clear;
+- every call is refused until the window resets, however slowly you retry. Waiting is the only fix.
+
+A refused call changes no data. The refresh scripts only write a row on success, so a refused row
+stays due for the next run.
+
+#### Backtest: `POST api.composer.trade/api/v0.1/symphonies/{id}/backtest`
+
+**Limit: about 25 calls per minute.** Once 25 have gone through, every call is refused until the
+window resets, about 60 seconds after it opened. It is a one-minute window, not a token bucket that
+refills a call at a time: probes 10 and 20 seconds after the 26th refusal were still refused, and
+the first success came about a minute in.
+
+- **Safe pace:** at most 24 a minute, one call every 2.5 s start to start or slower.
+- **Default:** the scripts pause 2 s after each response. With a typical 0.5 to 1 s response, that
+  is 2.5 to 3 s per call, about 20 to 24 a minute, which is why the default has always held.
+- **Shared quota:** the full refresh (`refresh_full_database.py`), the daily metrics update
+  (`update_metrics.py`) and the out-of-sample re-runs (`refresh_oos.py`, the same endpoint with
+  `start_date`/`end_date`) all draw on this one quota. Never run two of them at once.
+- **Other errors:** an occasional one-off `HTTP 500` (1 in 40 on 2026-12-02); a retry succeeds.
 
 | Test | Result |
 |---|---|
-| Sequential, 1 call per 2 seconds (0.5 req/sec), the original throttle | 140 consecutive calls, **zero** failures |
-| Sequential, 1 call per second (1 req/sec) | 25 succeeded, then `HTTP 429: Too Many Requests` |
-| ~2 concurrent req/sec | 25 succeeded, then 429s |
-| ~20 concurrent req/sec | 25 succeeded, then 429s |
-| ~100 concurrent req/sec | 25 succeeded, then 429s |
-| Sequential, 1-second pause after each response, run locally (2026-11-24, `--delay 1`) | 25 succeeded, then 429s; auto-stopped after 3 |
-| Sequential, one call every 2.0s start to start, run locally (2026-11-24, `--gap 2`) | 25 OK, 2 429s, 25 OK, then 429s; auto-stopped (50 of 55) |
+| Sequential, 1 call per 2 s (0.5 req/sec), v1.9.4 | 140 in a row, **zero** failures |
+| Sequential, 1 call per second | 25 succeeded, then 429s |
+| ~2, ~20 and ~100 concurrent req/sec | 25 succeeded, then 429s, at every rate |
+| Local, 1 s pause after each response (2026-11-24, `--delay 1`) | 25 succeeded, then 429s; auto-stopped after 3 |
+| Local, 2.0 s start to start (2026-11-24, `--gap 2`) | 25 OK, 2 429s, 25 OK, then 429s; auto-stopped (50 of 55) |
+| Back to back, no pause (2026-12-02) | 25 OK in 25 s, then every call refused |
+| Reset probe after that burst, one call every 10 s (2026-12-02) | refused at +0 s and +10 s, OK at +22 s, about 60 s after the burst began |
+| 2.4 s start to start, 24 a minute (2026-12-02) | 40 of 40 OK |
+| 2.0 s start to start, 30 a minute (2026-12-02) | 25 OK, then calls 26 to 28 refused, then OK again; plus one 500 |
 
-**Conclusion: this behaves like a token-bucket limiter, not a flat requests-per-second cap.** Burst capacity is ~25 requests, refilling at roughly the rate already proven safe (~0.5 req/sec, i.e. 1 call per 2 seconds). At 0.5 req/sec, consumption matches the refill rate, so the bucket never empties and the run sustains indefinitely (140/140, zero failures). At every faster rate tested, from 1 req/sec all the way to 100 concurrent req/sec, the initial ~25-request bucket drains and then every subsequent call gets throttled until it refills, regardless of how much faster than 25/window the attempted rate was. Whatever is enforcing it is likely a Cloudflare layer in front of the documented API limit, not the API's own application-layer limit. Failed calls do not corrupt data: `apply_backtest_result()` is never called on failure, and `refresh_date` is only advanced on success, so a 429'd row just stays correctly marked "due" for the next run.
+#### Score: `GET api.composer.trade/api/v0.1/symphonies/{id}/score?score_version=v1`
 
-**Practical takeaway:** stick to the existing 1-call-per-2-seconds sequential throttle for any bulk refresh. There is no known safe way to go faster without triggering the bucket; do not re-test higher rates without a specific reason, each test costs ~25 wasted/retried calls plus whatever cooldown the bucket needs to refill.
+**Limit: none reached.** 120 calls back to back (about 91 a minute, 0.25 s median response) all
+answered, with no refusals.
 
-The sequential, 1-call-per-2-seconds throttle already used by `update_metrics.py` and `refresh_full_database.py` is the validated, sustainable approach; it processed 140 consecutive rows with zero failures before being intentionally paused. Do not attempt higher concurrency against this endpoint without re-testing carefully at small scale first.
+- **Safe pace:** any one-at-a-time pace tested. Used only by `update_metrics.py` for the curated
+  strategies, which still pauses 2 s.
+- **Other errors:** `HTTP 404` for symphonies that were deleted or made private (6 of 120 random
+  rows from the full database on 2026-12-02).
+
+#### Public symphony record: `GET backtest-api.composer.trade/api/v1/public/symphonies/{id}`
+
+A different host from the two above. No login or key. It returns Composer's stored record for a
+shared symphony: watcher and remix counts, the symphony it was copied from, node count, created
+and last-logic-change dates, Composer's own since-last-change stats (before trading costs), the
+community review status, an AI summary and more. See "Public Symphony Record" below.
+
+**Limit: 250 calls per minute.** The 251st call in a burst was refused, both times it was tested.
+The window resets about 60 s after it opened (refused at +5, +10 and +15 s after the refusal, OK
+at +21 s, about 64 s after the burst began).
+
+- **Safe pace:** at most about 240 a minute, one call every 0.25 s start to start or slower. A
+  response takes about 0.2 s, so even a 0.1 s pause runs at about 300 a minute and hits the limit
+  after about 50 s.
+- **Other errors:** `HTTP 404` for deleted or private symphonies (2 of 80 random rows on
+  2026-12-02).
+
+| Test (2026-12-02) | Result |
+|---|---|
+| 36 live-site symphonies, 2 s apart | 36 of 36 OK |
+| 40 random, 1 s apart | 39 OK, 1 404, no refusals |
+| 40 random, 0.5 s apart | 39 OK, 1 404, no refusals |
+| 100 random, 0.1 s apart (20 s in all) | 100 of 100 OK |
+| 300 back to back, no pause | 250 answered (241 OK, 9 404s) in about 40 s, then calls 251 to 300 refused |
+| Reset probe: burst to the first refusal, then one call every 5 s | refused at call 251 after 43 s; OK again about 64 s after the burst began |
 
 ### Backtest Endpoint
 
@@ -2679,6 +2750,33 @@ Full response also includes `dvm_capital`, `tdvm_weights`, `rebalance_days`, `la
 | `costs` (`reg_fee`, `taf_fee`, `cat_fee`, `slippage`, `spread_markup`) | Real cost drag beyond the net return figure |
 | `data_warnings` | Composer's own flag that a backtest's underlying data may be shaky |
 | `dvm_capital`, `rebalance_days` | Full daily capital time series; heavy, more suited to a future performance chart than a leaderboard row |
+
+### Public Symphony Record
+
+`GET https://backtest-api.composer.trade/api/v1/public/symphonies/{symphony-id}`
+
+No login or key. Rate limit: 250 calls per minute (Rate Limits, above). Found on 2026-12-02 while
+looking at how another community site, ICDB (icdb.solarwolf.xyz), shows watcher and remix counts.
+Its own server stores the same field names. Returns `HTTP 404` for deleted or private symphonies.
+
+**Fields, as filled on the 36 live-site symphonies (2026-12-02):**
+
+| Field | Filled | Notes |
+|---|---|---|
+| `watcher_count` | 35/36 | Users with it on their watchlist (one returned null). Median 27, top 1,754 |
+| `remix_count` | 36/36 | Times it was copied by other users. Median 75, top 6,427 |
+| `copied_from_symphony_sid` / `_id` | 17/36 | The symphony it was remixed from; null for an original |
+| `node_count` | 36/36 | Size in Composer nodes |
+| `created_at`, `last_semantic_update_at` | 36/36 | Created; last change to the logic (our OOS start uses this date) |
+| `updated_at` | 36/36 | Any change, including Composer's nightly re-run |
+| `last_backtest_first_market_day`, `last_backtest_last_market_day` | 36/36 | Window of the `stats_*` below: the first trading day after the last logic change, to the latest close |
+| `stats_*` (return, drawdown, Sharpe, Calmar, `stats_oos_*` Sortino, win rate, SPY alpha and beta...) | 36/36 | Composer's own figures for that since-last-change window. **Before trading costs:** consistently above our OOS numbers, which include 0.05% slippage. The gap is 0 to +46 points of annual return and grows with turnover. Not a substitute for `refresh_oos.py` |
+| `last_backtest_value`, `last_backtest_holdings` | 36/36 | Value and current holdings of that run |
+| `community_review_status`, `is_searchable` | 21/36 | `ACTIVE` or `REJECTED` in Composer's community listing |
+| `ai_description` | 21/36 | Composer's AI summary: `summary`, `how_it_works`, `value_proposition`, `categories` |
+| `rebalance_frequency`, `rebalance_corridor_width` | 36/36 | `daily` or `threshold` with its band |
+| `is_deleted`, `is_shared`, `hashtag`, `color`, `user_sid`, `version_sid` | 36/36 | `user_sid` identifies the creator (14 creators across the 36) |
+| `owner_name`, `twitter_handle`, `youtube_url`, `risk_rating`, `categories`, `tags` | 0 to 1 of 36 | Empty in practice |
 
 ### Logic Tree Endpoint
 
@@ -3071,6 +3169,7 @@ numbering schemes; they answer different questions.
 | V1.20 | Strategy page rebuild: database join, outlier and out-of-sample disclosure, K-1 cross-link, regime and risk sections | **Complete.** All 19 items shipped; 13, 14, 15 complete on all 24 visible strategies (v1.68.0); item 16 stores the daily series and the features it unblocks are tracked in Section 14 C3 | v1.72.0 |
 | V2.0 | Full database goes public | Complete | v1.12.0 |
 | V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 24 of 500** | v1.84.0 |
+| V2.9 | **Composer's public symphony record.** Watchers, remixes, size in nodes, creator, created and logic-changed dates, remix lineage, community review status, deleted/private detection, Composer's AI summary and Composer's own out-of-sample stats, from a keyless public endpoint; a Details dialog on the Database page; Composer's OOS replaces our re-run; a shared rate-limit check for every Composer API script | Found by the owner on icdb.solarwolf.xyz 2026-12-02; every decision asked one at a time the same day | **Shipped v1.92.0** (demo on the public 36; the full pull runs in the next full refresh) |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
@@ -6754,6 +6853,61 @@ Caveats, stated on the page:
 
 **Release:** v1.91.0 (a new page feature and a new data file).
 
+### V2.9: Composer's Public Symphony Record
+
+**Status:** shipped in v1.92.0 (2026-12-02), demonstrated on the 36 public symphonies. The full
+6,828-row pull is **not** run on its own: by the owner's decision it runs as the `records` step of
+the next full refresh (`run_full_refresh.py`).
+
+**Where it came from.** The owner asked how icdb.solarwolf.xyz shows Watchers and Remixes. It reads
+Composer's keyless public endpoint, `GET backtest-api.composer.trade/api/v1/public/symphonies/{id}`,
+with the same field names. Section 13 ("Public Symphony Record") documents the endpoint and its
+fields; Section 13 ("Rate Limits") its limit, 250 calls per one-minute window.
+
+**Owner's decisions (2026-12-02, asked one at a time).** Each is built as stated.
+
+| Topic | Decision |
+|---|---|
+| When the full pull runs | Only as part of a full database refresh, never on its own. Test on the public set first |
+| Rate-limit check | Every Composer API script paces itself. On HTTP 429: wait about 65 s for the window to reset, step down one rung, retry the **same** symphony. The ladder restarts at the top each run. Refused at the slowest rung: stop cleanly, keep progress, resume next run |
+| Public record pace | 0.25, 0.5, 0.75, 1, 2 s, start to start (0.25 s is 240 a minute, under the 250 cap; 0.1 s was rejected because it runs about 300 a minute) |
+| Backtest pace | 2, 2.25, 2.5, 2.75, 3, 3.5, 4 s, as a pause **after** each response. One ladder for the full refresh, the old OOS script and the daily metrics, because they share one quota of about 25 a minute |
+| Score pace | 0.5 s, then the backtest ladder on a refusal |
+| Watchers and Remixes | Sortable columns and min/max filters on All Strategies and the Screener, and on the Details dialog. **Not in any score** |
+| Remix lineage | A "Remixed From" link on the Details dialog only. Remixes are **not** duplicates (they can be modified versions), so they stay out of the Duplicates tab |
+| Logic last changed | Shown on the Details dialog and, as days, in the existing OOS column (its tooltip gives the date). Our `oos_date` already came from the same field (`last_semantic_update_at`), so nothing is replaced; when the record's date differs, `oos_date` follows it and the move is counted in the log |
+| Node count | A "Size (Nodes)" column, a filter, and on the Details dialog |
+| Deleted or private (404) | The row moves to Broken (`flag: excluded`) with the reason "Deleted or private on Composer"; a later successful read clears it |
+| REJECTED community review | A note on the Details dialog; the symphony stays listed |
+| Out-of-sample | **Drop our re-run and use Composer's `stats_*`.** The owner accepted that Composer's figures run 4 to 24 points a year above our with-costs re-run (Composer models lighter costs) and that this mixes a light-cost OOS with our with-costs full history. Applies to the Leaderboard and the Overfit Check too |
+| AI description | Shown credited ("Summary by Composer (AI-Written)") and included in search. An addition: our curated prose format stays as it is |
+| Creators | A Creator filter and a "More From This Creator" list. Composer publishes only an id, so each creator is labelled by their best-known symphony (most watchers) |
+
+**As built.**
+
+- `scripts/composer_pacer.py`: the ladders and a `Pacer` used by `refresh_full_database.py`,
+  `update_metrics.py` (backtest and score) and `pull_public_records.py`.
+- `scripts/pull_public_records.py`: writes `watchers`, `remixes`, `node_count`, `created_date`,
+  `logic_changed`, `remixed_from`, `creator`, `review_status`, `ai_summary` (summary, how it works,
+  value proposition, categories), `composer_oos` and `record_date` onto each row. Composer's stats
+  are kept as out-of-sample only when Composer's backtest starts on or after the last logic change.
+  `--scratch DIR` makes it resumable; `--public` limits it to the public set.
+- `scripts/build_oos.py`: writes `oos.json` and `oos_full.json` from `composer_oos` in the same row
+  format as before, with `"source": "composer"`, the 90-day floor and our own SPY comparison. Rows
+  with no record yet keep their older re-run until the full refresh reads them.
+- `export_summary.py` drops `composer_oos` and `record_date` from the summaries, and its merge of CI
+  rows keeps a newer local public record (found in the demo: the merge otherwise wiped the fields
+  just pulled).
+- `refresh_oos.py` is retired from the pipeline and both workflows; it stays for its helpers.
+- `database.html`: the columns, filters, Creator filter, Community Screener view, search over the
+  AI text and the Details dialog (`.db-detail-*` in DESIGN.md).
+
+**Demo result (36 public symphonies).** 36 read, 0 refusals, 0 deleted or private, all 36 with
+Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge checks on the page
+(sort by Watchers, Details, Remixed From, creator filter count, AI-summary search, Community view).
+
+**Release:** v1.92.0.
+
 ### V3.0: Removed (2026-08-15)
 
 Formerly "Monetization Expansion" (premium strategy tier, newsletter integration, strategy performance alerts). **Removed entirely, not deferred.** The site will not be monetized beyond voluntary reader donations via Buy Me a Coffee, reached through the Support link in the nav and footer, and will not collect user data. See Section 3 (Goals) and Section 4 (Non-Goals). Do not reintroduce ads, paid tiers, email capture, or alert products; if the funding model is ever revisited, that is a fresh product decision, not a resumption of this section.
@@ -8661,10 +8815,11 @@ Numbered for reference. Open unless marked otherwise.
     Section 14 (single source of truth) is explicitly deferred, not rejected. Until then, the same
     symphony can show two slightly different numbers on two pages.
 
-15. **Composer's API rate limit behaves as a token bucket** (~25 request burst, refilling near
-    0.5 req/sec), not the documented 500 req/sec. Four tests confirmed this. **Do not re-test higher
-    rates without a specific reason;** each test burns roughly 25 wasted calls and the finding is
-    already solid.
+15. **Composer's backtest endpoint allows about 25 calls per one-minute window,** not the documented
+    500 req/sec. It was first read as a token bucket refilling near 0.5 req/sec; tests on 2026-12-02
+    showed a window instead (refused until about 60 s after the burst began, however slowly retried).
+    Each endpoint has its own limit: Section 13, Rate Limits. **Re-test only with a specific
+    reason;** each test burns a minute of quota.
 
 16. **The Signal Miner's `ti` column is a `Uint8Array`,** capping a run at 255 targets. The universe
     is 72 tickers so this cannot bind today, and Pass 1 throws explicitly rather than truncating

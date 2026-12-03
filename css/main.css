@@ -2673,6 +2673,34 @@ footer {
   cursor: help;
 }
 
+/* V2.9 Symphony Details: the trailing cell of the Database tables, and the
+   dialog it opens (Composer's public record). */
+.db-detail-cell { white-space: nowrap; text-align: right; }
+.db-detail-btn { min-height: 32px; padding: 4px 10px; font-size: 0.75rem; }
+.db-detail-link {
+  background: none; border: none; padding: 0; font: inherit; text-align: left;
+  color: var(--color-green); cursor: pointer; text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.db-detail-link:hover { color: var(--color-primary); }
+.db-detail-note {
+  border-left: 3px solid var(--color-yellow);
+  background: rgba(var(--rgb-yellow), 0.08);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+.db-detail-small { font-size: 0.8125rem; margin-top: 8px; }
+.db-detail-list { list-style: none; padding: 0; margin: 0 0 12px; font-size: 0.875rem; }
+.db-detail-list li { padding: 4px 0; border-bottom: 1px solid var(--color-border); }
+.db-detail-list li:last-child { border-bottom: none; }
+
+/* Screen-reader-only text, e.g. the Details column header. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
 .db-pagination {
   display: flex;
   align-items: center;

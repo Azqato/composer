@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Fetch true out-of-sample statistics for the Leaderboard's candidate set.
+"""RETIRED from the pipeline on 2026-12-02 (PRD V2.9, owner's decision): the
+out-of-sample rows now come from Composer's own stats (pull_public_records.py
+then build_oos.py). Kept for reference and for its helpers, which build_oos.py
+imports (load_store, write_out, load_spy, spy_return, MIN_OOS_DAYS). Running it
+by hand still works and writes the same files, without the rate-limit ladder.
+
+Fetch true out-of-sample statistics for the Leaderboard's candidate set.
 
 Writes data/oos.json and its .js twin, keyed by symphony_id. See docs/PRD.md
 V1.18 for the design and the decisions behind it.

@@ -32,7 +32,13 @@ on:
 permissions:
   contents: write
 
-# refresh_oos.py holds no lock. Two concurrent runs each keep their own copy of
+# V2.9 (2026-12-02): this job no longer re-runs backtests. The owner chose
+# Composer's own out-of-sample stats from each symphony's public record, so it
+# reads the records (pull_public_records.py), re-exports the summary and
+# rebuilds oos.json from them (build_oos.py). The day and the chain are kept.
+#
+# The concurrency group still matters: two runs would both rewrite
+# database_public.json. Historical note: refresh_oos.py held no lock. Two concurrent runs each keep their own copy of
 # the store in memory and rewrite the whole file at every checkpoint, so the
 # slower one silently discards the faster one's rows. Observed locally on
 # 2026-09-06 with two processes going at once. A manual dispatch landing on top
@@ -54,20 +60,27 @@ jobs:
         with:
           python-version: '3.x'
 
-      # Same per-step cap and continue-on-error shape as the full refresh, and
-      # for the same reason: refresh_oos.py checkpoints every 10 rows and
-      # resumes from what is already on disk, so a cancelled step commits its
-      # progress instead of throwing it away. The candidate set is roughly 3,200
-      # calls at the 2-second throttle, about 1.8 hours, so the cap is slack
-      # rather than a real constraint. It exists for the week the pool grows.
-      #
-      # v1.84.0: in CI the candidate pool is the public summary only (a few
-      # dozen rows), because oos_full.json and the full database are local
-      # only. The full candidate set is refreshed on the owner's machine.
-      - name: Run refresh_oos.py
-        timeout-minutes: 300
+      # In CI this reads the committed public slice (a few dozen rows, under a
+      # minute); the full set is read on the owner's machine during the full
+      # refresh. Paced by composer_pacer.RECORD_LADDER (PRD Section 13).
+      - name: Pull Composer's public records
+        timeout-minutes: 30
         continue-on-error: true
-        run: python scripts/refresh_oos.py
+        run: python scripts/pull_public_records.py
+
+      - name: Regenerate database_summary.json/.js
+        if: always()
+        run: python scripts/export_summary.py
+
+      - name: Rebuild oos.json/.js from Composer's stats
+        if: always()
+        run: python scripts/build_oos.py
+
+      # database_public.json changed above, and strategy_extras is joined
+      # against it (see refresh-full-database.yml).
+      - name: Rebuild strategy_extras.json/.js
+        if: always()
+        run: python scripts/build_strategy_extras.py
 
       # overfit.json is derived from database.json and oos.json together, so it
       # is rebuilt in both jobs that write either one. Skipping it here would
@@ -79,13 +92,14 @@ jobs:
         run: python scripts/build_overfit.py
 
       - name: Commit and push changes
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/oos.json data/oos.js data/overfit.json data/overfit.js
+          git add data/database_public.json data/database_public.js data/database_summary.json data/database_summary.js data/oos.json data/oos.js data/strategy_extras.json data/strategy_extras.js data/overfit.json data/overfit.js
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: refresh out-of-sample stats"
+            git commit -m "chore: refresh Composer public records and out-of-sample stats"
             git push
           fi

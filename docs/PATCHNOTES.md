@@ -5,6 +5,22 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.92.0] - 2026-12-02 - Database: Composer's public symphony record, Details for every row, and a rate-limit check (V2.9)
+
+- **Composer's public record for each symphony.** A new script, `scripts/pull_public_records.py`, reads Composer's keyless public endpoint for every row: watchers, remixes, size in nodes, creator, created date, last logic change, the symphony it was remixed from, community review status, Composer's AI-written description and Composer's own out-of-sample stats. A symphony that returns 404 (deleted or made private) moves to Broken with the reason "Deleted or private on Composer".
+- **Database page.**
+  - Watchers, Remixes and Size (Nodes) columns on All Strategies, sortable, with filters; the same three as Screener buckets and in a new **Community** view. They are not part of any score.
+  - A **Creator** filter. Composer publishes no names, so each creator is labelled by their best-known symphony ("Creator of zoop's Frontrunner (+15 more)").
+  - Search now also reads Composer's AI summary, so a word like "aggressive" finds symphonies whose names never say it. The box reads "Search names and summaries...".
+  - A **Details** button on every row opens the symphony's record: community counts, created and logic-changed dates, a Remixed From link (to our row when we have it, else to Composer), Composer's out-of-sample figures with a note on their source, the AI summary credited "Summary by Composer (AI-Written)", and More From This Creator with a button that filters All Strategies to them. Deleted or private symphonies and ones Composer's review rejected get a note; rejected ones stay listed.
+  - The OOS column's tooltip gives the date the logic last changed.
+- **Out-of-sample figures now come from Composer.** `scripts/build_oos.py` writes `oos.json` from Composer's stats (window: the first trading day after the last logic change, to the latest close) instead of our own re-run. Composer models lighter trading costs, so the figures run 4 to 24 points a year above the with-costs re-run they replace; the owner chose this knowingly. The Leaderboard and the Overfit Check read them unchanged. `refresh_oos.py` is retired from the pipeline.
+- **Rate-limit check in every Composer API script** (`scripts/composer_pacer.py`). On a refusal (HTTP 429) the script waits 65 seconds for Composer's window to reset, slows one rung and retries the same symphony; refused at the slowest rung, it stops and keeps its progress. Ladders, measured 2026-12-02 and documented per endpoint in PRD Section 13: backtest 2 to 4 s after each response (about 25 calls a minute allowed), score 0.5 s then the backtest ladder, public record 0.25 to 2 s start to start (250 a minute allowed).
+- **Pipeline.** The local full refresh gains a `records` step after `refresh`, and its `oos` step is now `build_oos.py` (seconds instead of about 3 hours). `refresh-full-database.yml` reads the public records and rebuilds `oos.json`; `refresh-oos.yml` now reads the records instead of re-running backtests. The full 6,828-row read runs in the next full refresh, not on its own.
+- **Fix found in the demo.** `export_summary.py` merges CI-refreshed public rows back into the local database whole, which wiped the record fields just pulled. A newer local public record now survives the merge.
+
+---
+
 ## [1.91.1] - 2026-12-01 - Ticker Lookup: rate charts keep small moves small; the expected path mirrors the range
 
 - Rate charts have a minimum axis span: 100 bps (1 percentage point) for fed funds, and 50 bps for Treasury yields and CPI, centred on the data. Root cause: the axis was fitted to the data alone. On fed funds 6M, where the rate only moved between 3.62% and 3.89%, the scale covered about 30 bps, so one 25 bps hike filled the whole chart height. It now fills about a quarter. Windows that already span more (3Y and up) are unchanged.
