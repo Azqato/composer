@@ -234,6 +234,44 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 12658245.49,
     "win_rate": 0.4927574400842771
   },
+  "copy-warren-buffett": {
+    "annualized_turnover": 0.1731954527705132,
+    "backtest_floor": {
+      "date": "2010-09-09",
+      "dated": 2,
+      "tickers": [
+        "VOO"
+      ],
+      "total": 2
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.8275027325799463,
+    "holdings": {
+      "VGSH": 121.71792732223824,
+      "VOO": 100.17914213775168
+    },
+    "holdings_inception": {
+      "VGSH": "2009-11-23",
+      "VOO": "2010-09-09"
+    },
+    "k1_holdings": [],
+    "kurtosis": 12.31738237735922,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.4012829477882912,
+    "sortino_ratio": 1.247840997549437,
+    "spy_best_day_baseline": {
+      "days": 4077,
+      "top_five_percent_day_contribution": 2.015188
+    },
+    "symphony_id": "aaHtRCvsjPXEsM60s3XT",
+    "tail_ratio": 0.9581500916658494,
+    "top_five_percent_day_contribution": 2.134263626753072,
+    "top_one_day_contribution": 0.03941890666242184,
+    "top_ten_percent_day_contribution": 3.349447007018022,
+    "total_costs": 12.450000000000001,
+    "win_rate": 0.5494235957812117
+  },
   "dip-buying-tech": {
     "annualized_turnover": 12.305039631872697,
     "backtest_floor": {

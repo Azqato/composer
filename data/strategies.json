@@ -3218,7 +3218,7 @@
     },
     "author_note": "The full Composer name: 'Dip Buying Tech Below 10d RSI of 30 using XLP as the \"cash\" position and XLK as the \"tech\" etf to backtest through the dot com crash. Backtest to April 26th 1999.' The author explicitly positions this as a backtesting study and validation tool rather than a live strategy recommendation.",
     "tldr": {
-      "thesis": "The plainest strategy in this library, with the {longest_record} record here. Two tests, three unlevered ETFs, no leverage anywhere. If SPY is above its 200-day moving average it holds SPY, and that covers 84.9% of days. If not, it holds XLP, consumer staples, unless QQQ's 10-day RSI has fallen below 30, in which case it buys XLK. The dip buy the strategy is named for is the smallest part of it: XLK is 1.8% of all capital deployed. Its {annualized_rate_of_return} return is the {lowest_return} of the {library_count} strategies here, and its {max_drawdown_abs} drawdown is the {shallowest_drawdown}.",
+      "thesis": "One of the plainest strategies in this library, with the {longest_record} record here. Two tests, three unlevered ETFs, no leverage anywhere. If SPY is above its 200-day moving average it holds SPY, and that covers 84.9% of days. If not, it holds XLP, consumer staples, unless QQQ's 10-day RSI has fallen below 30, in which case it buys XLK. The dip buy the strategy is named for is the smallest part of it: XLK is 1.8% of all capital deployed. Its {annualized_rate_of_return} return is the {lowest_return} of the {library_count} strategies here, and its {max_drawdown_abs} drawdown is the {shallowest_drawdown}.",
       "works_well_in": [
         "Bear markets, which is what it is actually built for. Through the 2022 bear market the reconstruction lost 8.9% against SPY's 24.5%, sitting in XLP on 68% of days.",
         "Fast crashes, where the moving average gets it out. Across the COVID crash the reconstruction lost 22.3% against SPY's 33.7%, and across the 2011 downgrade selloff 10.4% against 17.9%.",
@@ -4795,5 +4795,135 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, rebalancing on the first trading day of each month. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and no rebalance timing. It is quoted because it tracks the record closely: about 30.7% a year and a 55.8% max drawdown across the full record, against a recorded {annualized_rate_of_return} and {max_drawdown_abs}, and at one allocation change every 22.8 trading days in mega-cap stocks the costs it leaves out are small. The reconstruction begins on 6 July 2015, PayPal's first trading day, so it covers the whole record."
+  },
+  {
+    "slug": "copy-warren-buffett",
+    "name": "Copy Warren Buffett",
+    "symphony_url": "https://app.composer.trade/symphony/aaHtRCvsjPXEsM60s3XT/details",
+    "symphony_id": "aaHtRCvsjPXEsM60s3XT",
+    "annualized_rate_of_return": 0.13092131701471077,
+    "max_drawdown": -0.3049513839914977,
+    "cumulative_return": 6.322709,
+    "calmar_ratio": 0.42931865171781275,
+    "sharpe_ratio": 0.8849240405873152,
+    "standard_deviation": 0.15222521811275153,
+    "min": -0.10299164266110317,
+    "mean": 0.0005345545836969105,
+    "median": 0.0006868034559071035,
+    "max": 0.08164417554530967,
+    "trailing_one_month_return": -0.05481600900432271,
+    "trailing_three_month_return": -0.05070201968805321,
+    "trailing_one_year_return": 0.08012061014858118,
+    "backtest_days": 4077,
+    "description": "Copy Warren Buffett is published on Composer without a named creator. Its own description says the mix comes from the instructions in Warren Buffett's will, 90% in the S&P 500 and 10% in short-term US government bonds, and that Composer adapted it into a symphony. On 2 December 2026 it was the second most-watched symphony in this site's database. It suits a long-term holder who wants the index with a small cash-like cushion and nothing to manage.",
+    "tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Copy Warren Buffett is the S&P 500 with a seatbelt that barely tightens. Ninety percent sits in VOO, an S&P 500 index fund, and ten percent in VGSH, a short-term Treasury fund, reset to that split once a year. There are no signals, so the strategy makes no attempt to dodge a crash; its whole proposition is that the index is hard to beat after costs and that a long-term holder is better served by owning it cheaply than by trying to time it. The short Treasury sleeve is there to soften the ride a little, not to change its shape. It is best understood as a benchmark you can actually hold: whatever any other strategy in this library claims, this is roughly what the market itself delivered.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction matches that almost exactly and puts the trade-off in plain numbers: holding VOO alone over the same span returned about 1.2 points a year more and fell about 3.5 points further at its worst, which is the whole price and the whole benefit of the bond sleeve. Three cautions apply. The record begins in September 2010, when VOO launched, so it covers one long bull market and contains no 2008-style collapse. The 10% sleeve is short-term Treasuries, which protect against stock crashes only mildly and fell in 2022 when rates rose. And the attribution is the symphony's own description; the strategy's merit does not depend on it, since a 90/10 index mix needs no famous name to make sense."
+    ],
+    "how_it_works": [
+      "The symphony is a single specified-weight block: 90% in VOO (Vanguard S&P 500 ETF) and 10% in VGSH (Vanguard Short-Term Treasury ETF, government bonds maturing in one to three years). Composer counts the tree at 4 nodes. There are no conditions, filters or indicators anywhere in it.",
+      "The rebalance setting is yearly. Between rebalances the two holdings drift with their prices, so after a strong year for stocks the mix leans further toward VOO and after a bad one it leans toward VGSH. Once a year the strategy sells whichever has grown past its target and buys the other, restoring 90/10. In our reconstruction the VOO weight ranged between 85.8% and 92.2% across the record because of that drift.",
+      "That is the whole strategy. It never changes what it owns, so its trading is limited to the annual reset, and every outcome on this page comes from the behaviour of the S&P 500 and short-term Treasuries themselves."
+    ],
+    "signals": [
+      {
+        "name": "90/10 Fixed Allocation",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Ninety percent VOO and ten percent VGSH at all times, give or take a year of drift. No signal can change these weights; they are the strategy."
+      },
+      {
+        "name": "Yearly Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Once a year the weights are reset to 90/10. This is the only trading the strategy does, and it is quietly contrarian: it trims stocks after a strong year and adds to them after a weak one."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Two plain Vanguard index funds, no leveraged, inverse or volatility products.",
+      "hedge": "Only the 10% short-term Treasury sleeve, which softens drawdowns slightly. It is not a hedge in the sense of rising when stocks fall: VGSH gained 2.2% during the COVID crash and lost 4.4% during the 2022 bear market.",
+      "concentration": "Broad: the S&P 500 holds roughly five hundred large US companies. The only concentration is the index's own, which in recent years has leaned heavily toward a handful of technology giants.",
+      "signal": "There is no signal. The strategy is fully exposed to the market at all times by design.",
+      "backtest_limits": "The record begins in September 2010, when VOO launched, and covers a long, strong period for US stocks. It contains the 2020 COVID crash and the 2022 bear market but nothing like 2008, so its max drawdown understates what a 90% stock portfolio can lose."
+    },
+    "author_note": "The symphony's own description reads: 'A strategy for the ages, as laid out in Warren Buffett's will. The will's trustees are instructed to deploy 90% of the funds into the S&P 500 and 10% into short-term US government bonds. This strategy was developed by a future-gazing Warren Buffett and adapted into a symphony by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Ninety percent S&P 500, ten percent short-term Treasuries, reset once a year. Nothing else. Its {annualized_rate_of_return} annualized return and {max_drawdown_abs} max drawdown are, to within a rounding error, what the index delivered since 2010 with a small bond cushion. In our reconstruction the cushion cost about 1.2 points a year against holding VOO alone and saved about 3.5 points of drawdown.",
+      "works_well_in": [
+        "Long bull markets, where it keeps almost all of the index's gain. Through 2024 the reconstruction gained 23.6% against VOO's 25.8%.",
+        "Recoveries, which it never misses because it never leaves. Through the COVID recovery it gained 49.8% against VOO's 58.0%.",
+        "Holding through bad years. With no signals there is nothing to second-guess, which is the main practical reason to own a mix this simple.",
+        "Sharp selloffs, by a small margin. In the late 2018 selloff it lost 17.4% against VOO's 19.3%."
+      ],
+      "struggles_in": [
+        "Crashes, where it takes nearly the whole hit. Its record max drawdown, {max_drawdown_abs}, came in the COVID crash, about nine tenths of VOO's fall over the same weeks.",
+        "Rising-rate bear markets, where the bond sleeve falls too. Across the 2022 decline it lost 22.5% against VOO's 24.5%, and VGSH itself lost 4.4%.",
+        "Strong markets relative to the index, which it trails by design. Every up year costs roughly a tenth of the stock market's gain.",
+        "Any comparison with the signal-driven strategies here on return alone. {annualized_rate_of_return} annualized is the {lowest_return} of the {library_count} strategies in this library."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**The S&P 500 is hard to beat over the long run.** The strategy owns the index rather than trying to improve on it, on the view that low cost and full participation are worth more than timing.",
+        "**Short-term Treasuries are a safe place for the remainder.** VGSH holds government bonds maturing in one to three years, so it moves little in either direction. Across the record it compounded about 1.4% a year in our reconstruction.",
+        "**A yearly rebalance is often enough.** Letting the mix drift between resets is assumed to cost little, and in practice the VOO weight stayed between 85.8% and 92.2%.",
+        "**Riding out crashes is acceptable.** With no exit signal, the strategy assumes a holder will sit through declines of 20% to 30% without selling."
+      ],
+      "structural": [
+        "**The reconstruction is exact.** Evaluating the tree over daily closes matches the record's annualized return and max drawdown to within a hundredth of a point, because a fixed mix leaves no room for interpretation.",
+        "**The bond sleeve's price is about 1.2 points a year.** VOO alone returned about 14.4% a year across the same record in our reconstruction, and its worst fall from a peak was about 3.5 points deeper than the 90/10 mix's.",
+        "**There is no signal, so there is nothing to overfit.** The only parameters are two weights and a rebalance schedule, and both come from the strategy's stated source rather than from tuning to the backtest.",
+        "**The record starts in September 2010.** That is when VOO began trading, and it means the backtest sits almost entirely inside one long bull market for US large caps.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}. The worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.** Those ranks reflect that the rest of the library is built to beat the market, while this strategy is built to be it.",
+        "**Trading is minimal.** Sixteen yearly resets across the reconstruction and no other trades, in two of the most liquid funds in the market, so the absence of a cost model matters less here than anywhere else in this library."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Long bull market",
+        "expected": "Good",
+        "why": "Ninety percent of the money is in the index, so it captures almost all of a sustained rise, minus the drag of the bond sleeve.",
+        "example": "2024: VOO +25.8%, VGSH +4.1%. The reconstruction gained 23.6%."
+      },
+      {
+        "regime": "Recovery off a low",
+        "expected": "Good",
+        "why": "It never leaves the market, so it is fully invested on the first day of a rebound.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: VOO +58.0%. The reconstruction gained 49.8%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "Nothing in the tree reacts, so it takes about nine tenths of the index's fall.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: VOO -34.0%, VGSH +2.2%. The reconstruction's fall across those weeks is the record's max drawdown, {max_drawdown_abs}."
+      },
+      {
+        "regime": "Rising-rate bear market",
+        "expected": "Poor",
+        "why": "When stocks fall because rates are rising, short-term bonds fall too, so the cushion does not cushion.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: VOO -24.5%, VGSH -4.4%. The reconstruction lost 22.5%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Mixed",
+        "why": "The bond sleeve trims a few points off an ordinary pullback, which is all it is designed to do.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: VOO -19.3%. The reconstruction lost 17.4%. 2025 spring drawdown: VOO -18.7%, reconstruction -16.7%."
+      },
+      {
+        "regime": "Flat or choppy market",
+        "expected": "Mixed",
+        "why": "It earns whatever the index earns, plus a little from the bond sleeve, with no attempt to trade the swings.",
+        "example": "2026 through 27 November: VOO +7.5%. The reconstruction gained 6.9%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction is this symphony's fixed 90/10 mix evaluated over those closes with a yearly reset. It has no fees and no slippage, but for two index funds traded once a year those are negligible, and across the whole record it matches the recorded {annualized_rate_of_return} annualized return and {max_drawdown_abs} max drawdown to within a hundredth of a point. The reconstruction covers the whole record, from VOO's first trading day on 9 September 2010."
   }
 ]

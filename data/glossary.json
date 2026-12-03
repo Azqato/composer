@@ -1011,6 +1011,59 @@
     ]
   },
   {
+    "slug": "static-allocation",
+    "name": "Static Allocation",
+    "category": "strategy-concept",
+    "description": "A portfolio that holds a fixed set of assets at fixed target weights, such as 60% stocks and 40% bonds, and only trades to restore those weights. No signal ever changes what it owns.",
+    "formula": null,
+    "related_tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-12-02",
+    "sections": [
+      {
+        "title": "Definition",
+        "paragraphs": [
+          "A static allocation is a portfolio defined entirely by its holdings and their target weights. The classic 60/40 portfolio is the best-known example: 60% in stocks, 40% in bonds, whatever the market is doing. Nothing in the portfolio reacts to prices, trends or indicators. The only decision it ever makes is when to trade back to its targets.",
+          "It is the opposite end of the spectrum from the signal-driven strategies that make up most of this library. A momentum or mean-reversion strategy changes what it owns as conditions change; a static allocation owns the same things in the same proportions forever, and its character comes entirely from which assets it holds and in what mix."
+        ]
+      },
+      {
+        "title": "How It Works",
+        "paragraphs": [
+          "Between rebalances the weights drift. If stocks rise faster than bonds, a 60/40 portfolio becomes 65/35 on its own, and the portfolio is now riskier than its design. Rebalancing sells some of what has risen and buys what has lagged to restore the target mix.",
+          "There are two common rebalancing rules. Calendar rebalancing resets the weights on a schedule, such as monthly, quarterly or yearly. Threshold rebalancing (also called a rebalance band or corridor) trades only when a weight drifts more than a set distance from its target, for example five percentage points. Calendar rules are simpler to reason about; threshold rules trade less often in quiet markets and more often in volatile ones.",
+          "Because rebalancing always trims winners and adds to losers, it is quietly contrarian. Over long periods it keeps the risk level close to the design, which matters more than any return effect: a portfolio that is never rebalanced slowly turns into whatever its best-performing asset happens to be."
+        ]
+      },
+      {
+        "title": "In Practice",
+        "paragraphs": [
+          "Static allocations in this library range from very conservative to very aggressive. The mix of assets sets the risk, not the rule: 90% in an S&P 500 fund and 10% in short-term Treasuries behaves almost exactly like the index, while a mix of 3x leveraged stock and bond funds can lose more than half its value in a single bear market.",
+          "The figures that matter most for a static allocation are the ones it cannot avoid. Its max drawdown is close to what its assets did in their worst common decline, because nothing in the portfolio ever steps aside. Its long-run return is close to the weighted average of its assets, plus or minus a small effect from rebalancing.",
+          "Many famous portfolios are static allocations described by their weights alone, which makes them easy to copy, easy to audit and easy to hold through a bad year. That simplicity is the main reason people choose them."
+        ]
+      },
+      {
+        "title": "Limitations",
+        "paragraphs": [
+          "No downside protection: a static allocation holds its full weight in every asset through every crash. Diversification across assets that tend to fall at different times is its only defence, and that defence fails when they fall together, as stocks and bonds both did in 2022.",
+          "Backtests depend heavily on the period: whether bonds were rising or falling, whether one market led for a decade, and when the test starts can change the result more than the weights themselves.",
+          "Weights are a choice made with hindsight in most backtests. A mix that looks optimal over the last fifteen years is optimal for those fifteen years, not necessarily the next.",
+          "Leverage changes the risk completely. A static mix of leveraged funds also inherits volatility decay, so its long-run return can sit well below a simple multiple of the unleveraged mix."
+        ]
+      },
+      {
+        "title": "Building Static Allocations in Composer.trade",
+        "paragraphs": [
+          "In Composer a static allocation is a root with a weighting step and its assets: a specified-weight block for chosen percentages, or an equal-weight block when every holding gets the same share. There are no if-blocks and no filters, so the whole symphony is a handful of nodes.",
+          "The symphony's rebalance setting is the only real design decision left. Composer offers calendar schedules such as daily, monthly, quarterly and yearly, or no schedule with a corridor width, which rebalances only when a weight drifts past that threshold. Less frequent rebalancing means fewer trades and more drift; more frequent rebalancing holds the design closely at the cost of more trading.",
+          "Static allocations are also useful as building blocks. Many signal-driven symphonies use a fixed-weight mix as their defensive branch or as one sleeve among several, and comparing a signal-driven symphony against the static mix of its own assets is one of the clearest ways to see what its signals actually add."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "standard-deviation",
     "name": "Standard Deviation",
     "category": "risk-metric",

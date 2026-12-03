@@ -5,6 +5,15 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.95.0] - 2026-12-02 - New strategy: Copy Warren Buffett; new glossary concept: Static Allocation (V2.10, 2 of 20)
+
+- **Copy Warren Buffett joins the curated library** (26 strategies). Ninety percent in an S&P 500 fund and ten percent in short-term Treasuries, reset once a year. Its own description attributes the mix to Warren Buffett's will and says Composer adapted it. The second most-watched symphony in the database.
+- Its reconstruction matches the record to within a hundredth of a point, so the page can say plainly what the bond sleeve costs and buys: about 1.2 points a year of return for about 3.5 points less max drawdown, against holding the S&P 500 fund alone.
+- **New glossary concept: Static Allocation**, and a matching `static-allocation` tag, for portfolios that hold fixed weights and never change what they own. Seven more of the coming V2.10 strategies will use it.
+- Dip Buying Tech's summary now says "one of the plainest strategies in this library", since Copy Warren Buffett has no conditions at all.
+
+---
+
 ## [1.94.0] - 2026-12-02 - New strategy: Believe in Big Tech (V2.10, 1 of 20)
 
 - **Believe in Big Tech joins the curated library** (25 strategies). Published on Composer without a named creator, with a description saying it was developed by Composer; the most-watched symphony in the database. Each month it holds the two of eight big tech stocks with the best past month.
