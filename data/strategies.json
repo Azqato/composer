@@ -1696,7 +1696,7 @@
       ],
       "structural": [
         "**The 19-company universe was chosen with hindsight, and this is the largest assumption on the page.** NVDA, AMD, AVGO, MU and the rest are a fixed hand-picked list, written after it was known which chip companies mattered. A strategy that picks the best three of 19 names is only as good as the 19, and nothing in the logic selects them. Any company that failed or was acquired over the period is absent by construction.",
-        "**It holds individual stocks, and more of them than anything else here.** Three other strategies in this library name single companies, with universes of two, three and four. This one carries 19. Single-name risk, earnings gaps and company-specific failures are all live, and holding three names at a time does not diversify them away.",
+        "**It holds individual stocks, and more of them than anything else here.** Four other strategies in this library name single companies, with universes of two, three, four and eight. This one carries 19. Single-name risk, earnings gaps and company-specific failures are all live, and holding three names at a time does not diversify them away.",
         "**The trend gate is smoothed, and the difference is measurable.** Using an 8-day exponential average of SPY rather than a raw close, the gate crossed only 24 times in {backtest_years} years, with a median stretch below it of 31 trading days and only 2 of its 12 stretches lasting 5 days or fewer. The comparable raw-price gates in this library crossed 77 and 83 times. This is the clearest evidence in the library that the smoothing choice, not the 200-day average itself, is what determines whether a trend gate whipsaws.",
         "**Even below the gate it is long semiconductors on 39.2% of days.** The bear half runs three tests and its final fallback is plain SMH. Being below the trend gate is not the same as being defensive here.",
         "**It genuinely diversifies, which is uncommon in this library.** It holds more than one position on 54.2% of days, through the top-three basket and through a paired SHY and SMH allocation. The trend-following strategies reviewed alongside it hold exactly one fund on every single day of their records.",
@@ -4662,5 +4662,138 @@
       }
     ],
     "regime_note": "**The example column compares a modelled path against SPY over the same window.** Each SPY figure is the move in the index between the first and last trading day of the window, computed from daily closes. Each reconstruction figure is the modelled result of evaluating this strategy's own symphony tree over those same closes: a reading of the rules rather than a backtest, with no fees, no slippage and no rebalance timing, quoted here to rank the regimes rather than as a return you could have earned. Turnover of one change every 17.3 trading days is low enough that the modelled path tracks something real, which is why it is quoted on this page and not on several others in this library. **Read it alongside one caveat.** The margin over the index is concentrated in very few days: removing the five best takes the full-record path from +3,090.2% to +920.1%, and the three leveraged legs were held for 5, 22 and 38 days respectively. A result that depends on being in a 3x fund on the right handful of days is more fragile than the summary figures suggest. Windows before 16 January 2018 were left out because they fall outside the record, which runs {backtest_days} trading days to 27 August 2026."
+  },
+  {
+    "slug": "believe-in-big-tech",
+    "name": "Believe in Big Tech",
+    "symphony_url": "https://app.composer.trade/symphony/HAx2CLC7knePDxP4PlXQ/details",
+    "symphony_id": "HAx2CLC7knePDxP4PlXQ",
+    "annualized_rate_of_return": 0.29304099050910115,
+    "max_drawdown": -0.5621909659699618,
+    "cumulative_return": 17.218401,
+    "calmar_ratio": 0.5212481314129807,
+    "sharpe_ratio": 0.9520566476157091,
+    "standard_deviation": 0.32591088584586864,
+    "min": -0.1653694332997837,
+    "mean": 0.0012312921642852529,
+    "median": 0.0018666772167750256,
+    "max": 0.14547080774467647,
+    "trailing_one_month_return": -0.10230744972825412,
+    "trailing_three_month_return": -0.25655963137464755,
+    "trailing_one_year_return": -0.385129970025324,
+    "backtest_days": 2845,
+    "description": "Believe in Big Tech is published on Composer without a named creator, and its own description says it was developed by Composer. On 2 December 2026 it had more watchers than any other symphony in this site's database. The idea fits in a line: every month, own the two of eight big technology stocks that rose the most over the past month. It suits someone who wants concentrated big-tech exposure under a simple, fully mechanical rotation and can live with drawdowns deeper than the Nasdaq's.",
+    "tags": [
+      "momentum"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Strip away the monthly rotation and Believe in Big Tech is a bet on a list. Its eight names are Meta, Amazon, Apple, Microsoft, Alphabet, PayPal, Adobe and NVIDIA, and simply holding all eight in equal weight, rebalanced monthly, would have compounded about 26.9% a year across the same record in our reconstruction, against about 30.7% for the rotation itself. The momentum rule adds a few points on top of that and changes the character of the ride: by holding only the two hottest names it doubles down on whichever stocks led last month, which is spectacular when leadership persists and painful when it flips. It is best understood as a concentrated big-tech position with a momentum tilt, not as a timing strategy, because it never steps aside: there is no trend filter, no bond leg and no cash branch.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Four cautions matter. First, the list is the strategy: the logic was last changed in February 2022, so the years before that are a backtest of names chosen later, and dropping NVIDIA alone cuts the reconstruction to about 23.8% a year. Second, two single stocks at a time is real concentration, and the deepest losses came when last month's leaders reversed, as in late 2018 and through 2022. Third, the trailing year shows the failure mode plainly: {trailing_one_year_return} while SPY rose. Fourth, the parameters are not the fragile part, since every lookback and pick count we tried landed between about 29% and 43% a year; the fragile part is the assumption that these eight companies keep leading."
+    ],
+    "how_it_works": [
+      "The whole symphony is one selection step. At each monthly rebalance it ranks eight stocks by their cumulative return over the past 20 trading days, roughly one month, and puts the money into the top two, half in each. The eight are Meta Platforms (META), Amazon (AMZN), Apple (AAPL), Microsoft (MSFT), Alphabet Class C (GOOG), PayPal (PYPL), Adobe (ADBE) and NVIDIA (NVDA). Composer counts the tree at 11 nodes.",
+      "Between rebalances nothing happens. The symphony's rebalance setting is monthly, so the two positions drift with their prices during the month and are reset to an even split at the next ranking. There are no conditions anywhere in the tree: no moving average, no volatility check, no bond or cash branch. The strategy is always fully invested in exactly two of the eight stocks.",
+      "Because the ranking only asks which names rose most, the strategy rotates often. In our reconstruction of the record, both holdings were replaced at 66 of 136 monthly rebalances, one was kept at 59, and the same pair was held over at only 11. NVIDIA was selected in 63 of 137 months, far more than any other name, and Microsoft in the fewest, 21."
+    ],
+    "signals": [
+      {
+        "name": "20-Day Return Ranking",
+        "tag": "momentum",
+        "type": "Selection",
+        "indicator": [
+          "Return(20)"
+        ],
+        "description": "Each month the eight stocks are sorted by cumulative return over the past 20 trading days and the top two are selected. Pure relative momentum: the rule never compares a stock to a threshold or to the market, only to the other seven, so it is fully invested even when all eight are falling."
+      },
+      {
+        "name": "Equal-Weight Top Two, Monthly",
+        "tag": "momentum",
+        "type": "Composition",
+        "indicator": [],
+        "description": "The two selected stocks get half the money each, and the split is reset only at the next monthly rebalance. Two positions is the whole portfolio, so each name carries half of the strategy's single-stock risk."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Aggressive",
+      "leverage": "No leveraged or inverse funds at all, yet the max drawdown is deeper than most index strategies because the portfolio is two individual technology stocks at any moment. Single-company events, earnings gaps included, land at half weight.",
+      "hedge": "None. There is no trend filter, no bond leg and no cash branch, so the strategy is fully exposed to big tech in every market. Its only defence is rotating out of last month's losers, which does not help when all eight fall together.",
+      "concentration": "Extreme by design: two stocks at a time from a fixed list of eight, all in technology or adjacent businesses. NVIDIA was held in 63 of 137 reconstructed months.",
+      "signal": "One relative-momentum ranking, re-run monthly. It cannot express a view that the whole group is in trouble, only which members look strongest.",
+      "backtest_limits": "The record begins in mid-2015, shortly after PayPal, the youngest of the eight, began trading. The logic was last changed on 13 February 2022, so everything before that date is a backtest of a list chosen afterwards, which flatters a list of companies that went on to dominate the market."
+    },
+    "author_note": "The symphony's own description reads: 'Big. And tech, broadly defined. But not all big tech at the same time. Every month, this strategy invests in the two big tech stocks with the best performance over the past month. This symphony was developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Each month, own the two of eight big tech stocks with the best past month, half in each. No filters, no hedges, always fully invested. Its {annualized_rate_of_return} annualized return comes mostly from the list itself, since holding all eight in equal weight would have done about 26.9% a year in our reconstruction, and its {max_drawdown_abs} drawdown is the price of holding just two at a time. NVIDIA was its most frequent pick, in 63 of 137 months.",
+      "works_well_in": [
+        "Tech-led bull markets where leadership persists. Through 2023 the reconstruction gained 124.1% against QQQ's 55.9%, holding Meta on 59% of days and NVIDIA on 49%.",
+        "Sharp rebounds after a crash. Through the COVID recovery the reconstruction gained 121.0% against SPY's 57.4%, with PayPal and NVIDIA its main holdings.",
+        "Long runs by one name. NVIDIA compounded +482.8% across the months the strategy held it, the largest contribution of any of the eight.",
+        "Momentum that carries over a month. Its best month, February 2024 in NVIDIA and Meta, returned 29.0% in the reconstruction."
+      ],
+      "struggles_in": [
+        "Sustained tech bear markets. Across the 2022 decline the reconstruction lost 51.0% against QQQ's 34.3%, because it is always fully invested in two of the eight.",
+        "Leadership reversals. In the late 2018 selloff it lost 40.0% while SPY fell 19.2%, holding Adobe on 64% of days as last month's winners turned.",
+        "Markets that leave big tech behind. In 2026 through 27 November the reconstruction lost 35.0% while SPY gained 7.4%, and the record's trailing year is {trailing_one_year_return}.",
+        "Picking a laggard at the wrong time. Adobe compounded -50.9% across the months it was held, the only one of the eight to lose money while in the portfolio."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Big tech keeps leading the market.** The eight names are fixed, so the strategy only works if this group as a whole keeps outperforming. Over the record, holding all eight equally would have beaten SPY by a wide margin in our reconstruction, about 26.9% a year against 13.5%.",
+        "**Last month's winners keep winning next month.** The ranking is pure relative momentum over 20 trading days, so the strategy assumes short-term leadership persists long enough to be worth chasing.",
+        "**Rotating among large, liquid companies is cheap.** Every holding is a mega-cap stock, so spreads are tiny and monthly trading is a reasonable cost assumption.",
+        "**Being always invested is acceptable.** There is no defensive branch, so the strategy assumes a holder will sit through group-wide declines rather than expecting the rule to sidestep them."
+      ],
+      "structural": [
+        "**The list, not the rule, drives the result.** Equal weight across all eight returned about 26.9% a year in our reconstruction, the rotation about 30.7%, and removing NVIDIA from the list cuts the rotation to about 23.8% with a shallower drawdown.",
+        "**The parameters are not fragile.** Picking the top one, three or four instead of two, or ranking over 10, 60 or 120 days instead of 20, gave between about 29% and 43% a year in our reconstruction. Top one alone reached about 39.7% a year with a drawdown near 68%.",
+        "**The list was set after much of the record.** The logic was last changed on 13 February 2022 and the record begins in July 2015, so more than six years of the backtest describe a list chosen with those years already known.",
+        "**The years since the logic was set are the honest test.** Since the February 2022 logic change our reconstruction rose 88.6% to 27 November 2026, against 76.8% for SPY and 92.8% for QQQ: ahead of the index, behind the Nasdaq-100.",
+        "**Rotation is frequent.** Both names were replaced at 66 of 136 monthly rebalances and the same pair was kept at only 11, so the portfolio is rarely the same two months running.",
+        "**Two stocks is the entire portfolio.** Each holding is half the money, so one company's bad earnings report moves the whole strategy. The worst reconstructed month, April 2022 in PayPal and NVIDIA, lost 24.2%.",
+        "**{max_drawdown_abs} is the {deepest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.** No leverage is involved, so the risk comes entirely from concentration in two stocks."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Tech-led bull market",
+        "expected": "Strong",
+        "why": "When the same mega-caps keep leading, a month of momentum points straight at them and the strategy holds them at half weight each.",
+        "example": "2023: QQQ +55.9%, SPY +26.7%. The reconstruction gained 124.1%, holding Meta on 59% of days and NVIDIA on 49%."
+      },
+      {
+        "regime": "Rebound after a crash",
+        "expected": "Strong",
+        "why": "The fastest-recovering names top the 20-day ranking within a month, and the strategy rotates into them.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: SPY +57.4%, QQQ +73.3%. The reconstruction gained 121.0%, holding PayPal on 57% of days and NVIDIA on 44%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Mixed",
+        "why": "Nothing in the tree reacts within a month, so the outcome depends on which two names happened to be held when the crash began.",
+        "example": "COVID crash: SPY -33.7%, while the reconstruction lost 25.7%, holding NVIDIA and Adobe on 65% of days. The 2025 spring drawdown went the other way: SPY -18.8%, reconstruction -25.5%, holding Apple and Adobe on 62% of days."
+      },
+      {
+        "regime": "Sustained tech bear market",
+        "expected": "Poor",
+        "why": "There is no exit. The rule keeps picking the two least-bad names from a falling group, and the group falls together.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, QQQ -34.3%. The reconstruction lost 51.0%."
+      },
+      {
+        "regime": "Leadership reversal",
+        "expected": "Poor",
+        "why": "Buying last month's two biggest winners is exactly wrong when they are the ones that reverse hardest.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, QQQ -22.7%. The reconstruction lost 40.0%, holding Adobe on 64% of days and NVIDIA on 40%."
+      },
+      {
+        "regime": "Rally that leaves big tech behind",
+        "expected": "Poor",
+        "why": "The strategy can only choose among its eight names, so a market led by other sectors is invisible to it.",
+        "example": "2026 through 27 November: SPY +7.4%, QQQ +6.5%. The reconstruction lost 35.0%, rotating through all eight names without finding a leader that held."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, rebalancing on the first trading day of each month. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and no rebalance timing. It is quoted because it tracks the record closely: about 30.7% a year and a 55.8% max drawdown across the full record, against a recorded {annualized_rate_of_return} and {max_drawdown_abs}, and at one allocation change every 22.8 trading days in mega-cap stocks the costs it leaves out are small. The reconstruction begins on 6 July 2015, PayPal's first trading day, so it covers the whole record."
   }
 ]

@@ -5,6 +5,15 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.94.0] - 2026-12-02 - New strategy: Believe in Big Tech (V2.10, 1 of 20)
+
+- **Believe in Big Tech joins the curated library** (25 strategies). Published on Composer without a named creator, with a description saying it was developed by Composer; the most-watched symphony in the database. Each month it holds the two of eight big tech stocks with the best past month.
+- The page's analysis comes from a reconstruction of the symphony over daily closes that tracks the record closely (about 30.7% a year and a 55.8% drawdown, against a recorded 29.3% and 56.2%). Its main finding: the list of eight does most of the work. Holding all eight equally would have returned about 26.9% a year, and dropping NVIDIA cuts the rotation to about 23.8%.
+- Super Semiconductors now counts four other single-stock strategies in the library, not three.
+- Every library ranking on the other pages now reads "of 25", computed live since v1.93.0.
+
+---
+
 ## [1.93.0] - 2026-12-02 - Strategy pages: library rankings are always current
 
 - **Every "ranks Nth of 24" claim is now computed when the page loads.** The 24 strategy pages made 74 comparisons with the rest of the library, such as "the third deepest drawdown among the 24 strategies here" or "a Sharpe that ranks 12th of 24". Weekly metric refreshes had already made 23 of them wrong. They now read the live rank, and the library size, from the current list of public strategies, so they stay right after every refresh and as new strategies are added (V2.10 takes the library to 44).

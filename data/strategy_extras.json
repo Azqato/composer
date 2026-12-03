@@ -1,4 +1,54 @@
 {
+  "believe-in-big-tech": {
+    "annualized_turnover": 9.304294908979417,
+    "backtest_floor": {
+      "date": "2015-07-06",
+      "dated": 8,
+      "tickers": [
+        "PYPL"
+      ],
+      "total": 8
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.5005161693249516,
+    "holdings": {
+      "AAPL": 0.0,
+      "ADBE": 385.66918519107645,
+      "AMZN": 0.0,
+      "GOOG": 0.0,
+      "META": 0.0,
+      "MSFT": 0.0,
+      "NVDA": 0.0,
+      "PYPL": 1649.9528751275943
+    },
+    "holdings_inception": {
+      "AAPL": "1980-12-12",
+      "ADBE": "1986-08-13",
+      "AMZN": "1997-05-15",
+      "GOOG": "2004-08-19",
+      "META": "2012-05-18",
+      "MSFT": "1986-03-13",
+      "NVDA": "1999-01-22",
+      "PYPL": "2015-07-06"
+    },
+    "k1_holdings": [],
+    "kurtosis": 5.901675436690031,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": 0.07145090159939232,
+    "sortino_ratio": 1.398468264306951,
+    "spy_best_day_baseline": {
+      "days": 2845,
+      "top_five_percent_day_contribution": 2.177633
+    },
+    "symphony_id": "HAx2CLC7knePDxP4PlXQ",
+    "tail_ratio": 0.9697055852113339,
+    "top_five_percent_day_contribution": 2.32593863994747,
+    "top_one_day_contribution": 0.046793768928910635,
+    "top_ten_percent_day_contribution": 3.589233874473978,
+    "total_costs": 9022.15,
+    "win_rate": 0.550439367311072
+  },
   "beta-ballers-original": {
     "annualized_turnover": 112.6978752539644,
     "backtest_floor": {

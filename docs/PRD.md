@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.93.0
+**Version:** 1.94.0
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -2900,6 +2900,7 @@ data file needs a check, not a caveat. Nothing generates or validates this table
 | Safe Sectors or Bonds (Original) | `DtlEo2Y1DWR7hngZkxTB` |
 | Rain's Unified Best Signals (Original) | `sEUgeRfSayPbBh8mJxSy` |
 | zoop's Frontrunner | `zPBn8HkmTIQ5BEJdff0v` |
+| Believe in Big Tech | `HAx2CLC7knePDxP4PlXQ` |
 
 Use these IDs with `/backtest`, `/score`, `/versions`, and portfolio endpoints.
 
@@ -6942,6 +6943,8 @@ Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge 
 | Provenance wording | Stick to the record: say the symphony is published on Composer without a named creator. Do not say Composer made it, and do not call it a starter or template symphony |
 | Order | Most-watched first, in batches of about five |
 | Slugs | The name lowercased and hyphenated, except `lever-up-sp-with-a-bond-hedge` and `stoic-inflation-spiral-hedge` |
+
+**Shipped:** Believe in Big Tech (v1.94.0).
 
 **Batch 1:** Believe in Big Tech, Copy Warren Buffett, Hedgefundies Refined, Buy the Dips: Nasdaq 100,
 Lever Up S&P with a Bond Hedge. Tree sizes for all 20 range from 4 to 111 Composer nodes; 16 are 14
