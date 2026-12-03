@@ -56,7 +56,7 @@ JSON_FIELDS = {"last_market_days_holdings", "active_asset_nodes"}
 SHEET_NAMES = {"creator_label": "creator"}
 # The raw creator id and the three label ingredients stay in the JSON only; the
 # sheet shows just the combined `creator` label (owner, 2026-12-03, v1.104.3).
-JSON_ONLY = {"creator", "creator_name", "creator_sw", "creator_number"}
+JSON_ONLY = {"creator_id", "creator_atlas", "creator_solarwolf", "creator_composer"}
 
 
 def main():

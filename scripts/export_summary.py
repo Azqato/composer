@@ -75,7 +75,7 @@ FLOAT_DIGITS = 4
 
 # Fields pull_public_records.py writes (V2.9), dated by record_date.
 RECORD_FIELDS = ("watchers", "remixes", "node_count", "created_date", "logic_changed",
-                 "remixed_from", "creator", "creator_number", "review_status", "ai_summary", "composer_oos",
+                 "remixed_from", "creator_id", "creator_composer", "review_status", "ai_summary", "composer_oos",
                  "record_date", "oos_date", "flag", "error")
 
 DROPPED_FIELDS = {
@@ -182,7 +182,7 @@ def build_local():
                     keep.update({k: entries[i][k] for k in RECORD_FIELDS if k in entries[i]})
                 # V2.11: creator labels are set locally (build_creator_labels.py);
                 # the local row is always their authority.
-                keep.update({k: entries[i][k] for k in ("creator_name", "creator_sw") if k in entries[i]})
+                keep.update({k: entries[i][k] for k in ("creator_atlas", "creator_solarwolf") if k in entries[i]})
                 entries[i] = {**row, **keep}
                 merged += 1
     if merged:

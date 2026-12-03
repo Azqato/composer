@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.104.3
+**Version:** 1.104.4
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -6925,7 +6925,7 @@ fields; Section 13 ("Rate Limits") its limit, 250 calls per one-minute window.
 - `scripts/composer_pacer.py`: the ladders and a `Pacer` used by `refresh_full_database.py`,
   `update_metrics.py` (backtest and score) and `pull_public_records.py`.
 - `scripts/pull_public_records.py`: writes `watchers`, `remixes`, `node_count`, `created_date`,
-  `logic_changed`, `remixed_from`, `creator`, `review_status`, `ai_summary` (summary, how it works,
+  `logic_changed`, `remixed_from`, `creator_id` (was `creator` until v1.104.4), `review_status`, `ai_summary` (summary, how it works,
   value proposition, categories), `composer_oos` and `record_date` onto each row. Composer's stats
   are kept as out-of-sample only when Composer's backtest starts on or after the last logic change.
   `--scratch DIR` makes it resumable; `--public` limits it to the public set.
@@ -7062,11 +7062,11 @@ record turned out to publish a numeric `user_id` for every creator as well (the 
 hand in `data/creator_names.json` (only `zoop` so far); (2) the solarwolf number (502 of 518
 creators); (3) Composer's number (the other 16). The Details dialog shows the label with both
 numbers, e.g. "zoop · Solarwolf #49 · Composer #184672". `scripts/build_creator_labels.py`
-(local only) writes `creator_name`, `creator_sw` and `creator_number` onto every row; rerun it
+(local only) writes `creator_atlas`, `creator_solarwolf` and `creator_composer` onto every row (named `creator_name`, `creator_sw`, `creator_number` before v1.104.4); rerun it
 with `--solarwolf <export.csv>` whenever the owner drops in a newer export, then
-`export_summary.py`. `pull_public_records.py` keeps `creator_number` current, and
+`export_summary.py`. `pull_public_records.py` keeps `creator_composer` current, and
 `check_database_keys.py` fails the deploy if a creator's label differs between rows or two
-creators share one. Both spreadsheets, `data/Full Database.xlsx` and `data/Public Database.xlsx`, carry the same label in a `creator` column right after `symphony_id` (v1.104.1, renamed from `creator_label` in v1.104.2). Since v1.104.3 that is the sheets' only creator column: the raw 28-character id and the three ingredients (`creator_name`, `creator_sw`, `creator_number`) stay in the JSON files only (owner, 2026-12-03); `export_full_database_to_xlsx.py`, and its `--public-creators` flag for the hand-edited public sheet, which touches only that column). The analysis below is kept for the record. The original recommendation was: It is automatic, cannot misattribute work, and does not
+creators share one. Both spreadsheets, `data/Full Database.xlsx` and `data/Public Database.xlsx`, carry the same label in a `creator` column right after `symphony_id` (v1.104.1, renamed from `creator_label` in v1.104.2). **Field names (owner-approved standard, v1.104.4): one key plus one label per source, each two words.** `creator_id` is Composer's 28-character id, the key that groups a creator's symphonies (never shown). `creator_atlas` (hand-set name), `creator_solarwolf` (solarwolf number) and `creator_composer` (Composer's numeric `user_id`) are the labels, read in that priority order. Since v1.104.3 that is the sheets' only creator column: the raw 28-character id and the three ingredients (`creator_name`, `creator_sw`, `creator_number`) stay in the JSON files only (owner, 2026-12-03); `export_full_database_to_xlsx.py`, and its `--public-creators` flag for the hand-edited public sheet, which touches only that column). The analysis below is kept for the record. The original recommendation was: It is automatic, cannot misattribute work, and does not
 go stale. Option B reads better in the table above only because each slug was cleaned by hand; at 518
 creators and growing, that review never ends, and in more than half the cases the name it is built
 from belongs to someone else's idea.

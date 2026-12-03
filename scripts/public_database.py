@@ -114,7 +114,7 @@ def creator_label(entry):
     """A row's creator label in the owner's priority order (PRD V2.11): the
     Atlas name, else the solarwolf number, else Composer's number; None when the
     row has no creator (Composer's own symphonies). Numbers stay ints."""
-    for key in ("creator_name", "creator_sw", "creator_number"):
+    for key in ("creator_atlas", "creator_solarwolf", "creator_composer"):
         v = entry.get(key)
         if v not in (None, ""):
             return v

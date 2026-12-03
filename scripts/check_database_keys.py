@@ -202,11 +202,11 @@ def main():
     # V2.11: a creator's label (Atlas name, else solarwolf number, else Composer
     # number) must be the same on every row, and no two creators may share one,
     # or the Creator filter would merge two people. build_creator_labels.py fixes both.
-    fields = ("creator_name", "creator_sw", "creator_number")
+    fields = ("creator_atlas", "creator_solarwolf", "creator_composer")
     seen = {}
     for e in entries:
-        if e.get("creator"):
-            seen.setdefault(e["creator"], set()).add(tuple(e.get(k) for k in fields))
+        if e.get("creator_id"):
+            seen.setdefault(e["creator_id"], set()).add(tuple(e.get(k) for k in fields))
     split = [f"{c}: {sorted(map(str, v))}" for c, v in seen.items() if len(v) > 1]
     owners = {}
     for c, v in seen.items():

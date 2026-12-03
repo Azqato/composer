@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """build_creator_labels.py: readable creator labels for the Database page (PRD V2.11).
 
-Composer identifies a creator only by a 28-character id (user_sid). The page labels
+Composer identifies a creator by a 28-character id (user_sid), stored as creator_id. The page labels
 each creator, in the owner's priority order (decided 2026-12-03):
 
-  1. creator_name    a name set by hand in data/creator_names.json, e.g. "zoop"
-  2. creator_sw      the solarwolf database's short creator number, from the
+  1. creator_atlas      a name set by hand in data/creator_names.json, e.g. "zoop"
+  2. creator_solarwolf  the solarwolf database's short creator number, from the
                      owner's icdb.solarwolf.xyz export (strategy_id,user_id)
-  3. creator_number  Composer's own numeric user_id, from its public record
+  3. creator_composer   Composer's own numeric user_id, from its public record
 
 All three are written onto every database row of that creator; the page picks the
 first one present, and the Details dialog shows both numbers. Atlas never invents a
@@ -36,7 +36,7 @@ from composer_pacer import Pacer, RECORD_LADDER, RateLimitStop  # noqa: E402
 from pull_public_records import fetch  # noqa: E402
 
 NAMES_JSON = pdb.BASE_DIR / "data" / "creator_names.json"
-LABEL_FIELDS = ("creator_name", "creator_sw", "creator_number")
+LABEL_FIELDS = ("creator_atlas", "creator_solarwolf", "creator_composer")
 
 
 def read_solarwolf(path):
@@ -61,8 +61,8 @@ def main():
     entries = pdb.load(pdb.FULL_JSON)
     by_creator = defaultdict(list)
     for e in entries:
-        if e.get("creator"):
-            by_creator[e["creator"]].append(e)
+        if e.get("creator_id"):
+            by_creator[e["creator_id"]].append(e)
 
     names = json.loads(NAMES_JSON.read_text(encoding="utf-8")).get("names", {})
 
@@ -87,14 +87,14 @@ def main():
         sw = {c: next(iter(v)) for c, v in seen.items()}
     else:
         for cid, rows in by_creator.items():
-            v = {e.get("creator_sw") for e in rows} - {None}
+            v = {e.get("creator_solarwolf") for e in rows} - {None}
             if v:
                 sw[cid] = min(v)
 
     # Composer numbers: reuse any the rows already hold, look up the rest once per creator.
     composer = {}
     for cid, rows in by_creator.items():
-        v = {e.get("creator_number") for e in rows} - {None}
+        v = {e.get("creator_composer") for e in rows} - {None}
         if v:
             composer[cid] = min(v)
     todo = [c for c in by_creator if c not in composer]
@@ -125,9 +125,9 @@ def main():
     unknown_names = [c for c in names if c not in by_creator]
     for cid, rows in by_creator.items():
         for e in rows:
-            e["creator_name"] = names.get(cid)
-            e["creator_sw"] = sw.get(cid)
-            e["creator_number"] = composer.get(cid)
+            e["creator_atlas"] = names.get(cid)
+            e["creator_solarwolf"] = sw.get(cid)
+            e["creator_composer"] = composer.get(cid)
     pdb.write_database(pdb.FULL_JSON, entries)
 
     labelled = sum(1 for c in by_creator if names.get(c) or c in sw or c in composer)

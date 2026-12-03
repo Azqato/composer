@@ -314,7 +314,7 @@
 
       if (def.type === 'creator') {
         if (!filter.value) return true;
-        return e.creator === filter.value;
+        return e.creator_id === filter.value;
       }
 
       if (def.type === 'holding' || def.type === 'anyticker') {
@@ -488,20 +488,21 @@
     // ---- Creators (V2.9, labels V2.11) ----
     // creator id -> { label, rank, name, sw, number, entries }. Composer publishes
     // only an opaque id, so the label follows the owner's priority order
-    // (docs/PRD.md V2.11): a name set by hand in Atlas (creator_name), else the
-    // solarwolf database's short number (creator_sw), else Composer's own numeric
-    // id (creator_number). build_creator_labels.py writes all three onto every row.
+    // (docs/PRD.md V2.11): a name set by hand in Atlas (creator_atlas), else the
+    // solarwolf database's short number (creator_solarwolf), else Composer's own
+    // number (creator_composer). The key is creator_id, Composer's 28-character id.
+    // build_creator_labels.py writes all three labels onto every row.
     let creatorIndex = new Map();
     function buildCreatorIndex() {
       creatorIndex = new Map();
       dbEntries.forEach(e => {
-        if (!e.creator) return;
-        if (!creatorIndex.has(e.creator)) creatorIndex.set(e.creator, { entries: [] });
-        const c = creatorIndex.get(e.creator);
+        if (!e.creator_id) return;
+        if (!creatorIndex.has(e.creator_id)) creatorIndex.set(e.creator_id, { entries: [] });
+        const c = creatorIndex.get(e.creator_id);
         c.entries.push(e);
-        if (c.name == null && e.creator_name) c.name = e.creator_name;
-        if (c.sw == null && typeof e.creator_sw === 'number') c.sw = e.creator_sw;
-        if (c.number == null && typeof e.creator_number === 'number') c.number = e.creator_number;
+        if (c.name == null && e.creator_atlas) c.name = e.creator_atlas;
+        if (c.sw == null && typeof e.creator_solarwolf === 'number') c.sw = e.creator_solarwolf;
+        if (c.number == null && typeof e.creator_composer === 'number') c.number = e.creator_composer;
       });
       creatorIndex.forEach((c, id) => {
         c.entries.sort((a, b) => (b.watchers || 0) - (a.watchers || 0)
@@ -1777,7 +1778,7 @@
       html += detailFact('Size (Nodes)', count(e.node_count));
       html += detailFact('Created', date(e.created_date));
       html += detailFact('Logic Last Changed', date(e.logic_changed || e.oos_date));
-      const creator = e.creator && creatorIndex.get(e.creator);
+      const creator = e.creator_id && creatorIndex.get(e.creator_id);
       if (creator) html += detailFact('Creator', creatorDetail(creator));
       if (e.remixed_from) {
         const src = entryById.get(e.remixed_from);
@@ -1807,7 +1808,7 @@
           .forEach(t => { html += `<p>${escapeHtml(t)}</p>`; });
       }
 
-      const c = e.creator && creatorIndex.get(e.creator);
+      const c = e.creator_id && creatorIndex.get(e.creator_id);
       if (c) {
         const others = c.entries.filter(x => x !== e);
         html += '<h3>More From This Creator</h3>';
@@ -1818,7 +1819,7 @@
             `<li><button class="db-detail-link" data-detail="${escapeHtml(x.symphony_id)}">${escapeHtml(x.name || x.symphony_id)}</button>`
             + (typeof x.watchers === 'number' ? ` <span class="text-secondary">${x.watchers.toLocaleString()} watchers</span>` : '') + '</li>'
           ).join('') + '</ul>';
-          html += `<p><button class="btn btn-outline btn-sm" data-creator-filter="${escapeHtml(e.creator)}">Show All ${c.entries.length.toLocaleString()} in All Strategies</button></p>`;
+          html += `<p><button class="btn btn-outline btn-sm" data-creator-filter="${escapeHtml(e.creator_id)}">Show All ${c.entries.length.toLocaleString()} in All Strategies</button></p>`;
         }
       }
       return html;

@@ -5,6 +5,12 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.104.4] - 2026-12-03 - Standard creator field names
+
+- **The creator fields follow one pattern, approved by the owner: a key plus one label per source.** `creator` is now `creator_id` (Composer's 28-character id, the key), `creator_name` is `creator_atlas`, `creator_sw` is `creator_solarwolf`, and `creator_number` is `creator_composer`. Renamed in every script, the Database page and all database rows; the labels shown on the site are unchanged.
+
+---
+
 ## [1.104.3] - 2026-12-03 - One creator column in the spreadsheets
 
 - `Full Database.xlsx` now shows a single `creator` column, the combined label. The raw 28-character Composer id and the three label ingredients (hand-set name, solarwolf number, Composer number) stay in the JSON files only, at the owner's request. `Public Database.xlsx` already had just the one column.
