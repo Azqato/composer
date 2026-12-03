@@ -790,6 +790,62 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 293712.33999999997,
     "win_rate": 0.5144334338647135
   },
+  "pick-the-trending-sector": {
+    "annualized_turnover": 3.5003941768163105,
+    "backtest_floor": {
+      "date": "2004-09-29",
+      "dated": 11,
+      "tickers": [
+        "VDE",
+        "VIS",
+        "VNQ",
+        "VOX"
+      ],
+      "total": 11
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.3334873047911415,
+    "holdings": {
+      "VAW": 0.0,
+      "VCR": 0.0,
+      "VDC": 0.0,
+      "VDE": 139.23715287734163,
+      "VFH": 0.0,
+      "VGT": 229.1753253481354,
+      "VHT": 76.4504773998239,
+      "VIS": 0.0,
+      "VNQ": 0.0,
+      "VOX": 0.0,
+      "VPU": 0.0
+    },
+    "holdings_inception": {
+      "VAW": "2004-01-30",
+      "VCR": "2004-01-30",
+      "VDC": "2004-01-30",
+      "VDE": "2004-09-29",
+      "VFH": "2004-01-30",
+      "VGT": "2004-01-30",
+      "VHT": "2004-01-30",
+      "VIS": "2004-09-29",
+      "VNQ": "2004-09-29",
+      "VOX": "2004-09-29",
+      "VPU": "2004-01-30"
+    },
+    "k1_holdings": [],
+    "kurtosis": 9.165347270707544,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.40061160098272913,
+    "sortino_ratio": 0.8169987446013065,
+    "spy_best_day_baseline": null,
+    "symphony_id": "r3qLHM97G5JlMPvXlj7Z",
+    "tail_ratio": 0.9149781549795186,
+    "top_five_percent_day_contribution": 3.3896721953957427,
+    "top_one_day_contribution": 0.047256994948734976,
+    "top_ten_percent_day_contribution": 5.341176074449587,
+    "total_costs": 1642.3999999999999,
+    "win_rate": 0.5478228507629327
+  },
   "rains-unified-best-signals": {
     "annualized_turnover": 87.82386077448443,
     "backtest_floor": {

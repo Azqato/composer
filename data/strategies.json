@@ -5250,8 +5250,8 @@
         "tag": "200d-ma",
         "type": "Trend",
         "indicator": [
-          "SMA(5)",
-          "SMA(100)"
+          "MA(5)",
+          "MA(100)"
         ],
         "description": "The only signal. While the 5-day average price of SPY is above its 100-day average the strategy holds UPRO; otherwise it holds IEF. The 5-day average smooths out single-day noise, so the switch needs a few days below the long average to trigger."
       },
@@ -5351,5 +5351,137 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes each day. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. Across its span the reconstruction gives about 20.1% a year against the recorded {annualized_rate_of_return}, over a slightly shorter period, and a similar worst fall from a peak. Its figures are best read as ranking the regimes, not as returns. The reconstruction starts in June 2010, about a year after the record begins."
+  },
+  {
+    "slug": "pick-the-trending-sector",
+    "name": "Pick the Trending Sector",
+    "symphony_url": "https://app.composer.trade/symphony/r3qLHM97G5JlMPvXlj7Z/details",
+    "symphony_id": "r3qLHM97G5JlMPvXlj7Z",
+    "annualized_rate_of_return": 0.09777147916111795,
+    "max_drawdown": -0.505201018969269,
+    "cumulative_return": 6.3129740000000005,
+    "calmar_ratio": 0.19352985344446688,
+    "sharpe_ratio": 0.5900475711318351,
+    "standard_deviation": 0.18829759324518727,
+    "min": -0.11914496646732364,
+    "mean": 0.0004408910220011627,
+    "median": 0.0009286233021537083,
+    "max": 0.0985870800312314,
+    "trailing_one_month_return": -0.08610306864511319,
+    "trailing_three_month_return": -0.051649187019387366,
+    "trailing_one_year_return": 0.04489223340686532,
+    "backtest_days": 5374,
+    "description": "Pick the Trending Sector is published on Composer without a named creator, and its own description says it was developed by Composer. Once a month it holds the three of the eleven US stock market sectors that have risen most over the last 200 trading days, in equal parts. On 2 December 2026 it was the sixth most-watched symphony in this site's database. It suits someone who wants plain, unleveraged sector rotation and accepts trailing the index in years led by a single sector it does not hold.",
+    "tags": [
+      "momentum"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Pick the Trending Sector is sector momentum in its simplest form. It owns the eleven Vanguard sector funds as candidates, ranks them once a month by their return over the last 200 trading days, and holds the top three in equal thirds. The bet is that sector leadership persists: a sector that has led for most of a year tends to keep leading for at least another month, so following the leaders should beat holding everything. There is no leverage, no bonds and no cash, so it is always fully in stocks; its only defence is that in a falling market the leaders are often the defensive sectors.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record starts in 2005 and so includes the 2008 financial crisis, which is where its deepest loss sits; our reconstruction starts in November 2010. Over that span it did about 13.0% a year against 13.9% for SPY, with a similar worst fall from a peak, so the rotation roughly matched the market rather than beating it. Where it earned its keep was 2022: holding energy, utilities and staples, it finished the bear market almost flat while SPY fell 24.5%. The cost is the other side of the same coin: in 2023 it gained 12.5% against SPY's 26.7%, because a year that starts after a bear market is led by sectors that were losing the year before. The 200-day window is not a fragile peak; nearby windows and different numbers of sectors land between about 10.9% and 13.8% a year."
+    ],
+    "how_it_works": [
+      "The tree is a single filter inside an equal-weight block. Its candidates are the eleven Vanguard sector ETFs: VDE (energy), VNQ (real estate), VHT (health care), VFH (financials), VOX (communication services), VPU (utilities), VAW (materials), VGT (information technology), VIS (industrials), VDC (consumer staples) and VCR (consumer discretionary). The filter sorts them by cumulative return over the last 200 trading days and keeps the top three, each at one third. Composer counts the tree at 14 nodes.",
+      "The rebalance setting is monthly, so the ranking is redone on the first trading day of each month and the three holdings are reset to equal weights. Between rebalances the weights drift with prices and the holdings do not change, however the ranking moves.",
+      "In our reconstruction from November 2010 the line-up changed in 114 of 193 months, with 138 sector swaps in total. Information technology was held most often, on 47.2% of days, and materials least, on 14.5%; every one of the eleven sectors was held at some point."
+    ],
+    "signals": [
+      {
+        "name": "Top 3 Sectors by 200-Day Return",
+        "tag": "momentum",
+        "type": "Selection",
+        "indicator": [
+          "Return(200)"
+        ],
+        "description": "Ranks the eleven Vanguard sector funds by cumulative return over the last 200 trading days and holds the three highest, in equal thirds. Redone on the first trading day of each month."
+      },
+      {
+        "name": "Monthly Rebalance",
+        "tag": "momentum",
+        "type": "Composition",
+        "indicator": [],
+        "description": "The only time the strategy trades. A sector that falls out of the top three mid-month is held until the next month begins."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Moderate",
+      "leverage": "None. Eleven plain Vanguard sector index funds, three held at a time.",
+      "hedge": "None. The strategy is always fully invested in stocks. Its only protection is that in a bear market the sectors that have held up best are often defensive ones, such as utilities, staples and, in 2022, energy.",
+      "concentration": "Three sectors at a time, so it can miss a rally led by a sector outside the top three and can be heavily exposed to one theme. Information technology was held on nearly half of all days in our reconstruction.",
+      "signal": "A single 200-day momentum ranking, redone monthly. It is slow by design: it moves into a new leader only after most of a year of outperformance, and out of a fading one only after the 200-day return has turned.",
+      "backtest_limits": "The record starts in 2005 and includes the 2008 financial crisis, which our reconstruction does not cover. The logic was last changed on 13 February 2022, and the years since were a good test: they contain a bear market, a recovery led by one sector and a broad rally."
+    },
+    "author_note": "The symphony's own description reads: 'Health care, real estate, consumer staples, oh my. This strategy is diversified across all eleven stock market sectors. But it doesn't hold them all at once. Once a month, this strategy invests in the three sectors with the best performance over the past 200 days. This symphony was developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Each month, hold the three of the eleven US stock sectors with the best 200-day return. In our reconstruction from November 2010 it did about 13.0% a year against SPY's 13.9%, with a similar worst fall from a peak. It shines when one group of sectors keeps leading through a decline, as energy, utilities and staples did in 2022, and lags when leadership changes abruptly.",
+      "works_well_in": [
+        "Bear markets with clear defensive leaders. Across the 2022 decline the reconstruction lost 0.5% while SPY fell 24.5%, holding energy on every day.",
+        "Recoveries led by the sectors that held up in the fall. Through the COVID recovery it gained 64.7% while SPY gained 57.4%, holding technology and health care throughout.",
+        "Long trends in a single sector. Information technology was held on 47.2% of reconstructed days, more than any other sector.",
+        "Corrections that leave defensive sectors on top. In the late 2018 selloff it lost 15.5% while SPY fell 19.2%."
+      ],
+      "struggles_in": [
+        "Abrupt changes in leadership. Through 2023 it gained 12.5% while SPY gained 26.7%, still holding parts of 2022's winners as technology took over.",
+        "Fast crashes, where every sector falls together. Across the COVID crash it lost 32.2% while SPY fell 33.7%.",
+        "Broad rallies led by sectors it is not holding. Through 2021 it gained 25.0% while SPY gained 30.5%.",
+        "Choppy years. In 2026 through 27 November it gained 4.6% while SPY gained 7.4%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Sector leadership persists.** A sector that has led over the last 200 trading days is assumed to keep leading for at least another month.",
+        "**Three sectors are enough diversification.** Holding three of eleven trades breadth for the chance to concentrate in the leaders.",
+        "**Monthly is often enough.** A sector that turns down mid-month is held until the next rebalance, on the view that a 200-day ranking rarely changes fast enough to matter.",
+        "**The defensive sectors will lead in a bear market.** With no bonds or cash, the strategy relies on the ranking rotating into utilities, staples or other resilient sectors as a decline develops."
+      ],
+      "structural": [
+        "**The rotation roughly matched the market.** Over our reconstruction from November 2010 it did about 13.0% a year against SPY's 13.9% and against about 12.1% for holding all eleven sectors equally, rebalanced monthly.",
+        "**Its edge was concentrated in one year.** In 2022 it finished nearly flat while SPY fell 24.5%. In 2021, 2023, 2024 and 2026 to date it trailed SPY, by between 2.8 and 14.2 points.",
+        "**The parameters are not a fragile peak.** In our reconstruction holding 1, 2, 4 or 5 sectors gave between about 11.2% and 13.8% a year, and ranking over 21, 63, 126, 150 or 250 days gave between about 10.9% and 13.4%, against about 13.0% for the chosen three sectors over 200 days.",
+        "**The years since the logic was set were level with the market.** From 14 February 2022 to 27 November 2026 the reconstruction gained 77.2%, about 12.7% a year, against 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {deepest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is moderate**: the line-up changed in 114 of 193 reconstructed months, usually one sector at a time, in some of the most liquid sector funds available."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Bear market with defensive leaders",
+        "expected": "Strong",
+        "why": "The 200-day ranking rotates into the sectors that are holding up, so the strategy is concentrated in them as the market falls.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%. The reconstruction lost 0.5%, holding VDE on every day and VPU and VDC on 68% of days each."
+      },
+      {
+        "regime": "Recovery led by earlier leaders",
+        "expected": "Strong",
+        "why": "If the sectors that fell least in the decline also lead the rebound, the strategy is already in them.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: SPY +57.4%. The reconstruction gained 64.7%, holding VGT and VHT on every day."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Mixed",
+        "why": "A pullback that spares the leading sectors costs a little less than the market; one that hits them costs about the same.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%. The reconstruction lost 15.5%. 2025 spring drawdown: SPY -18.8%, reconstruction -18.5%."
+      },
+      {
+        "regime": "Broad bull market",
+        "expected": "Mixed",
+        "why": "When most sectors rise together, holding three of them gives roughly the market's return, minus whatever the leaders it is missing add.",
+        "example": "2024: SPY +25.6%. The reconstruction gained 22.2%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "Every sector falls at once and a monthly ranking cannot react, so the strategy takes nearly the whole hit.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%. The reconstruction lost 32.2%, holding VGT, VPU and VHT."
+      },
+      {
+        "regime": "Abrupt change of leadership",
+        "expected": "Poor",
+        "why": "A 200-day ranking takes months to replace last year's leaders, so a new leader's first months are missed.",
+        "example": "2023: SPY +26.7%. The reconstruction gained 12.5%, still holding VDE on 42% of days."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, rebalanced on the first trading day of each month. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. The reconstruction starts in November 2010, so it does not cover the record's first five years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

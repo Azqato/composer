@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.99.0] - 2026-12-03 - New strategy: Pick the Trending Sector (V2.10, 6 of 20)
+
+- **Pick the Trending Sector joins the curated library** (30 strategies). Each month it holds the three of the eleven Vanguard sector funds with the best 200-day return, in equal thirds. Its own description says it was developed by Composer. The sixth most-watched symphony in the database; first of V2.10 batch 2.
+- What the reconstruction shows: from November 2010 it roughly matched the market (about 13.0% a year against SPY's 13.9%), with its edge concentrated in 2022, when it finished almost flat while SPY fell 24.5%. It lags when leadership changes abruptly, as in 2023. Its parameters are not a fragile peak.
+- Lever Up S&P with a Bond Hedge's signal now lists its indicators as MA(5) and MA(100), the library's usual labels.
+
+---
+
 ## [1.98.1] - 2026-12-02 - Fixes: hidden strategies out of the sidebar; Rain's stale component figures
 
 - **The "Other Strategies" sidebar on strategy pages no longer lists hidden strategies.** The detail page loads the full set so a hidden page can still render by its own link, and the sidebar was built from that same set, so the hidden zoop 2026 editions appeared in it. It now filters them out, like every other list on the site.
