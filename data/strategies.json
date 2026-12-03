@@ -6998,5 +6998,136 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's inverse-volatility weights, reset on the first trading day of each month, with no fees, no slippage and trades at the close. The reconstruction starts in March 2010, so it does not cover the record's first three years or the 2008 crisis; over the years since the logic was last changed it matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "stoic-inflation-spiral-hedge",
+    "name": "Stoic Finance Presents: Inflation Spiral Hedge",
+    "symphony_url": "https://app.composer.trade/symphony/c1bWgoNRaiff8ZZwBGD0/details",
+    "symphony_id": "c1bWgoNRaiff8ZZwBGD0",
+    "annualized_rate_of_return": 0.06071433729574238,
+    "max_drawdown": -0.24260748296490797,
+    "cumulative_return": 1.761638,
+    "calmar_ratio": 0.25025747991674446,
+    "sharpe_ratio": 0.6595046314827929,
+    "standard_deviation": 0.09647730252131223,
+    "min": -0.04743701220653673,
+    "mean": 0.0002524889993879839,
+    "median": 0.0004219091230146521,
+    "max": 0.03850293407289729,
+    "trailing_one_month_return": -0.048821944852684096,
+    "trailing_three_month_return": -0.040458888940620774,
+    "trailing_one_year_return": 0.16822831577941022,
+    "backtest_days": 4342,
+    "description": "Stoic Finance Presents: Inflation Spiral Hedge is published on Composer without a named creator, and its own description says it was developed by Stoic Finance and Composer. It holds four funds at fixed weights chosen for an inflation spiral: 30% consumer staples, 30% commodities, 20% gold and 20% a fund that rises when long Treasury prices fall. On 2 December 2026 it was the thirty-ninth most-watched symphony in this site's database. It suits someone who wants insurance against high inflation and rising rates and accepts weak returns in the years without them.",
+    "tags": [
+      "static-allocation",
+      "inverse-etfs"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Stoic Finance Presents: Inflation Spiral Hedge is a basket built for one scenario: prices and interest rates rising together. Each holding has a job in that world. VDC (US consumer staples, 30%) holds companies that can pass higher costs on to customers. DBC (a commodity basket, 30%) holds the things whose prices are rising. GLD (gold, 20%) is the traditional store of value. TBF (20%) is an inverse fund that gains when long-term Treasury bonds fall, which they do when rates rise. The weights are fixed and reset only when one drifts more than five points.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from January 2010 matches the record closely and shows a true insurance profile. When inflation arrived it paid out: from January 2021 to June 2022 it gained 30.1% while BND lost 11.9%, and in calendar 2022 it gained 13.5% while a 60/40 mix lost 16.1%. In the years before that, the premium was steep: about 3.0% a year from 2010 to 2021, with its worst stretch in the 2014 to 2015 commodity collapse and no full recovery until December 2020. TBF is the costliest part: on its own it lost about 2.9% a year over the span."
+    ],
+    "how_it_works": [
+      "The tree is a single fixed-weight block with four assets: VDC at 30%, DBC at 30%, GLD at 20% and TBF at 20%. TBF is the ProShares Short 20+ Year Treasury fund, which aims for the inverse of one day's move in long-term Treasuries. Composer counts the tree at 6 nodes.",
+      "The rebalance setting is none with a 5% corridor: the weights drift with prices and are reset to target only when one moves more than five points away. In our reconstruction VDC and DBC ranged between about 25% and 35% of the portfolio, and GLD and TBF between about 15% and 25%.",
+      "How it rebalances barely matters. Daily, monthly, quarterly or yearly resets gave between about 5.3% and 5.5% a year in our reconstruction, against 5.6% for the corridor."
+    ],
+    "signals": [
+      {
+        "name": "Four-Fund Inflation Basket",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "30% VDC, 30% DBC, 20% GLD and 20% TBF at all times, held within a 5% corridor. No signal changes these weights; they are the strategy."
+      },
+      {
+        "name": "Short Long-Term Treasuries",
+        "tag": "inverse-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "The 20% in TBF is a standing bet that long Treasury prices fall, that is, that long-term rates rise. It paid off in 2022, when TBF gained 38.5%, and cost money in most other years."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. TBF is an inverse fund at minus one times, not a leveraged one, and it resets daily, so over long periods it does not simply mirror long Treasuries.",
+      "hedge": "The strategy is built as a hedge against one thing, inflation with rising rates. Against an ordinary stock crash it offers less: across the COVID crash it lost 18.8%, as commodities, staples and TBF all fell.",
+      "concentration": "Four funds with a shared theme. Commodities and the short-Treasury fund together are half the money, and both depend on inflation and rates moving up.",
+      "signal": "There is no signal. The weights never change except through drift and the 5% corridor.",
+      "backtest_limits": "The record starts in 2009, when TBF launched. Most of it is a period of low inflation and falling rates, the opposite of what the basket is built for; the one inflationary episode, 2021 and 2022, is the reason the years since the logic was last changed, on 13 February 2022, look much better than those before."
+    },
+    "author_note": "The symphony's own description reads: 'This symphony is a basket of assets designed to hedge against an inflation spiral scenario and includes consumer staples, gold, energy and agricultural commodities, and treasury shorts. This symphony was developed by Stoic Finance and Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold consumer staples, commodities, gold and a short position in long Treasuries at fixed weights, as insurance against inflation with rising rates. In our reconstruction from January 2010 it did about 5.6% a year: roughly 3.0% before 2022 and 11.5% since. It shines when inflation and rates rise and pays a steady premium in calmer years.",
+      "works_well_in": [
+        "Inflation with rising rates. Across the 2022 decline it gained 8.9% while SPY fell 24.5%, with TBF up 38.0% and DBC up 21.4%.",
+        "Commodity booms. In 2026 through 27 November it gained 15.3% while SPY gained 7.4%, with DBC up 32.0%.",
+        "Stock corrections. In the 2025 spring drawdown it lost 5.5% while SPY fell 18.8%.",
+        "Gold rallies. In 2025 it gained 15.0%, with GLD up 61.5%."
+      ],
+      "struggles_in": [
+        "Commodity collapses. In 2014 it lost 9.2% while SPY gained 14.6%, with DBC down 27.0% and TBF down 23.3%.",
+        "Falling interest rates. From January 2019 to August 2020 it gained 9.2% while SPY gained 35.8%, as TBF fell 32.8%.",
+        "Stock bull markets with low inflation. In 2013 it gained 0.9% while SPY gained 29.0%.",
+        "Fast crashes. Across the COVID crash it lost 18.8%, close to a 60/40 mix's 21.0%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**An inflation spiral is worth insuring against.** The basket gives up return in normal years to profit if prices and rates rise together.",
+        "**Commodities rise with inflation.** DBC is assumed to gain as the prices of energy, metals and crops climb.",
+        "**Rising inflation means rising long-term rates.** TBF profits only if long Treasury prices fall, which is assumed to follow from higher inflation.",
+        "**Staples and gold hold value.** Consumer staples are assumed to pass on rising costs, and gold to keep its purchasing power."
+      ],
+      "structural": [
+        "**It paid out when inflation came.** In our reconstruction it gained 30.1% from 4 January 2021 to 30 June 2022, when SPY gained 4.4%, BND lost 11.9% and TLT lost 25.4%.",
+        "**The premium in other years was large.** About 3.0% a year from January 2010 to the end of 2021, against 10.6% for a 60/40 mix of SPY and BND.",
+        "**TBF is the costliest holding and staples the engine.** In our reconstruction replacing TBF with BND gave about 6.4% a year and with TLT about 6.6%, against 5.6% as built; without VDC the portfolio returned about 2.9%.",
+        "**The years since the logic was set were its best.** From 14 February 2022 to 27 November 2026 the reconstruction gained 68.2%, about 11.5% a year, against 44.2% for 60/40 and 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is tiny**: trades happen only when a weight drifts five points, in four liquid ETFs."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Inflation with rising rates",
+        "expected": "Strong",
+        "why": "Every holding is built for it: commodities and the short-Treasury fund rise, and staples and gold hold value.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, TBF +38.0%, DBC +21.4%. The reconstruction gained 8.9%."
+      },
+      {
+        "regime": "Commodity boom",
+        "expected": "Strong",
+        "why": "Commodities are 30% of the money, and staples often rise with them.",
+        "example": "2026, 2 Jan to 27 Nov: DBC +32.0%, VDC +22.0%, SPY +7.4%. The reconstruction gained 15.3%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Mixed",
+        "why": "Staples and gold usually hold up better than the market, but commodities often fall with it.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, DBC -20.4%, GLD +6.6%. The reconstruction lost 8.9%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "Commodities, staples and the short-Treasury fund all fall as investors sell risk and buy bonds; only gold is close to flat.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, DBC -25.7%, TBF -14.7%. The reconstruction lost 18.8%."
+      },
+      {
+        "regime": "Falling rates, low inflation",
+        "expected": "Poor",
+        "why": "Long Treasuries rally, so TBF falls, and commodities have no tailwind.",
+        "example": "2020: SPY +17.2%, TBF -18.5%, DBC -8.0%. The reconstruction gained 3.5%."
+      },
+      {
+        "regime": "Commodity collapse",
+        "expected": "Poor",
+        "why": "The largest growth holding falls hard, and nothing in the basket is built to offset it.",
+        "example": "2014: SPY +14.6%, DBC -27.0%, TBF -23.3%. The reconstruction lost 9.2%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights within their 5% corridor, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first months; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

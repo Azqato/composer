@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.113.0] - 2026-12-03 - New strategy: Stoic Finance Presents: Inflation Spiral Hedge (V2.10, 18 of 20)
+
+- **Stoic Finance Presents: Inflation Spiral Hedge joins the curated library** (42 strategies), at `stoic-inflation-spiral-hedge`. Four funds at fixed weights within a 5% corridor: 30% VDC, 30% DBC, 20% GLD and 20% TBF (inverse long Treasuries). Its own description says it was developed by Stoic Finance and Composer. The thirty-ninth most-watched symphony in the database.
+- What the reconstruction shows: a true insurance profile. It gained 30.1% from January 2021 to June 2022 while bonds fell, but made about 3.0% a year from 2010 to 2021. TBF is the costliest holding; swapping it for BND or TLT would have added about a point a year over the span.
+
+---
+
 ## [1.112.0] - 2026-12-03 - New strategy: Diversify with Gold & the Dollar (V2.10, 17 of 20)
 
 - **Diversify with Gold & the Dollar joins the curated library** (41 strategies). GLD and UUP, weighted monthly by the inverse of their 26-day volatility, so the dollar fund usually holds about two thirds. Its own description says it was developed by Composer as a volatility hedge without VIX futures. The thirty-seventh most-watched symphony in the database. It now has the library's shallowest drawdown and lowest volatility.

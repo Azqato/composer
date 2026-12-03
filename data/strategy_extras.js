@@ -1926,6 +1926,52 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 997919.59,
     "win_rate": 0.5317018909899889
   },
+  "stoic-inflation-spiral-hedge": {
+    "annualized_turnover": 0.7800931993766119,
+    "backtest_floor": {
+      "date": "2009-08-20",
+      "dated": 4,
+      "tickers": [
+        "TBF"
+      ],
+      "total": 4
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.2622339371813456,
+    "holdings": {
+      "DBC": 278.6420527419207,
+      "GLD": 13.00069939412714,
+      "TBF": 231.8275462250946,
+      "VDC": 37.37713771783431
+    },
+    "holdings_inception": {
+      "DBC": "2006-02-06",
+      "GLD": "2004-11-18",
+      "TBF": "2009-08-20",
+      "VDC": "2004-01-30"
+    },
+    "k1_holdings": [
+      {
+        "held": true,
+        "name": "Invesco DB Commodity Index Tracking Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBC"
+      }
+    ],
+    "kurtosis": 5.209774747863843,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.6271925374328846,
+    "sortino_ratio": 0.9112292668978217,
+    "spy_best_day_baseline": null,
+    "symphony_id": "c1bWgoNRaiff8ZZwBGD0",
+    "tail_ratio": 0.9943593549089323,
+    "top_five_percent_day_contribution": 2.7739389626201136,
+    "top_one_day_contribution": 0.03719166932479242,
+    "top_ten_percent_day_contribution": 4.458539490041399,
+    "total_costs": 23.44,
+    "win_rate": 0.5391524643021649
+  },
   "super-semiconductors": {
     "annualized_turnover": 59.793255040102196,
     "backtest_floor": {
