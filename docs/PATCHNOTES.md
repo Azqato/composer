@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.107.0] - 2026-12-03 - New strategy: Copy Ray Dalio (V2.10, 12 of 20)
+
+- **Copy Ray Dalio joins the curated library** (36 strategies). Five funds at fixed weights, reset yearly: 30% VTI, 40% TLT, 15% IEF, 7.5% DBC and 7.5% GLD. Its own description says it is modeled after Bridgewater's All Weather Fund and was adapted by Composer. The sixteenth most-watched symphony in the database.
+- What the reconstruction shows: it matches the record closely. It loses far less than stocks in crashes (5.8% in the COVID crash against SPY's 33.7%), but Treasuries are 55% of it, so in 2022 it lost about as much as SPY, and it trailed a 60/40 mix both before 2022 and after.
+
+---
+
 ## [1.106.0] - 2026-12-03 - New strategy: The Anti-ESG Portfolio (V2.10, 11 of 20)
 
 - **The Anti-ESG Portfolio joins the curated library** (35 strategies). It holds SPY while SPY's 60-day return is above 1%, and otherwise the two strongest by 60-day return of ESPO (video gaming), IYE (energy), ITA (aerospace and defense) and PEJ (leisure). The fourteenth most-watched symphony in the database. This starts V2.10 batch 3.

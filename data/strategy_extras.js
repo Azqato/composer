@@ -272,6 +272,54 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 6270.2,
     "win_rate": 0.509831793413883
   },
+  "copy-ray-dalio": {
+    "annualized_turnover": 0.7752126591076708,
+    "backtest_floor": {
+      "date": "2006-02-06",
+      "dated": 5,
+      "tickers": [
+        "DBC"
+      ],
+      "total": 5
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.2831581767184472,
+    "holdings": {
+      "DBC": 119.18893441436302,
+      "GLD": 6.700820765625954,
+      "IEF": 57.43070399738496,
+      "TLT": 169.95049105694622,
+      "VTI": 32.013813094249365
+    },
+    "holdings_inception": {
+      "DBC": "2006-02-06",
+      "GLD": "2004-11-18",
+      "IEF": "2002-07-30",
+      "TLT": "2002-07-30",
+      "VTI": "2001-06-15"
+    },
+    "k1_holdings": [
+      {
+        "held": true,
+        "name": "Invesco DB Commodity Index Tracking Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBC"
+      }
+    ],
+    "kurtosis": 4.771451420117874,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.20264900966983646,
+    "sortino_ratio": 1.1469054483640435,
+    "spy_best_day_baseline": null,
+    "symphony_id": "6oGqcHPz8hb9s93lIeD2",
+    "tail_ratio": 0.9570501503342491,
+    "top_five_percent_day_contribution": 2.2772781784848806,
+    "top_one_day_contribution": 0.028438033280602473,
+    "top_ten_percent_day_contribution": 3.6269953408484934,
+    "total_costs": 26.63,
+    "win_rate": 0.5429881543752388
+  },
   "copy-the-dragon-portfolio": {
     "annualized_turnover": 2.2999511001784514,
     "backtest_floor": {

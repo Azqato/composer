@@ -6199,5 +6199,135 @@ window.STRATEGIES_DATA = [
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes every trading day, with its 5% corridor. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. The reconstruction covers the same span as the record, from January 2019; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "copy-ray-dalio",
+    "name": "Copy Ray Dalio",
+    "symphony_url": "https://app.composer.trade/symphony/6oGqcHPz8hb9s93lIeD2/details",
+    "symphony_id": "6oGqcHPz8hb9s93lIeD2",
+    "annualized_rate_of_return": 0.06371651252612676,
+    "max_drawdown": -0.23731592620996755,
+    "cumulative_return": 2.60808,
+    "calmar_ratio": 0.26848814381615904,
+    "sharpe_ratio": 0.8040435072611132,
+    "standard_deviation": 0.08092028969824476,
+    "min": -0.04557018179360317,
+    "mean": 0.0002581882283236589,
+    "median": 0.00045929860487714524,
+    "max": 0.03716496471131725,
+    "trailing_one_month_return": -0.03921912188492083,
+    "trailing_three_month_return": -0.043897589074811116,
+    "trailing_one_year_return": 0.017701923182696477,
+    "backtest_days": 5234,
+    "description": "Copy Ray Dalio is published on Composer without a named creator. Its own description says it is modeled after Bridgewater's All Weather Fund and was adapted into a symphony by Composer. It holds five funds at fixed weights, rebalanced once a year: 30% US stocks, 40% long Treasuries, 15% intermediate Treasuries, 7.5% commodities and 7.5% gold. On 2 December 2026 it was the sixteenth most-watched symphony in this site's database. It suits someone who wants small losses in stock crashes and accepts long stretches of trailing a plain 60/40 mix.",
+    "tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Copy Ray Dalio is the well-known simplified version of Bridgewater's All Weather idea: spread the money so that no single economic season, such as a boom, a recession, inflation or deflation, can hurt it badly. In practice that means more bonds than stocks. It holds 30% VTI (the whole US stock market), 40% TLT (20+ year Treasuries), 15% IEF (7 to 10 year Treasuries), 7.5% DBC (a commodity basket) and 7.5% GLD (gold), and resets those weights once a year. There are no signals: the mix is the strategy, and Treasuries are 55% of it.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from January 2010 matches the record closely and shows three things. First, it does protect in stock crashes: across the COVID crash it lost 5.8% while SPY fell 33.7%, because long Treasuries rose. Second, it did not protect against rising rates: in 2022 it lost 18.4%, about as much as SPY and more than 60/40, because 55% of it is Treasuries and the commodity and gold sleeves were too small to offset them. Third, it trailed a simple 60/40 mix of SPY and BND both before 2022, about 8.5% a year against 10.6%, and after, about 2.9% a year against 8.0%. Its worst fall from a peak, from November 2021 to October 2022, took until August 2025 to recover."
+    ],
+    "how_it_works": [
+      "The tree is a single fixed-weight block with five assets: VTI at 30%, TLT at 40%, IEF at 15%, DBC at 7.5% and GLD at 7.5%. Composer counts the tree at 7 nodes.",
+      "The rebalance setting is yearly. On the first trading day of each year the weights are reset to their targets; in between they drift with prices. In our reconstruction VTI drifted between about 21% and 39% of the portfolio and TLT between about 33% and 50% before each reset.",
+      "How often it rebalances barely matters. Rebalancing daily, monthly or quarterly instead gave between about 6.6% and 6.9% a year in our reconstruction, against 6.5% for yearly. Never rebalancing gave about 8.0%, only because the stock share drifted up over a long bull market."
+    ],
+    "signals": [
+      {
+        "name": "Five-Fund Fixed Allocation",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "30% VTI, 40% TLT, 15% IEF, 7.5% DBC and 7.5% GLD at all times, give or take a year of drift. No signal changes these weights; they are the strategy."
+      },
+      {
+        "name": "Yearly Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Once a year the weights are reset to target. This is the only trading the strategy does: it trims whatever rose most and adds to whatever fell."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Five plain index ETFs.",
+      "hedge": "The structure is the hedge. Long Treasuries usually rise when stocks crash, and gold and commodities are meant to help when inflation hurts both. The weakness is a period when rates rise fast: long Treasuries then fall about as much as stocks, and in 2022 TLT lost 29.3% in the bear market window.",
+      "concentration": "Mostly interest rates. Treasuries are 55% of the money, and 40% sits in long bonds alone, so the strategy is far more exposed to interest rates than to stocks.",
+      "signal": "There is no signal. The weights never change except through drift and the yearly reset.",
+      "backtest_limits": "The record starts in 2006, when DBC launched, and so includes the 2008 crisis, which our reconstruction from 2010 does not cover. Most of the record falls in a long period of falling interest rates, which suited a portfolio built mostly of Treasuries. The years since the logic was last changed, on 13 February 2022, are its weakest stretch."
+    },
+    "author_note": "The symphony's own description reads: 'From the legendary investor and founder of Bridgewater, Ray Dalio. The All Weather portfolio was modeled after Bridgewater's risk-parity All Weather Fund. This portfolio is made up of assets that do well in different economic seasons and is intended to weather any storm. This strategy was developed by Ray Dalio and adapted into a symphony by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold 30% US stocks, 55% Treasuries, 7.5% commodities and 7.5% gold, rebalanced yearly, so that no single economic season can hurt much. In our reconstruction from January 2010 it did about 6.5% a year against 9.4% for a 60/40 mix of SPY and BND. It shines in stock crashes when bonds rally and suffers when interest rates rise quickly.",
+      "works_well_in": [
+        "Stock crashes with falling rates. Across the COVID crash it lost 5.8% while SPY fell 33.7%, as TLT gained 14.2%.",
+        "Corrections. In the late 2018 selloff it lost 5.2% while SPY fell 19.2%, and in the 2025 spring drawdown it lost 6.0% while SPY fell 18.8%.",
+        "Years when bonds lead. In 2011 it gained 16.9% while SPY gained 0.9%, with TLT up 35.0%.",
+        "Steady, low-inflation years for both stocks and bonds. In 2020 it gained 15.4% against SPY's 17.2%."
+      ],
+      "struggles_in": [
+        "Rising interest rates. In 2022 it lost 18.4% while a 60/40 mix lost 16.1%; TLT fell 29.4% that year.",
+        "Strong bull markets. In 2013 it gained 0.6% while SPY gained 29.0%, and in 2024 it gained 6.6% against SPY's 25.6%.",
+        "Falling commodity and gold prices. In 2015 it lost 3.7% while SPY gained 1.3%, with DBC down 26.7% and GLD down 11.1%.",
+        "Long recoveries. After falling from November 2021 to October 2022 it did not regain its peak until August 2025."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Economic seasons rotate.** Growth, recession, inflation and deflation each favour different assets, and the mix is assumed to hold something that does well in each.",
+        "**Long Treasuries rise when stocks crash.** The 40% TLT sleeve is the main protection, and it relies on investors buying government bonds in a panic.",
+        "**Small sleeves are enough for inflation.** Commodities and gold are 15% together, on the view that their large moves in an inflation scare make up for their small weight.",
+        "**Balance beats return.** The strategy accepts a much lower return than stocks in exchange for smaller, shorter losses in most downturns."
+      ],
+      "structural": [
+        "**It trailed 60/40 in both halves.** In our reconstruction it did about 8.5% a year from January 2010 to the end of 2021, against 10.6% for a 60/40 mix of SPY and BND rebalanced quarterly, and about 2.9% a year from 14 February 2022 to 27 November 2026 against 8.0%. Composer's own out-of-sample figure for the second period is close to ours.",
+        "**Stocks supply most of the return.** Without the 30% VTI sleeve our reconstruction would have returned about 3.3% a year; without the 40% TLT sleeve, about 9.0%, with a smaller worst fall from a peak.",
+        "**The exact weights matter less than the bond share.** Holding the five funds in equal fifths gave about 6.2% a year in our reconstruction, against 6.5% for the published weights.",
+        "**Rising rates hurt it most.** Its worst stretch, November 2021 to October 2022, came as TLT fell; the commodity sleeve rose but was too small to offset it.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is tiny**: one reset a year, in five of the most liquid ETFs available."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Stock crash with falling rates",
+        "expected": "Strong",
+        "why": "Long Treasuries rally as investors flee stocks, offsetting most of the 30% stock sleeve's loss.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, TLT +14.2%. The reconstruction lost 5.8%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Strong",
+        "why": "A pullback in stocks touches only 30% of the money, and bonds and gold usually hold steady or rise.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, TLT +5.2%, GLD +6.6%. The reconstruction lost 5.2%."
+      },
+      {
+        "regime": "Slow growth, falling rates",
+        "expected": "Strong",
+        "why": "Long bonds gain most when rates fall, and they are the largest holding.",
+        "example": "2011: SPY +0.9%, TLT +35.0%. The reconstruction gained 16.9%."
+      },
+      {
+        "regime": "Commodity slump",
+        "expected": "Poor",
+        "why": "Commodities and gold fall together, and without a stock rally or bond gain there is nothing to offset them.",
+        "example": "2015: SPY +1.3%, DBC -26.7%, GLD -11.1%. The reconstruction lost 3.7%."
+      },
+      {
+        "regime": "Strong bull market",
+        "expected": "Poor",
+        "why": "Only 30% is in stocks, so a big rally adds little, and the yearly reset sells stocks after every strong year.",
+        "example": "2013: SPY +29.0%, TLT -12.2%, GLD -28.8%. The reconstruction gained 0.6%."
+      },
+      {
+        "regime": "Rising interest rates",
+        "expected": "Poor",
+        "why": "Stocks and Treasuries fall together, and the 15% in commodities and gold is too small to make up the difference.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, TLT -29.3%, DBC +21.4%. The reconstruction lost 20.6%, about the same as a 60/40 mix."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights, reset on the first trading day of each year, with no fees, no slippage and trades at the close. The reconstruction starts in January 2010, so it does not cover the record's first four years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ];
