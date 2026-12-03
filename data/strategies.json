@@ -4966,7 +4966,7 @@
         "tag": "max-drawdown",
         "type": "Threshold",
         "indicator": [
-          "Max Drawdown(10)"
+          "Drawdown(10)"
         ],
         "description": "The only test in the tree. A drop of 5% or more inside the last ten trading days switches the whole portfolio from the leveraged mix to the defensive basket; when the window no longer contains such a drop it switches back. It responds to speed, not to the size of a decline, so a slow bear market can pass underneath it."
       },
@@ -6056,5 +6056,146 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction evaluates this strategy's own symphony tree over those closes each day, including its 26-day inverse-volatility weights and 5% corridor. The 60/40 comparison is 60% SPY and 40% BND, rebalanced quarterly. Neither has fees or slippage. The reconstruction starts in March 2011, close to the start of the record, and comes within a few tenths of a point of the recorded {annualized_rate_of_return} and {max_drawdown_abs}. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "the-anti-esg-portfolio",
+    "name": "The Anti-ESG Portfolio",
+    "symphony_url": "https://app.composer.trade/symphony/6lLWbBtodpMpQjZlP1Od/details",
+    "symphony_id": "6lLWbBtodpMpQjZlP1Od",
+    "annualized_rate_of_return": 0.18132788426305813,
+    "max_drawdown": -0.35405046627566217,
+    "cumulative_return": 2.696268,
+    "calmar_ratio": 0.5121526492267828,
+    "sharpe_ratio": 0.948072898519867,
+    "standard_deviation": 0.19638927997499622,
+    "min": -0.11740307234578862,
+    "mean": 0.0007388545789846204,
+    "median": 0.0010957351351206235,
+    "max": 0.09483643357215099,
+    "trailing_one_month_return": -0.08716001892721414,
+    "trailing_three_month_return": -0.08130643864039233,
+    "trailing_one_year_return": 0.004743644492237742,
+    "backtest_days": 1976,
+    "description": "The Anti-ESG Portfolio is published on Composer without a named creator. It holds the S&P 500 while the market is rising, and when SPY's return over the last 60 trading days is 1% or less it switches to the two strongest of four industry funds: energy, aerospace and defense, video gaming, and leisure. On 2 December 2026 it was the fourteenth most-watched symphony in this site's database. It suits someone who wants the index most of the time and accepts that the industry funds can fall harder than it in a crash.",
+    "tags": [
+      "momentum"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "The Anti-ESG Portfolio is a market switch with a sector rotation inside it. Most of the time it simply holds SPY. When SPY's cumulative return over the last 60 trading days is 1% or less, it sells SPY and holds the two of four industry funds that have risen most over the same 60 days: ESPO (video gaming and esports), IYE (US energy), ITA (US aerospace and defense) and PEJ (leisure and entertainment). The bet is that when the broad market stalls, some of these industries keep going on their own drivers, such as oil prices or defense spending, and a 60-day ranking can find them. Its own description calls it AI-powered; the tree is this single rule, with no other inputs.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record and our reconstruction both start in January 2019, once ESPO had 60 days of history. Over that span the reconstruction did about 20.0% a year against 15.6% for SPY, with almost the same volatility. Most of the gap came from two years: in 2022 it gained 3.1% while SPY fell 18.6%, holding energy and defense, and in 2025 it gained 28.5% against SPY's 18.0%. The switch itself does real work but not most of it: holding the top two industry funds all the time would have returned about 18.7% a year. The cost shows in fast crashes, where it can rotate out of SPY into funds that then fall further: across the COVID crash it lost 35.2% while SPY fell 33.7%."
+    ],
+    "how_it_works": [
+      "The tree is one condition. If SPY's cumulative return over the last 60 trading days is less than or equal to 1%, a filter ranks ESPO, IYE, ITA and PEJ by their own 60-day cumulative return and holds the top two in equal halves. Otherwise it holds SPY alone. Composer counts the tree at 11 nodes.",
+      "The rebalance setting is none, with a 5% corridor. The condition and the ranking are checked every trading day, and the strategy trades when the set of holdings changes or a weight drifts more than 5 points from its target. So it can switch on any day, not only at the start of a month.",
+      "In our reconstruction from January 2019 it held SPY on 74.4% of trading days and made 38 separate trips into the industry funds, with 122 changes of holdings in total. Of all days, ITA was held on 19.1%, IYE on 15.7%, ESPO on 12.6% and PEJ on 3.8%."
+    ],
+    "signals": [
+      {
+        "name": "SPY 60-Day Return Switch",
+        "tag": "momentum",
+        "type": "Threshold",
+        "indicator": [
+          "Return(60)"
+        ],
+        "description": "If SPY's cumulative return over the last 60 trading days is 1% or less, the strategy leaves SPY for the industry funds. Above 1% it holds SPY alone."
+      },
+      {
+        "name": "Top 2 Industry Funds by 60-Day Return",
+        "tag": "momentum",
+        "type": "Selection",
+        "indicator": [
+          "Return(60)"
+        ],
+        "description": "Ranks ESPO, IYE, ITA and PEJ by cumulative return over the last 60 trading days and holds the two highest in equal halves. Used only while the switch is off SPY."
+      },
+      {
+        "name": "5% Corridor Rebalance",
+        "tag": "momentum",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Checked every trading day. The strategy trades when its holdings change or a weight drifts more than 5 points from target."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Moderate",
+      "leverage": "None. SPY and four plain industry ETFs.",
+      "hedge": "None. The switch moves from one stock holding to another, never to bonds or cash. It protects only when the leading industries are rising while the market stalls, as energy and defense did in 2022.",
+      "concentration": "Usually one fund, SPY. Inside the switch, two narrow industry funds at a time, each of which has fallen more than half from a peak since 2019 when held on its own.",
+      "signal": "One 60-day return threshold on SPY and one 60-day ranking, both checked daily. A threshold of 1% means it also switches when the market is flat, not only when it is falling. The results move a good deal with the settings: in our reconstruction other lookbacks, thresholds and numbers of funds gave between about 14.1% and 24.0% a year.",
+      "backtest_limits": "The record starts in January 2019, so it holds under eight years and one bear market, 2022, which happened to be led by energy and defense. The logic was last changed on 13 February 2022, and the years since include the strategy's two best years against SPY."
+    },
+    "author_note": "The symphony's own description reads: 'While virtue-signaling funds are off chasing feel-good narratives, this portfolio is busy chasing market signals. This AI-powered automated portfolio monitors the market and switches positions at just the right time based on real-time data. The portfolio moves into \"sin stocks\" like defense, energy, gaming, and entertainment when the overall market is down. Otherwise it holds the good ol' S&P 500. It's built for investors who put profits over politics.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold SPY while its 60-day return is above 1%; otherwise hold the two strongest of four industry funds: energy, defense, video gaming and leisure. In our reconstruction from January 2019 it did about 20.0% a year against SPY's 15.6%, most of the gap from 2022 and 2025. It shines when one of those industries leads through a weak market and lags in fast crashes and choppy years.",
+      "works_well_in": [
+        "Bear markets led by energy or defense. Across the 2022 decline the reconstruction lost 5.6% while SPY fell 24.5%, holding IYE on 77% of days and ITA on 67%.",
+        "Rebounds after a stall. Through the 2025 recovery it gained 48.8% while SPY gained 38.5%, holding ITA and ESPO for part of it.",
+        "Steady bull markets, where it simply holds SPY. In 2024 it held SPY on 98% of days and gained 26.0% against SPY's 25.6%.",
+        "Pullbacks that the industry funds ride out. In the 2025 spring drawdown it lost 17.6% while SPY fell 18.8%."
+      ],
+      "struggles_in": [
+        "Fast crashes. Across the COVID crash it lost 35.2% while SPY fell 33.7%, holding ESPO and ITA on 83% of days.",
+        "Choppy years. In 2026 through 27 November it gained 1.4% while SPY gained 7.4%.",
+        "Rallies that start from a flat patch. In 2019 it gained 22.5% while SPY gained 26.0%, rotating out of SPY on about a fifth of days.",
+        "Markets where the four industries lag together. The switch has no exit to bonds or cash."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**A stalling market is a signal.** A 60-day SPY return of 1% or less is assumed to mark a period when the broad index is worth leaving.",
+        "**Some industries run on their own drivers.** Energy, defense, gaming and leisure are assumed to have reasons to rise, such as oil prices or defense budgets, that do not depend on the broad market.",
+        "**Sixty-day leaders keep leading.** The two industry funds with the best 60-day return are assumed to keep outperforming while the market is weak.",
+        "**Stock risk is acceptable in a downturn.** The strategy never holds bonds or cash, so in a broad sell-off it is still fully in stocks."
+      ],
+      "structural": [
+        "**Both halves contribute.** In our reconstruction from January 2019, always holding SPY gave about 15.6% a year, always holding the top two industry funds gave about 18.7%, and the switch between them about 20.0%. Holding all four industry funds equally, rebalanced monthly, gave about 14.1%.",
+        "**The edge is concentrated in a few years.** In 2022 the reconstruction beat SPY by 21.7 points, in 2025 by 10.5 and in 2023 by 5.6. It trailed SPY in 2019 by 3.5 points and in 2026 to date by 6.0, and was within one point of it in 2020, 2021 and 2024.",
+        "**The settings matter.** In our reconstruction thresholds from minus 5% to plus 5% gave between about 15.5% and 20.6% a year; SPY lookbacks of 21 to 126 days gave between about 16.7% and 23.7%; ranking lookbacks of 21 to 126 days gave between about 14.1% and 20.2%; and holding one, three or all four funds gave about 24.0%, 16.8% and 15.9%.",
+        "**The years since the logic was set held up.** From 14 February 2022 to 27 November 2026 the reconstruction gained 129.9%, about 19.0% a year, against 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is moderate**: 122 changes of holdings in about 1,980 reconstructed trading days, about one every 16 days, all in liquid ETFs."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Bear market led by energy or defense",
+        "expected": "Strong",
+        "why": "The weak SPY return turns the switch on, and the 60-day ranking puts the money in the industries that are still rising.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%. The reconstruction lost 5.6%, holding IYE on 77% of days and ITA on 67%."
+      },
+      {
+        "regime": "Rebound after a stall",
+        "expected": "Strong",
+        "why": "If the industry funds it rotated into lead the rebound, the strategy gains more than SPY before switching back.",
+        "example": "2025 recovery, 8 Apr to 31 Dec: SPY +38.5%. The reconstruction gained 48.8%, holding SPY on 81% of days and ITA and ESPO on 19% each."
+      },
+      {
+        "regime": "Steady bull market",
+        "expected": "Mixed",
+        "why": "SPY's 60-day return stays above 1%, so the strategy holds SPY and earns the index return, no more.",
+        "example": "2024: SPY +25.6%. The reconstruction gained 26.0%, holding SPY on 98% of days."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Mixed",
+        "why": "A pullback that spares the leading industry funds costs a little less than SPY; one that hits them costs about the same.",
+        "example": "2025 spring drawdown, 19 Feb to 8 Apr: SPY -18.8%. The reconstruction lost 17.6%, holding ESPO on 68% of days and ITA on 65%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "The switch moves out of SPY early in the fall and into industry funds that can drop further than the index.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%. The reconstruction lost 35.2%, holding ESPO and ITA on 83% of days."
+      },
+      {
+        "regime": "Choppy market",
+        "expected": "Poor",
+        "why": "Repeated flat patches trigger switches into industry funds just as SPY recovers, and back again after it has moved.",
+        "example": "2026, 2 Jan to 27 Nov: SPY +7.4%. The reconstruction gained 1.4%, holding IYE on 22% of days."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes every trading day, with its 5% corridor. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. The reconstruction covers the same span as the record, from January 2019; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

@@ -1746,6 +1746,50 @@
     "total_costs": 22020000.740000002,
     "win_rate": 0.5388739946380697
   },
+  "the-anti-esg-portfolio": {
+    "annualized_turnover": 12.740968107597755,
+    "backtest_floor": {
+      "date": "2018-10-17",
+      "dated": 5,
+      "tickers": [
+        "ESPO"
+      ],
+      "total": 5
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.8723834577460964,
+    "holdings": {
+      "ESPO": 183.92388592263407,
+      "ITA": 0.0,
+      "IYE": 0.0,
+      "PEJ": 275.8373069425701,
+      "SPY": 0.0
+    },
+    "holdings_inception": {
+      "ESPO": "2018-10-17",
+      "ITA": "2006-05-05",
+      "IYE": "2000-06-16",
+      "PEJ": "2005-06-23",
+      "SPY": "1993-01-29"
+    },
+    "k1_holdings": [],
+    "kurtosis": 13.232135479687306,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.8096728852567439,
+    "sortino_ratio": 1.3140822637341554,
+    "spy_best_day_baseline": {
+      "days": 1976,
+      "top_five_percent_day_contribution": 2.059744
+    },
+    "symphony_id": "6lLWbBtodpMpQjZlP1Od",
+    "tail_ratio": 0.9653235142627942,
+    "top_five_percent_day_contribution": 2.024811028094183,
+    "top_one_day_contribution": 0.06930569606676514,
+    "top_ten_percent_day_contribution": 3.112982350358916,
+    "total_costs": 2081.24,
+    "win_rate": 0.5561740890688259
+  },
   "the-not-boring-rising-rates-with-vol-switch": {
     "annualized_turnover": 18.132591878679968,
     "backtest_floor": {

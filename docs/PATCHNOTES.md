@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.106.0] - 2026-12-03 - New strategy: The Anti-ESG Portfolio (V2.10, 11 of 20)
+
+- **The Anti-ESG Portfolio joins the curated library** (35 strategies). It holds SPY while SPY's 60-day return is above 1%, and otherwise the two strongest by 60-day return of ESPO (video gaming), IYE (energy), ITA (aerospace and defense) and PEJ (leisure). The fourteenth most-watched symphony in the database. This starts V2.10 batch 3.
+- What the reconstruction shows: from January 2019 it did about 20.0% a year against SPY's 15.6%, most of the gap from 2022 (energy and defense) and 2025. Its own description calls it AI-powered; the page states that the tree is one 60-day rule. The results move a good deal with the settings (about 14% to 24% a year across nearby variants).
+- Fix: Hedgefundies Refined's signal indicator label is `Drawdown(10)`, the library's label, not `Max Drawdown(10)`; `check_signal_types.py` now passes again.
+
+---
+
 ## [1.105.0] - 2026-12-03 - Shareable links for the Database page's All Strategies tab
 
 - **Filtering the All Strategies tab now updates the address bar,** like the Ticker page's `?t=&r=`, so the URL can be copied and pasted to show exactly the same view. It carries the search box (`q`), every filter (`f=field:operator:value`, repeatable), the Working/Broken/Duplicates/All toggle (`show`), the sort (`sort`, `dir`) and the page (`page`). Example: `database.html?f=creator:is:2r5zAgdhpTb54nK2P3AsJPFpzQw1&sort=watchers&dir=desc`.
