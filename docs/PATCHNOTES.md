@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.102.0] - 2026-12-03 - New strategy: Opus-12 (V2.10, 9 of 20)
+
+- **Opus-12 joins the curated library** (33 strategies). A five-sleeve portfolio: an efficient stock core, a gold and managed futures hedge, sector momentum, large-cap value and commodity trend following, at fixed weights. Its own description says the Composer Investment Committee manages it. The ninth most-watched symphony in the database.
+- What the reconstruction shows: it met its stated goal of beating 60/40 on risk-adjusted return at similar volatility (about 12.7% a year against 9.4% from July 2019), but almost all of the gap came from 2022, when managed futures rose 31.5%. It fell exactly as far as 60/40 in the COVID crash and trails in technology-led bull years.
+
+---
+
 ## [1.101.0] - 2026-12-03 - New strategy: Hedgefundies: Leveraged Stocks and Bonds (V2.10, 8 of 20)
 
 - **Hedgefundies joins the curated library** (32 strategies). The plain #HFEA mix: 55% UPRO and 45% TMF, reset each quarter, with no signals. Its own description credits the idea to Hedgefundie on the Bogleheads forum and says Composer adapted it. The eighth most-watched symphony in the database. Tagged `static-allocation`.

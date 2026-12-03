@@ -5757,5 +5757,154 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction is this symphony's fixed 55/45 mix evaluated over those closes with a reset on the first trading day of each quarter. It has no fees and no slippage, which matter little for four trades a year. It reproduces the recorded {max_drawdown_abs} max drawdown exactly; its annual return, about 21.8%, is a little below the recorded {annualized_rate_of_return} because it starts in June 2010, about a year after the record does. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "opus-12",
+    "name": "Opus-12",
+    "symphony_url": "https://app.composer.trade/symphony/jbmgniwubCEFBt1aClhM/details",
+    "symphony_id": "jbmgniwubCEFBt1aClhM",
+    "annualized_rate_of_return": 0.11593451081244277,
+    "max_drawdown": -0.21771982234537313,
+    "cumulative_return": 1.255903,
+    "calmar_ratio": 0.5324940538879075,
+    "sharpe_ratio": 0.9227026468658739,
+    "standard_deviation": 0.1278583704687973,
+    "min": -0.0757446878793635,
+    "mean": 0.00046815578117268556,
+    "median": 0.0009184459804426615,
+    "max": 0.06021406935865681,
+    "trailing_one_month_return": -0.07840285576670503,
+    "trailing_three_month_return": -0.06821796871869923,
+    "trailing_one_year_return": 0.0722059066066596,
+    "backtest_days": 1868,
+    "description": "Opus-12 is published on Composer without a named creator, and its own description says it is managed by the Composer Investment Committee. It is a multi-strategy portfolio of five fixed sleeves: an efficient core, a gold and managed futures hedge, sector momentum, large-cap value and commodity trend following. On 2 December 2026 it was the ninth most-watched symphony in this site's database. It suits someone who wants a diversified, unleveraged alternative to a 60/40 portfolio and accepts trailing the stock market in strong bull years.",
+    "tags": [
+      "momentum",
+      "managed-futures"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Opus-12 is a diversified portfolio built from five sleeves, each a small strategy of its own, held at fixed weights: 15% in NTSX, a fund that holds US stocks with a Treasury futures overlay; 25% in gold and DBMF, a managed futures fund; 25% in the two Vanguard sector funds with the best 200-day return; 20% in four large-cap value funds; and 15% in seven commodity funds, each held only while its 42-day return beats short-term Treasuries. The bet is diversification across return sources that rarely all fail at once: stocks, trend-following futures, gold, commodities and value. Its stated goal is to beat a 60/40 stocks and bonds portfolio on risk-adjusted return while roughly matching its volatility.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Against its own benchmark, our reconstruction from July 2019 largely bears the stated goal out: about 12.7% a year against 9.4% for a quarterly-rebalanced 60/40 mix of SPY and BND, on similar volatility. The difference came almost entirely from 2022, when managed futures rose 31.5% and the portfolio lost only 5.9% while 60/40 lost 20.5%. Two cautions apply. In the COVID crash it fell exactly as far as 60/40, 21.0%, so 'lower drawdowns' held in a rate shock but not in a fast crash. And in calm bull markets it trails: through 2023 it gained 11.6% against 60/40's 17.8% and SPY's 26.7%. The record is short, beginning in 2019, when DBMF launched."
+    ],
+    "how_it_works": [
+      "The top level is a specified-weight block of five named groups. Efficient Core, 15%: NTSX (WisdomTree U.S. Efficient Core Fund, roughly 90% US large caps with a Treasury futures overlay). Volatility Hedge, 25%: GLD (SPDR Gold Shares) and DBMF (iMGP DBi Managed Futures Strategy ETF), weighted by inverse volatility over 30 trading days. Large Cap Value, 20%: VLUE, FNDX, VTV and RWL, four value-tilted large-cap funds, weighted by inverse volatility over 21 trading days. Composer counts the tree at 74 nodes.",
+      "Sector Momentum, 25%: the same eleven Vanguard sector funds as Pick the Trending Sector, ranked by 200-day cumulative return, with the top two held equally. In our reconstruction information technology was picked on 46.2% of days and energy on 36.7%. Commodity Momentum, 15%: seven equal sub-sleeves (agriculture DBA, base metals DBB, oil DBO, uranium URA, timber WOOD, gold GLD and energy DBE), each holding its commodity fund while that fund's 42-day return beats SHV's, and SHV (iShares Short Treasury Bond ETF) otherwise. On average 43.3% of the commodity sleeve sat in SHV.",
+      "The rebalance setting is none with a 2% corridor: the tree is evaluated every day, and the portfolio trades whenever a holding changes or any weight drifts more than 2 points from its target. With seven commodity switches and a sector ranking inside it, the set of holdings changed 786 times in our reconstruction, but most of those changes touch only a few percent of the portfolio."
+    ],
+    "signals": [
+      {
+        "name": "Top 2 Sectors by 200-Day Return",
+        "tag": "momentum",
+        "type": "Selection",
+        "indicator": [
+          "Return(200)"
+        ],
+        "description": "Inside the 25% Sector Momentum sleeve, holds the two of the eleven Vanguard sector funds with the best 200-day return, in equal halves."
+      },
+      {
+        "name": "Commodity 42-Day Return vs SHV",
+        "tag": "momentum",
+        "type": "Trend",
+        "indicator": [
+          "Return(42)"
+        ],
+        "description": "Seven separate tests, one per commodity fund. Each holds its commodity while its 42-day return beats short-term Treasuries, and SHV otherwise. On average 43.3% of the sleeve was in SHV."
+      },
+      {
+        "name": "Gold and Managed Futures Hedge",
+        "tag": "managed-futures",
+        "type": "Composition",
+        "indicator": [],
+        "description": "A fixed 25% in GLD and DBMF, weighted by 30-day inverse volatility. DBMF follows trends across futures markets and rose 31.5% in the 2022 decline, which is where most of the strategy's edge over 60/40 came from."
+      },
+      {
+        "name": "Fixed Sleeve Weights",
+        "tag": "momentum",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Fifteen, twenty-five, twenty-five, twenty and fifteen percent across the five sleeves, held by a 2% rebalance corridor. The signals act only inside the sleeves."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "Light and indirect. NTSX holds Treasury futures on top of its stocks, so the 15% core sleeve carries about 1.5 times exposure; nothing else is leveraged. The worst single day in the record was {worst_day}.",
+      "hedge": "Built in rather than switched on: a quarter of the portfolio is always in gold and managed futures, and the commodity sleeve moves to short-term Treasuries when trends fade. The hedge works best in slow, inflationary declines like 2022 and least in sudden crashes.",
+      "concentration": "Low. In our reconstruction the portfolio held between 10 and 16 funds on any day, 13 at the median, across stocks, sectors, value, gold, managed futures, commodities and short-term Treasuries; the largest single average weight was NTSX at 15%.",
+      "signal": "Two kinds of trend signal inside the sleeves: a 200-day sector ranking and seven 42-day commodity tests. In our reconstruction changing the commodity window to 21, 63 or 126 days, or holding one or three sectors instead of two, moved the annual return by under a point.",
+      "backtest_limits": "The record begins in 2019, because DBMF launched that May, so it covers about seven years with one crash, one bear market and two strong bull runs. Its description says the Composer Investment Committee updates it quarterly; the public record shows its logic last changed on 13 February 2022."
+    },
+    "author_note": "The symphony's own description reads: 'The all-in-one solution for systematic investing. Opus combines multiple strategies with a data-driven approach to navigate uncertainty and change. Opus is powered by Composer's innovative technology and our team's best thinking. This symphony is actively managed and will be updated quarterly by the Composer Investment Committee. This version of Opus aims to deliver better risk-adjusted returns and lower drawdowns than a 60/40 stocks/bonds portfolio while roughly matching its volatility.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Five fixed sleeves: a stock core, a gold and managed futures hedge, sector momentum, large-cap value and commodity trend following. In our reconstruction from July 2019 it did about 12.7% a year against 9.4% for 60/40, on similar volatility, with nearly all of the gap earned in 2022, when managed futures soared while stocks and bonds fell together.",
+      "works_well_in": [
+        "Rate-driven bear markets. Across the 2022 decline the reconstruction lost 5.9% while 60/40 lost 20.5% and SPY 24.5%, with DBMF up 31.5%.",
+        "Recoveries with commodities and gold rising. From 8 April to 31 December 2025 it gained 29.2% while 60/40 gained 24.1%.",
+        "Broad rallies. Through 2021 it gained 20.6% while 60/40 gained 16.9%.",
+        "Choppy years with strong trends outside stocks. In 2026 through 27 November it gained 6.4% while 60/40 gained 4.6%."
+      ],
+      "struggles_in": [
+        "Bull markets led by large technology stocks. Through 2023 it gained 11.6% while 60/40 gained 17.8% and SPY 26.7%, as DBMF fell 8.7%.",
+        "Fast crashes. Across the COVID crash it lost 21.0%, the same as 60/40.",
+        "Strong equity years generally. Through 2024 it gained 12.2% while 60/40 gained 15.7%.",
+        "Any comparison with an all-stock portfolio in a long bull market. Over the reconstruction SPY did about 14.5% a year."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Different return sources fail at different times.** Stocks, trend-following futures, gold, commodities and value are assumed not to all fall together.",
+        "**Managed futures pay off when stocks and bonds fall together.** That held strongly in 2022, when DBMF rose 31.5%, and is where most of the edge over 60/40 came from.",
+        "**Commodity trends persist for weeks.** Each commodity is held while its 42-day return beats short-term Treasuries, on the view that a trend in place for two months tends to continue.",
+        "**Sector and value tilts add something over the index.** The sector sleeve follows 200-day leaders and the value sleeve leans away from the most expensive stocks."
+      ],
+      "structural": [
+        "**It met its stated goal over the reconstruction, mostly because of one year.** In our reconstruction, about 12.7% a year against 9.4% for 60/40, on almost the same volatility. Outside 2022 the record is mixed: it beat 60/40 in 2021 and trailed it in 2023 and 2024.",
+        "**The sleeves were similar in return but very different in risk.** In our reconstruction each sleeve alone did between about 9.2% and 14.1% a year, but the Volatility Hedge sleeve's worst fall from a peak was about 11.5% against about 37.4% for Large Cap Value.",
+        "**The parameters are not a fragile peak.** Commodity windows of 21, 63 or 126 days gave between about 12.4% and 13.0% a year, and holding one or three sectors about 12.1% and 12.8%, against about 12.7% as built.",
+        "**The years since the logic was set beat 60/40.** From 14 February 2022 to 27 November 2026 the reconstruction gained 55.1%, about 9.6% a year, against 44.2% for 60/40 and 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**The record is short.** About {backtest_days} trading days from 2019, limited by DBMF's launch, which is enough for one crash and one bear market but not for a full cycle."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Rate-driven bear market",
+        "expected": "Strong",
+        "why": "Managed futures and commodities trend up while stocks and bonds fall together, and a quarter of the portfolio is always in gold and managed futures.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, BND -14.5%, DBMF +31.5%. The reconstruction lost 5.9%; 60/40 lost 20.5%."
+      },
+      {
+        "regime": "Broad recovery with real assets rising",
+        "expected": "Strong",
+        "why": "Stocks, gold and commodity trends all contribute at once.",
+        "example": "8 Apr to 31 Dec 2025: SPY +38.5%, GLD +44.0%, DBMF +20.2%. The reconstruction gained 29.2%; 60/40 gained 24.1%."
+      },
+      {
+        "regime": "Broad bull market",
+        "expected": "Mixed",
+        "why": "About 60% of the portfolio is in stock funds, so it captures a moderate share of a rally, and more than 60/40 when commodities and managed futures also trend.",
+        "example": "2021: SPY +30.5%, DBMF +11.3%. The reconstruction gained 20.6%; 60/40 gained 16.9%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Mixed",
+        "why": "The hedge sleeve softens a pullback about as much as bonds do in 60/40.",
+        "example": "2025 spring drawdown, 19 Feb to 8 Apr: SPY -18.8%. The reconstruction lost 11.1%; 60/40 lost 11.3%."
+      },
+      {
+        "regime": "Fast crash",
+        "expected": "Poor",
+        "why": "Trend signals and managed futures need time to turn, and in a sudden liquidation gold and commodities fall too.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, GLD -3.6%, DBMF -6.6%. The reconstruction lost 21.0%, the same as 60/40."
+      },
+      {
+        "regime": "Narrow, technology-led bull market",
+        "expected": "Poor",
+        "why": "Most of the portfolio is outside large-cap growth, and managed futures can lose money when trends reverse.",
+        "example": "2023: SPY +26.7%, DBMF -8.7%. The reconstruction gained 11.6%; 60/40 gained 17.8%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction evaluates this strategy's own symphony tree over those closes each day, including its inverse-volatility weights and 2% corridor. The 60/40 comparison is 60% SPY and 40% BND, rebalanced quarterly. Neither has fees or slippage. Across the record the reconstruction runs about a point a year above the recorded {annualized_rate_of_return} with a similar max drawdown. Its figures are best read as ranking the regimes, not as returns. The reconstruction starts in July 2019, close to the start of the record."
   }
 ]
