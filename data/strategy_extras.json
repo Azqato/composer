@@ -230,6 +230,44 @@
     "total_costs": 12658245.49,
     "win_rate": 0.4927574400842771
   },
+  "buy-the-dips-nasdaq-100": {
+    "annualized_turnover": 8.95522277827671,
+    "backtest_floor": {
+      "date": "2010-02-11",
+      "dated": 2,
+      "tickers": [
+        "TQQQ"
+      ],
+      "total": 2
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.9999996351889913,
+    "holdings": {
+      "BSV": 1578.764308012487,
+      "TQQQ": 0.0
+    },
+    "holdings_inception": {
+      "BSV": "2007-04-10",
+      "TQQQ": "2010-02-11"
+    },
+    "k1_holdings": [],
+    "kurtosis": 154.5536908006685,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": 4.127255878422602,
+    "sortino_ratio": 1.2643209837598866,
+    "spy_best_day_baseline": {
+      "days": 4221,
+      "top_five_percent_day_contribution": 2.074694
+    },
+    "symphony_id": "ltYJfAbjNyUjIrA2TQyS",
+    "tail_ratio": 1.1277444267266032,
+    "top_five_percent_day_contribution": 2.2934272212772693,
+    "top_one_day_contribution": 0.12052528286607693,
+    "top_ten_percent_day_contribution": 2.447362918468006,
+    "total_costs": 6270.2,
+    "win_rate": 0.509831793413883
+  },
   "copy-warren-buffett": {
     "annualized_turnover": 0.1731954527705132,
     "backtest_floor": {

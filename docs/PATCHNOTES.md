@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.97.0] - 2026-12-02 - New strategy: Buy the Dips: Nasdaq 100 (V2.10, 4 of 20)
+
+- **Buy the Dips: Nasdaq 100 joins the curated library** (28 strategies). Short-term bonds almost all the time, TQQQ for a day or two after the Nasdaq-100 falls more than 5% in a week. Its own description says it was developed by Composer. The fourth most-watched symphony in the database.
+- What the reconstruction shows: TQQQ was held on only 137 of 4,224 days, and those days produced nearly all of the return. It gained through the late 2018 selloff, the COVID crash and the 2022 bear market, and earned little more than bond yields in calm bull years. Its 5% trigger is fragile: 4% would have done about 22.6% a year and 6% about 13.0%.
+
+---
+
 ## [1.96.0] - 2026-12-02 - New strategy: Hedgefundies Refined (V2.10, 3 of 20)
 
 - **Hedgefundies Refined joins the curated library** (27 strategies). The #HFEA mix of 55% 3x S&P 500 and 45% 3x long Treasuries, with a crash detector: a 5% drop in SPY inside ten trading days moves it into gold and unleveraged Treasuries. Its own description says it was developed by Composer. The third most-watched symphony in the database.

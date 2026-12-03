@@ -5068,5 +5068,148 @@ window.STRATEGIES_DATA = [
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, trading when the test flips or a weight drifts past the 5% corridor. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and no rebalance timing. Across its span it gives about 18.7% a year and a 57.8% max drawdown against a recorded {annualized_rate_of_return} and {max_drawdown_abs}, and at one change every 42.8 trading days the costs it leaves out are modest. **It begins in February 2010**, so it covers 4,233 of the record's {backtest_days} trading days and misses the first months after the leveraged funds launched."
+  },
+  {
+    "slug": "buy-the-dips-nasdaq-100",
+    "name": "Buy the Dips: Nasdaq 100",
+    "symphony_url": "https://app.composer.trade/symphony/ltYJfAbjNyUjIrA2TQyS/details",
+    "symphony_id": "ltYJfAbjNyUjIrA2TQyS",
+    "annualized_rate_of_return": 0.16067935881720863,
+    "max_drawdown": -0.2773894724953133,
+    "cumulative_return": 11.139119,
+    "calmar_ratio": 0.5792554323413388,
+    "sharpe_ratio": 0.7265321850287545,
+    "standard_deviation": 0.24564934805459487,
+    "min": -0.2740838118882427,
+    "mean": 0.0007082228475912455,
+    "median": 0.00012150021902890273,
+    "max": 0.3510516904823011,
+    "trailing_one_month_return": 0.036310640524018556,
+    "trailing_three_month_return": 0.0681210650872579,
+    "trailing_one_year_return": 0.409222369720184,
+    "backtest_days": 4221,
+    "description": "Buy the Dips: Nasdaq 100 is published on Composer without a named creator, and its own description says it was developed by Composer. It sits in short-term government bonds almost all the time and buys TQQQ, the 3x Nasdaq-100 fund, only for a day or two after the index has fallen sharply. On 2 December 2026 it was the fourth most-watched symphony in this site's database. It suits someone who wants a low-exposure strategy that tries to profit from panics, and who accepts lagging far behind the market in calm bull years.",
+    "tags": [
+      "leveraged-etfs",
+      "mean-reversion"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Buy the Dips: Nasdaq 100 is a bond fund that occasionally buys a lottery ticket on a rebound. It holds BSV, short-term bonds, on about 97% of days, and switches into TQQQ only when QQQ has fallen more than 5% over the last five trading days, usually for a single day before the condition clears. The whole bet is that sharp Nasdaq selloffs tend to snap back at least partially within days, and that three times leverage on those few days is worth more than being invested the rest of the time. Its character follows from that: it does best in violent, volatile markets, including crashes, and worst in smooth rallies, where it never triggers and simply earns bond yields.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Three cautions matter. First, nearly all the return comes from about 140 days of TQQQ in seventeen years, so a handful of rebounds that did not happen would change the record a great deal. Second, the threshold is fragile: moving it from 5% to 4% raised our reconstruction from about 17.7% a year to 22.6%, and moving it to 6% cut it to 13.0%, which is the sensitivity of a parameter fitted to a small number of events. Third, the strategy holds a 3x fund on exactly the days the market is most volatile, so its best and worst single days are extreme for something that is mostly in bonds. In its favour, the years since its logic was last changed, in February 2022, were strong: our reconstruction gained 217.6% in total, about 27.3% a year, against 92.8% for QQQ."
+    ],
+    "how_it_works": [
+      "Each day the tree asks whether QQQ's cumulative return over the last 5 trading days is below -5%. If not, the strategy holds BSV (Vanguard Short-Term Bond ETF). If it is, the strategy asks a second question: did TQQQ rise more than 5% today? If so, it stays in BSV; otherwise it holds TQQQ (ProShares UltraPro QQQ, 3x the Nasdaq-100). Composer counts the tree at 11 nodes.",
+      "The rebalance setting is daily, so the test is re-run every day and the strategy moves back to BSV as soon as QQQ's five-day return recovers above -5%. In our reconstruction TQQQ was held on 137 of 4,224 days, in 76 separate episodes. The median episode lasted one day, 43 lasted exactly one day, and the longest lasted seven.",
+      "The second question is a guard against buying after the bounce has already happened. A 5% one-day jump in TQQQ means the rebound may be under way, and the strategy declines to chase it. It fired on 7 of the 144 days the main test was true, and in our reconstruction removing it cut the annual return to about 13.1% and let the worst fall from a peak deepen to about 39.8%, so those seven days mattered."
+    ],
+    "signals": [
+      {
+        "name": "QQQ 5-Day Return Below -5%",
+        "tag": "mean-reversion",
+        "type": "Threshold",
+        "indicator": [
+          "Return(5)"
+        ],
+        "description": "The dip test. A fall of more than 5% in the Nasdaq-100 over five trading days moves the portfolio from short-term bonds into TQQQ. It was true on 144 reconstructed days out of 4,224."
+      },
+      {
+        "name": "TQQQ 1-Day Return Above 5% Guard",
+        "tag": "mean-reversion",
+        "type": "Threshold",
+        "indicator": [
+          "Return(1)"
+        ],
+        "description": "Inside the dip branch, a one-day TQQQ gain above 5% keeps the strategy in BSV, so it does not buy a rebound that has already started. It blocked the trade on 7 days."
+      },
+      {
+        "name": "BSV Default",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Short-term bonds whenever there is no dip. Held on about 97% of days, compounding +40.9% across them in our reconstruction."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Aggressive",
+      "leverage": "Only during dips, but then fully: the strategy moves all of its money into a 3x fund on the most volatile days in the market. That is why a strategy that is in bonds 97% of the time has {standard_deviation} annualized volatility and single days as large as {worst_day} and {best_day}.",
+      "hedge": "None in the usual sense. The bond default is a waiting position, not a hedge, and once in TQQQ there is no stop: a dip that keeps falling for a week is held throughout. Its worst episode, seven days in January 2022, lost 12.4% in our reconstruction.",
+      "concentration": "One holding at a time, either a short-term bond fund or a 3x Nasdaq-100 fund.",
+      "signal": "Two short-window tests, a 5-day return and a 1-day return. Both thresholds were fixed by hand, and the result is sensitive to the first: in our reconstruction 4% gave about 22.6% a year and 6% about 13.0%.",
+      "backtest_limits": "The record begins in February 2010, when TQQQ launched, and contains only about 140 days in TQQQ. A record built on so few events is easy to fit by accident. The logic was last changed on 13 February 2022; the years since have been unusually volatile for the Nasdaq, which suits this design."
+    },
+    "author_note": "The symphony's own description reads: 'When I dip, you zip, we zip. This symphony capitalizes on performance dips in QQQ, a fund that tracks the Nasdaq-100 index, by buying a leveraged version of the fund. If the fund isn't dipping or is coming out of a dip, the strategy invests in short-term US government bonds to minimize risk. This symphony was developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Short-term bonds almost all the time, TQQQ for a day or two after the Nasdaq-100 falls more than 5% in a week. In our reconstruction TQQQ was held on just 137 of 4,224 days, and those days compounded +996.6% while the bond days added +40.9%. That makes it a crash-and-volatility strategy: it gained in the late 2018 selloff, the COVID crash and the 2022 bear market, and earned little more than bond yields in calm bull years.",
+      "works_well_in": [
+        "Crashes with sharp rebounds. Across the COVID crash the reconstruction gained 17.8% while QQQ fell 27.9%, holding TQQQ on 48% of days.",
+        "Bear markets full of relief rallies. Across the 2022 decline it gained 17.9% while QQQ fell 34.3% and TQQQ 78.8%, holding TQQQ on 16% of days.",
+        "Sharp selloffs that reverse. In the late 2018 selloff it gained 11.8% while QQQ fell 22.7%.",
+        "Volatile years generally. In 2026 through 27 November it gained 42.6% while QQQ gained 6.5%."
+      ],
+      "struggles_in": [
+        "Smooth bull markets, where it never triggers. Through 2023 it gained 4.7% while QQQ gained 55.9%, in bonds on 99.6% of days.",
+        "Recoveries after the dip has passed. Through the COVID recovery it gained 3.5% while QQQ gained 73.3%, in bonds on every day.",
+        "Dips that keep falling. Its worst episode, seven days from 19 January 2022, lost 12.4% in our reconstruction, and the 2025 spring drawdown cost 17.8% against QQQ's 22.8%.",
+        "Any measure of time invested. It is in the stock market on about 3% of days, so most of the market's long-run return is simply not available to it."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Sharp Nasdaq selloffs rebound quickly.** The strategy buys after a 5% five-day fall and expects a bounce within a day or two. Of 76 reconstructed episodes, 61 made money and the median gained 3.6%.",
+        "**Three times leverage is worth it on rebound days.** The dip is bought through TQQQ rather than QQQ, so a bounce is amplified and so is a continued fall.",
+        "**A bounce that has already started should not be chased.** The one-day guard skips the trade when TQQQ has just jumped more than 5%.",
+        "**Short-term bonds are a safe default.** BSV moves little, compounding about 1.9% a year in our reconstruction, though it fell 6.6% during the 2022 rate rise."
+      ],
+      "structural": [
+        "**About 140 days carry the record.** TQQQ was held on 137 reconstructed days and they compounded +996.6%; the other 4,087 days in BSV compounded +40.9%.",
+        "**The threshold is fragile.** In our reconstruction a 4% trigger gave about 22.6% a year and a 6% trigger about 13.0%, against about 17.7% at the chosen 5%. A 10% trigger gave about 10.3%. A rule this sensitive to one parameter has been fitted to a small number of events.",
+        "**The guard matters more than its seven trades suggest.** Removing it cut the reconstruction to about 13.1% a year, with a worst fall from a peak near 39.8%.",
+        "**Episodes are very short.** The median lasted one trading day and the longest seven, so the strategy is in and out of TQQQ before a trend can form in either direction.",
+        "**The years since the logic was set were strong.** From 14 February 2022 to 27 November 2026 the reconstruction gained 217.6%, against 92.8% for QQQ and 76.8% for SPY, helped by an unusually volatile Nasdaq.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is low on paper and concentrated in practice**: one change every 27.8 trading days on average, but every change is a full switch between bonds and a 3x fund, on the most volatile days in the market, where spreads and slippage are widest."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Crash with sharp rebounds",
+        "expected": "Strong",
+        "why": "Large five-day falls trip the test repeatedly, and the violent up days inside a crash land while the strategy is in TQQQ.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: QQQ -27.9%, TQQQ -69.8%. The reconstruction gained 17.8%, in TQQQ on 48% of days."
+      },
+      {
+        "regime": "Bear market with relief rallies",
+        "expected": "Strong",
+        "why": "A grinding decline produces many sharp dips and short bounces, and the strategy spends the rest of the time in bonds rather than stocks.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: QQQ -34.3%, TQQQ -78.8%, BSV -6.6%. The reconstruction gained 17.9%."
+      },
+      {
+        "regime": "Sharp correction",
+        "expected": "Strong",
+        "why": "A fast selloff that reverses is the exact shape the rule is built for.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: QQQ -22.7%. The reconstruction gained 11.8%, in TQQQ on 17% of days."
+      },
+      {
+        "regime": "Smooth bull market",
+        "expected": "Poor",
+        "why": "Without a 5% weekly drop the strategy never buys, so it earns short-term bond yields while the index climbs.",
+        "example": "2023: QQQ +55.9%, TQQQ +204.9%. The reconstruction gained 4.7%, in BSV on 99.6% of days."
+      },
+      {
+        "regime": "Recovery off a low",
+        "expected": "Poor",
+        "why": "Once the five-day return is back above -5% the strategy is in bonds, so it misses the climb after the bottom.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: QQQ +73.3%. The reconstruction gained 3.5%, in BSV on every day."
+      },
+      {
+        "regime": "Dip that keeps falling",
+        "expected": "Poor",
+        "why": "There is no stop inside the dip branch, so a selloff that deepens after the trigger is held in a 3x fund.",
+        "example": "2025 spring drawdown, 19 Feb to 8 Apr: QQQ -22.8%, TQQQ -56.8%. The reconstruction lost 17.8%, in TQQQ on 12% of days."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes each day. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. Across the record it runs about 1.6 points a year above the recorded {annualized_rate_of_return}, which is what costs on full switches into a 3x fund on volatile days would plausibly take away, and it reproduces the recorded {max_drawdown_abs} max drawdown. Its figures are best read as ranking the regimes, not as returns. The reconstruction covers the whole record, from TQQQ's launch in February 2010."
   }
 ];
