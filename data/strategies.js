@@ -5485,5 +5485,147 @@ window.STRATEGIES_DATA = [
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, rebalanced on the first trading day of each month. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. The reconstruction starts in November 2010, so it does not cover the record's first five years or the 2008 crisis; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "the-not-boring-rising-rates-with-vol-switch",
+    "name": "The Not Boring: Rising Rates with Vol Switch",
+    "symphony_url": "https://app.composer.trade/symphony/GgJ8sChXZn6IXmiylDNw/details",
+    "symphony_id": "GgJ8sChXZn6IXmiylDNw",
+    "annualized_rate_of_return": 0.19480650681602518,
+    "max_drawdown": -0.2822884456349348,
+    "cumulative_return": 18.122505,
+    "calmar_ratio": 0.6900973448553955,
+    "sharpe_ratio": 0.9865366436906471,
+    "standard_deviation": 0.20100754819607672,
+    "min": -0.06941117766672589,
+    "mean": 0.0007869099680708076,
+    "median": 0.0009559477429801344,
+    "max": 0.11719066517557675,
+    "trailing_one_month_return": -0.0233984926863815,
+    "trailing_three_month_return": -0.09455812648843298,
+    "trailing_one_year_return": -0.16587878273164303,
+    "backtest_days": 4177,
+    "description": "The Not Boring: Rising Rates with Vol Switch is published on Composer without a named creator, and its own description says it was developed by Composer. It holds a risk parity blend of three leveraged funds, Nasdaq-100, financials and long Treasuries, and adds gold and the US dollar whenever either stocks or long bonds have just fallen sharply. On 2 December 2026 it was the seventh most-watched symphony in this site's database. It suits someone who wants leveraged growth with a built-in brake and can accept frequent trading and years when every asset it holds falls together.",
+    "tags": [
+      "leveraged-etfs",
+      "max-drawdown"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "The Not Boring is leveraged risk parity with a brake. In calm markets it holds TQQQ, FAS and TMF, three times the Nasdaq-100, financials and long Treasuries, weighted so that each contributes roughly equal volatility. Whenever QQQ has had a peak-to-trough fall of more than 6% inside the last ten trading days, or TMF one of more than 7%, it switches to a risk-off mix that adds GLD and UUP, gold and the US dollar, to the same three funds and again weights everything by inverse volatility, which in practice puts most of the money in the dollar fund. The bet is that a recent sharp fall in stocks or bonds signals a dangerous market, and that stepping into the calmest assets until it passes is worth more than the rebounds it misses. Financials are in the mix because the description aims it at rising rates, which tend to help banks.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The brake is the strategy: in our reconstruction the three-fund core held all the time did about 25.5% a year with a worst fall from a peak near 69.8%, and the switch cut that to about 22.1% a year and 27.0%. Three cautions matter. First, the brake is mostly about bonds, not stocks: the TMF test alone put it in risk-off on about a third of all days, the QQQ test on about a tenth. Second, it trades constantly, switching 354 times in our reconstruction with a median stay of about nine days on each side, so costs matter; that is the likeliest reason our cost-free figures run above the record. Third, the brake cannot help when everything falls at once: in 2026 through 27 November the reconstruction lost 13.8% while SPY gained 7.4%, as TMF, gold and TQQQ all fell."
+    ],
+    "how_it_works": [
+      "The tree asks two questions in order each day. First: has QQQ's maximum drawdown over the last 10 trading days been more than 6%? If yes, it holds the Risk Off group. If no, it asks: has TMF's maximum drawdown over the last 10 trading days been more than 7%? If yes, it holds the Risk Off group again; if no, it holds the Risk On group. Composer counts the tree at 28 nodes.",
+      "Risk On is TMF (Direxion Daily 20+ Year Treasury Bull 3x), FAS (Direxion Daily Financial Bull 3x) and TQQQ (ProShares UltraPro QQQ), weighted by inverse volatility over the last 45 trading days, so the calmest fund gets the most money. In our reconstruction the average Risk On mix was 38.6% TMF, 31.6% FAS and 29.8% TQQQ. Risk Off is the same three plus GLD (SPDR Gold Shares) and UUP (Invesco DB US Dollar Index Bullish Fund), again inverse-volatility weighted over 45 days. Because UUP moves far less than the others, it took on average 52.6% of Risk Off, GLD 24.8%, and the three leveraged funds only about 22% between them.",
+      "The rebalance setting is none with a 5% corridor: the strategy trades when it switches between groups or when any weight drifts more than 5 points from its inverse-volatility target. In our reconstruction from June 2010 it was in Risk Off on 44.1% of days and switched 354 times, about once every 12 trading days. Risk Off stretches had a median length of 8.5 trading days and Risk On stretches 9."
+    ],
+    "signals": [
+      {
+        "name": "QQQ 10-Day Max Drawdown Above 6%",
+        "tag": "max-drawdown",
+        "type": "Threshold",
+        "indicator": [
+          "Drawdown(10)"
+        ],
+        "description": "The stock-market brake. A peak-to-trough fall of more than 6% in the Nasdaq-100 within the last ten trading days moves the strategy to Risk Off. It was the trigger on 9.7% of reconstructed days."
+      },
+      {
+        "name": "TMF 10-Day Max Drawdown Above 7%",
+        "tag": "max-drawdown",
+        "type": "Threshold",
+        "indicator": [
+          "Drawdown(10)"
+        ],
+        "description": "The bond-market brake, checked only when the QQQ test passes. A fall of more than 7% in the 3x long Treasury fund within ten trading days also moves it to Risk Off. It was the trigger on 34.4% of reconstructed days, so it does most of the switching."
+      },
+      {
+        "name": "Inverse Volatility Weighting (45 Days)",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Both groups weight their funds by the inverse of their volatility over the last 45 trading days, so each fund contributes roughly equal risk. In Risk Off this puts most of the money in the low-volatility dollar fund."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Aggressive",
+      "leverage": "In Risk On, everything is 3x: TQQQ, FAS and TMF. In Risk Off, the three leveraged funds shrink to about a fifth of the portfolio on average. The worst single day in the record was {worst_day}.",
+      "hedge": "The Risk Off mix of gold and the US dollar, triggered by recent sharp falls in stocks or long bonds. It is a partial hedge: the leveraged funds stay in the mix at reduced weight, and gold and the dollar do not always rise when the others fall.",
+      "concentration": "Three leveraged funds in Risk On, five funds in Risk Off. Long Treasuries carry the largest single weight in Risk On, so a bond selloff hits the strategy directly until the TMF test trips.",
+      "signal": "Two 10-day maximum-drawdown tests. They react within days, which catches fast declines but also produces frequent false alarms: 354 switches in our reconstruction. The result is sensitive to the TMF threshold: in our reconstruction 5% gave about 14.7% a year, 7% about 22.1% and 15% about 22.5% but with a worst fall from a peak near 55.5%.",
+      "backtest_limits": "The record begins in 2010, when TQQQ launched, so it contains no 2008-style crisis. The logic was last changed on 13 February 2022, and since then it has broadly kept pace with SPY in our reconstruction while losing ground badly in 2026."
+    },
+    "author_note": "The symphony's own description reads: 'Risk Parity, but make it Fed-friendly. This symphony seeks to navigate a rising interest rate environment by including financials and avoiding equity and bond market volatility. The symphony is Risk On if treasuries and the Nasdaq 100 are stable; otherwise, it adds Risk-Off assets, including gold and the US dollar. The Risk-On assets are an inverse-volatility-weighted blend of 3x levered ETFs, representing large-cap equities, financials, and long-dated treasuries. This symphony was developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "A risk parity blend of TQQQ, FAS and TMF, with a brake: after a sharp 10-day fall in QQQ or TMF it adds gold and the US dollar and weights everything by volatility, which moves most of the money into the dollar fund. In our reconstruction the brake turned a three-fund core that did about 25.5% a year with a worst fall near 69.8% into a strategy that did about 22.1% with a worst fall near 27.0%.",
+      "works_well_in": [
+        "Crashes that hit stocks while bonds rally. Across the COVID crash the reconstruction lost 13.2% while SPY fell 33.7%, in Risk Off on 88% of days.",
+        "Bear markets that hit stocks and bonds together. Across the 2022 decline it lost 12.6% while SPY fell 24.5% and TMF 68.8%, in Risk Off on 87% of days with the dollar rising.",
+        "Strong, calm bull markets. Through 2023 it gained 73.6% while SPY gained 26.7%, and through 2021 57.4% against 30.5%.",
+        "Sharp corrections. In the late 2018 selloff it lost 7.6% while SPY fell 19.2%."
+      ],
+      "struggles_in": [
+        "Years when everything it holds falls. In 2026 through 27 November it lost 13.8% while SPY gained 7.4%, as TMF, gold and TQQQ all fell.",
+        "Bull markets with volatile bonds. Through 2024 it gained 7.1% while SPY gained 25.6%, in Risk Off on 58% of days as TMF fell 34.6%.",
+        "Fast recoveries. Through the COVID recovery it gained 47.0% while SPY gained 57.4% and TQQQ 353.0%, in Risk Off on about half the days.",
+        "Strong rallies after a scare. From 8 April to 31 December 2025 it gained 20.0% while SPY gained 38.5%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**A recent sharp fall signals danger.** A 10-day drop of more than 6% in QQQ or 7% in TMF is assumed to mean the market is unstable enough to step back.",
+        "**Equal risk is better than equal money.** Weighting by inverse volatility stops the most volatile fund from dominating, which is the core idea of risk parity.",
+        "**Stocks and long bonds usually offset each other.** The Risk On blend relies on Treasuries rising when stocks fall. In 2022 they fell together, and only the brake limited the damage.",
+        "**Gold and the dollar are calm shelters.** The Risk Off mix assumes they hold their value when the others are falling. The dollar rose 18.1% in the 2022 decline; in 2026 gold fell with everything else."
+      ],
+      "structural": [
+        "**The brake trades return for a much shallower drawdown.** The always-on core did about 25.5% a year in our reconstruction with a worst fall near 69.8%; with the brake, about 22.1% and 27.0%.",
+        "**It is mostly a bond-volatility switch.** The TMF test decided Risk Off on 34.4% of reconstructed days, the QQQ test on 9.7%. In total it was in Risk Off on 44.1% of days.",
+        "**It trades very often.** 354 switches in our reconstruction, about one every 12 trading days, with a median stay of about nine days on each side, plus corridor rebalances in between. Costs on that much trading in 3x funds are the likeliest reason the record runs below our cost-free figures.",
+        "**The TMF threshold matters most.** In our reconstruction a 5% TMF trigger gave about 14.7% a year, 10% about 22.6% with a worst fall near 31.3%, and 15% about 22.5% with a worst fall near 55.5%. The QQQ threshold matters less: 5% to 10% gave between about 20.1% and 22.5% a year.",
+        "**The years since the logic was set were level with the market overall.** From 14 February 2022 to 27 November 2026 the reconstruction gained 71.5%, about 11.9% a year, against 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**"
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Crash with bonds rallying",
+        "expected": "Strong",
+        "why": "The QQQ test trips within days and the Risk Off mix leans on the dollar and gold, while TMF in the mix rises.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, TQQQ -69.8%, TMF +35.7%. The reconstruction lost 13.2%, in Risk Off on 88% of days."
+      },
+      {
+        "regime": "Stocks and bonds falling together",
+        "expected": "Strong",
+        "why": "Falling bonds trip the TMF test, so the strategy spends most of the decline in the dollar-heavy Risk Off mix.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, TMF -68.8%, UUP +18.1%. The reconstruction lost 12.6%, in Risk Off on 87% of days."
+      },
+      {
+        "regime": "Calm bull market",
+        "expected": "Strong",
+        "why": "Neither test trips for long, so the strategy holds three leveraged funds and captures a multiple of the rally.",
+        "example": "2023: SPY +26.7%, TQQQ +204.9%, TMF -17.4%. The reconstruction gained 73.6%."
+      },
+      {
+        "regime": "Sharp correction",
+        "expected": "Strong",
+        "why": "A fast fall in QQQ moves most of the money into the dollar before the worst of it.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, TMF +14.4%. The reconstruction lost 7.6%."
+      },
+      {
+        "regime": "Bull market with volatile bonds",
+        "expected": "Poor",
+        "why": "Repeated sharp falls in TMF keep pulling the strategy into Risk Off, so it misses much of the stock rally.",
+        "example": "2024: SPY +25.6%, TMF -34.6%. The reconstruction gained 7.1%, in Risk Off on 58% of days."
+      },
+      {
+        "regime": "Everything falls",
+        "expected": "Poor",
+        "why": "When stocks, long bonds and gold all decline, both groups lose money and the brake only changes which losses it takes.",
+        "example": "2026 through 27 November: SPY +7.4%, TQQQ -6.1%, TMF -18.7%, GLD -16.0%. The reconstruction lost 13.8%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each Risk Off share comes from evaluating this strategy's own symphony tree over those closes each day, including its 45-day inverse-volatility weights. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. Across the record it runs about 2.6 points a year above the recorded {annualized_rate_of_return}, which is roughly what costs on 354 switches in leveraged funds would take away, with a similar max drawdown. Its figures are best read as ranking the regimes, not as returns. The reconstruction starts in June 2010, close to the start of the record."
   }
 ];

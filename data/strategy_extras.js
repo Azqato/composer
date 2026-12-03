@@ -1501,6 +1501,57 @@ window.STRATEGY_EXTRAS_DATA = {
     "total_costs": 22020000.740000002,
     "win_rate": 0.5388739946380697
   },
+  "the-not-boring-rising-rates-with-vol-switch": {
+    "annualized_turnover": 18.132591878679968,
+    "backtest_floor": {
+      "date": "2010-02-11",
+      "dated": 5,
+      "tickers": [
+        "TQQQ"
+      ],
+      "total": 5
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.35535550429391677,
+    "holdings": {
+      "FAS": 82.25542847801768,
+      "GLD": 73.96521498686576,
+      "TMF": 620.0938634910813,
+      "TQQQ": 172.7938758888049,
+      "UUP": 4314.800069060773
+    },
+    "holdings_inception": {
+      "FAS": "2008-11-19",
+      "GLD": "2004-11-18",
+      "TMF": "2009-04-16",
+      "TQQQ": "2010-02-11",
+      "UUP": "2007-03-01"
+    },
+    "k1_holdings": [
+      {
+        "held": true,
+        "name": "Invesco DB US Dollar Index Bullish Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "UUP"
+      }
+    ],
+    "kurtosis": 5.0672112147606665,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.1067607050552143,
+    "sortino_ratio": 1.42572838864626,
+    "spy_best_day_baseline": {
+      "days": 4177,
+      "top_five_percent_day_contribution": 2.145853
+    },
+    "symphony_id": "GgJ8sChXZn6IXmiylDNw",
+    "tail_ratio": 1.0368010048661256,
+    "top_five_percent_day_contribution": 2.100187327747316,
+    "top_one_day_contribution": 0.037554129107143105,
+    "top_ten_percent_day_contribution": 3.343196730502038,
+    "total_costs": 22446.149999999998,
+    "win_rate": 0.5554225520708642
+  },
   "top-cap-ma-rsi": {
     "annualized_turnover": 105.05815732149293,
     "backtest_floor": {

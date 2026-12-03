@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.100.0] - 2026-12-03 - New strategy: The Not Boring: Rising Rates with Vol Switch (V2.10, 7 of 20)
+
+- **The Not Boring joins the curated library** (31 strategies). A risk parity blend of TQQQ, FAS and TMF that adds gold and the US dollar after a sharp 10-day fall in QQQ or TMF. Its own description says it was developed by Composer. The seventh most-watched symphony in the database.
+- What the reconstruction shows: the brake is the strategy, cutting the core's worst fall from about 70% to about 27% for roughly 3.4 points a year. It is mostly a bond-volatility switch (the TMF test does three quarters of the switching) and trades about every 12 trading days. It lost 13.8% in 2026 through November as TMF, gold and TQQQ all fell.
+
+---
+
 ## [1.99.0] - 2026-12-03 - New strategy: Pick the Trending Sector (V2.10, 6 of 20)
 
 - **Pick the Trending Sector joins the curated library** (30 strategies). Each month it holds the three of the eleven Vanguard sector funds with the best 200-day return, in equal thirds. Its own description says it was developed by Composer. The sixth most-watched symphony in the database; first of V2.10 batch 2.
