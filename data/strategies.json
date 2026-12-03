@@ -5625,5 +5625,137 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each Risk Off share comes from evaluating this strategy's own symphony tree over those closes each day, including its 45-day inverse-volatility weights. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. Across the record it runs about 2.6 points a year above the recorded {annualized_rate_of_return}, which is roughly what costs on 354 switches in leveraged funds would take away, with a similar max drawdown. Its figures are best read as ranking the regimes, not as returns. The reconstruction starts in June 2010, close to the start of the record."
+  },
+  {
+    "slug": "hedgefundies-leveraged-stocks-and-bonds",
+    "name": "Hedgefundies: Leveraged Stocks and Bonds",
+    "symphony_url": "https://app.composer.trade/symphony/ugS2TJ8Ko9rcgScpYIFC/details",
+    "symphony_id": "ugS2TJ8Ko9rcgScpYIFC",
+    "annualized_rate_of_return": 0.2307312203477243,
+    "max_drawdown": -0.7073765891189896,
+    "cumulative_return": 35.96904,
+    "calmar_ratio": 0.3261787623408504,
+    "sharpe_ratio": 0.8584341415892954,
+    "standard_deviation": 0.2918601630576972,
+    "min": -0.17398768145609822,
+    "mean": 0.0009942171767402623,
+    "median": 0.0017200570040754037,
+    "max": 0.14604521422256833,
+    "trailing_one_month_return": -0.10460753992344274,
+    "trailing_three_month_return": -0.11100596699536569,
+    "trailing_one_year_return": -0.03677027591294635,
+    "backtest_days": 4381,
+    "description": "Hedgefundies: Leveraged Stocks and Bonds is published on Composer without a named creator. Its own description says the strategy was proposed in 2019 by Hedgefundie, a member of the Bogleheads forum, and adapted into a symphony by Composer. It holds 55% in a 3x S&P 500 fund and 45% in a 3x long Treasury fund, reset every quarter. On 2 December 2026 it was the eighth most-watched symphony in this site's database. It suits someone who wants the original leveraged risk parity idea in its plainest form and understands that it depends on stocks and bonds moving in opposite directions.",
+    "tags": [
+      "leveraged-etfs",
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Hedgefundies is the plain version of #HFEA, one of the best-known leveraged strategies on the internet: 55% UPRO, three times the S&P 500, and 45% TMF, three times long-dated Treasuries, reset to those weights once a quarter. There are no signals. The whole bet is that stocks and long bonds move in opposite directions, so that leveraging both gives a higher return than either alone while each cushions the other's falls. For twelve years that is exactly what happened: in our reconstruction the daily returns of the two funds were negatively correlated in every calendar year from 2010 to 2021, and the strategy compounded about 38% a year.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Since 2022 the bet has failed. When inflation forced rates up, stocks and bonds fell together, and the two funds' daily returns have been positively correlated in every year since. From its peak in December 2021 to October 2023 our reconstruction lost the full recorded {max_drawdown_abs}, and at 27 November 2026 it was still about 40% below that peak. Across the years since the logic was last changed, in February 2022, it lost about 5.1% a year while SPY gained 76.8% in total; Composer's own out-of-sample figures agree. The 55/45 split is a convention, not an optimum: in our reconstruction a 70/30 split did better on both return and drawdown over the same span, because the bond leg has been the weaker one."
+    ],
+    "how_it_works": [
+      "The symphony is a single specified-weight block: 55% UPRO (ProShares UltraPro S&P500, 3x the S&P 500) and 45% TMF (Direxion Daily 20+ Year Treasury Bull 3x). Composer counts the tree at 4 nodes. There are no conditions, filters or indicators anywhere in it.",
+      "The rebalance setting is quarterly. On the first trading day of each quarter the strategy sells whichever fund has grown past its target and buys the other, restoring 55/45. Between resets the weights drift with prices, and because both funds are 3x leveraged the drift can be large: in our reconstruction the UPRO weight ranged from 16.4% to 76.3% between resets.",
+      "Both funds reset their leverage daily, so over long periods their returns differ from three times the index they track, and in volatile, directionless markets they lose value even if the index ends flat. The quarterly rebalance is what turns those two decaying funds into a portfolio: it repeatedly sells the one that has risen and buys the one that has fallen."
+    ],
+    "signals": [
+      {
+        "name": "55/45 Fixed Allocation",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Fifty-five percent UPRO and forty-five percent TMF at each quarterly reset. No signal can change these weights; they are the strategy."
+      },
+      {
+        "name": "Quarterly Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "On the first trading day of each quarter the weights are reset to 55/45. This is the only trading the strategy does. In our reconstruction quarterly did better than monthly, yearly or daily resets over the same span."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Extremely Aggressive",
+      "leverage": "Everything is 3x, all the time: a 3x S&P 500 fund and a 3x long Treasury fund, both resetting daily. The worst single day in the record was {worst_day}.",
+      "hedge": "Each leg is meant to hedge the other. That works only while stocks and long bonds move in opposite directions. When they fell together in 2022, there was no hedge at all, and the strategy fell further than either the stock market or the bond market.",
+      "concentration": "Two funds. The portfolio is a leveraged bet on two assets and on the relationship between them.",
+      "signal": "There is no signal. The strategy never steps aside, so every decline in either leg is taken in full at three times leverage.",
+      "backtest_limits": "The record begins in 2009, shortly after UPRO launched, and its first twelve years coincide with falling interest rates, which favoured long bonds throughout. A long period of rising rates, like the one that began in 2022, is the environment the design is weakest in, and the record contains only one."
+    },
+    "author_note": "The symphony's own description reads: 'The granddaddy of internet-famous investing strategies. In 2019, Hedgefundie, a member of the Bogleheads investing forum, proposed a simple strategy to replicate an aggressive risk parity portfolio. Two uncorrelated, leveraged assets, equities and bonds, are combined with the goal of achieving higher risk adjusted returns than an equivalent unleveraged portfolio. This strategy was developed by Hedgefundie and adapted into a symphony by Composer.' Composer's public record lists no creator for it. This library also has a page for Hedgefundies Refined, a version with a crash detector.",
+    "tldr": {
+      "thesis": "Fifty-five percent 3x S&P 500, forty-five percent 3x long Treasuries, reset each quarter. It worked spectacularly while stocks and bonds moved in opposite directions, compounding about 38% a year in our reconstruction from 2010 through 2021, and failed when they began moving together in 2022: it lost the full recorded {max_drawdown_abs} from December 2021 to October 2023 and has not recovered.",
+      "works_well_in": [
+        "Bull markets with falling or stable rates. In 2019 and 2020 the reconstruction gained 75.3% and 76.2%.",
+        "Crashes in which bonds rally. Across the COVID crash it lost 24.5% while UPRO fell 76.8%, because TMF rose 35.7%.",
+        "Recoveries. Through the COVID recovery it gained 87.0% while SPY gained 57.4%.",
+        "Strong equity years even with weak bonds. Through 2021 it gained 43.4% while SPY gained 30.5%, though TMF fell 19.5%."
+      ],
+      "struggles_in": [
+        "Rising-rate bear markets. Across the 2022 decline it lost 65.9% while SPY fell 24.5%, as UPRO fell 63.9% and TMF 68.8%.",
+        "Stock selloffs when bonds do not rally. In the 2025 spring drawdown it lost 29.6% while SPY fell 18.8%, with TMF flat.",
+        "Rallies with falling bonds. Through 2024 it gained 15.9% while SPY gained 25.6%, as TMF fell 34.6%.",
+        "Any sustained period of rising long-term rates. Since February 2022 TMF has lost 84.6% in our reconstruction, and the strategy lost about 5.1% a year."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Stocks and long bonds move in opposite directions.** This is the whole design. In our reconstruction the two funds' daily returns were negatively correlated in every year from 2010 to 2021 and positively correlated in every year from 2022 to 2026.",
+        "**Long bonds rise in a crash.** That held in the COVID crash, when TMF rose 35.7%, and failed in 2022, when it fell 68.8%.",
+        "**Leverage is worth its decay.** Both funds lose value in choppy markets because they reset daily; the design assumes the trend in each is strong enough to outrun that.",
+        "**Rebalancing captures the swing between them.** Selling the winner and buying the loser each quarter is assumed to add return as long as the two keep moving in opposite directions."
+      ],
+      "structural": [
+        "**There is no signal, so there is nothing to overfit in the timing.** The only choices are two weights and a quarterly schedule, and both come from the strategy's public origin rather than from tuning to this backtest.",
+        "**But 55/45 is a convention, not an optimum.** In our reconstruction 70/30 gave about 26.7% a year with a worst fall from a peak near 66.4%, and 40/60 about 15.5% with a worst fall near 75.4%, against about 21.8% for 55/45. Over this span more stock and less bond was better on both counts.",
+        "**The unleveraged version is much calmer.** The same 55/45 mix in SPY and TLT gave about 9.5% a year with a worst fall near 28.4% in our reconstruction.",
+        "**The worst drawdown is recent and unrepaired.** Our reconstruction reproduces the recorded {max_drawdown_abs} max drawdown exactly, from December 2021 to October 2023, and at 27 November 2026 it was still about 40% below its December 2021 peak.",
+        "**The years since the logic was set were poor.** From 14 February 2022 to 27 November 2026 the reconstruction lost 22.0%, about 5.1% a year, while SPY gained 76.8%. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {deepest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Trading is minimal.** Four resets a year in two liquid funds, so the absence of a cost model matters little, though the leveraged funds' own fees and decay are already in their prices."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Bull market, rates falling or stable",
+        "expected": "Strong",
+        "why": "Both legs rise, or one rises strongly while the other holds, and leverage multiplies both.",
+        "example": "2019: the reconstruction gained 75.3%. 2020, including the COVID crash: +76.2%."
+      },
+      {
+        "regime": "Crash with bonds rallying",
+        "expected": "Mixed",
+        "why": "TMF's rise offsets part of UPRO's fall, so the strategy falls far less than leveraged stocks but still takes a large loss.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: UPRO -76.8%, TMF +35.7%, SPY -33.7%. The reconstruction lost 24.5%."
+      },
+      {
+        "regime": "Recovery",
+        "expected": "Strong",
+        "why": "After a crash the quarterly reset has moved money into the beaten-down stock leg, which then leads the rebound.",
+        "example": "COVID recovery, 23 Mar to 31 Aug 2020: UPRO +242.8%, TMF -9.0%, SPY +57.4%. The reconstruction gained 87.0%."
+      },
+      {
+        "regime": "Rally with bonds falling",
+        "expected": "Mixed",
+        "why": "The stock leg carries the portfolio while the bond leg drags on it.",
+        "example": "2024: UPRO +66.6%, TMF -34.6%, SPY +25.6%. The reconstruction gained 15.9%."
+      },
+      {
+        "regime": "Stock selloff, bonds flat",
+        "expected": "Poor",
+        "why": "With no bond rally to offset it, the stock leg's 3x fall comes through almost undiluted.",
+        "example": "2025 spring drawdown, 19 Feb to 8 Apr: UPRO -48.9%, TMF -0.2%, SPY -18.8%. The reconstruction lost 29.6%."
+      },
+      {
+        "regime": "Rising rates, stocks and bonds falling together",
+        "expected": "Poor. The worst case.",
+        "why": "Both legs fall at three times leverage and the rebalance keeps buying whichever has fallen more.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: UPRO -63.9%, TMF -68.8%, SPY -24.5%. The reconstruction lost 65.9%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction is this symphony's fixed 55/45 mix evaluated over those closes with a reset on the first trading day of each quarter. It has no fees and no slippage, which matter little for four trades a year. It reproduces the recorded {max_drawdown_abs} max drawdown exactly; its annual return, about 21.8%, is a little below the recorded {annualized_rate_of_return} because it starts in June 2010, about a year after the record does. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

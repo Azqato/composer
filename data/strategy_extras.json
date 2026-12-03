@@ -512,6 +512,41 @@
     "total_costs": 34234682.94,
     "win_rate": 0.5374912403644009
   },
+  "hedgefundies-leveraged-stocks-and-bonds": {
+    "annualized_turnover": 2.2705481564406145,
+    "backtest_floor": {
+      "date": "2009-06-25",
+      "dated": 2,
+      "tickers": [
+        "UPRO"
+      ],
+      "total": 2
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.5163326071711165,
+    "holdings": {
+      "TMF": 6755.913305165163,
+      "UPRO": 1443.252195940913
+    },
+    "holdings_inception": {
+      "TMF": "2009-04-16",
+      "UPRO": "2009-06-25"
+    },
+    "k1_holdings": [],
+    "kurtosis": 6.8960145870984295,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.3702026372596567,
+    "sortino_ratio": 1.2122091068272112,
+    "spy_best_day_baseline": null,
+    "symphony_id": "ugS2TJ8Ko9rcgScpYIFC",
+    "tail_ratio": 1.0153698503450492,
+    "top_five_percent_day_contribution": 2.4069455339742194,
+    "top_one_day_contribution": 0.037760116407582714,
+    "top_ten_percent_day_contribution": 3.841408008136851,
+    "total_costs": 923.66,
+    "win_rate": 0.5503309746633189
+  },
   "hedgefundies-refined-leveraged-stocks-and-bonds-with-a-hedge": {
     "annualized_turnover": 7.837035396401679,
     "backtest_floor": {

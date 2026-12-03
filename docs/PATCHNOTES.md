@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.101.0] - 2026-12-03 - New strategy: Hedgefundies: Leveraged Stocks and Bonds (V2.10, 8 of 20)
+
+- **Hedgefundies joins the curated library** (32 strategies). The plain #HFEA mix: 55% UPRO and 45% TMF, reset each quarter, with no signals. Its own description credits the idea to Hedgefundie on the Bogleheads forum and says Composer adapted it. The eighth most-watched symphony in the database. Tagged `static-allocation`.
+- What the reconstruction shows: a clean before and after. The two funds were negatively correlated in every year from 2010 to 2021, when it compounded about 38% a year, and positively correlated in every year since. It lost its full recorded max drawdown from December 2021 to October 2023 and is still about 40% below that peak.
+
+---
+
 ## [1.100.0] - 2026-12-03 - New strategy: The Not Boring: Rising Rates with Vol Switch (V2.10, 7 of 20)
 
 - **The Not Boring joins the curated library** (31 strategies). A risk parity blend of TQQQ, FAS and TMF that adds gold and the US dollar after a sharp 10-day fall in QQQ or TMF. Its own description says it was developed by Composer. The seventh most-watched symphony in the database.

@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.100.0
+**Version:** 1.101.0
 **Status:** Active
 **Last Updated:** 2026-11-24
 
@@ -2909,6 +2909,7 @@ data file needs a check, not a caveat. Nothing generates or validates this table
 | Lever Up S&P with a Bond Hedge | `4En6mV5Km5pfgUDouCIF` |
 | Pick the Trending Sector | `r3qLHM97G5JlMPvXlj7Z` |
 | The Not Boring: Rising Rates with Vol Switch | `GgJ8sChXZn6IXmiylDNw` |
+| Hedgefundies: Leveraged Stocks and Bonds | `ugS2TJ8Ko9rcgScpYIFC` |
 
 Use these IDs with `/backtest`, `/score`, `/versions`, and portfolio endpoints.
 
@@ -6953,7 +6954,7 @@ Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge 
 | Order | Most-watched first, in batches of about five |
 | Slugs | The name lowercased and hyphenated, except `lever-up-sp-with-a-bond-hedge` and `stoic-inflation-spiral-hedge` |
 
-**Shipped:** Believe in Big Tech (v1.94.0), Copy Warren Buffett (v1.95.0), Hedgefundies Refined (v1.96.0), Buy the Dips: Nasdaq 100 (v1.97.0), Lever Up S&P with a Bond Hedge (v1.98.0). Batch 1 complete. Batch 2: Pick the Trending Sector (v1.99.0), The Not Boring (v1.100.0).
+**Shipped:** Believe in Big Tech (v1.94.0), Copy Warren Buffett (v1.95.0), Hedgefundies Refined (v1.96.0), Buy the Dips: Nasdaq 100 (v1.97.0), Lever Up S&P with a Bond Hedge (v1.98.0). Batch 1 complete. Batch 2: Pick the Trending Sector (v1.99.0), The Not Boring (v1.100.0), Hedgefundies (v1.101.0).
 
 **New tag, owner's decision 2026-12-02:** the fixed-weight portfolios among the 20 (Copy Warren Buffett, the Hedgefundies pair, The Timeless 60/40, Diversify with Gold & the Dollar, the Stoic inflation hedge, Copy Ray Dalio, Spread Across the Market, Copy David Swensen) carry a new `static-allocation` tag with its own glossary concept, Static Allocation, added in v1.95.0.
 
