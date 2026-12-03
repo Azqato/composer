@@ -3721,6 +3721,8 @@ database.html#screener&view=riskAdjusted&tier=2&q=tqqq&sort=sharpe_ratio&dir=asc
 
 Only non-default state is written, so an untouched Screener produces a bare `#screener`.
 
+**All Strategies links (v1.105.0).** The All Strategies tab keeps its state in the query string instead, matching the Ticker page: `database.html?q=<search>&f=<field>:<operator>:<value>&show=<flag mode>&sort=<column>&dir=asc|desc&page=<n>`, with `f` repeated once per filter (the value may contain colons or commas; the creator filter's value is the `creator_id`). Only non-default state is written, every part is validated on load, and switching tabs rewrites the URL for the tab now showing.
+
 **The one real decision here is how bucket filters are encoded.** The options in each dropdown are
 deciles of the dataset as currently loaded (`buildBucketOptions`), so their thresholds move every
 time the database is refreshed. Two encodings were available:
