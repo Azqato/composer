@@ -12,6 +12,7 @@ composer_pacer.RECORD_LADDER. Writes onto each database row:
     logic_changed          last change to its logic (last_semantic_update_at)
     remixed_from           the symphony it was copied from, or null
     creator                Composer's creator id (user_sid); no name is published
+    creator_number         Composer's numeric creator id (user_id); see build_creator_labels.py
     review_status          Composer's community review: ACTIVE, REJECTED or null
     ai_summary             Composer's AI-written description, or null
     composer_oos           Composer's stats since the last logic change (light
@@ -87,6 +88,7 @@ def compact(rec):
         "logic_changed": logic,
         "remixed_from": rec.get("copied_from_symphony_sid") or None,
         "creator": rec.get("user_sid") or None,
+        "creator_number": num(rec.get("user_id")),
         "review_status": rec.get("community_review_status") or None,
         "ai_summary": None,
         "composer_oos": None,

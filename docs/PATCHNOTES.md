@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.104.0] - 2026-12-03 - Readable creator labels on the Database page (V2.11)
+
+- **The Creator filter now shows each creator by a short label instead of "Creator of X (+N more)".** In priority order: a name set by hand in Atlas (zoop), the solarwolf database's creator number (502 of 518 creators), or Composer's own numeric creator id (the other 16). Atlas never invents a number, so nothing can collide. The list is ordered names first, then solarwolf numbers, then Composer numbers.
+- **The Details dialog has a new Creator line** showing the label and both numbers, e.g. "zoop · Solarwolf #49 · Composer #184672".
+- New `scripts/build_creator_labels.py` writes the labels; `data/creator_names.json` holds the hand-set names. Composer's record pull now also saves the numeric creator id, and the deploy gate checks that every creator has one label and no two creators share it.
+
+---
+
 ## [1.103.0] - 2026-12-03 - New strategy: Copy the Dragon Portfolio (V2.10, 10 of 20)
 
 - **Copy the Dragon Portfolio joins the curated library** (34 strategies). Five fixed sleeves: 24% UPRO, 18% TMF, 19% gold, 18% country and commodity trend following, and 21% long volatility (VIXM and UUP). Its own description says it was inspired by the Artemis Dragon Portfolio and developed by Composer. The tenth most-watched symphony in the database. This completes V2.10 batch 2.

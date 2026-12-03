@@ -199,6 +199,24 @@ def main():
         ]
         report(failures, "every symphony is archived in storage.csv", unarchived)
 
+    # V2.11: a creator's label (Atlas name, else solarwolf number, else Composer
+    # number) must be the same on every row, and no two creators may share one,
+    # or the Creator filter would merge two people. build_creator_labels.py fixes both.
+    fields = ("creator_name", "creator_sw", "creator_number")
+    seen = {}
+    for e in entries:
+        if e.get("creator"):
+            seen.setdefault(e["creator"], set()).add(tuple(e.get(k) for k in fields))
+    split = [f"{c}: {sorted(map(str, v))}" for c, v in seen.items() if len(v) > 1]
+    owners = {}
+    for c, v in seen.items():
+        name, sw, num = next(iter(v))
+        label = name or (None if sw is None else str(sw)) or (None if num is None else str(num))
+        if label:
+            owners.setdefault(label, []).append(c)
+    shared = [f"{label}: {cs}" for label, cs in owners.items() if len(cs) > 1]
+    report(failures, "every creator has one label, and no two creators share it", split + shared)
+
     if failures:
         print("\nFAIL")
         print("Fix: re-run scripts/export_summary.py if only the summary drifted.")

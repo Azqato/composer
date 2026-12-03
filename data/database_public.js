@@ -72,7 +72,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.694444,
       "size": 180
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's Holy Grail (2026 Edition)",
@@ -145,7 +148,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528037,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's TQQQ FOR THE LONG TERM (2026 Edition)",
@@ -218,7 +224,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.504673,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's Excellent Adventure (2026 Edition)",
@@ -291,7 +300,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53271,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's Sometimes TQQQ (2026 Edition)",
@@ -363,7 +375,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528037,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's Safety Checks (2026 Edition)",
@@ -455,7 +470,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.509346,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's Manhattan Project (2026 Edition)",
@@ -555,7 +573,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.46729,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's KMLM Switcher (2026 Edition)",
@@ -630,7 +651,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551402,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's UPRO FTLT (2026 Edition)",
@@ -703,7 +727,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.471963,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's Leveraged TQQQ Symphony (2026 Edition)",
@@ -776,7 +803,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's TQQQ 200d MA 3x Leverage (2026 Edition)",
@@ -848,7 +878,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528037,
       "size": 214
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "zoop's SOXL Growth (2026 Edition)",
@@ -924,7 +957,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507042,
       "size": 213
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "The Holy Grail",
@@ -1002,7 +1038,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552007,
       "size": 1096
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Inside Nancy Pelosi's Chips- V3",
@@ -1086,7 +1125,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.541284,
       "size": 1090
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "SOXX Group",
@@ -1164,7 +1206,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559,
       "size": 1000
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "SOXL Growth v2.4.5 RL",
@@ -1245,7 +1290,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53269,
       "size": 933
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 162,
+    "creator_number": 84
   },
   {
     "name": "Copy of Holy Grail simplified",
@@ -1318,7 +1366,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557325,
       "size": 942
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "E$[NO K-1 50/50] ☢️ Mod of V1.11 The Manhattan Project | 50% TQQQ Minimal | 50% Beta Baller + TCCC",
@@ -1423,7 +1474,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546078,
       "size": 1020
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 4,
+    "creator_number": 229
   },
   {
     "name": "TESTPORT #019: Top Cap by MA + RSI ETF Hedge | Deez |  (+177%) Back test from 1FEB2018",
@@ -1501,7 +1555,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.52069,
       "size": 870
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 137,
+    "creator_number": 222378
   },
   {
     "name": "TQQQ For The Long Term (Reddit Post Link)",
@@ -1579,7 +1636,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554292,
       "size": 967
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Mean Reversion Comparison to Python Code",
@@ -1654,7 +1714,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553831,
       "size": 1031
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 186,
+    "creator_number": 500
   },
   {
     "name": "TQQQ For The Long Term V2 (242% RR/46.1% Max DD)",
@@ -1732,7 +1795,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55104,
       "size": 1058
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "TQQQ For The Long Term V4.1 | Garen Mod | https://www.investorcollab.com",
@@ -1819,7 +1885,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553661,
       "size": 997
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "SPY, Energy, Chips, Commodities 🦢 | https://www.investorcollab.com",
@@ -1899,7 +1968,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531221,
       "size": 1073
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "TQQQ FTLT w/Sideways Market Mods (FINAL)",
@@ -1985,7 +2057,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556962,
       "size": 948
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 42,
+    "creator_number": 1816
   },
   {
     "name": "TQQQ For The Long Term Minimal | Dereck Nielsen, Pietros Maneos & Raekon v1.4 | 258.9%/42.2%DD from 28 Oct 2011",
@@ -2061,7 +2136,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548356,
       "size": 1034
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 130,
+    "creator_number": 257704
   },
   {
     "name": "TQQQ For The Long Term V4 | No Single Stocks | Pietros Maneos & Raekon mod v1.3 | 256.8%/40.6%DD from 28 Oct 2011",
@@ -2137,7 +2215,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552224,
       "size": 1034
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 130,
+    "creator_number": 257704
   },
   {
     "name": "Simons KMLM switcher (single pops)| BT 4/13/22 = A.R. 466% / D.D. 22% V2",
@@ -2218,7 +2299,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546374,
       "size": 593
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 45,
+    "creator_number": 315953
   },
   {
     "name": "60/40 TQQQ, UVXY/BSV and Shorts",
@@ -2299,7 +2383,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552712,
       "size": 977
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "V0.1 | Minimal BB | Simple Beta Baller Signal",
@@ -2377,7 +2464,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520118,
       "size": 1019
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 89,
+    "creator_number": 1128
   },
   {
     "name": "Modified Foreign Rat",
@@ -2455,7 +2545,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533058,
       "size": 726
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 41,
+    "creator_number": 13676
   },
   {
     "name": "TQQQ FTLT (Sideways Market Mod) (STILL BUILDING)",
@@ -2542,7 +2635,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549407,
       "size": 1012
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "200d MA 3x Leverage | with fund surfing and Black swan catcher 10/04/11",
@@ -2632,7 +2728,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55005,
       "size": 1009
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 4,
+    "creator_number": 229
   },
   {
     "name": "200d MA 3x Leverage",
@@ -2709,7 +2808,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549283,
       "size": 1116
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 88,
+    "creator_number": 1297
   },
   {
     "name": "It is what it is 0.0.0.3",
@@ -2786,7 +2888,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55058,
       "size": 603
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 45,
+    "creator_number": 315953
   },
   {
     "name": "BB V3.0.4.2a merged with v4 Pops and V1 New SOXL Baller",
@@ -2902,7 +3007,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561947,
       "size": 904
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "[BETA] V0.1 | Minimal Momentum Mean Reversion LETFs with Black Swan Catcher Minimal | DJKeyhole 🧙‍♂️ | Use V1 Tech LETFs For The Long Term Minimal",
@@ -2981,7 +3089,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547758,
       "size": 1026
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 89,
+    "creator_number": 1128
   },
   {
     "name": "SVIX/XXXX KMLM switcher (single pops)| BT 12/19/23 = 786/10.5",
@@ -3065,7 +3176,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5469,
       "size": 629
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 2,
+    "creator_number": 279504
   },
   {
     "name": "TQQQ Market Crash Protection V2",
@@ -3144,7 +3258,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552182,
       "size": 1054
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "V7| TQQQ For The Long Term | https://www.investorcollab.com",
@@ -3222,7 +3339,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547734,
       "size": 1037
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "VIXn' 1.0.0 l Deez/BrianE l Nov 2nd 2011",
@@ -3313,7 +3433,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.591797,
       "size": 1024
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "V3.0.2 | ☢️ Beta Baller + TCCC 💊 | Deez, BrianE, HinnomTX, DereckN, Garen, DJKeyhole 🧙‍♂️, comrade | AR: 8962.9%, DD 32.3% - BT date 1DEC19",
@@ -3418,7 +3541,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.521359,
       "size": 1030
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 147,
+    "creator_number": 195412
   },
   {
     "name": "Wooden ARKK Machine 2.2",
@@ -3502,7 +3628,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520442,
       "size": 905
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "TQQQ + Crash Commods",
@@ -3582,7 +3711,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553691,
       "size": 894
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 291,
+    "creator_number": 120232
   },
   {
     "name": "Ease Up on the Gas V2a (add a little nitro)",
@@ -3673,7 +3805,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554286,
       "size": 875
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 39,
+    "creator_number": 485
   },
   {
     "name": "Base 2 - FTLT or Bull or Bonds (UVXY)",
@@ -3755,7 +3890,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547778,
       "size": 900
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "V 1.0.0 | 🦠Amoeba | BT JAN 14 2014 | 311.8% AR, 40.5% DD (Dec 12th 2022)",
@@ -3880,7 +4018,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547739,
       "size": 995
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 39,
+    "creator_number": 485
   },
   {
     "name": "☢ V2.11 The Manhattan Project | 6mo 42,000% AR | 9.5% DD",
@@ -3988,7 +4129,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.515063,
       "size": 1029
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "KMLM Switcher of Simon97 - Original",
@@ -4068,7 +4212,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531197,
       "size": 593
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 45,
+    "creator_number": 315953
   },
   {
     "name": "V1 | 🪖🍆 Operation Eggplant | Deez | DO NOT FOLLOW 12OCT2022",
@@ -4143,7 +4290,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53134,
       "size": 1037
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "V1a Simple Portfolio (UVXY) + BB V3.0.4.2A merged with v4 Pops and V1 New SOXL + BB V3.0.4.2a merged with v2 TEC/SOX/HIB Baller - UVXY and V1 New SOXL Baller",
@@ -4274,7 +4424,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543646,
       "size": 905
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "V1a Simple Portfolio (UVXY)",
@@ -4370,7 +4523,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550276,
       "size": 905
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "V1a Simple Portfolio (UVXY) + v4 Pops + BB V3.0.4.2a merged with v2 TEC/SOX/HIB Baller - UVXY and V1 New SOXL Baller",
@@ -4501,7 +4657,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546961,
       "size": 905
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "V 3.0 | ☢️ Beta Baller + TCCC 💊 | Deez, BrianE, HinnomTX, DereckN, Garen, DJKeyhole 🧙‍♂️ | AR: 9335.3%, DD 32.3% - BT date 1DEC19",
@@ -4608,7 +4767,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.516974,
       "size": 1031
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 89,
+    "creator_number": 1128
   },
   {
     "name": "☢️ NASDAQ-X DeETF | $Deez | BT - 14NOV2019 - AR: 346.1% DD: 38.8% - Live",
@@ -4706,7 +4868,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540594,
       "size": 1010
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "V1a Simple Portfolio (UVXY) + v4 Pops + BB V3.0.4.2a",
@@ -4829,7 +4994,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543646,
       "size": 905
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "V 1.0.0 | 🦠 Dividend Slime | 🧪 Proteus 🧬 | Daily | BT March 30 2022 | 2934% AR, 9.7% MD, 48.5 std. dev, 7.36 Sharpe (Dec13-2022)",
@@ -5005,7 +5173,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54829,
       "size": 994
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 39,
+    "creator_number": 485
   },
   {
     "name": "SSO, Energy, Chips, Commodities 🦢",
@@ -5085,7 +5256,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.525926,
       "size": 945
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "TQQQ or not/Pop",
@@ -5168,7 +5342,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.640737,
       "size": 977
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 53,
+    "creator_number": 224774
   },
   {
     "name": "Layer 3: Bull Market (v 1.1) ",
@@ -5249,7 +5426,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545195,
       "size": 1051
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "V1.1.1a| Elon's Walk of Shame | HinnomTX | 237.9% AR | 39% DD | Dec2012-Dec2022 Replace TQQQ, QID, and SQQQ with SOXL and SOXS",
@@ -5333,7 +5513,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.496447,
       "size": 985
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "V1a TQQQ or not - Replace UVXY w/ SOXS",
@@ -5410,7 +5593,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.638889,
       "size": 900
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "TQQQ Daily 60d Bond Trend, 2d Bond Trend, Drawdown, Vix",
@@ -5491,7 +5677,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545377,
       "size": 1168
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 88,
+    "creator_number": 1297
   },
   {
     "name": "Nuclear Energy with Feaver Frontrunner V5 | BT 2022-03-24",
@@ -5577,7 +5766,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.477528,
       "size": 534
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 37,
+    "creator_number": 330576
   },
   {
     "name": "Commander BND V2 | 4 Trade Days / Year | Garen Mod",
@@ -5672,7 +5864,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495202,
       "size": 1042
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "V2 | YINN-YANG Roller Coaster | DereckN",
@@ -5750,7 +5945,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549822,
       "size": 562
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "BB V3.0.4.2a merged with v2 TEC/SOX/HIB Baller - UVXY and V1 New SOXL Baller",
@@ -5866,7 +6064,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510903,
       "size": 963
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "QLD For The Long Term (62% APY 38.7% DD) Since Apr 2007",
@@ -5945,7 +6146,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546943,
       "size": 916
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Monthly Mega-Cap V2 | MA of return + cumulative return | Pskonejott",
@@ -6048,7 +6252,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527418,
       "size": 1003
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 63,
+    "creator_number": 247388
   },
   {
     "name": "Papertesting //  𝓩𝓪𝓶-I-am | eQWrFo9iUgOYTkFHTtbt ( Dancing between Coin and Nvda)",
@@ -6128,7 +6335,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.474383,
       "size": 527
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 17,
+    "creator_number": 302526
   },
   {
     "name": "Protected Leverage 3x Oct 2011 83.1% CAGR 67.6% DD  Leveraged S&P 500 / NASDAQ v1",
@@ -6212,7 +6422,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535441,
       "size": 1044
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 65,
+    "creator_number": 1357
   },
   {
     "name": "☢ V3a The Manhattan Project |  BB V3.0.4.2a merged with TQQQ FTLT V4.2 | V2 Sideways Market Mod Below the SPY 200d SMA | FINAL | DereckN Replace TQQQ and SQQQ with SOXL and SOXS | Replace 'A Better QQQ' Pietros Maneos |",
@@ -6328,7 +6541,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53276,
       "size": 931
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 126,
+    "creator_number": 1329
   },
   {
     "name": "Nasdy Soxx Machine V1.0 | Deez | 7JUL2023",
@@ -6426,7 +6642,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529274,
       "size": 854
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "Rising Rates with Vol Switch | KYLE MOD + Jefe",
@@ -6510,7 +6729,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536534,
       "size": 958
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 114,
+    "creator_number": 411
   },
   {
     "name": "SPY - Bull or Hedge",
@@ -6588,7 +6810,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547529,
       "size": 1052
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "Simple Beta Baller Signal | IEF>IBTK (Other IBT*, SPTI ,SCHQ are related) & SHY>SBND (IBTF, ITBG, ITBE are related)",
@@ -6665,7 +6890,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519608,
       "size": 1020
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 89,
+    "creator_number": 1128
   },
   {
     "name": "V2.1a Holy Grail Simplified",
@@ -6756,7 +6984,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558223,
       "size": 833
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 42,
+    "creator_number": 1816
   },
   {
     "name": "V 1.0 | ☢️☢️☢️ WTF-a-Tron | Deez | UTEN by SolarianKnight | AR: 208251.4%, 17.2% DD",
@@ -6830,7 +7061,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54638,
       "size": 884
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "V1a Magic Internet Money (Base 2 - FTLT)",
@@ -6915,7 +7149,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532646,
       "size": 873
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "Simons KMLM Switcher | SimplyGreen | RSI Buy/Sell V2",
@@ -7003,7 +7240,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549565,
       "size": 575
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 45,
+    "creator_number": 315953
   },
   {
     "name": "The Four Horsemen of the Apocalypse",
@@ -7107,7 +7347,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561006,
       "size": 795
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "(C - F) TECL KMLM switcher (single pops) MonkeyBusiness  WM74| (976/29%MDD) 72%STDev",
@@ -7191,7 +7434,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528302,
       "size": 583
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 183,
+    "creator_number": 1278
   },
   {
     "name": "Believe in Big Tech",
@@ -7348,7 +7594,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.638889,
       "size": 900
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "UPRO FTLT",
@@ -7429,7 +7678,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546131,
       "size": 672
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "10d BND vs. 10d SPHB",
@@ -7503,7 +7755,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.698895,
       "size": 724
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Risk On or Risk Off Leveraged S&P 500 / NASDAQ | 59.7% AR | 28.3% DD | 2011-22 | HinnomTX mod",
@@ -7586,7 +7841,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507663,
       "size": 1044
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 31,
+    "creator_number": 1358
   },
   {
     "name": "?? BB-XM 1.z ||| Deez ||| 14JUN2023",
@@ -7666,7 +7924,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529274,
       "size": 854
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "smarter TQQQ - longer backtest period",
@@ -7741,7 +8002,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542457,
       "size": 1213
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 327,
+    "creator_number": 1486
   },
   {
     "name": "V 1.1 | 📈 Levered S&P 10 Actively Traded | Deez | PROD",
@@ -7845,7 +8109,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536133,
       "size": 1024
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "S&P Symphony w/ Leverage (101% RR/28.3% DD)",
@@ -7925,7 +8192,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551365,
       "size": 769
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "QQQ - Bull or Hedge",
@@ -8003,7 +8273,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544677,
       "size": 1052
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "[PUB] WAM + Colonel Sanders [RSI 20d SPY TFLO]",
@@ -8094,7 +8367,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536756,
       "size": 857
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 31,
+    "creator_number": 1358
   },
   {
     "name": "Beat the Market (since 2002)",
@@ -8168,7 +8444,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556962,
       "size": 1027
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 255,
+    "creator_number": 2067
   },
   {
     "name": "Jason's Overcompensating Safety Checks for TQQQs | Happier Wife Version (public)",
@@ -8291,7 +8570,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561102,
       "size": 581
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 52,
+    "creator_number": 277597
   },
   {
     "name": "TQQQ or not/Pop + Volatility checks",
@@ -8366,7 +8648,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.58209,
       "size": 603
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 45,
+    "creator_number": 315953
   },
   {
     "name": "(C) KMLM / Holy / Sector",
@@ -8490,7 +8775,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530612,
       "size": 98
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 183,
+    "creator_number": 1278
   },
   {
     "name": "Bitcoin Strategy by Derecknielsen (Under Construction)",
@@ -8566,7 +8854,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.466135,
       "size": 1004
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 268,
+    "creator_number": 1037
   },
   {
     "name": "BTC Roths |  Deez | 3JUL2023",
@@ -8649,7 +8940,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.457831,
       "size": 166
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "V2 BWC: Ultimate Frontrunner  -> KMLM Super Long Block Rotator WM74 + Wash",
@@ -8775,7 +9069,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53598,
       "size": 403
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 40,
+    "creator_number": 287635
   },
   {
     "name": "Believe in Big Tech with Down Protection",
@@ -8855,7 +9152,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510932,
       "size": 869
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 216,
+    "creator_number": 117607
   },
   {
     "name": "The Anti-ESG Portfolio",
@@ -9011,7 +9311,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553616,
       "size": 401
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 104,
+    "creator_number": 275910
   },
   {
     "name": "Hedged Sector Rotator ",
@@ -9127,7 +9430,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.582192,
       "size": 584
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 12,
+    "creator_number": 308951
   },
   {
     "name": "Buy the Dips: Nasdaq 100",
@@ -9287,7 +9593,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531646,
       "size": 553
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 357,
+    "creator_number": 398762
   },
   {
     "name": "Dip Buying Tech Below 10d RSI of 30 using XLP as the \"cash\" position and XLK as the \"tech\" etf to backtest through the dot com crash",
@@ -9362,7 +9671,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551393,
       "size": 1041
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "V3.0.4.2 | ☢️ Beta Baller + TCCC 💊 | Deez, BrianE, HinnomTX, DereckN, Garen, DJKeyhole 🧙‍♂️, comrade, WaywardSon, zyzz | 2012 Backtestable",
@@ -9468,7 +9780,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507114,
       "size": 984
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 31,
+    "creator_number": 1358
   },
   {
     "name": "TQQQ/SQQQ",
@@ -9544,7 +9859,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534994,
       "size": 843
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "The Sandy Dragon",
@@ -9705,7 +10023,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.538223,
       "size": 968
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 14,
+    "creator_number": 1188
   },
   {
     "name": "ugl ftlt",
@@ -9779,7 +10100,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54646,
       "size": 452
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 97,
+    "creator_number": 281376
   },
   {
     "name": "NOVA | KMLM switcher | Crypto Juice (single pops) | (public)",
@@ -9948,7 +10272,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.46988,
       "size": 166
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 9,
+    "creator_number": 309423
   },
   {
     "name": "QLD For The Long Term",
@@ -10025,7 +10352,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.567807,
       "size": 789
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "Feaver Frontrunner V3>KMLM | 2.1 XLK RSI KMLM 20d SMA Switcher  WM 74",
@@ -10111,7 +10441,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551786,
       "size": 560
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 40,
+    "creator_number": 287635
   },
   {
     "name": "$RB V1.3 | Fund Surfing | Michael B | double pop bots | 01-29-11 | VXX edition | SHARED",
@@ -10195,7 +10528,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.513138,
       "size": 647
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 4,
+    "creator_number": 229
   },
   {
     "name": "OB OS with Metals (257,33,2011)",
@@ -10278,7 +10614,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.571429,
       "size": 420
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 70,
+    "creator_number": 346894
   },
   {
     "name": "The Not Boring: Rising Rates with Vol Switch",
@@ -10473,7 +10812,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547213,
       "size": 879
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 31,
+    "creator_number": 1358
   },
   {
     "name": "SPY Avoid All Market Crashes",
@@ -10559,7 +10901,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.562361,
       "size": 898
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Single condition test",
@@ -10664,7 +11009,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.816116,
       "size": 968
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "Simon | KMLM switcher | Simon Shorts Ed. + MbM | (single pops)| BT 4/13/22 ",
@@ -10760,7 +11108,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.515464,
       "size": 194
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 2,
+    "creator_number": 279504
   },
   {
     "name": "Pals Minor Spell of Summon Money",
@@ -10876,7 +11227,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530184,
       "size": 381
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 55,
+    "creator_number": 285366
   },
   {
     "name": "Holy Grail | KMLM | Simplified | No FR | Longer backtest",
@@ -10955,7 +11309,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.590361,
       "size": 415
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 99,
+    "creator_number": 340531
   },
   {
     "name": "Pick the Trending Sector",
@@ -11117,7 +11474,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550889,
       "size": 619
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 4,
+    "creator_number": 229
   },
   {
     "name": "New Age 60/40 - Replace TQQQ FTLT w/ v4 Pops",
@@ -11254,7 +11614,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560316,
       "size": 887
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "Pareto's Portfolio (Publication Edition)",
@@ -11385,7 +11748,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543962,
       "size": 853
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 56,
+    "creator_number": 194345
   },
   {
     "name": "v2 TEC/SOX/HIB Baller - UVXY",
@@ -11481,7 +11847,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.478712,
       "size": 963
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 25,
+    "creator_number": 228
   },
   {
     "name": "Super Semiconductors | Dereck Nielsen",
@@ -11584,7 +11953,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544048,
       "size": 840
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Copy Warren Buffett",
@@ -11753,7 +12125,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.588502,
       "size": 661
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Simple 20d BND vs 60d SH (Public)",
@@ -11832,7 +12207,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.593368,
       "size": 573
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 92,
+    "creator_number": 285367
   },
   {
     "name": "Top Cap by MA + RSI ETF Hedge | Deez |  (+179%) Back test from 18JUN2015 ",
@@ -11916,7 +12294,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.493373,
       "size": 679
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "Lever Up S&P with a Bond Hedge",
@@ -12139,7 +12520,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555725,
       "size": 655
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 115,
+    "creator_number": 1257
   },
   {
     "name": "Basic Portfolio | 2011-09-13",
@@ -12237,7 +12621,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.570543,
       "size": 645
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 84,
+    "creator_number": 286777
   },
   {
     "name": "The Collection | 5.10.26",
@@ -12392,7 +12779,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531915,
       "size": 141
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 115,
+    "creator_number": 1257
   },
   {
     "name": "Stoic Finance Presents: Inflation Spiral Hedge",
@@ -12559,7 +12949,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.521204,
       "size": 731
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 129,
+    "creator_number": 981
   },
   {
     "name": "2007 @ 2.0+ Sharp ETF's combined equal WM74",
@@ -12658,7 +13051,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553229,
       "size": 573
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 40,
+    "creator_number": 287635
   },
   {
     "name": "Four Corners | No Leverage",
@@ -12740,7 +13136,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526678,
       "size": 581
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 84,
+    "creator_number": 286777
   },
   {
     "name": "Spread Across the Market",
@@ -12973,7 +13372,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.493612,
       "size": 861
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "Sector Portfolio",
@@ -13085,7 +13487,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.582278,
       "size": 316
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 97,
+    "creator_number": 281376
   },
   {
     "name": "Cyber Punk | Deez | 17JUN2023",
@@ -13172,7 +13577,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.475904,
       "size": 166
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "Chicken & Fried Rice (120.6% RR, 14.3% MD, 20.2% SD, 2022 BT)",
@@ -13350,7 +13758,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.541555,
       "size": 373
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 121,
+    "creator_number": 276520
   },
   {
     "name": "VIX Mid-Term Futures: SPY RSI predicts VIX (3 tickers)",
@@ -13433,7 +13844,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.579681,
       "size": 502
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 153,
+    "creator_number": 304309
   },
   {
     "name": "[watch] Beta Baller Reloaded V1.slunt | Deez | 9JUN2023",
@@ -13512,7 +13926,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.512252,
       "size": 857
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "T2 Compares EQT/COM/EM/BND (44.3% RR, 20.9% MD, 19.7% SD, 2009 BT)",
@@ -13601,7 +14018,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.570707,
       "size": 396
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 121,
+    "creator_number": 276520
   },
   {
     "name": "Copy the Dragon Portfolio",
@@ -14087,7 +14507,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.483871,
       "size": 31
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 19,
+    "creator_number": 171782
   },
   {
     "name": "Combo 10 General FrankRound's Chicken & Fried Rice V0.7 (96,11,2012)",
@@ -14192,7 +14615,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559524,
       "size": 420
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 70,
+    "creator_number": 346894
   },
   {
     "name": "10d RSI SPY v CORP",
@@ -14266,7 +14692,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.657143,
       "size": 385
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 19,
+    "creator_number": 171782
   },
   {
     "name": "\"We know this works. We just get greedy.\"",
@@ -14342,7 +14771,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544335,
       "size": 406
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 12,
+    "creator_number": 308951
   },
   {
     "name": "Diversification at its Best",
@@ -14512,7 +14944,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.494737,
       "size": 665
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 10,
+    "creator_number": 286974
   },
   {
     "name": "Copy Ray Dalio",
@@ -14668,7 +15103,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.481132,
       "size": 424
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 70,
+    "creator_number": 346894
   },
   {
     "name": "Hedgefundies Refined: Leveraged Stocks and Bonds with a Hedge",
@@ -14920,7 +15358,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 230
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 97,
+    "creator_number": 281376
   },
   {
     "name": "Black Swan Catcher Combos V2.0",
@@ -15033,7 +15474,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.752294,
       "size": 327
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 19,
+    "creator_number": 171782
   },
   {
     "name": "Rain's Unified \"Best Signals\"",
@@ -15127,7 +15571,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535849,
       "size": 265
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 62,
+    "creator_number": 398662
   },
   {
     "name": "Safe Sectors or Bonds (29,32,1999)",
@@ -15206,7 +15653,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.471264,
       "size": 261
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "Ride the Oil Trend",
@@ -15360,7 +15810,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.541414,
       "size": 495
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 104,
+    "creator_number": 275910
   },
   {
     "name": "3. ? SOXX RSI Machine | Deez | 3YR-BT: AR 391.9% DD: 52.0% | 15NOV2022",
@@ -15444,7 +15897,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.496487,
       "size": 854
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "Hedgefundies: Leveraged Stocks and Bonds",
@@ -15593,7 +16049,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.501529,
       "size": 327
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 2,
+    "creator_number": 279504
   },
   {
     "name": "Signal Surfer",
@@ -15667,7 +16126,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495708,
       "size": 466
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 94,
+    "creator_number": 363466
   },
   {
     "name": "V7 BWC: This is how I Beta Ball (Lottery Tickets)",
@@ -15813,7 +16275,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.465324,
       "size": 447
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 28,
+    "creator_number": 153793
   },
   {
     "name": "Gleezy's Garen y Vox | Deez | 25OCT2024",
@@ -15887,7 +16352,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.496032,
       "size": 504
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "TMF Momentum",
@@ -15963,7 +16431,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.785714,
       "size": 700
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "Sideways Market Mod Below the SPY 200d SMA | FINAL | DereckN",
@@ -16051,7 +16522,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548098,
       "size": 447
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "₿ Magic Internet Money + Bitcoin Strategy",
@@ -16132,7 +16606,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.454128,
       "size": 436
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 31,
+    "creator_number": 1358
   },
   {
     "name": "V1.0.1 | Love FNGU, SVXY Jedi | Trades Weekly | HTX",
@@ -16216,7 +16693,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.471074,
       "size": 121
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 31,
+    "creator_number": 1358
   },
   {
     "name": "Opus-12",
@@ -16584,7 +17064,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546763,
       "size": 417
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "TQQQ FTLT | Full Package | Diceroll Group | Shorter Backtest v2 [FTL]",
@@ -16713,7 +17196,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549751,
       "size": 402
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 52,
+    "creator_number": 277597
   },
   {
     "name": "Growth Blend v2.2 RL",
@@ -16864,7 +17350,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553247,
       "size": 385
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 162,
+    "creator_number": 84
   },
   {
     "name": "TQQQ For The Long Term V2 (226.7% RR/46.1% Max DD)",
@@ -16942,7 +17431,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549953,
       "size": 1071
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 116,
+    "creator_number": 28
   },
   {
     "name": "V1b 15/15 BB + v4 Pops - K-1  Free ",
@@ -17023,7 +17515,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.620813,
       "size": 836
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "200d MA 3x Leverage",
@@ -17100,7 +17595,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556757,
       "size": 925
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "V3.0.4.5 | ☢️ Beta Baller + TCCC 💊 | Deez, BrianE, HinnomTX, DereckN, Garen, DJKeyhole 🧙‍♂️, comrade, WaywardSon, zyzz, Belcampo69 | BT: 01 Nov 2011",
@@ -17207,7 +17705,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.509948,
       "size": 955
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 112,
+    "creator_number": 237974
   },
   {
     "name": "REINVEST [12/30/22 Invested] [BETA] V4.1.2 | A Better \"LETF minimum drawdown\" | DJKeyhole 🧙‍♂️ | Apollo",
@@ -17335,7 +17836,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526477,
       "size": 982
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 89,
+    "creator_number": 1128
   },
   {
     "name": "V3.1 TQQQ For The Long Term | Garen Mod | https://www.investorcollab.com",
@@ -17414,7 +17918,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546784,
       "size": 1026
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "Inverse of [DEV] ☢️ Beta Baller v0.21 - $Deez | OCT22",
@@ -17491,7 +17998,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530512,
       "size": 1016
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 16,
+    "creator_number": 25
   },
   {
     "name": "best rebalancer | Deez | ",
@@ -17575,7 +18085,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.46988,
       "size": 166
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "Anti-chop QLD For The Long Term",
@@ -17652,7 +18165,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557816,
       "size": 934
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 7,
+    "creator_number": 1289
   },
   {
     "name": "Sometimes TQQQ v2",
@@ -17735,7 +18251,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555738,
       "size": 610
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 137,
+    "creator_number": 222378
   },
   {
     "name": "The Gold Digger",
@@ -17810,7 +18329,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.517857,
       "size": 112
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 187,
+    "creator_number": 326
   },
   {
     "name": "What More Do You Need?",
@@ -17890,7 +18412,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543689,
       "size": 309
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 32,
+    "creator_number": 848
   },
   {
     "name": "001 half-low catch / 0.50% SLIPPAGE s90 50/40 maxDD (648/30 s04-02-24) 2.89sh 79.8sd",
@@ -17996,7 +18521,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.52,
       "size": 200
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 71,
+    "creator_number": 223390
   },
   {
     "name": "miners ",
@@ -18092,7 +18620,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.344828,
       "size": 174
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 440,
+    "creator_number": 380003
   },
   {
     "name": "Reversion Lever CAGR Optimization w/ Python",
@@ -18190,7 +18721,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 124
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 345,
+    "creator_number": 252538
   },
   {
     "name": "Reversion Lever CAGR Optimization w/ Python",
@@ -18288,7 +18822,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527273,
       "size": 165
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 512,
+    "creator_number": 282278
   },
   {
     "name": "mystocks FTLT 21D CUM RET  ",
@@ -18395,7 +18932,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.458716,
       "size": 218
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 535,
+    "creator_number": 233583
   },
   {
     "name": "Chom66x Bach 3.0 (Flow State Alpha)",
@@ -18515,7 +19055,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.571429,
       "size": 210
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 521,
+    "creator_number": 426598
   },
   {
     "name": "Chom66x Beethoven 6.6 (Flow State Alpha)",
@@ -18642,7 +19185,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.562814,
       "size": 199
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 521,
+    "creator_number": 426598
   },
   {
     "name": "good 'nough",
@@ -18780,7 +19326,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.580645,
       "size": 217
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 335,
+    "creator_number": 308028
   },
   {
     "name": "Vamsi's uncorrelated strategy combo",
@@ -18879,7 +19428,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529915,
       "size": 117
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 472,
+    "creator_number": 416552
   },
   {
     "name": "Pencil's Down V4 | 6.15.26",
@@ -19031,7 +19583,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547009,
       "size": 117
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 115,
+    "creator_number": 1257
   },
   {
     "name": "Rolling Momentum Shifter",
@@ -19127,7 +19682,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.490683,
       "size": 161
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 512,
+    "creator_number": 282278
   },
   {
     "name": "line go up",
@@ -19320,7 +19878,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.517241,
       "size": 87
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 335,
+    "creator_number": 308028
   },
   {
     "name": "Group \"Stuff",
@@ -19407,7 +19968,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.466346,
       "size": 416
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 389,
+    "creator_number": 229372
   },
   {
     "name": "000006 qqqRSI s12 50% maxDD composer version (432/47) 2.67sh 71.7sd s04-02-24",
@@ -19494,7 +20058,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.57971,
       "size": 69
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 71,
+    "creator_number": 223390
   },
   {
     "name": "Custom Exposures",
@@ -19581,7 +20148,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.472222,
       "size": 504
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 243,
+    "creator_number": 280393
   },
   {
     "name": "The Futurist | Gobi",
@@ -19696,7 +20266,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495918,
       "size": 490
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 12,
+    "creator_number": 308951
   },
   {
     "name": "KMLM TQQQ Test",
@@ -19772,7 +20345,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553398,
       "size": 412
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 324,
+    "creator_number": 330663
   },
   {
     "name": "(B) FTL Starburst | Interstellar Mods (519/20%MDD) Since 2024",
@@ -19921,7 +20497,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.523196,
       "size": 388
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 183,
+    "creator_number": 1278
   },
   {
     "name": "Popped Total Market Trent 1",
@@ -20022,7 +20601,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55914,
       "size": 558
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 341,
+    "creator_number": 254198
   },
   {
     "name": "Strat That Shall Not Be Named",
@@ -20110,7 +20692,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535842,
       "size": 558
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 341,
+    "creator_number": 254198
   },
   {
     "name": "Holy Grail Revamped | Strategy: VIXY Cumulative Return Threshold",
@@ -20191,7 +20776,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535262,
       "size": 553
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 37,
+    "creator_number": 330576
   },
   {
     "name": "Leveraged High Yield Tracker / Curved",
@@ -20266,7 +20854,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536998,
       "size": 473
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 292,
+    "creator_number": 295525
   },
   {
     "name": "Fund Surfing w/ Safe Sectors Compilation 2.4",
@@ -20349,7 +20940,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551724,
       "size": 232
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 320,
+    "creator_number": 222021
   },
   {
     "name": "Volatility Short-Term (SPY RSI + Vixation Strategies) (SVIX VXX BIL)",
@@ -20434,7 +21028,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.576733,
       "size": 404
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 153,
+    "creator_number": 304309
   },
   {
     "name": "Sinopanic | Curved",
@@ -20514,7 +21111,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528053,
       "size": 303
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 292,
+    "creator_number": 295525
   },
   {
     "name": "Mining Leads Commodities (and thus bonds / inflation)",
@@ -20731,7 +21331,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540909,
       "size": 440
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 369,
+    "creator_number": 1155
   },
   {
     "name": "Commodities/Bonds - Weekly",
@@ -20819,7 +21422,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561305,
       "size": 889
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 353,
+    "creator_number": 612
   },
   {
     "name": "Vigilante Bio - Mach BETA 3yr",
@@ -20896,7 +21502,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519651,
       "size": 229
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 503,
+    "creator_number": 384459
   },
   {
     "name": "Conservative - Sector Rotation",
@@ -20998,7 +21607,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.569444,
       "size": 216
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 509,
+    "creator_number": 311332
   },
   {
     "name": "IC Volatility Focus",
@@ -21148,7 +21760,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.571429,
       "size": 567
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 56,
+    "creator_number": 194345
   },
   {
     "name": "[UAV] Approach 2 Gen IV Nuclear",
@@ -21225,7 +21840,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.451064,
       "size": 470
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 13,
+    "creator_number": 191364
   },
   {
     "name": "Minimized Drawdown Strategy",
@@ -21304,7 +21922,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.444037,
       "size": 545
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 361,
+    "creator_number": 326039
   },
   {
     "name": "Simple Beta Baller Signal 80% + /Thread 20% | Deez | IEF>IBTK (Other IBT*, SPTI ,SCHQ are related) & SHY>SBND (IBTF, ITBG, ITBE are related)",
@@ -21385,7 +22006,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.523232,
       "size": 495
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 5,
+    "creator_number": 1080
   },
   {
     "name": "TSLA Optimized Profit Strategy",
@@ -21471,7 +22095,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.450575,
       "size": 435
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 403,
+    "creator_number": 150187
   },
   {
     "name": "Colin's BTC Strategy",
@@ -21548,7 +22175,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.50469,
       "size": 533
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 361,
+    "creator_number": 326039
   },
   {
     "name": "zoop's Frontrunner",
@@ -21625,7 +22255,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.460317,
       "size": 63
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "Triple Accelerator",
@@ -21695,7 +22328,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.505747,
       "size": 87
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "The Gold Miner (Original)",
@@ -21770,7 +22406,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.444444,
       "size": 72
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": "zoop",
+    "creator_sw": 49,
+    "creator_number": 184672
   },
   {
     "name": "CT26 3x leveraged switcher",
@@ -21851,7 +22490,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546374,
       "size": 593
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 584,
+    "creator_number": 151416
   },
   {
     "name": "The Holier Grail (NMB Cleaned)",
@@ -21929,7 +22571,10 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552007,
       "size": 1096
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 581,
+    "creator_number": 445620
   },
   {
     "name": "Long term (tested to end 2008) risk on risk off algo - basic etfs",
@@ -22023,6 +22668,9 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561739,
       "size": 575
     },
-    "record_date": "2026-12-02"
+    "record_date": "2026-12-02",
+    "creator_name": null,
+    "creator_sw": 369,
+    "creator_number": 1155
   }
 ];

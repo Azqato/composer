@@ -276,8 +276,8 @@
       { key: 'watchers', label: 'Watchers', type: 'number' },
       { key: 'remixes', label: 'Remixes', type: 'number' },
       { key: 'node_count', label: 'Size (Nodes)', type: 'number' },
-      // Composer publishes only an opaque creator id, no name, so each creator
-      // is labelled by their best-known symphony (see buildCreatorIndex).
+      // Composer publishes only an opaque creator id, so each creator is labelled
+      // by an Atlas name, a solarwolf number or Composer's number (see buildCreatorIndex).
       { key: 'creator', label: 'Creator', type: 'creator' },
       // Reads last_market_days_holdings, which is a snapshot of the positions
       // held on the last market day of the backtest, as of this row's
@@ -485,30 +485,48 @@
       return e._search;
     }
 
-    // ---- Creators (V2.9) ----
-    // creator id -> { label, entries }. The label is the creator's best-known
-    // symphony: the one with the most watchers, ties broken by name.
+    // ---- Creators (V2.9, labels V2.11) ----
+    // creator id -> { label, rank, name, sw, number, entries }. Composer publishes
+    // only an opaque id, so the label follows the owner's priority order
+    // (docs/PRD.md V2.11): a name set by hand in Atlas (creator_name), else the
+    // solarwolf database's short number (creator_sw), else Composer's own numeric
+    // id (creator_number). build_creator_labels.py writes all three onto every row.
     let creatorIndex = new Map();
     function buildCreatorIndex() {
       creatorIndex = new Map();
       dbEntries.forEach(e => {
         if (!e.creator) return;
         if (!creatorIndex.has(e.creator)) creatorIndex.set(e.creator, { entries: [] });
-        creatorIndex.get(e.creator).entries.push(e);
+        const c = creatorIndex.get(e.creator);
+        c.entries.push(e);
+        if (c.name == null && e.creator_name) c.name = e.creator_name;
+        if (c.sw == null && typeof e.creator_sw === 'number') c.sw = e.creator_sw;
+        if (c.number == null && typeof e.creator_number === 'number') c.number = e.creator_number;
       });
-      creatorIndex.forEach(c => {
+      creatorIndex.forEach((c, id) => {
         c.entries.sort((a, b) => (b.watchers || 0) - (a.watchers || 0)
           || String(a.name || '').localeCompare(String(b.name || '')));
-        const top = c.entries[0];
-        const more = c.entries.length - 1;
-        c.label = `Creator of ${top.name || top.symphony_id}` + (more ? ` (+${more} more)` : '');
+        // rank orders the filter list: names, then solarwolf numbers, then Composer numbers.
+        if (c.name) { c.label = c.name; c.rank = [0, 0, c.name]; }
+        else if (c.sw != null) { c.label = String(c.sw); c.rank = [1, c.sw, '']; }
+        else if (c.number != null) { c.label = String(c.number); c.rank = [2, c.number, '']; }
+        else { c.label = id; c.rank = [3, 0, id]; }
       });
     }
     function creatorOptionsHtml(selected) {
       return Array.from(creatorIndex.entries())
-        .sort((a, b) => b[1].entries.length - a[1].entries.length || a[1].label.localeCompare(b[1].label))
+        .sort((a, b) => a[1].rank[0] - b[1].rank[0] || a[1].rank[1] - b[1].rank[1]
+          || String(a[1].rank[2]).localeCompare(String(b[1].rank[2])))
         .map(([id, c]) => `<option value="${escapeHtml(id)}"${id === selected ? ' selected' : ''}>${escapeHtml(c.label)}</option>`)
         .join('');
+    }
+    // "zoop · Solarwolf #49 · Composer #184672": the label plus every number known.
+    function creatorDetail(c) {
+      const parts = [];
+      if (c.name) parts.push(escapeHtml(c.name));
+      if (c.sw != null) parts.push(`Solarwolf #${c.sw}`);
+      if (c.number != null) parts.push(`Composer #${c.number}`);
+      return parts.join(' &middot; ');
     }
 
     const allFilterController = createFilterController({
@@ -1759,6 +1777,8 @@
       html += detailFact('Size (Nodes)', count(e.node_count));
       html += detailFact('Created', date(e.created_date));
       html += detailFact('Logic Last Changed', date(e.logic_changed || e.oos_date));
+      const creator = e.creator && creatorIndex.get(e.creator);
+      if (creator) html += detailFact('Creator', creatorDetail(creator));
       if (e.remixed_from) {
         const src = entryById.get(e.remixed_from);
         const link = src
