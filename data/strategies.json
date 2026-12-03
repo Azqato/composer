@@ -6459,5 +6459,135 @@
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and each holdings share comes from evaluating this strategy's own symphony tree over those closes, on the first trading day of each month. Where a window quotes what the reconstruction gained or lost, that is the modelled path of those holdings with no fees, no slippage and trades at the close. The reconstruction starts in March 2010, so it does not cover the record's first three years or the 2008 oil collapse; over the years since the logic was last changed it closely matches Composer's own out-of-sample figures. Its figures are best read as ranking the regimes, not as returns."
+  },
+  {
+    "slug": "copy-david-swensen",
+    "name": "Copy David Swensen",
+    "symphony_url": "https://app.composer.trade/symphony/u4G9ZR0PQzMcg1oJlUVu/details",
+    "symphony_id": "u4G9ZR0PQzMcg1oJlUVu",
+    "annualized_rate_of_return": 0.07536501676662843,
+    "max_drawdown": -0.25505030439278153,
+    "cumulative_return": 2.150525,
+    "calmar_ratio": 0.29549079326157207,
+    "sharpe_ratio": 0.6843899777584518,
+    "standard_deviation": 0.11609003062302818,
+    "min": -0.08791461613888041,
+    "mean": 0.00031528116458758823,
+    "median": 0.0006198166327766597,
+    "max": 0.05442384297775704,
+    "trailing_one_month_return": -0.025425354144716583,
+    "trailing_three_month_return": -0.04843389257974595,
+    "trailing_one_year_return": 0.05955061016582053,
+    "backtest_days": 3979,
+    "description": "Copy David Swensen is published on Composer without a named creator. Its own description says it embodies the philosophy of David Swensen, Yale's former chief investment officer, and was adapted into a symphony by Composer. It holds six funds at fixed weights, rebalanced monthly: 30% US stocks, 15% international stocks, 5% emerging markets, 20% real estate, 15% inflation-protected Treasuries and 15% intermediate Treasuries. On 2 December 2026 it was the twenty-eighth most-watched symphony in this site's database. It suits someone who wants a broad, hands-off mix and accepts trailing US stocks when they lead.",
+    "tags": [
+      "static-allocation"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Copy David Swensen follows the model portfolio Swensen set out for individual investors: mostly stocks, spread across countries and real estate, with a bond sleeve split between ordinary and inflation-protected Treasuries. It holds 30% VTI (the whole US stock market), 15% VXUS (stocks outside the US), 5% VWO (emerging markets), 20% VNQ (US real estate investment trusts), 15% TIP (inflation-protected Treasuries) and 15% VGIT (intermediate Treasuries), and resets those weights each month. There are no signals: the mix is the strategy. Seventy percent of it is in stocks or real estate.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from February 2011 matches the record almost exactly. Its main finding is that the diversification away from US stocks cost return in these years: VTI did about 13.1% a year, while VXUS did about 5.9%, VWO 3.6% and VNQ 7.4%. As a result the portfolio did about 7.5% a year against 9.2% for a 60/40 mix of SPY and BND, with slightly more volatility. It trailed that 60/40 mix both before 2022 and after. Its worst fall came in the COVID crash, when real estate fell hardest, and it was back at its old peak by August 2020."
+    ],
+    "how_it_works": [
+      "The tree is a single fixed-weight block with six assets: VTI at 30%, VXUS at 15%, VWO at 5%, VNQ at 20%, TIP at 15% and VGIT at 15%. Composer counts the tree at 8 nodes.",
+      "The rebalance setting is monthly. On the first trading day of each month the weights are reset to their targets; in between they drift. The symphony's own description says it is rebalanced daily, but the tree is set to monthly. It makes little difference: rebalancing daily, monthly, quarterly or yearly all gave between about 7.5% and 7.6% a year in our reconstruction.",
+      "VXUS already includes emerging markets, so the 5% in VWO adds to exposure the portfolio partly holds already. Without VWO, or without VXUS, our reconstruction returned about 7.7% a year, almost the same as with them."
+    ],
+    "signals": [
+      {
+        "name": "Six-Fund Fixed Allocation",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "30% VTI, 15% VXUS, 5% VWO, 20% VNQ, 15% TIP and 15% VGIT at all times, give or take a month of drift. No signal changes these weights; they are the strategy."
+      },
+      {
+        "name": "Monthly Rebalance",
+        "tag": "static-allocation",
+        "type": "Composition",
+        "indicator": [],
+        "description": "On the first trading day of each month the weights are reset to target, trimming whatever rose most and adding to whatever fell."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Conservative",
+      "leverage": "None. Six plain Vanguard and iShares index funds.",
+      "hedge": "Only the 30% bond sleeve. Intermediate and inflation-protected Treasuries soften a stock fall but rarely rise much during one, and in 2022 they fell alongside stocks.",
+      "concentration": "Broad. The largest single exposure is US stocks at 30%, and the 20% in real estate is the heaviest tilt: REITs fell 41.5% in the COVID crash window, more than any other holding.",
+      "signal": "There is no signal. The weights never change except through drift and the monthly reset.",
+      "backtest_limits": "The record starts in 2011, when VXUS launched, so it has no 2008-style crisis. Those years were dominated by US stocks, the one region this portfolio deliberately holds less of. The logic was last changed on 13 February 2022."
+    },
+    "author_note": "The symphony's own description reads: 'Well-diversified, equity-oriented, and rebalanced frequently. This strategy embodies the investing philosophy of the late, great David Swensen, the former chief investment officer of Yale University. It's made up of stocks, bonds, and real estate and rebalanced daily. The strategy was developed by David Swensen and adapted into a symphony by Composer.' The tree itself rebalances monthly. Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Hold 70% in US, international and emerging-market stocks and real estate, and 30% in ordinary and inflation-protected Treasuries, reset monthly. In our reconstruction from February 2011 it did about 7.5% a year against 9.2% for a 60/40 mix of SPY and BND. It does best when markets outside the US and real estate rally with US stocks, and lags when US stocks lead alone.",
+      "works_well_in": [
+        "Broad global rallies. In 2012 it gained 12.6% while a 60/40 mix gained 9.9%, with every stock and real estate fund up about 15%.",
+        "Real estate rallies. In 2021 it gained 18.2% against 16.9% for 60/40, with VNQ up 45.3%.",
+        "Corrections. In the late 2018 selloff it lost 10.1% while SPY fell 19.2%, and in the 2025 spring drawdown it lost 10.3% while SPY fell 18.8%.",
+        "Recoveries. Through the COVID recovery it gained 34.9%, level with 60/40's 34.5%."
+      ],
+      "struggles_in": [
+        "Bull markets led by US stocks. In 2024 it gained 10.1% while SPY gained 25.6%, and in 2013 it gained 8.5% while SPY gained 29.0%.",
+        "Crashes that hit real estate. Across the COVID crash it lost 25.4% while 60/40 lost 21.0%, with VNQ down 41.5%.",
+        "Rising interest rates. Across the 2022 decline it lost 23.1% while 60/40 lost 20.5%; its bonds and real estate both fell.",
+        "Years when emerging markets fall. In 2015 it lost 0.9% while VWO fell 14.8%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Diversification across regions pays.** US, international and emerging-market stocks are assumed to take turns leading, so holding all of them smooths the ride.",
+        "**Real estate is its own asset class.** A 20% REIT sleeve is assumed to add return and diversification that ordinary stocks do not.",
+        "**Inflation protection belongs in the bond sleeve.** Half of the bonds are TIPS, on the view that inflation is the main long-term risk to bondholders.",
+        "**Discipline beats timing.** Fixed weights and regular rebalancing are assumed to beat any attempt to predict which region will lead."
+      ],
+      "structural": [
+        "**It trailed 60/40 in both halves.** In our reconstruction it did about 8.9% a year from February 2011 to the end of 2021 against 10.5% for a 60/40 mix of SPY and BND, and about 6.1% a year from 14 February 2022 to 27 November 2026 against 8.0%. Composer's own out-of-sample figure for the second period is close to ours.",
+        "**Its diversifiers lagged.** In our reconstruction VTI returned about 13.1% a year, VNQ 7.4%, VXUS 5.9% and VWO 3.6%. The portfolio's shortfall against US-heavy mixes comes from that gap, not from its bonds.",
+        "**The bond sleeve is what keeps it calm.** Without TIP, or without VGIT, our reconstruction returned about 8.3% to 8.4% a year with noticeably larger falls; without VTI, about 5.1%.",
+        "**Equal weights would have done worse.** Holding all six funds in equal sixths gave about 6.2% a year, against 7.5% for the published weights.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, the {lowest_volatility}, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**",
+        "**Turnover is tiny**: small monthly resets in six of the most liquid index funds available."
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Broad global rally",
+        "expected": "Strong",
+        "why": "When every region and real estate rise together, 70% in growth assets earns most of the rally and beats a 60/40 mix.",
+        "example": "2012: SPY +14.2%, VXUS +15.3%, VWO +15.8%, VNQ +16.6%. The reconstruction gained 12.6%."
+      },
+      {
+        "regime": "Real estate rally",
+        "expected": "Strong",
+        "why": "The 20% REIT sleeve is large enough for a strong year in real estate to lift the whole portfolio.",
+        "example": "2021: VNQ +45.3%, SPY +30.5%. The reconstruction gained 18.2%."
+      },
+      {
+        "regime": "Correction",
+        "expected": "Mixed",
+        "why": "Stocks fall but bonds hold, and the drop in the stock and REIT sleeves is diluted by the 30% in Treasuries.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, VGIT +2.5%. The reconstruction lost 10.1%."
+      },
+      {
+        "regime": "Bull market led by US stocks",
+        "expected": "Poor",
+        "why": "Only 30% is in US stocks, and the other stock sleeves rise much less.",
+        "example": "2024: SPY +25.6%, VXUS +6.3%, VNQ +3.9%. The reconstruction gained 10.1%."
+      },
+      {
+        "regime": "Crash that hits real estate",
+        "expected": "Poor",
+        "why": "REITs, a fifth of the money, fall harder than the stock market, and the bond sleeve is too small to offset them.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, VNQ -41.5%. The reconstruction lost 25.4%."
+      },
+      {
+        "regime": "Rising interest rates",
+        "expected": "Poor",
+        "why": "Stocks, real estate and both bond funds fall together, so nothing in the mix offsets the rest.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: SPY -24.5%, VNQ -31.9%, TIP -12.7%. The reconstruction lost 23.1%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes. Where a window quotes what the reconstruction gained or lost, that is the modelled path of this strategy's fixed weights, reset on the first trading day of each month, with no fees, no slippage and trades at the close. The reconstruction starts in February 2011 and so covers almost the whole record; it matches the record and Composer's own out-of-sample figures closely. Its figures are best read as ranking the regimes, not as returns."
   }
 ]

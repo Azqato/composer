@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.109.0] - 2026-12-03 - New strategy: Copy David Swensen (V2.10, 14 of 20)
+
+- **Copy David Swensen joins the curated library** (38 strategies). Six funds at fixed weights, reset monthly: 30% VTI, 15% VXUS, 5% VWO, 20% VNQ, 15% TIP and 15% VGIT. Its own description says it embodies David Swensen's philosophy and was adapted by Composer. The twenty-eighth most-watched symphony in the database.
+- What the reconstruction shows: it matches the record almost exactly. Its international, emerging-market and real estate sleeves all lagged US stocks over 2011 to 2026, so it trailed a 60/40 mix both before 2022 and after. The page notes that its description says it rebalances daily while the tree rebalances monthly, which makes almost no difference.
+
+---
+
 ## [1.108.0] - 2026-12-03 - New strategy: Ride the Oil Trend (V2.10, 13 of 20)
 
 - **Ride the Oil Trend joins the curated library** (37 strategies). Once a month it holds the oil fund DBO if DBO rose over the last 21 trading days, and otherwise an inverse-volatility mix of TIP, IEI and GLD. Its own description says it was developed by Composer. The twenty-third most-watched symphony in the database.

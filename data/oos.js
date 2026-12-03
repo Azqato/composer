@@ -1,7 +1,7 @@
 // Out-of-sample statistics, loaded as a script tag so database.html works
 // with the file:// protocol. To update: run scripts/refresh_oos.py
 window.OOS_DATA = {
-  "generated": "2026-12-03T18:17:54Z",
+  "generated": "2026-12-03T18:19:36Z",
   "protect_top": 250,
   "pillar_weight": 300,
   "min_oos_days": 90,
