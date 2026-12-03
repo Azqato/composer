@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.103.0] - 2026-12-03 - New strategy: Copy the Dragon Portfolio (V2.10, 10 of 20)
+
+- **Copy the Dragon Portfolio joins the curated library** (34 strategies). Five fixed sleeves: 24% UPRO, 18% TMF, 19% gold, 18% country and commodity trend following, and 21% long volatility (VIXM and UUP). Its own description says it was inspired by the Artemis Dragon Portfolio and developed by Composer. The tenth most-watched symphony in the database. This completes V2.10 batch 2.
+- What the reconstruction shows: it matches the record to within a few tenths of a point. The leveraged stock and bond legs (42% of the money) drive the result, so 2022 was its worst year (down 33.3% against 20.5% for 60/40). The long volatility sleeve is mostly the dollar fund, and the fifteen trend tests each move only about 1% of the portfolio.
+
+---
+
 ## [1.102.0] - 2026-12-03 - New strategy: Opus-12 (V2.10, 9 of 20)
 
 - **Opus-12 joins the curated library** (33 strategies). A five-sleeve portfolio: an efficient stock core, a gold and managed futures hedge, sector momentum, large-cap value and commodity trend following, at fixed weights. Its own description says the Composer Investment Committee manages it. The ninth most-watched symphony in the database.

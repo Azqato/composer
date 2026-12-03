@@ -5908,5 +5908,155 @@ window.STRATEGIES_DATA = [
       }
     ],
     "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction evaluates this strategy's own symphony tree over those closes each day, including its inverse-volatility weights and 2% corridor. The 60/40 comparison is 60% SPY and 40% BND, rebalanced quarterly. Neither has fees or slippage. Across the record the reconstruction runs about a point a year above the recorded {annualized_rate_of_return} with a similar max drawdown. Its figures are best read as ranking the regimes, not as returns. The reconstruction starts in July 2019, close to the start of the record."
+  },
+  {
+    "slug": "copy-the-dragon-portfolio",
+    "name": "Copy the Dragon Portfolio",
+    "symphony_url": "https://app.composer.trade/symphony/vWMM10oxpSNOXY6vPuJ6/details",
+    "symphony_id": "vWMM10oxpSNOXY6vPuJ6",
+    "annualized_rate_of_return": 0.11254207356400348,
+    "max_drawdown": -0.3587502758769455,
+    "cumulative_return": 4.368483,
+    "calmar_ratio": 0.3137058871631541,
+    "sharpe_ratio": 0.8541398419758018,
+    "standard_deviation": 0.1357169130144406,
+    "min": -0.07328302094944172,
+    "mean": 0.0004600048517285633,
+    "median": 0.0009390279197486473,
+    "max": 0.06849380506178626,
+    "trailing_one_month_return": -0.06080117928126261,
+    "trailing_three_month_return": -0.09192593840537056,
+    "trailing_one_year_return": -0.0067054302865418025,
+    "backtest_days": 3970,
+    "description": "Copy the Dragon Portfolio is published on Composer without a named creator. Its own description says it was inspired by the Artemis Dragon Portfolio and developed by Composer, with some creative license. It splits the money across five fixed sleeves: long volatility, trend following, gold, a 3x S&P 500 fund and a 3x long Treasury fund. On 2 December 2026 it was the tenth most-watched symphony in this site's database. It suits someone who wants an all-weather mix with a leveraged core and accepts that its stock and bond legs can fall together.",
+    "tags": [
+      "leveraged-etfs",
+      "momentum"
+    ],
+    "last_updated": "2026-11-24",
+    "ai_summary": [
+      "Copy the Dragon Portfolio is an all-weather portfolio built to do something in every kind of market. It holds five sleeves at fixed weights: 24% in UPRO, three times the S&P 500, for growth; 18% in TMF, three times long Treasuries, for falling rates; 19% in gold; 18% in a trend-following sleeve that holds nine country stock funds and six commodity funds only while each beats intermediate Treasuries; and 21% in a 'long volatility' sleeve of VIXM, mid-term VIX futures, and UUP, the US dollar fund. The idea is that growth assets carry it in good times while gold, volatility, the dollar and trend following carry it through bad ones.",
+      "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction matches the record closely and shows three things. First, the leveraged core decides the outcome: UPRO and TMF are 42% of the money and carry most of the risk, and in 2022, when both fell more than 60%, the portfolio lost 33.3% against 20.5% for 60/40. Second, the 'long volatility' sleeve is mostly the dollar: it is weighted by inverse volatility, so UUP took about four fifths of it and VIXM only about a fifth. Third, the protective sleeves do their job at a price: without the long volatility sleeve our reconstruction would have returned about 14.3% a year but with a worst fall from a peak near 46.3%. Against 60/40 overall it earned more and fell further, for about the same return per unit of volatility."
+    ],
+    "how_it_works": [
+      "The top level is a specified-weight block of five named groups. Secular Growth Assets, 24%: UPRO (ProShares UltraPro S&P500). Interest Rate Linked, 18%: TMF (Direxion Daily 20+ Year Treasury Bull 3x). Fiat Alternatives, 19%: GLD (SPDR Gold Shares). Long Volatility, 21%: VIXM (ProShares VIX Mid-Term Futures) and UUP (Invesco DB US Dollar Index Bullish Fund), weighted by inverse volatility over 26 trading days. Composer counts the tree at 111 nodes, almost all of them in the fifth sleeve.",
+      "Trend and Momentum, 18%: two equal halves, which the description identifies as the #DEMAMO and #COMMO symphonies. The equity half splits equally across nine countries, Australia, Germany, Spain, France, the UK, Japan, Italy, the USA and the Netherlands, each holding its country fund while that fund's 252-day return beats IEF's (iShares 7-10 Year Treasury Bond ETF), and IEF otherwise. The commodity half does the same for gold, agriculture, base metals, oil, uranium and timber, using a 21-day comparison. In our reconstruction the equity half sat in IEF 39.3% of the time and the commodity half 48.7%.",
+      "The rebalance setting is none with a 5% corridor: the tree is evaluated every day, and the portfolio trades when a holding changes or a weight drifts more than 5 points from target. The fifteen small switches inside the trend sleeve change the set of holdings often, but each moves only about 1% of the portfolio; the four large sleeves are effectively a static allocation."
+    ],
+    "signals": [
+      {
+        "name": "Country Fund 252-Day Return vs IEF",
+        "tag": "momentum",
+        "type": "Trend",
+        "indicator": [
+          "Return(252)"
+        ],
+        "description": "Nine separate tests in the equity momentum half of the trend sleeve. Each country fund is held while its one-year return beats intermediate Treasuries, and IEF otherwise. Each controls 1% of the portfolio."
+      },
+      {
+        "name": "Commodity Fund 21-Day Return vs IEF",
+        "tag": "momentum",
+        "type": "Trend",
+        "indicator": [
+          "Return(21)"
+        ],
+        "description": "Six separate tests in the commodity half of the trend sleeve, on a one-month window. Each controls 1.5% of the portfolio."
+      },
+      {
+        "name": "Long Volatility Sleeve",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Twenty-one percent in VIXM and UUP, weighted by 26-day inverse volatility. Because the dollar fund is far calmer, UUP held about 80% of the sleeve on average and VIXM about 20%."
+      },
+      {
+        "name": "Fixed Core Weights",
+        "tag": "leveraged-etfs",
+        "type": "Composition",
+        "indicator": [],
+        "description": "Twenty-four percent UPRO, eighteen percent TMF and nineteen percent GLD at all times, held by a 5% corridor. No signal touches these sleeves."
+      }
+    ],
+    "risk_profile": {
+      "verdict": "Moderate",
+      "leverage": "Forty-two percent of the portfolio is in 3x funds, UPRO and TMF, at all times, which makes its stock and bond exposure larger than its weights suggest. The worst single day in the record was {worst_day}.",
+      "hedge": "Gold, the dollar, mid-term VIX futures and the trend sleeve's move into Treasuries are all meant to offset the growth assets. In the COVID crash they did, with VIXM up 97.7%. In 2022 the leveraged bond leg fell alongside the stock leg, and the hedges could not cover both.",
+      "concentration": "Spread across up to twenty funds, but the risk is concentrated: UPRO and TMF together are 42% of the money and, at three times leverage, most of the volatility.",
+      "signal": "Fifteen trend tests, each moving about 1% of the portfolio. They barely affect the result: in our reconstruction changing the equity window to 126 or 200 days, or the commodity window to 10, 42 or 63 days, kept the return between about 11.3% and 11.7% a year.",
+      "backtest_limits": "The record begins in 2011, when VIXM launched, and its first eleven years were a period of falling rates that suited the leveraged bond leg. The logic was last changed on 13 February 2022, and the years since have been weaker than 60/40 in our reconstruction."
+    },
+    "author_note": "The symphony's own description reads: 'The serpent represents times of growth and stability, the hawk times of change and volatility. And what do you get when you combine a serpent and a hawk? A dragon. This symphony is based on the Artemis Dragon Portfolio, which seeks to perform well both in times of growth and decline by balancing five high-level asset classes. We took some creative license in the implementation of this strategy to leverage the power of Composer and improve on the static ETF approaches currently available to retail investors. The symphony includes the #DEMAMO and #COMMO symphonies. This symphony was inspired by the Artemis Dragon Portfolio and developed by Composer.' Composer's public record lists no creator for it.",
+    "tldr": {
+      "thesis": "Five fixed sleeves: 3x S&P 500, 3x long Treasuries, gold, trend following, and a long volatility sleeve that is mostly the US dollar. In our reconstruction from March 2011 it did about 11.6% a year against 9.2% for 60/40, with deeper falls, and its leveraged stock and bond legs made 2022 its worst year by far.",
+      "works_well_in": [
+        "Crashes with volatility spiking and bonds rallying. Across the COVID crash the reconstruction lost 18.0% while 60/40 lost 21.0% and SPY 33.7%, with VIXM up 97.7% and TMF up 35.7%.",
+        "Recoveries with gold rising. From 8 April to 31 December 2025 it gained 36.2% while 60/40 gained 24.1%, with gold up 44.0%.",
+        "Growth years with falling rates. In 2019 and 2020 it gained 35.0% and 31.3%.",
+        "Sharp corrections. In the late 2018 selloff it lost 9.0% while SPY fell 19.2%."
+      ],
+      "struggles_in": [
+        "Rising-rate bear markets. Across the 2022 decline it lost 33.3% while 60/40 lost 20.5%, as UPRO fell 63.9% and TMF 68.8%.",
+        "Years when gold and long bonds fall. In 2026 through 27 November it gained 0.8% while 60/40 gained 4.6%, with GLD down 16.0% and TMF 18.7%.",
+        "Stock selloffs without a bond rally. In the 2025 spring drawdown it lost 13.7% while 60/40 lost 11.3%.",
+        "Calm, narrow bull markets. Through 2023 it gained 16.0% while 60/40 gained 17.8% and SPY 26.7%, as VIXM fell 43.9%."
+      ]
+    },
+    "assumptions": {
+      "market": [
+        "**Different assets win in different regimes.** Growth assets in expansions, long bonds when rates fall, gold in currency stress, volatility in crashes, trend following in sustained moves.",
+        "**Long Treasuries rise when stocks fall.** The 3x bond leg is the main growth-era hedge. It worked in 2018 and 2020 and failed badly in 2022.",
+        "**Volatility and the dollar spike in a crisis.** VIXM rose 97.7% in the COVID crash, and UUP rose 18.1% in the 2022 decline.",
+        "**Trends persist long enough to follow.** Country funds are held while they beat Treasuries over a year, commodities over a month."
+      ],
+      "structural": [
+        "**Our reconstruction matches the record closely.** About 11.6% a year with a worst fall from a peak near 36.0%, from March 2011, against a recorded {annualized_rate_of_return} and {max_drawdown_abs}.",
+        "**The leveraged core drives the result.** UPRO alone did about 26.6% a year over the reconstruction and TMF lost about 5.0% a year. The worst fall ran from December 2021 to October 2022, and at 27 November 2026 the portfolio was still about 9% below its December 2021 peak.",
+        "**The protective sleeves cost return and cut risk.** Without the long volatility sleeve our reconstruction did about 14.3% a year with a worst fall near 46.3%; without the trend sleeve, about 12.6% and 39.6%.",
+        "**The long volatility sleeve is mostly the dollar.** Inverse-volatility weighting gave UUP about 80% of it on average; VIXM, which lost about 17.3% a year on its own, averaged about 4.3% of the whole portfolio.",
+        "**The trend parameters barely matter.** Fifteen tests each move about 1% of the money, and changing their windows moved the annual return by less than half a point.",
+        "**The years since the logic was set were weak.** From 14 February 2022 to 27 November 2026 the reconstruction gained 28.9%, about 5.4% a year, against 44.2% for 60/40 and 76.8% for SPY. Composer's own out-of-sample figures for the same years are close to that.",
+        "**{max_drawdown_abs} is the {shallowest_drawdown} drawdown among the {library_count} strategies in this library**, on {standard_deviation} annualized volatility, and the worst single day in the record was {worst_day}.",
+        "**A {sharpe_ratio} Sharpe ranks {rank_sharpe} of {library_count} here and a {calmar_ratio} Calmar ranks {rank_calmar}.**"
+      ]
+    },
+    "regimes": [
+      {
+        "regime": "Crash with volatility spike",
+        "expected": "Strong",
+        "why": "VIXM and TMF rise while UPRO falls, and the dollar firms, so most of the hedges pay at once.",
+        "example": "COVID crash, 19 Feb to 23 Mar 2020: SPY -33.7%, UPRO -76.8%, VIXM +97.7%, TMF +35.7%. The reconstruction lost 18.0%; 60/40 lost 21.0%."
+      },
+      {
+        "regime": "Recovery with gold rising",
+        "expected": "Strong",
+        "why": "The leveraged stock leg rebounds while the gold sleeve also climbs.",
+        "example": "8 Apr to 31 Dec 2025: SPY +38.5%, UPRO +130.3%, GLD +44.0%. The reconstruction gained 36.2%; 60/40 gained 24.1%."
+      },
+      {
+        "regime": "Sharp correction",
+        "expected": "Strong",
+        "why": "Long bonds, gold and volatility all rose while stocks fell.",
+        "example": "Late 2018 selloff, 1 Oct to 24 Dec: SPY -19.2%, TMF +14.4%, VIXM +32.9%. The reconstruction lost 9.0%; 60/40 lost 11.0%."
+      },
+      {
+        "regime": "Broad bull market",
+        "expected": "Mixed",
+        "why": "UPRO carries the gains while the volatility sleeve and TMF drag.",
+        "example": "2024: SPY +25.6%, TMF -34.6%, GLD +27.0%. The reconstruction gained 16.7%; 60/40 gained 15.7%."
+      },
+      {
+        "regime": "Stock selloff without a bond rally",
+        "expected": "Poor",
+        "why": "UPRO falls at three times the market and TMF provides no offset.",
+        "example": "2025 spring drawdown, 19 Feb to 8 Apr: SPY -18.8%, UPRO -48.9%, TMF -0.2%. The reconstruction lost 13.7%; 60/40 lost 11.3%."
+      },
+      {
+        "regime": "Rising rates, stocks and bonds falling together",
+        "expected": "Poor. The worst case.",
+        "why": "The two leveraged legs, 42% of the money, both collapse, and the dollar and volatility sleeves are too small to offset them.",
+        "example": "2022 bear market, 3 Jan to 12 Oct: UPRO -63.9%, TMF -68.8%, UUP +18.1%, VIXM +20.5%. The reconstruction lost 33.3%; 60/40 lost 20.5%."
+      }
+    ],
+    "regime_note": "**The example column is what the holdings did, not a return you could have earned.** Each ticker figure is the move between the first and last trading day of the window, from daily adjusted closes, and the reconstruction evaluates this strategy's own symphony tree over those closes each day, including its 26-day inverse-volatility weights and 5% corridor. The 60/40 comparison is 60% SPY and 40% BND, rebalanced quarterly. Neither has fees or slippage. The reconstruction starts in March 2011, close to the start of the record, and comes within a few tenths of a point of the recorded {annualized_rate_of_return} and {max_drawdown_abs}. Its figures are best read as ranking the regimes, not as returns."
   }
 ];

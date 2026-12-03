@@ -268,6 +268,111 @@
     "total_costs": 6270.2,
     "win_rate": 0.509831793413883
   },
+  "copy-the-dragon-portfolio": {
+    "annualized_turnover": 2.2999511001784514,
+    "backtest_floor": {
+      "date": "2011-01-04",
+      "dated": 20,
+      "tickers": [
+        "VIXM"
+      ],
+      "total": 20
+    },
+    "etn_holdings": [],
+    "herfindahl_index": 0.17129675256140664,
+    "holdings": {
+      "DBA": 0.0,
+      "DBB": 0.0,
+      "DBO": 0.0,
+      "EWA": 19.69849048513241,
+      "EWG": 13.326870582506531,
+      "EWI": 9.66971538758738,
+      "EWJ": 6.155042249645394,
+      "EWN": 8.808734544541258,
+      "EWP": 9.494907345093285,
+      "EWQ": 12.775787965616045,
+      "EWU": 11.78180477030181,
+      "GLD": 30.35876531906549,
+      "IEF": 53.07668776300499,
+      "SPY": 0.7481398255312031,
+      "TMF": 339.82573648056854,
+      "UPRO": 109.01594098832047,
+      "URA": 0.0,
+      "UUP": 335.30933739145325,
+      "VIXM": 43.788997394020086,
+      "WOOD": 0.0
+    },
+    "holdings_inception": {
+      "DBA": "2007-01-05",
+      "DBB": "2007-01-05",
+      "DBO": "2007-01-05",
+      "EWA": "1996-03-18",
+      "EWG": "1996-03-18",
+      "EWI": "1996-03-18",
+      "EWJ": "1996-03-18",
+      "EWN": "1996-03-18",
+      "EWP": "1996-03-18",
+      "EWQ": "1996-03-18",
+      "EWU": "1996-03-18",
+      "GLD": "2004-11-18",
+      "IEF": "2002-07-30",
+      "SPY": "1993-01-29",
+      "TMF": "2009-04-16",
+      "UPRO": "2009-06-25",
+      "URA": "2010-11-05",
+      "UUP": "2007-03-01",
+      "VIXM": "2011-01-04",
+      "WOOD": "2008-06-25"
+    },
+    "k1_holdings": [
+      {
+        "held": false,
+        "name": "Invesco DB Agriculture Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBA"
+      },
+      {
+        "held": false,
+        "name": "Invesco DB Base Metals Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBB"
+      },
+      {
+        "held": false,
+        "name": "Invesco DB Oil Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "DBO"
+      },
+      {
+        "held": true,
+        "name": "Invesco DB US Dollar Index Bullish Fund",
+        "tax_form": "Schedule K-1",
+        "ticker": "UUP"
+      },
+      {
+        "held": true,
+        "name": "ProShares VIX Mid-Term Futures ETF",
+        "tax_form": "Schedule K-1",
+        "ticker": "VIXM"
+      }
+    ],
+    "kurtosis": 7.264835984198327,
+    "oos_date": "2022-02-13",
+    "refresh_date": "2026-11-24",
+    "skewness": -0.3421005264488154,
+    "sortino_ratio": 1.20792216811236,
+    "spy_best_day_baseline": {
+      "days": 3970,
+      "top_five_percent_day_contribution": 2.13038
+    },
+    "symphony_id": "vWMM10oxpSNOXY6vPuJ6",
+    "tail_ratio": 0.9938452913447059,
+    "top_five_percent_day_contribution": 2.2150506829854515,
+    "top_one_day_contribution": 0.03942172524734934,
+    "top_ten_percent_day_contribution": 3.497458782145711,
+    "total_costs": 407.48,
+    "win_rate": 0.5536523929471032
+  },
   "copy-warren-buffett": {
     "annualized_turnover": 0.1731954527705132,
     "backtest_floor": {
