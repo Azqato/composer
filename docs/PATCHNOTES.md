@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.117.0] - 2026-12-04 - Ticker page refreshes every five minutes
+
+- **The Ticker page's saved prices now count as fresh for five minutes, not ten,** for the shown ticker and the Popular panel, matching the 1D chart's five-minute bars. One rule for the whole page: on opening it and while it stays open, anything older than five minutes is fetched again. Each refresh is two relay calls (the ticker, and all Popular symbols in one batch), and the two-minute wait after a failed call still applies.
+- Tested in headless Edge with Yahoo stubbed: refetches at 0, 6 and 11 minutes (the first once-a-minute check past five), the headline price updating each time and the open data panel staying open.
+
+---
+
 ## [1.116.0] - 2026-12-04 - Ticker page updates itself
 
 - **The Ticker page now refreshes on its own.** Each saved price already carried the time it was fetched; now, while the page is open in a visible tab, a check every minute fetches the shown ticker's price and the Popular panel's prices again once they are more than ten minutes old (the 1D chart's 5-minute bars after five). Opening the page still refetches anything over ten minutes old, and switching back to a background tab catches up at once.

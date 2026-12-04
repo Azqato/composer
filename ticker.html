@@ -417,7 +417,7 @@
           <p>History comes from the RSI Backtester's price cache, updated after each US market close. The page
           then asks Yahoo Finance for a newer price through a relay (the CORS proxy set in the Backtester's
           Settings, or the r.jina.ai reader when none is set), so the ticker you look up is sent to that relay.
-          The answer is saved in this browser with the time it was fetched and reused for ten minutes; after that it is fetched again, on opening the page or automatically while the page stays open in a visible tab, for both this ticker and the Popular list. If the relay fails, the newest saved answer is shown when it is newer than the site's close, otherwise the site's last close. The 1D chart's 5-minute prices are not saved.</p>
+          The answer is saved in this browser with the time it was fetched and reused for five minutes; after that it is fetched again, on opening the page or automatically while the page stays open in a visible tab, for both this ticker and the Popular list. If the relay fails, the newest saved answer is shown when it is newer than the site's close, otherwise the site's last close. The 1D chart's 5-minute prices are not saved.</p>
           <p>Tickers outside the cache are looked up on Yahoo in full. Prices are adjusted for splits and dividends,
           so older prices read lower than the quotes printed at the time, and returns include dividends. During
           market hours the latest point is the current price, not a close. RSI uses Wilder's smoothing on daily
@@ -1342,7 +1342,7 @@
     function popSymbols() { return POPULAR.filter(function (x) { return !MACRO_VIEWS[x[0]]; }).map(function (x) { return x[0]; }); }
     // Side-panel prices. Batched Yahoo calls (v8 spark, 20 symbols a call)
     // cover the Popular panel's three lists, through the same relay, saved in
-    // this browser for ten minutes, so the panel shows the same day as the
+    // this browser for five minutes, so the panel shows the same day as the
     // headline. Each row then uses whichever is newest: that batch, this
     // browser's saved full lookup, or the site's cached close.
     // A failed call waits RETRY_MS before the next try, so the auto refresh
@@ -1414,7 +1414,7 @@
       var ul = document.getElementById('tk-pop'); if (!ul) return;
       if (!window.__YIELDS_LATEST__) loadYieldsLatest().then(function (L) { if (L) renderPopular(); });
       if (!window.__MACRO__) loadMacro().then(function (M) { if (M) renderPopular(); });
-      sparkFetch(popSymbols()); // skipped while every price is under ten minutes old
+      sparkFetch(popSymbols()); // skipped while every price is under five minutes old
       ul.innerHTML = POPULAR.map(function (x) {
         return MACRO_VIEWS[x[0]] ? econRow(x[0], x[1], popShown(x), x[3]) : sideRow(x[0], esc(popShown(x)), esc(x[1]), x[3]);
       }).join('');
@@ -1428,7 +1428,7 @@
     // in this browser (localStorage) so a repeat visit, or a relay outage, still
     // has the newest price seen. Order: fresh browser copy -> live fetch ->
     // older browser copy if newer than the site -> the site's cached close.
-    var LIVE_TTL = 10 * 60 * 1000, LIVE_KEY = 'ca-ticker-live:', LIVE_MAX = 40;
+    var LIVE_TTL = 5 * 60 * 1000, LIVE_KEY = 'ca-ticker-live:', LIVE_MAX = 40;
     function corsProxy() {
       try { return ((JSON.parse(localStorage.getItem('backtestConfig') || '{}') || {}).corsProxy || '').trim(); } catch (e) { return ''; }
     }
@@ -1647,8 +1647,8 @@
     // Auto refresh (v1.116.0). Each saved price carries the time it was
     // fetched (`at`, in this browser's localStorage). While the page is open
     // and visible, a check every minute fetches again anything older than
-    // LIVE_TTL (ten minutes): the shown ticker's price and the Popular panel,
-    // plus the 1D chart's bars after INTRA_TTL. Opening the page does the
+    // LIVE_TTL (five minutes since v1.117.0, was ten): the shown ticker's price,
+    // the Popular panel and the 1D chart's bars (INTRA_TTL, also five). Opening the page does the
     // same check (goLive, sparkFetch). The page is redrawn only when the
     // price actually changed, with any open panel kept open, and not while
     // focus is inside it, so a refresh never pulls the page from under a reader.
@@ -1660,7 +1660,7 @@
     }
     function autoRefresh() {
       if (document.hidden) return;
-      sparkFetch(popSymbols()); // skips every price still under ten minutes old
+      sparkFetch(popSymbols()); // skips every price still under five minutes old
       var t = state.ticker;
       if (!t || state.macro || !state.series || state.liveStatus === 'checking' || autoBusy) return;
       if (root.contains(document.activeElement)) return; // try again on the next check
