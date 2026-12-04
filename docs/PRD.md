@@ -1,6 +1,6 @@
 # Composer Atlas: Master Reference Document
 
-**Version:** 1.117.0
+**Version:** 1.117.1
 **Status:** Active
 **Last Updated:** 2026-11-24
 

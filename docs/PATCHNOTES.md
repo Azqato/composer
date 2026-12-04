@@ -5,6 +5,13 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.117.1] - 2026-12-04 - Ticker page: Popular row matches the headline
+
+- **Fix: the Popular row for the ticker on screen could show a different price from the headline** (reported with VIG: 245.19, down 0.59%, in the headline against 244.99, down 0.67%, in the panel). Both were real Yahoo prices against the same previous close, fetched minutes apart by two different calls: the full lookup behind the headline and the batch call behind the panel. The panel picked by date only, so on the same day the batch always won, however old.
+- That row now shows the headline's own figure, and every other row breaks a same-day tie by whichever source was fetched most recently. Tested in headless Edge with the two calls stubbed to disagree: the panel row matched the headline.
+
+---
+
 ## [1.117.0] - 2026-12-04 - Ticker page refreshes every five minutes
 
 - **The Ticker page's saved prices now count as fresh for five minutes, not ten,** for the shown ticker and the Popular panel, matching the 1D chart's five-minute bars. One rule for the whole page: on opening it and while it stays open, anything older than five minutes is fetched again. Each refresh is two relay calls (the ticker, and all Popular symbols in one batch), and the two-minute wait after a failed call still applies.

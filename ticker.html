@@ -1371,12 +1371,22 @@
         .catch(function () { sparkFailAt = Date.now(); /* relay busy or down: rows keep the site's close */ })
         .then(function () { need.forEach(function (p) { delete sparkBusy[p]; }); });
     }
+    // The newest price for a Popular row. The ticker on screen shows the
+    // headline's own figure, so the two always agree (v1.117.1: they came
+    // from different Yahoo calls minutes apart, e.g. VIG 245.19 vs 244.99).
+    // Other rows take the latest date, and on the same date the most
+    // recently fetched source (it used to be the batch, however old).
     function quote(p) {
+      if (p === state.ticker && state.series && state.today && state.today.pct != null && !state.macro) {
+        return { date: state.series.dates[state.series.dates.length - 1], px: state.today.ref, d: state.today.pct };
+      }
       var R = (window.__BT_RECENT__ || {}).prices || {}, site = R[p], live = readLive(p), sp = sparkStore()[p], best = null;
-      function take(date, px, prev) { if (px > 0 && prev > 0 && (!best || date > best.date)) best = { date: date, px: px, d: px / prev - 1 }; }
-      if (sp) take(sp.date, sp.px, sp.prev);
-      if (live && live.closes && live.closes.length > 1) take(live.dates[live.dates.length - 1], live.closes[live.closes.length - 1], live.closes[live.closes.length - 2]);
-      if (site && site.closes.length > 1) take(site.dates[site.dates.length - 1], site.closes[site.closes.length - 1], site.closes[site.closes.length - 2]);
+      function take(date, px, prev, at) {
+        if (px > 0 && prev > 0 && (!best || date > best.date || (date === best.date && at > best.at))) best = { date: date, px: px, d: px / prev - 1, at: at };
+      }
+      if (sp) take(sp.date, sp.px, sp.prev, sp.at || 0);
+      if (live && live.closes && live.closes.length > 1) take(live.dates[live.dates.length - 1], live.closes[live.closes.length - 1], live.closes[live.closes.length - 2], live.at || 0);
+      if (site && site.closes.length > 1) take(site.dates[site.dates.length - 1], site.closes[site.closes.length - 1], site.closes[site.closes.length - 2], 0);
       return best;
     }
     function sideRow(p, nameHtml, symHtml, full) {
