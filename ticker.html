@@ -417,7 +417,7 @@
           <p>History comes from the RSI Backtester's price cache, updated after each US market close. The page
           then asks Yahoo Finance for a newer price through a relay (the CORS proxy set in the Backtester's
           Settings, or the r.jina.ai reader when none is set), so the ticker you look up is sent to that relay.
-          The answer is saved in this browser and reused for ten minutes, then checked again; if the relay fails, the newest saved answer is shown when it is newer than the site's close, otherwise the site's last close. The 1D chart's 5-minute prices are not saved.</p>
+          The answer is saved in this browser with the time it was fetched and reused for ten minutes; after that it is fetched again, on opening the page or automatically while the page stays open in a visible tab, for both this ticker and the Popular list. If the relay fails, the newest saved answer is shown when it is newer than the site's close, otherwise the site's last close. The 1D chart's 5-minute prices are not saved.</p>
           <p>Tickers outside the cache are looked up on Yahoo in full. Prices are adjusted for splits and dividends,
           so older prices read lower than the quotes printed at the time, and returns include dividends. During
           market hours the latest point is the current price, not a close. RSI uses Wilder's smoothing on daily
@@ -1345,10 +1345,13 @@
     // this browser for ten minutes, so the panel shows the same day as the
     // headline. Each row then uses whichever is newest: that batch, this
     // browser's saved full lookup, or the site's cached close.
-    var SPARK_KEY = 'ca-ticker-spark', sparkBusy = {};
+    // A failed call waits RETRY_MS before the next try, so the auto refresh
+    // below cannot hammer a busy relay.
+    var SPARK_KEY = 'ca-ticker-spark', sparkBusy = {}, sparkFailAt = 0, RETRY_MS = 2 * 60 * 1000;
     function sparkStore() { try { return JSON.parse(localStorage.getItem(SPARK_KEY) || '{}') || {}; } catch (e) { return {}; } }
     function sparkFetch(symbols) {
       var store = sparkStore(), now = Date.now();
+      if (now - sparkFailAt < RETRY_MS) return;
       var need = symbols.filter(function (p) { return !sparkBusy[p] && !(store[p] && now - store[p].at < LIVE_TTL); });
       if (!need.length) return;
       if (need.length > 20) { sparkFetch(need.slice(20)); need = need.slice(0, 20); } // the rest in further calls of 20
@@ -1365,7 +1368,7 @@
           try { localStorage.setItem(SPARK_KEY, JSON.stringify(st)); } catch (e) {}
           renderPopular();
         })
-        .catch(function () { /* relay busy or down: rows keep the site's close */ })
+        .catch(function () { sparkFailAt = Date.now(); /* relay busy or down: rows keep the site's close */ })
         .then(function () { need.forEach(function (p) { delete sparkBusy[p]; }); });
     }
     function quote(p) {
@@ -1633,6 +1636,7 @@
         if (!live) throw new Error('no data');
         saveLive(t, live);
         if (!useLive(t, site, live, 'live')) throw new Error('no overlap');
+        state.liveStatus = 'ok'; // done checking, so the auto refresh may run
       }).catch(function () {
         if (state.ticker !== t) return;
         state.liveStatus = 'failed';
@@ -1640,6 +1644,49 @@
         if (site) render(); else resolveName(t);
       });
     }
+    // Auto refresh (v1.116.0). Each saved price carries the time it was
+    // fetched (`at`, in this browser's localStorage). While the page is open
+    // and visible, a check every minute fetches again anything older than
+    // LIVE_TTL (ten minutes): the shown ticker's price and the Popular panel,
+    // plus the 1D chart's bars after INTRA_TTL. Opening the page does the
+    // same check (goLive, sparkFetch). The page is redrawn only when the
+    // price actually changed, with any open panel kept open, and not while
+    // focus is inside it, so a refresh never pulls the page from under a reader.
+    var AUTO_MS = 60 * 1000, autoBusy = null, autoFailAt = {};
+    function keepOpen(draw) {
+      var ids = Array.prototype.map.call(root.querySelectorAll('details[open][id]'), function (d) { return d.id; });
+      draw();
+      ids.forEach(function (id) { var d = document.getElementById(id); if (d && !d.open) d.open = true; });
+    }
+    function autoRefresh() {
+      if (document.hidden) return;
+      sparkFetch(popSymbols()); // skips every price still under ten minutes old
+      var t = state.ticker;
+      if (!t || state.macro || !state.series || state.liveStatus === 'checking' || autoBusy) return;
+      if (root.contains(document.activeElement)) return; // try again on the next check
+      if (state.range === '1D' && state.intra && state.intra.t === t && Date.now() - state.intra.at > INTRA_TTL) loadIntra(t);
+      var saved = readLive(t), now = Date.now();
+      if (saved && now - saved.at < LIVE_TTL) return;
+      if (now - (autoFailAt[t] || 0) < RETRY_MS) return;
+      autoBusy = t;
+      // A short window merged onto what is already shown: for a ticker
+      // outside the site cache that is the full history fetched on opening.
+      var base = state.site || state.series;
+      fetchLive(t, false).then(function (live) {
+        var merged = live && mergeLive(base, live);
+        if (!merged) throw new Error('no overlap');
+        var keep = state.site ? live : Object.assign({}, live, { dates: merged.dates, closes: merged.closes });
+        saveLive(t, keep);
+        if (state.ticker !== t) return;
+        var m = state.meta, s = state.series;
+        var same = m && m.mtime === live.mtime && s.dates[s.dates.length - 1] === merged.dates[merged.dates.length - 1] &&
+          s.closes[s.closes.length - 1] === merged.closes[merged.closes.length - 1];
+        if (same) { m.at = live.at; m.how = 'live'; return; }
+        keepOpen(function () { useLive(t, state.site, keep, 'live'); });
+      }).catch(function () { autoFailAt[t] = Date.now(); })
+        .then(function () { autoBusy = null; });
+    }
+
     // The exchange's own clock: 5:30 PM CET for Paris, 3:00 PM JST for Tokyo.
     function etTime(sec, tz, abbr) {
       try {
@@ -1710,14 +1757,14 @@
       if (MACRO_ALIAS[t]) return openMacro(MACRO_ALIAS[t]);
       state.ticker = t; state.alias = alias || null; syncUrl(); setPop(false);
       document.title = (NAMES[t] ? t + ' ' + NAMES[t] : t) + ': Ticker Lookup: Composer Atlas';
-      state.meta = null; state.liveStatus = null; state.series = null;
+      state.meta = null; state.liveStatus = null; state.series = null; state.site = null;
       root.innerHTML = skel('Loading ' + esc(t) + '...');
       // Covered: draw the site data at once, then try for a newer price.
       // Not covered: the whole history has to come from Yahoo.
       var site = universe.indexOf(t) >= 0 ? loadSeries(t) : Promise.resolve(null);
       site.then(function (s) {
         if (state.ticker !== t) return;
-        if (s) { state.series = s; render(); }
+        if (s) { state.series = state.site = s; render(); }
         else root.innerHTML = skel(esc(t) + ' is not in the site cache. Looking it up on Yahoo Finance...');
         goLive(t, s);
       });
@@ -2646,6 +2693,9 @@
       });
       if (!universe.length) { root.innerHTML = '<div class="tk-empty">Price data could not be loaded.</div>'; return; }
       route();
+      setInterval(autoRefresh, AUTO_MS);
+      // Back on a tab left in the background: catch up at once.
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) autoRefresh(); });
     });
   })();
   </script>

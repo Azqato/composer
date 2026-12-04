@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [1.116.0] - 2026-12-04 - Ticker page updates itself
+
+- **The Ticker page now refreshes on its own.** Each saved price already carried the time it was fetched; now, while the page is open in a visible tab, a check every minute fetches the shown ticker's price and the Popular panel's prices again once they are more than ten minutes old (the 1D chart's 5-minute bars after five). Opening the page still refetches anything over ten minutes old, and switching back to a background tab catches up at once.
+- A refresh redraws the page only when the price actually changed, keeps an open panel (such as Show Data) open, and waits while keyboard focus is inside the page. After a failed relay call it waits two minutes before trying again, so a busy relay is not hammered.
+- Tested in headless Edge with Yahoo stubbed: over 21 virtual minutes the ticker and Popular prices were refetched at 0, 11 and 21 minutes, the headline price updated each time, and the open data panel stayed open.
+
+---
+
 ## [1.115.0] - 2026-12-03 - New strategy: Diversification at its Best (V2.10 complete, 20 of 20)
 
 - **Diversification at its Best joins the curated library** (44 strategies). Meb Faber's model, per its own description: SPY, EFA, IEF, DBC and VNQ in equal fifths, each moved to SHV for the month when its 20-day average is below its 200-day average. Joint eighty-ninth most-watched in the database. **This completes V2.10: all 20 Composer-published symphonies now have curated pages.**
