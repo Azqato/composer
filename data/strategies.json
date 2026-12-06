@@ -4686,7 +4686,7 @@
     "tags": [
       "momentum"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Strip away the monthly rotation and Believe in Big Tech is a bet on a list. Its eight names are Meta, Amazon, Apple, Microsoft, Alphabet, PayPal, Adobe and NVIDIA, and simply holding all eight in equal weight, rebalanced monthly, would have compounded about 26.9% a year across the same record in our reconstruction, against about 30.7% for the rotation itself. The momentum rule adds a few points on top of that and changes the character of the ride: by holding only the two hottest names it doubles down on whichever stocks led last month, which is spectacular when leadership persists and painful when it flips. It is best understood as a concentrated big-tech position with a momentum tilt, not as a timing strategy, because it never steps aside: there is no trend filter, no bond leg and no cash branch.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Four cautions matter. First, the list is the strategy: the logic was last changed in February 2022, so the years before that are a backtest of names chosen later, and dropping NVIDIA alone cuts the reconstruction to about 23.8% a year. Second, two single stocks at a time is real concentration, and the deepest losses came when last month's leaders reversed, as in late 2018 and through 2022. Third, the trailing year shows the failure mode plainly: {trailing_one_year_return} while SPY rose. Fourth, the parameters are not the fragile part, since every lookback and pick count we tried landed between about 29% and 43% a year; the fragile part is the assumption that these eight companies keep leading."
@@ -4819,7 +4819,7 @@
     "tags": [
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Copy Warren Buffett is the S&P 500 with a seatbelt that barely tightens. Ninety percent sits in VOO, an S&P 500 index fund, and ten percent in VGSH, a short-term Treasury fund, reset to that split once a year. There are no signals, so the strategy makes no attempt to dodge a crash; its whole proposition is that the index is hard to beat after costs and that a long-term holder is better served by owning it cheaply than by trying to time it. The short Treasury sleeve is there to soften the ride a little, not to change its shape. It is best understood as a benchmark you can actually hold: whatever any other strategy in this library claims, this is roughly what the market itself delivered.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction matches that almost exactly and puts the trade-off in plain numbers: holding VOO alone over the same span returned about 1.2 points a year more and fell about 3.5 points further at its worst, which is the whole price and the whole benefit of the bond sleeve. Three cautions apply. The record begins in September 2010, when VOO launched, so it covers one long bull market and contains no 2008-style collapse. The 10% sleeve is short-term Treasuries, which protect against stock crashes only mildly and fell in 2022 when rates rose. And the attribution is the symphony's own description; the strategy's merit does not depend on it, since a 90/10 index mix needs no famous name to make sense."
@@ -4950,7 +4950,7 @@
       "leveraged-etfs",
       "max-drawdown"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Hedgefundies Refined is a bet that leveraged stocks and leveraged long bonds will keep offsetting each other, with one tripwire for the moments they do not. It holds 55% UPRO and 45% TMF, both 3x funds, on about nine days in ten, and only when the S&P 500 has fallen more than 5% within the last ten trading days does it move into a four-way basket of intermediate Treasuries, gold, inflation-protected Treasuries and short-term bonds. That tripwire is built for fast shocks, and in a fast shock it works beautifully. What it cannot do is protect against a slow decline in which stocks and bonds fall together, because a market can lose a great deal without ever dropping 5% in ten days. It is best understood as the original leveraged mix with a crash detector bolted on, not as a different strategy.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Four cautions matter. First, the entire result depends on stocks and long bonds moving in opposite directions, which held for most of the record and broke in 2022, when the reconstruction lost 53.0% as both legs fell more than 60%. Second, the years since the logic was last changed, in February 2022, are its honest test, and across them the reconstruction lost 6.4% while SPY gained 76.8%. Third, the 5% threshold sets the trade-off between return and drawdown almost mechanically: tighter thresholds cut both, looser ones raise both, so the chosen value is a point on a curve rather than a discovery. Fourth, everything here is 3x leveraged and the record begins in 2009, so it has never seen a long period of rising rates before 2022."
@@ -5091,7 +5091,7 @@
       "leveraged-etfs",
       "mean-reversion"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Buy the Dips: Nasdaq 100 is a bond fund that occasionally buys a lottery ticket on a rebound. It holds BSV, short-term bonds, on about 97% of days, and switches into TQQQ only when QQQ has fallen more than 5% over the last five trading days, usually for a single day before the condition clears. The whole bet is that sharp Nasdaq selloffs tend to snap back at least partially within days, and that three times leverage on those few days is worth more than being invested the rest of the time. Its character follows from that: it does best in violent, volatile markets, including crashes, and worst in smooth rallies, where it never triggers and simply earns bond yields.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Three cautions matter. First, nearly all the return comes from about 140 days of TQQQ in seventeen years, so a handful of rebounds that did not happen would change the record a great deal. Second, the threshold is fragile: moving it from 5% to 4% raised our reconstruction from about 17.7% a year to 22.6%, and moving it to 6% cut it to 13.0%, which is the sensitivity of a parameter fitted to a small number of events. Third, the strategy holds a 3x fund on exactly the days the market is most volatile, so its best and worst single days are extreme for something that is mostly in bonds. In its favour, the years since its logic was last changed, in February 2022, were strong: our reconstruction gained 217.6% in total, about 27.3% a year, against 92.8% for QQQ."
@@ -5234,7 +5234,7 @@
       "leveraged-etfs",
       "200d-ma"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Lever Up S&P with a Bond Hedge is a one-switch trend follower on the S&P 500. When SPY's 5-day average price is above its 100-day average, it holds UPRO, which aims for three times the index's daily move; when the short average falls below the long one, it holds IEF, a 7 to 10 year Treasury fund, and waits. The bet is the classic trend-following one: sustained uptrends are where leverage pays, and stepping aside when the trend turns avoids the worst of the leveraged fund's collapses. It is in UPRO about 80% of the time, so in practice it is a leveraged index fund with an exit door.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Three cautions matter. First, the exit door is slow: in our reconstruction the strategy still lost 31.6% across the COVID crash and 53.0% across the 2022 bear market, when it was whipsawed in and out of UPRO on bear-market rallies while IEF fell too. Second, the filter costs return as well as saving it: holding UPRO the whole time did about 29.6% a year over the same span, against about 20.1% for the strategy, and the same rule applied to unleveraged SPY lagged simply holding SPY. Third, the years since its logic was last changed, in February 2022, were weak: our reconstruction gained 55.8% in total, about 9.7% a year, against 76.8% for SPY. The 5 and 100 day windows are not a fragile peak; nearby choices land on both sides of it."
@@ -5375,7 +5375,7 @@
     "tags": [
       "momentum"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Pick the Trending Sector is sector momentum in its simplest form. It owns the eleven Vanguard sector funds as candidates, ranks them once a month by their return over the last 200 trading days, and holds the top three in equal thirds. The bet is that sector leadership persists: a sector that has led for most of a year tends to keep leading for at least another month, so following the leaders should beat holding everything. There is no leverage, no bonds and no cash, so it is always fully in stocks; its only defence is that in a falling market the leaders are often the defensive sectors.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record starts in 2005 and so includes the 2008 financial crisis, which is where its deepest loss sits; our reconstruction starts in November 2010. Over that span it did about 13.0% a year against 13.9% for SPY, with a similar worst fall from a peak, so the rotation roughly matched the market rather than beating it. Where it earned its keep was 2022: holding energy, utilities and staples, it finished the bear market almost flat while SPY fell 24.5%. The cost is the other side of the same coin: in 2023 it gained 12.5% against SPY's 26.7%, because a year that starts after a bear market is led by sectors that were losing the year before. The 200-day window is not a fragile peak; nearby windows and different numbers of sectors land between about 10.9% and 13.8% a year."
@@ -5508,7 +5508,7 @@
       "leveraged-etfs",
       "max-drawdown"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "The Not Boring is leveraged risk parity with a brake. In calm markets it holds TQQQ, FAS and TMF, three times the Nasdaq-100, financials and long Treasuries, weighted so that each contributes roughly equal volatility. Whenever QQQ has had a peak-to-trough fall of more than 6% inside the last ten trading days, or TMF one of more than 7%, it switches to a risk-off mix that adds GLD and UUP, gold and the US dollar, to the same three funds and again weights everything by inverse volatility, which in practice puts most of the money in the dollar fund. The bet is that a recent sharp fall in stocks or bonds signals a dangerous market, and that stepping into the calmest assets until it passes is worth more than the rebounds it misses. Financials are in the mix because the description aims it at rising rates, which tend to help banks.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The brake is the strategy: in our reconstruction the three-fund core held all the time did about 25.5% a year with a worst fall from a peak near 69.8%, and the switch cut that to about 22.1% a year and 27.0%. Three cautions matter. First, the brake is mostly about bonds, not stocks: the TMF test alone put it in risk-off on about a third of all days, the QQQ test on about a tenth. Second, it trades constantly, switching 354 times in our reconstruction with a median stay of about nine days on each side, so costs matter; that is the likeliest reason our cost-free figures run above the record. Third, the brake cannot help when everything falls at once: in 2026 through 27 November the reconstruction lost 13.8% while SPY gained 7.4%, as TMF, gold and TQQQ all fell."
@@ -5650,7 +5650,7 @@
       "leveraged-etfs",
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Hedgefundies is the plain version of #HFEA, one of the best-known leveraged strategies on the internet: 55% UPRO, three times the S&P 500, and 45% TMF, three times long-dated Treasuries, reset to those weights once a quarter. There are no signals. The whole bet is that stocks and long bonds move in opposite directions, so that leveraging both gives a higher return than either alone while each cushions the other's falls. For twelve years that is exactly what happened: in our reconstruction the daily returns of the two funds were negatively correlated in every calendar year from 2010 to 2021, and the strategy compounded about 38% a year.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Since 2022 the bet has failed. When inflation forced rates up, stocks and bonds fell together, and the two funds' daily returns have been positively correlated in every year since. From its peak in December 2021 to October 2023 our reconstruction lost the full recorded {max_drawdown_abs}, and at 27 November 2026 it was still about 40% below that peak. Across the years since the logic was last changed, in February 2022, it lost about 5.1% a year while SPY gained 76.8% in total; Composer's own out-of-sample figures agree. The 55/45 split is a convention, not an optimum: in our reconstruction a 70/30 split did better on both return and drawdown over the same span, because the bond leg has been the weaker one."
@@ -5782,7 +5782,7 @@
       "momentum",
       "managed-futures"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Opus-12 is a diversified portfolio built from five sleeves, each a small strategy of its own, held at fixed weights: 15% in NTSX, a fund that holds US stocks with a Treasury futures overlay; 25% in gold and DBMF, a managed futures fund; 25% in the two Vanguard sector funds with the best 200-day return; 20% in four large-cap value funds; and 15% in seven commodity funds, each held only while its 42-day return beats short-term Treasuries. The bet is diversification across return sources that rarely all fail at once: stocks, trend-following futures, gold, commodities and value. Its stated goal is to beat a 60/40 stocks and bonds portfolio on risk-adjusted return while roughly matching its volatility.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Against its own benchmark, our reconstruction from July 2019 largely bears the stated goal out: about 12.7% a year against 9.4% for a quarterly-rebalanced 60/40 mix of SPY and BND, on similar volatility. The difference came almost entirely from 2022, when managed futures rose 31.5% and the portfolio lost only 5.9% while 60/40 lost 20.5%. Two cautions apply. In the COVID crash it fell exactly as far as 60/40, 21.0%, so 'lower drawdowns' held in a rate shock but not in a fast crash. And in calm bull markets it trails: through 2023 it gained 11.6% against 60/40's 17.8% and SPY's 26.7%. The record is short, beginning in 2019, when DBMF launched."
@@ -5931,7 +5931,7 @@
       "leveraged-etfs",
       "momentum"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Copy the Dragon Portfolio is an all-weather portfolio built to do something in every kind of market. It holds five sleeves at fixed weights: 24% in UPRO, three times the S&P 500, for growth; 18% in TMF, three times long Treasuries, for falling rates; 19% in gold; 18% in a trend-following sleeve that holds nine country stock funds and six commodity funds only while each beats intermediate Treasuries; and 21% in a 'long volatility' sleeve of VIXM, mid-term VIX futures, and UUP, the US dollar fund. The idea is that growth assets carry it in good times while gold, volatility, the dollar and trend following carry it through bad ones.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction matches the record closely and shows three things. First, the leveraged core decides the outcome: UPRO and TMF are 42% of the money and carry most of the risk, and in 2022, when both fell more than 60%, the portfolio lost 33.3% against 20.5% for 60/40. Second, the 'long volatility' sleeve is mostly the dollar: it is weighted by inverse volatility, so UUP took about four fifths of it and VIXM only about a fifth. Third, the protective sleeves do their job at a price: without the long volatility sleeve our reconstruction would have returned about 14.3% a year but with a worst fall from a peak near 46.3%. Against 60/40 overall it earned more and fell further, for about the same return per unit of volatility."
@@ -6080,7 +6080,7 @@
     "tags": [
       "momentum"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "The Anti-ESG Portfolio is a market switch with a sector rotation inside it. Most of the time it simply holds SPY. When SPY's cumulative return over the last 60 trading days is 1% or less, it sells SPY and holds the two of four industry funds that have risen most over the same 60 days: ESPO (video gaming and esports), IYE (US energy), ITA (US aerospace and defense) and PEJ (leisure and entertainment). The bet is that when the broad market stalls, some of these industries keep going on their own drivers, such as oil prices or defense spending, and a 60-day ranking can find them. Its own description calls it AI-powered; the tree is this single rule, with no other inputs.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record and our reconstruction both start in January 2019, once ESPO had 60 days of history. Over that span the reconstruction did about 20.0% a year against 15.6% for SPY, with almost the same volatility. Most of the gap came from two years: in 2022 it gained 3.1% while SPY fell 18.6%, holding energy and defense, and in 2025 it gained 28.5% against SPY's 18.0%. The switch itself does real work but not most of it: holding the top two industry funds all the time would have returned about 18.7% a year. The cost shows in fast crashes, where it can rotate out of SPY into funds that then fall further: across the COVID crash it lost 35.2% while SPY fell 33.7%."
@@ -6221,7 +6221,7 @@
     "tags": [
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Copy Ray Dalio is the well-known simplified version of Bridgewater's All Weather idea: spread the money so that no single economic season, such as a boom, a recession, inflation or deflation, can hurt it badly. In practice that means more bonds than stocks. It holds 30% VTI (the whole US stock market), 40% TLT (20+ year Treasuries), 15% IEF (7 to 10 year Treasuries), 7.5% DBC (a commodity basket) and 7.5% GLD (gold), and resets those weights once a year. There are no signals: the mix is the strategy, and Treasuries are 55% of it.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from January 2010 matches the record closely and shows three things. First, it does protect in stock crashes: across the COVID crash it lost 5.8% while SPY fell 33.7%, because long Treasuries rose. Second, it did not protect against rising rates: in 2022 it lost 18.4%, about as much as SPY and more than 60/40, because 55% of it is Treasuries and the commodity and gold sleeves were too small to offset them. Third, it trailed a simple 60/40 mix of SPY and BND both before 2022, about 8.5% a year against 10.6%, and after, about 2.9% a year against 8.0%. Its worst fall from a peak, from November 2021 to October 2022, took until August 2025 to recover."
@@ -6351,7 +6351,7 @@
     "tags": [
       "momentum"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Ride the Oil Trend is a one-month trend filter on oil. On the first trading day of each month it looks at DBO, a fund that holds crude oil futures, and asks one question: is it up over the last 21 trading days? If yes, the whole portfolio goes into DBO for the month. If no, it goes into a hedge of TIP (inflation-protected Treasuries), IEI (3 to 7 year Treasuries) and GLD (gold), weighted so that the calmest fund gets the most money. The idea, in its own description, is that holding an oil fund outright suffers from the cost of rolling futures, and timing can avoid the worst of the declines.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from March 2010 says the timing does add value against oil itself: holding DBO throughout returned about -0.1% a year, the strategy about 5.8%. But almost all of that came in two oil booms. From March 2010 to the end of 2021 it made about 1.9% a year, and its worst fall from a peak, from January 2012 to December 2015, took until February 2021 to recover. Since then oil has rallied twice, and from February 2022 to November 2026 it did about 13.3% a year, most of it in 2026. The one-month lookback is also a fragile choice: other lookbacks from 10 to 200 days gave between about -0.1% and 5.6% a year in our reconstruction."
@@ -6483,7 +6483,7 @@
     "tags": [
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Copy David Swensen follows the model portfolio Swensen set out for individual investors: mostly stocks, spread across countries and real estate, with a bond sleeve split between ordinary and inflation-protected Treasuries. It holds 30% VTI (the whole US stock market), 15% VXUS (stocks outside the US), 5% VWO (emerging markets), 20% VNQ (US real estate investment trusts), 15% TIP (inflation-protected Treasuries) and 15% VGIT (intermediate Treasuries), and resets those weights each month. There are no signals: the mix is the strategy. Seventy percent of it is in stocks or real estate.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from February 2011 matches the record almost exactly. Its main finding is that the diversification away from US stocks cost return in these years: VTI did about 13.1% a year, while VXUS did about 5.9%, VWO 3.6% and VNQ 7.4%. As a result the portfolio did about 7.5% a year against 9.2% for a 60/40 mix of SPY and BND, with slightly more volatility. It trailed that 60/40 mix both before 2022 and after. Its worst fall came in the COVID crash, when real estate fell hardest, and it was back at its old peak by August 2020."
@@ -6613,7 +6613,7 @@
     "tags": [
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "The Timeless 60/40 is the textbook balanced portfolio: 60% VTI, the whole US stock market, and 40% BND, the whole US investment-grade bond market. Stocks are there for growth and bonds to cushion the falls, and once a quarter the weights are reset so that a strong run in either one does not take over. There are no signals and nothing to tune except the split itself. It is worth having in the library as the benchmark: when other pages compare a strategy with a 60/40 mix, this is essentially that mix.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record starts in 2007, when BND launched, so its deepest loss is from the 2008 crisis; our reconstruction from January 2010 did about 9.3% a year and its worst fall from a peak was the COVID crash. The portfolio's behaviour changed in 2022. Before that, US stocks and bonds tended to move in opposite directions day to day, so the bonds cushioned most stock falls. Since 2022 they have tended to move together: in the 2022 bear market BND fell 14.5% alongside stocks and the portfolio lost 21.0%. Over the years since the logic was last changed it did about 7.7% a year, against 10.7% a year from 2010 to 2021."
@@ -6744,7 +6744,7 @@
       "momentum",
       "managed-futures"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Opus-14 is a portfolio of five strategies held side by side at fixed weights. Its own description states the goal: better risk-adjusted returns and lower drawdowns than a 60/40 stocks and bonds portfolio, and lower volatility than an all-stock one. It uses exactly the same funds and rules as Opus-12 in this library, and differs only in how much each sleeve gets: the efficient core, NTSX, doubles from 15% to 30%, while sector momentum falls from 25% to 16.8%, large-cap value from 20% to 15% and the gold and managed futures hedge from 25% to 23.2%. The result is a portfolio leaning a little more on broad US stocks and a little less on the trend and value sleeves.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from July 2019 bears the stated goal out on two of three counts: about 12.4% a year against 9.4% for a quarterly-rebalanced 60/40 mix of SPY and BND, with almost the same volatility as that mix and well below SPY's. On the third, lower drawdowns, it matched 60/40 rather than beating it: both fell about 21% in the COVID crash. Most of the advantage came from 2022, when managed futures rose 31.5% and the portfolio lost 10.1% while 60/40 lost 20.5%. Against Opus-12 the reweighting barely mattered in our reconstruction: Opus-14 did better in 2023 and 2024, worse in 2022, and about the same over the years since the logic was last changed."
@@ -6892,7 +6892,7 @@
     "tags": [
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Diversify with Gold & the Dollar is a two-fund safe-haven blend: GLD (gold) and UUP (a fund that tracks the US dollar against a basket of major currencies). Both tend to attract money in a crisis, for different reasons, and they often move against each other the rest of the time, so together they are much calmer than either alone. Once a month the strategy weights them by the inverse of their volatility over the last 26 trading days, which in practice gives the dollar fund most of the money. Its own description pitches it as a simple volatility hedge that avoids the steady losses of holding VIX futures.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from March 2010 matches the record closely and supports the hedging claim: it rose in the late 2018 selloff, the COVID crash and the 2022 bear market, and on SPY's worst 5% of days it gained 0.15% on average. Its return, though, has come late. From March 2010 to the end of 2021 it made about 2.9% a year; from February 2022 to November 2026, with a strong dollar and then a strong gold market, about 10.0%. Its worst stretch was gold's fall from September 2011 to December 2013, and it took until January 2015 to recover."
@@ -7023,7 +7023,7 @@
       "static-allocation",
       "inverse-etfs"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Stoic Finance Presents: Inflation Spiral Hedge is a basket built for one scenario: prices and interest rates rising together. Each holding has a job in that world. VDC (US consumer staples, 30%) holds companies that can pass higher costs on to customers. DBC (a commodity basket, 30%) holds the things whose prices are rising. GLD (gold, 20%) is the traditional store of value. TBF (20%) is an inverse fund that gains when long-term Treasury bonds fall, which they do when rates rise. The weights are fixed and reset only when one drifts more than five points.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from January 2010 matches the record closely and shows a true insurance profile. When inflation arrived it paid out: from January 2021 to June 2022 it gained 30.1% while BND lost 11.9%, and in calendar 2022 it gained 13.5% while a 60/40 mix lost 16.1%. In the years before that, the premium was steep: about 3.0% a year from 2010 to 2021, with its worst stretch in the 2014 to 2015 commodity collapse and no full recovery until December 2020. TBF is the costliest part: on its own it lost about 2.9% a year over the span."
@@ -7153,7 +7153,7 @@
     "tags": [
       "static-allocation"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Spread Across the Market is the Golden Butterfly: a portfolio split into five equal parts, each meant to do well in a different economic climate. VTI (the whole US stock market) and VBR (US small-cap value stocks) are for growth; TLH (10 to 20 year Treasuries) is for recessions and falling rates; SHY (1 to 3 year Treasuries) is close to cash; and GLD (gold) is for inflation and crises. Because the parts rarely all fall at once, the whole is much calmer than its stock half. The weights are held at one fifth each and reset only when one drifts more than five points.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. Our reconstruction from January 2010 matches the record closely and shows it doing what it promises. It fell less than a 60/40 mix of SPY and BND in every stress window we tested: in the COVID crash it lost 15.5% against 21.0%, and in the 2022 bear market 16.3% against 20.5%. In return it gave up growth: about 7.8% a year against 9.4% for 60/40, for about the same return per unit of volatility. Most of that gap is the fifth held in short-term Treasuries, which returned about 1.4% a year."
@@ -7283,7 +7283,7 @@
     "tags": [
       "200d-ma"
     ],
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-06",
     "ai_summary": [
       "Diversification at its Best is a version of Meb Faber's well-known tactical asset allocation model: five asset classes in equal fifths, each with its own trend switch. The five are SPY (US stocks), EFA (foreign developed stocks), IEF (7 to 10 year Treasuries), DBC (commodities) and VNQ (US real estate). Once a month, each one is held only if its average price over the last 20 trading days is above its average over the last 200; if not, that fifth sits in SHV (very short-term Treasuries) until the trend turns back up. The aim is to keep most of the return of a diversified portfolio while stepping aside from long bear markets in any one asset.",
       "The record shows {annualized_rate_of_return:0} annualized with a {sharpe_ratio} Sharpe and a {calmar_ratio} Calmar, against a {max_drawdown_abs:0} max drawdown and {standard_deviation:0} volatility. The record starts in 2007 and so includes 2008, yet its max drawdown is about the size of the fall our reconstruction shows in the 2020 COVID crash, which suggests the trend rule stepped aside for most of 2008. Over the years our reconstruction covers, November 2010 to November 2026, the timing cost more than it saved: about 4.5% a year against 7.0% for holding the same five funds in equal fifths. It worked in slow declines, losing 3.9% across the 2022 bear market while the untimed mix lost 16.8%. It failed in the fast COVID crash and rebound, falling about as far as 60/40 and then gaining 9.3% in the recovery while the untimed mix gained 31.7%."
