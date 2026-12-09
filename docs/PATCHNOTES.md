@@ -9,6 +9,8 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 - The disclosure on `/referral` is now two sentences: "Disclosure: The code on this page is the site author's own. If you sign up with it, the author receives a referral bonus from Composer."
 - The line under the code now reads: "Enter the code during signup. It can't be added later, so don't skip it."
+- New section 3, **Key terms**: a summary of Composer's Referral Bonus Promotion Terms & Conditions as read on Dec 8, 2026. It covers the promotion period (Sep 15, 2026 to Dec 31, 2027), taxable brokerage accounts only, the $50 minimum first deposit, the referrer's $200 balance at payout, the five-year hold on each bonus, forfeiture on account closure, the 7-business-day payout, the once-per-customer and no-combining rules, the bans on self-referral and paid ads, spam or coupon sites, and taxes. Later sections are renumbered 4 to 8.
+- Lines that guessed at the rules now state them: the funding step names the $50 deposit, the limitations list names the five-year hold and the no-combining rule, and the sharing tips add "no paid ads, spam or coupon sites" and "keep $200 in your account". The old paragraph saying the page would not restate Composer's terms is gone.
 
 **Files changed:** `referral.html`, `docs/PATCHNOTES.md`
 
