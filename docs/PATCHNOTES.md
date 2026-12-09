@@ -8,6 +8,7 @@ Format: `[VERSION] - YYYY-MM-DD`
 ## [Unreleased] - 2026-12-08 - Referral page: shorter disclosure
 
 - The disclosure on `/referral` is now two sentences: "Disclosure: The code on this page is the site author's own. If you sign up with it, the author receives a referral bonus from Composer."
+- The line under the code now reads: "Enter the code during signup. It can't be added later, so don't skip it."
 
 **Files changed:** `referral.html`, `docs/PATCHNOTES.md`
 
