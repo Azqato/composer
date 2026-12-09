@@ -5,6 +5,17 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Referral page: marketing-first rewrite
+
+- `/referral` now sells the reader on claiming their own $50 with the site's code. New title "Get $50 when you join Composer". Sections: Why use this code, How to claim your $50, Key terms, Common questions, Notes. "Sharing your own code" and the referrer-side detail are removed.
+- **Signup steps follow Composer's process:** go to app.composer.trade/register, select "Friend or Referral" under "How did you hear about us?", enter the code, then complete signup and fund at least $50. Every signup link on the page now points to app.composer.trade/register.
+- The five-year hold on the bonus is stated in the "Why" section as well as in Key terms. The disclosure is unchanged, and page title and descriptions updated to match.
+- Checked in headless Edge: the code renders in all four places and the five sections show.
+
+**Files changed:** `referral.html`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Referral page: shorter disclosure
 
 - The disclosure on `/referral` is now two sentences: "Disclosure: The code on this page is the site author's own. If you sign up with it, the author receives a referral bonus from Composer."

@@ -9729,13 +9729,21 @@ under the disclosure so a decided reader never scrolls for it. There is delibera
 no "limited time" and no implied expiry**: Composer has announced no deadline, and inventing one on
 a site whose whole value is being accurate about numbers is a bad trade. The hook used instead is
 true and stronger: **the referral field exists only during signup and cannot be applied afterwards**,
-so hesitating genuinely costs the reader the money. The page body stays reference material; the
-marketing weight lives in the CTAs and in the section about the bonus.
+so hesitating genuinely costs the reader the money.
+
+**Rewritten marketing-first on 2026-12-08, by owner decision.** The page now sells the reader on
+claiming their own $50 with the owner's code, rather than explaining referral codes in general: the
+"Sharing your own code" section and the referrer-side detail are gone. Sections are Why use this code,
+How to claim your $50 (Composer's four steps: app.composer.trade/register, "Friend or Referral" under
+"How did you hear about us?", the code, fund at least $50), Key terms, Common questions and Notes.
+**Key terms are transcribed from Composer's Referral Bonus Promotion Terms & Conditions as read
+2026-12-08**, and the five-year hold on the bonus is stated in the "Why" section, not only in the
+terms: marketing-first does not mean hiding the main condition. Composer's terms now carry a real end
+date (Dec 31, 2027), which the page states as a fact; the no-countdown rule above still holds.
 
 **Disclosure is on the page, above the fold, not in a footnote.** The author is paid for signups
-made with that code and the page says so before it says anything else. The page also instructs
-anyone sharing a code publicly to disclose the same, which is what the FTC's endorsement guidance
-expects of a material connection.
+made with that code and the page says so before it says anything else. This is what the FTC's endorsement
+guidance expects of a material connection.
 
 **A layout trap worth keeping.** The banner first rendered invisibly because `.nav` is
 `position: fixed; top: 0`, so the first element in normal flow sits behind it. The DOM probe
