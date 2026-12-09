@@ -3261,19 +3261,24 @@ carries a visible `last_updated` that has to mean something, so each one is a re
 commitment rather than a one-time write. The collection is capped at roughly a dozen. Anything that
 is really a definition belongs in the glossary instead.
 
+**2026-12-08: the owner asked for the whole roadmap at once, so the collection is now 15 guides,**
+above the roughly-a-dozen cap. That was the owner's call. Every new guide carries `last_updated`
+2026-12-08, and the review burden the rule warned about is now real: the K-1, cash drag and
+correlation guides quote yearly figures that need refreshing.
+
 **Priority order, highest first.**
 
 | # | Proposed guide | Category | Why it earns a slot | State of the source |
 |---|---|---|---|---|
 | ~~1~~ | ~~**Clearing wash sales at year end**~~ | `execution` | **SHIPPED 2026-10-07** as `clearing-wash-sales-before-year-end`. Kept in this table rather than deleted, because the spec below is what the page has to keep being true to on review | Written. The spec below is now the **review checklist** for it |
-| 2 | **What the Signal Miner is doing to your p-value** | `testing` | The largest hole in the collection, and the only one on this list that is about **our own tooling** rather than about Composer. We ship a tool that searches thousands of signal combinations and ranks them, and nothing tells a reader that the best of 5,000 random signals is *expected* to look excellent. `overfit.html` measures the problem the Miner manufactures; this guide is the link between them | Needs writing from scratch. Pulls in multiple comparisons and sample size, both absent from the glossary |
-| 3 | **Permutation testing and the walk-forward knee** | `testing` | `permutation` and `walk-forward` are both absent from the glossary. Highest-value testing guide after #2 and the hardest of these to write honestly, because it is easy to make a judgement call read like a recipe | Ideas in hand from the ingested Masters material. Written in site voice, no verbatim text |
-| 4 | **The mean reversion death spiral and the volatility switch** | `testing` | The glossary's `mean-reversion` entry defines the rubber band. This covers the failure mode: a dip-buy ladder that averages into a trend instead of a reversion, and the switch that gets you out | Source material in hand. **Needs framing discipline** so it does not restate the glossary entry |
-| 5 | **Swapping a K-1 ETF for a cleaner equivalent** | `instrument-risk` | `k1.html` flags 187 tickers and then leaves the reader there. The substitution logic is the missing half of a tool we already ship | Candidate substitutions noted (UGL to GLD, DIG to ERX, DBC to PDBC). **The volume and expense reasoning in the source is from 2022 and must be re-verified before anything is published** |
-| 6 | **Cash drag and the cost of being out** | `execution` | `cash drag` is absent from the glossary. When a risk-off leg should hold BIL or SHV rather than sit in cash, and what the difference costs across a backtest | Needs writing from scratch |
-| 7 | **Correlation is not diversification** | `instrument-risk` | The glossary covers correlation as a statistic. The guide covers 2022, when the diversifying legs stopped diversifying at the moment it mattered. Pairs with the shipped `the-bond-leg-is-not-one-thing` | Needs writing from scratch |
-| 8 | **Profit factor at fine granularity** | `testing` | Absent from the glossary. The smallest item here; **may be better folded into #3 than shipped alone** | Ideas in hand from the Masters material |
-| 9 | **Sizing across two symphonies** | `execution` | The shipped `sizing-a-symphony` handles one in isolation. The follow-on is what happens when two symphonies both hold TQQQ and the real exposure is double what either backtest implies | Needs writing from scratch |
+| ~~2~~ | ~~**What the Signal Miner is doing to your p-value**~~ | `testing` | **SHIPPED 2026-12-08** as `the-best-of-many-signals-always-looks-good`. Uses a measured simulation: 2,000 random SPY/BIL switching rules against SPY buy-and-hold (Sharpe 0.83 over 16.9 years); median random rule 0.65, 16.3% beat buy-and-hold, best of 10 / 100 / 1,000 = 0.93 / 1.11 / 1.25. Describes the Miner's honesty check accurately (1,500 signals, 8 circular rotations, Calmar, four verdicts; plateau 20%) | Written. Re-check the Miner facts if its honesty check changes |
+| ~~3~~ | ~~**Permutation testing and the walk-forward knee**~~ | `testing` | **SHIPPED 2026-12-08** as `permutation-tests-and-walk-forward`, with #8 folded in as its last section | Written. The profit factor figures are measured: daily PF SPY 1.17 (2010 to 2026), curated strategies 1.17 to 1.96, the top one 1.77 without its 10 best days. An unverified per-trade claim from the source was dropped |
+| ~~4~~ | ~~**The mean reversion death spiral and the volatility switch**~~ | `testing` | **SHIPPED 2026-12-08** as `the-mean-reversion-death-spiral`. Test rule: QQQ RSI(10) < 30 into TQQQ else BIL. One-day hold 23.5%/yr, DD 23.9%; hold until RSI > 50 lost 43.7% in 2020 (DD 60.2%). Vol switch (QQQ 10-day vol) thresholds 0.30 / 0.40 / 0.50 all cut 2020 DD to ~15% but 2022 ranged 25.1% to 58.8%, and the guide says the threshold is overfittable | Written. **Framing correction:** the spiral is the hold-to-recovery exit in 2020, not dip buying in 2022 (one-day dip buying made +42% in 2022) |
+| ~~5~~ | ~~**Swapping a K-1 ETF for a cleaner equivalent**~~ | `instrument-risk` | **SHIPPED 2026-12-08** as `swapping-a-k1-fund-for-a-1099-equivalent`, with a tax disclaimer. **Corrections to the old source:** `k1.html` checks 187 tickers and 41 issue a K-1 (it does not flag 187); DIG to ERX is not a swap, both issue a 1099; DBC to PDBC tracking did not line up cleanly in our data so only DBC to COMT (corr 0.966, beta 0.90) is quoted. Rates use the current 37% top ordinary rate (60/40 blend 26.8% before NIIT), not the 39.6% / 27.84% figures in older sources | Written. **Re-verify tax rates and the K-1 list on every review** |
+| ~~6~~ | ~~**Cash drag and the cost of being out**~~ | `execution` | **SHIPPED 2026-12-08** as `cash-drag-and-the-cost-of-being-out`, from BIL's yearly returns 2010 to 2026 | Written. Add each new year's BIL return on review |
+| ~~7~~ | ~~**Correlation is not diversification**~~ | `instrument-risk` | **SHIPPED 2026-12-08** as `correlation-is-not-diversification`. Yearly TLT/SPY correlation, the 2022 60/40 (-22.8%), and what held up (DBMF, KMLM, BTAL) | Written. Add each new year's TLT/SPY correlation on review |
+| ~~8~~ | ~~**Profit factor at fine granularity**~~ | `testing` | **FOLDED INTO #3** on 2026-12-08 at the owner's choice | Not a separate guide |
+| ~~9~~ | ~~**Sizing across two symphonies**~~ | `execution` | **SHIPPED 2026-12-08** as `sizing-across-two-symphonies`, using three real curated pairs from `data/daily_returns.json` (50/50, daily rebalanced) | Written |
 
 **Not a guide.** The ingested Composer blog momentum links are links rather than content. If they go
 on the site they belong on a reading list page, not inside a guide. Recorded so it is not
@@ -9834,7 +9839,7 @@ section. Duplicating them would have created two places to maintain one explanat
 `disclaimer` field. It is the only guide that uses it: a page about tax mechanics needs a notice
 the reader meets *before* the content, not the standard footer line after it.
 
-**Eight further guides are proposed and prioritised in Section 14, "Guides Content Roadmap"**,
+**Eight further guides were proposed in Section 14, "Guides Content Roadmap", and all shipped on 2026-12-08** (seven guides, with #8 folded into #3),
 along with the standing rule that the collection is capped at roughly a dozen. The highest-priority
 item is a year-end wash sale guide, requested by the owner, whose own technique and the five rule
 mechanics the guide must get right are recorded there.

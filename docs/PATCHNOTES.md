@@ -5,6 +5,16 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Seven new guides
+
+- The Guides collection grows from 8 to 15. New: **What the Signal Miner is doing to your p-value**, **Permutation testing and the walk-forward knee** (with a section on profit factor), **The mean reversion death spiral and the volatility switch**, **Swapping a K-1 fund for a 1099 equivalent**, **Cash drag and the cost of being out**, **Correlation is not diversification** and **Sizing across two symphonies**.
+- Every figure in them was measured on the site's own price and strategy data, and the K-1 guide carries a tax disclaimer. Two claims from the old roadmap notes turned out to be wrong and were left out: DIG to ERX is not a K-1 swap (both issue a 1099), and the K1 Lookup flags 41 of 187 tickers, not 187.
+- The new guides appear in site search automatically.
+
+**Files changed:** `data/guides.json`, `data/guides.js`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Site search
 
 - A **search button** in the nav, next to the theme toggle, opens a search box over every curated strategy, guide, glossary term and tool page. It also opens with `/` or Ctrl+K. Arrow keys move, Enter opens, Esc closes.

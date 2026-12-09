@@ -571,5 +571,476 @@
       }
     ],
     "last_updated": "2026-10-07"
+  },
+  {
+    "slug": "the-best-of-many-signals-always-looks-good",
+    "title": "What the Signal Miner is doing to your p-value",
+    "category": "testing",
+    "summary": "A search that tries thousands of rules will always find one that looks excellent, even on data with nothing in it. Here is how big that effect is, and what the Miner does about it.",
+    "takeaways": [
+      "Every extra rule you test is another lottery ticket. The best result of a large search is expected to look good whether or not anything real is there.",
+      "In a simulation of 2,000 random on/off switches between SPY and T-bills, the best of 100 had a typical Sharpe of 1.11 and the best of 1,000 reached 1.25, against 0.83 for simply holding SPY.",
+      "The number that matters is not how good the top row is, but how good the top row of a search on meaningless data would have been.",
+      "The Signal Miner runs that comparison for you after every search, by scoring a sample of your signals against shuffled versions of the target.",
+      "A top row that sits in a broad plateau of good neighbouring settings is worth more than one that stands alone on a spike."
+    ],
+    "related_terms": [
+      "backtesting",
+      "out-of-sample",
+      "sharpe-ratio",
+      "rsi"
+    ],
+    "related_tools": [
+      {
+        "label": "Signal Miner",
+        "href": "/signal-miner.html"
+      },
+      {
+        "label": "Overfit Check",
+        "href": "/overfit.html"
+      },
+      {
+        "label": "RSI Backtester",
+        "href": "/rsi-backtest.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "One test versus thousands",
+        "paragraphs": [
+          "A p-value answers a narrow question: if there were no real effect, how often would a result this good turn up by chance? A p-value of 0.05 means one time in twenty. That is a reasonable bar for a single, pre-planned test.",
+          "It stops meaning anything once you run the test many times and keep the best. Test twenty rules that do nothing, and on average one of them clears the one-in-twenty bar. Test five thousand and you expect about two hundred and fifty to clear it, with the best of them looking spectacular.",
+          "This is the multiple comparisons problem, and a brute-force search is the purest form of it. The Signal Miner scores every combination of ticker, indicator, window and threshold in its grid, often millions of backtests, and then sorts them. The sorting is the dangerous step, because it hands you the luckiest result and presents it first."
+        ]
+      },
+      {
+        "title": "How good does noise look?",
+        "paragraphs": [
+          "To put a size on it, we ran a simple simulation on real prices. Each fake strategy holds SPY or T-bills, and flips between them at random, about once every twenty trading days. None of them knows anything about the market. The test covers SPY from 2010 to late 2026, about 17 years.",
+          "Simply holding SPY over that period had a Sharpe ratio of 0.83. The median random switch scored 0.65, which is what you would expect from something that is out of the market half the time for no reason. About one in six of them beat buy-and-hold anyway.",
+          "The interesting part is the best result. The best of 10 random switches had a typical Sharpe of 0.93. The best of 100 reached 1.11. The best of 1,000 reached 1.25. Every one of those would look like a real edge in a results table, and every one is noise.",
+          "A real search is worse than this simulation in one way and better in another. It is worse because the Miner tests far more than 1,000 rules. It is better because indicator rules are not purely random, so some of what it finds can be real. The simulation does not tell you which is which. It tells you how high the bar is before a result means anything."
+        ]
+      },
+      {
+        "title": "The comparison the Miner runs for you",
+        "paragraphs": [
+          "After a search finishes, the Miner checks its own result. It takes a sample of 1,500 of the signals it just tested and scores them again against eight shuffled versions of the target fund. Each shuffle rotates the target's daily returns along the calendar, so the fund keeps its own volatility and every signal keeps its own firing pattern, but the timing between the two is destroyed.",
+          "On shuffled data no signal can predict anything, so the best score there is pure luck. If the real best score does not clearly beat the shuffled best scores, the search has not shown that any of its rules work. The Miner says so in plain words above the results table, in one of four verdicts from beat every shuffled comparison down to shuffled data beat this run.",
+          "Read that verdict before you read the table. A strong verdict does not prove the top row is real, because it is still one search over a very large number of candidates. A weak verdict is close to proof that the top row is not."
+        ]
+      },
+      {
+        "title": "Plateaus and spikes",
+        "paragraphs": [
+          "The second check is about the shape of the result rather than its size. A rule that works at RSI 29 but fails at 28 and 30 has found a lucky corner of the data, not a property of the market. A rule that works across a range of nearby settings is describing something more general.",
+          "The Miner reports this for each row. It looks at the settings either side of the row on the grid and reports how far you can move before the result drops by more than 20 percent, along with the median score of the neighbourhood. A row far above its own neighbours is a spike, and it should be treated as one."
+        ]
+      },
+      {
+        "title": "What to do with a result",
+        "paragraphs": [
+          "Treat the top of a search as a list of leads, not findings. The useful next steps are the ones that cost the search its advantage: test the rule on a period the search never saw, test it on a related fund it was not tuned on, and ask whether you could explain why it should work before you saw that it did.",
+          "Count your own searches too. If you ran the Miner ten times with different settings and kept the best run, the shuffled comparison for that one run understates how hard you searched. The honest number of tries is all of them.",
+          "None of this means searching is useless. It means a search produces candidates, and the evidence has to come from somewhere the search did not touch."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
+  },
+  {
+    "slug": "permutation-tests-and-walk-forward",
+    "title": "Permutation testing and the walk-forward knee",
+    "category": "testing",
+    "summary": "Two ways to ask whether a strategy's edge is real: shuffle the data and see if the edge survives, and re-fit the strategy step by step through time and judge only what it did next. Plus a note on profit factor.",
+    "takeaways": [
+      "A permutation test builds its own yardstick: shuffle the link between signal and returns many times, and see where the real result ranks among the shuffles.",
+      "If the real result does not beat almost all of the shuffles, the edge is not distinguishable from luck, however good it looks in isolation.",
+      "Walk-forward testing re-fits the strategy on a rolling past window and scores it only on the period right after, so every scored day is out of sample.",
+      "Out-of-sample results improve with a little fitting and then get worse with more. The point where they turn over is the knee, and it is where to stop tuning.",
+      "Profit factor, gross gains over gross losses, is a useful check, but measured per day it sits close to 1: 1.17 for holding SPY since 2010, and 1.17 to 1.96 across the site's curated strategies. Small differences matter more than they look."
+    ],
+    "related_terms": [
+      "backtesting",
+      "out-of-sample",
+      "win-rate",
+      "sharpe-ratio"
+    ],
+    "related_tools": [
+      {
+        "label": "Signal Miner",
+        "href": "/signal-miner.html"
+      },
+      {
+        "label": "Overfit Check",
+        "href": "/overfit.html"
+      },
+      {
+        "label": "RSI Backtester",
+        "href": "/rsi-backtest.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "The idea behind a permutation test",
+        "paragraphs": [
+          "A backtest gives you one number, say a Sharpe ratio of 1.4. On its own that number has no scale. You cannot tell whether 1.4 is remarkable for this kind of rule on this fund, or roughly what any rule would get.",
+          "A permutation test makes the scale. Keep the strategy exactly as it is, but break the one thing it claims to exploit: the timing between its signal and the returns that follow. Do that many times, score each broken version, and you get a distribution of what the strategy earns when its signal cannot possibly know anything.",
+          "Then rank the real result against that distribution. If it beats 999 of 1,000 shuffles, chance is an unlikely explanation. If it beats 700 of them, the edge is within the range luck produces, and the backtest has not shown much."
+        ]
+      },
+      {
+        "title": "Shuffle the right thing",
+        "paragraphs": [
+          "The details decide whether the test means anything. Shuffling daily returns one by one destroys more than the signal: it also wipes out volatility clustering, the tendency of calm and wild days to arrive in runs. A strategy that simply sits out volatile stretches can then look brilliant against a null that has no volatile stretches.",
+          "Rotation is a gentler shuffle. Slide the whole return series along the calendar by some offset and wrap the end around to the start. The fund's own behaviour, including its calm and wild runs, stays intact. Only the alignment with the signal moves. The Signal Miner's shuffled-data check uses exactly this, for this reason.",
+          "Whatever you shuffle, run the whole procedure on each shuffle, including any tuning. If the real strategy was the best of fifty settings, each shuffled version must also get to pick its best of fifty, or the comparison is rigged in the real strategy's favour."
+        ]
+      },
+      {
+        "title": "Walk-forward testing",
+        "paragraphs": [
+          "A single split, fit on the early years and test on the late ones, gives you one out-of-sample period. If that period happens to suit the strategy, you learn very little. Walk-forward testing repeats the split through time.",
+          "Fit the strategy on, say, the five years before 2016 and trade it through 2016. Then move the window forward a year, re-fit on the five years before 2017, and trade 2017. Keep going. Stitch the traded years together and you have a long record in which every day was traded by a version of the strategy that had not seen it.",
+          "That stitched record is a far more honest estimate of what re-tuning a strategy every so often would have earned. It is usually much worse than the full-period backtest, and the size of the gap is itself a measure of how much the full backtest was fitted to its own data."
+        ]
+      },
+      {
+        "title": "Finding the knee",
+        "paragraphs": [
+          "Fitting is not all bad. A strategy with no tuning at all may ignore real structure. Some fitting usually improves out-of-sample results, and too much always destroys them.",
+          "You can see this directly. Run the walk-forward test several times, each time allowing more freedom: one tuned threshold, then two, then a full grid of windows and levels. Plot the stitched out-of-sample result against the amount of freedom. It typically rises, flattens and then falls, while the in-sample result keeps climbing the whole way.",
+          "The point where the out-of-sample curve turns over is the knee. Freedom beyond it is being spent on fitting noise. This is a judgement read off a chart, not a formula, and different periods can put the knee in different places. What it gives you is a reason to stop tuning that does not depend on how good the in-sample number looks."
+        ]
+      },
+      {
+        "title": "Profit factor, read at the right scale",
+        "paragraphs": [
+          "Profit factor is the sum of all gains divided by the sum of all losses. Above 1 the strategy made money; below 1 it lost. It is a blunt but useful check because it does not care about the order of returns, only their size.",
+          "Measured per day, the number sits much closer to 1 than people expect. Holding SPY from 2010 to late 2026 has a daily profit factor of 1.17. The 24 curated strategies on this site range from 1.17 to 1.96 over their own histories. Most daily moves are noise in both directions, and only a modest surplus separates winning days from losing ones.",
+          "That makes daily profit factor a fine-grained instrument. A move from 1.20 to 1.30 is a large improvement, not a rounding error. It also makes the number fragile, because a few very large days can carry it. Check whether it holds up with the best handful of days removed. For the highest of the curated strategies, dropping its ten best days moves the figure from 1.96 to 1.77: lower, but still well clear of holding the index."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
+  },
+  {
+    "slug": "the-mean-reversion-death-spiral",
+    "title": "The mean reversion death spiral and the volatility switch",
+    "category": "testing",
+    "summary": "A dip-buying rule works until the dip is the start of a crash. Here is what that looked like in 2020 on a real TQQQ rule, why the exit decides it, and what a volatility switch does about it.",
+    "takeaways": [
+      "A dip-buy rule makes a bet that the fall will reverse. When it does not, a rule that keeps holding until recovery averages into the decline instead of out of it.",
+      "On the same entry signal, holding for one day lost nothing like holding until recovery did: in 2020 the one-day version made 72.3% while the hold-to-recovery version lost 43.7% with a 60.2% drawdown.",
+      "Filtering the entry did not fix 2020. The damage came from staying in, so the fix belongs on the exit.",
+      "A volatility switch, staying out while recent volatility is extreme, cut the 2020 drawdown to about 15%. Where you set the threshold changes 2022 a lot, so treat it as a parameter that can be overfitted like any other."
+    ],
+    "related_terms": [
+      "mean-reversion",
+      "rsi",
+      "leveraged-etfs",
+      "volatility-decay",
+      "max-drawdown",
+      "standard-deviation"
+    ],
+    "related_tools": [
+      {
+        "label": "RSI Backtester",
+        "href": "/rsi-backtest.html",
+        "note": "Test an RSI dip-buy rule on your own tickers and thresholds, and compare exits."
+      },
+      {
+        "label": "Overfit Check",
+        "href": "/overfit.html",
+        "note": "Worth running on any rule where one parameter, such as a volatility threshold, decides a whole year."
+      }
+    ],
+    "sections": [
+      {
+        "title": "The rule and the bet it makes",
+        "paragraphs": [
+          "The test rule here is a common shape. When QQQ's 10-day RSI (Wilder's version) drops below 30, buy TQQQ. Otherwise hold BIL. It is a bet that a sharp short-term fall in the Nasdaq-100 will snap back, placed with three times the exposure.",
+          "The glossary's mean reversion entry describes why that bet often pays. This guide is about the other case: the fall that keeps falling. Nothing in an oversold reading tells you which case you are in. RSI below 30 marks a stock that has dropped hard, and stocks also drop hard at the start of a crash."
+        ]
+      },
+      {
+        "title": "Two exits, one entry",
+        "paragraphs": [
+          "Run the same entry with two different exits, on data from 2010 to late 2026.",
+          "**Hold for one day.** Buy on the oversold reading, sell the next day, and buy again if it is still oversold. Over the full period this made 23.5% a year with a worst drawdown of 23.9%. In 2020 it made 72.3%. In 2022 it made 42.1%.",
+          "**Hold until RSI recovers above 50.** Same entry, but stay in TQQQ until the bounce arrives. In 2022 this still made 26.3%, with a 36.2% drawdown. In 2020 it lost 43.7%, with a drawdown of 60.2%, and that one episode set the worst drawdown of the whole period.",
+          "The 2020 result is the death spiral. The crash pushed RSI below 30 early in the fall. The one-day version kept stepping out and back in, taking small hits. The hold-to-recovery version sat through the entire fall in a 3x fund, which is the worst place to wait for a reversion that is late."
+        ]
+      },
+      {
+        "title": "Why the entry is the wrong place to fix it",
+        "paragraphs": [
+          "The natural reaction is to make the entry stricter: require a deeper oversold reading, or a trend filter, or a second confirming signal. On this rule, the entry filters tried did not rescue 2020. The problem was not which day it bought. It was that, having bought, it had no reason to leave while the market kept falling.",
+          "That is the general shape of the failure. A mean reversion rule has a built-in assumption about how long the reversion takes. Holding until recovery removes the time limit, so the rule's worst case is set by the longest decline in the sample rather than by a typical dip."
+        ]
+      },
+      {
+        "title": "The volatility switch",
+        "paragraphs": [
+          "A volatility switch adds one condition: if QQQ's recent volatility is above a threshold, do not enter, and exit if already in. Here volatility is the annualised standard deviation of the last 10 days of QQQ returns. Crashes are high-volatility events, so the switch tends to be off during exactly the stretch where the spiral happens.",
+          "Applied to the hold-to-recovery version, it worked on 2020. At every threshold tested, the 2020 drawdown fell from 60.2% to about 15%. The return that year ranged from a 13.5% loss to a 1.4% gain depending on the threshold.",
+          "It also changes everything else, and the threshold decides how much. At 30%, 2022 returned 25.1% and the full period's total return was 838%. At 40%, 2022 returned 23.4% and the full period 1,852%. At 50%, 2022 returned 58.8% and the full period 2,272%. Full-period drawdowns were 31.5%, 29.4% and 33.8% respectively."
+        ]
+      },
+      {
+        "title": "Reading those numbers honestly",
+        "paragraphs": [
+          "For scale, QQQ's 20-day volatility had a median of 16.2% across the whole period, but a median of 32% through 2022. A 30% threshold therefore switched the rule off for much of 2022, a year in which QQQ's RSI was below 30 on 23 days and dip buying paid well. A 50% threshold let those trades through. The difference between a 25% year and a 59% year comes down to that one setting.",
+          "That should make you cautious, not excited. Three thresholds produced three quite different stories, and the best one was picked after looking. The robust lesson is the 2020 result, which held at every threshold: a volatility exit stops a hold-to-recovery rule from riding a crash to the bottom. The exact threshold is a tuning choice, and it deserves the same scepticism as any other.",
+          "Also note that the simplest fix was already on the table. The one-day hold avoided the spiral with no switch at all, and its full-period drawdown was lower than any of the switched versions. Before adding a filter to rescue an exit rule, check whether a shorter exit does the job."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
+  },
+  {
+    "slug": "swapping-a-k1-fund-for-a-1099-equivalent",
+    "title": "Swapping a K-1 fund for a 1099 equivalent",
+    "category": "instrument-risk",
+    "summary": "Some funds send a K-1 instead of a 1099. Here is which ones in our list do, what the closest 1099 alternatives track like, and why a swap can cost more than the paperwork it saves.",
+    "takeaways": [
+      "Of the 187 tickers the K1 Lookup checks, 41 issue a K-1, and every one of them is a commodity pool: a fund that holds futures directly as a partnership.",
+      "Some 1099 swaps track closely and some do not. UGL against GLD and UVXY against VXX track almost perfectly but at different leverage, so the weight has to change. Oil stocks are not a substitute for oil.",
+      "Some funds people expect to need swapping do not. DIG issues a 1099. So do VXX, GLD and the managed futures ETFs DBMF and KMLM.",
+      "A K-1 is not only a cost. Commodity pools are taxed 60% long-term and 40% short-term however long you held them, which can be cheaper than the short-term rate a frequently rebalancing symphony would otherwise pay."
+    ],
+    "related_terms": [
+      "leveraged-etfs",
+      "managed-futures",
+      "volatility-decay"
+    ],
+    "related_tools": [
+      {
+        "label": "K1 Lookup",
+        "href": "/k1.html",
+        "note": "Check whether a ticker issues a K-1 before you build around it."
+      },
+      {
+        "label": "ETF Cloner",
+        "href": "/etf-cloner.html",
+        "note": "For equity funds, an alternative to swapping is rebuilding the fund's top holdings directly."
+      }
+    ],
+    "disclaimer": "This page describes how US fund structures are generally taxed. It is not tax advice and it is not investment advice. Rates and rules change, and how they apply depends on your own situation. Confirm anything here with someone qualified before you act on it.",
+    "sections": [
+      {
+        "title": "Which funds send a K-1",
+        "paragraphs": [
+          "Most ETFs are registered funds and report to you on a 1099, like a stock. A commodity pool is different. It holds futures contracts directly and is structured as a partnership, so each holder receives a Schedule K-1 showing their share of the fund's gains. K-1s often arrive later in the tax season than 1099s, and some people would rather not deal with them at all.",
+          "The K1 Lookup checks 187 tickers that appear in Composer symphonies. 41 of them issue a K-1, and all 41 are commodity pools. Among them are the oil funds USO, UCO, BNO and SCO, the natural gas funds UNG, BOIL and KOLD, the volatility funds UVXY, SVXY, UVIX, SVIX and VIXY, the broad commodity funds DBC, DBA and USCI, copper (CPER), the leveraged precious metals funds AGQ, GLL and ZSL, and the dollar funds UUP and UDN."
+        ]
+      },
+      {
+        "title": "Funds that do not need swapping",
+        "paragraphs": [
+          "Several funds that look like they should send a K-1 do not, and it is worth knowing them before you swap anything.",
+          "**DIG** and **ERX**, the leveraged energy funds, both issue a 1099. They hold energy stocks, not oil futures. Swapping one for the other changes nothing about the paperwork.",
+          "**VXX** is an exchange-traded note, a debt instrument from a bank, and reports on a 1099. The trade-off is that you carry the issuer's credit risk.",
+          "**GLD, IAU, SGOL, BAR, SLV and SIVR** are grantor trusts that hold the metal itself. They report on a 1099, but gains are taxed as collectibles: long-term gains are capped at 28% rather than the usual 20%, and short-term gains are ordinary income as usual.",
+          "**DBMF, KMLM, COMT, PDBC, BCI and FTGC** hold futures but are built as ETFs, typically through a subsidiary, and report on a 1099. That is the main reason they exist."
+        ]
+      },
+      {
+        "title": "How close the swaps track",
+        "paragraphs": [
+          "Tracking below is measured on daily returns from 2023 to December 2026. Correlation says whether two funds move together. Beta says how far one moves for each 1% move in the other.",
+          "**UGL to GLD.** Correlation 0.998, beta 2.00. UGL is twice the daily move of gold, so this is the same exposure at half the size. To match UGL's effect you would need twice the weight in GLD, which is not always possible inside a symphony.",
+          "**UVXY to VXX.** Correlation 0.997, beta 1.49. Close in direction, larger in size. Over the period UVXY lost 67.9% a year and VXX 45.6%, so the swap also changes how fast the position decays.",
+          "**DBC to COMT.** Correlation 0.966, beta 0.90. A reasonable broad commodity substitute, though the funds weight their commodities differently and will drift apart in some years.",
+          "**USO to XLE.** Correlation 0.62. Energy companies are not a stand-in for crude oil. Their earnings depend on oil prices, but they also move with the stock market and with costs that oil futures do not have. This is a different holding, not a swap.",
+          "**UUP and UDN** have no 1099 equivalent among the tickers we track. If a symphony needs a dollar leg, the K-1 comes with it."
+        ]
+      },
+      {
+        "title": "A swap can raise the tax",
+        "paragraphs": [
+          "Commodity pools are taxed under a rule that treats 60% of each gain as long-term and 40% as short-term, regardless of how long you held the fund. At the current top federal rates, 20% long-term and 37% ordinary, that works out to a blended 26.8% before the 3.8% net investment income tax.",
+          "A symphony that rotates in and out of a fund over days or weeks mostly generates short-term gains. In a 1099 fund those are taxed as ordinary income, up to 37%. In a K-1 commodity pool the same gain gets the 60/40 treatment. For a frequently traded position, the K-1 fund can be the cheaper one to hold, and the swap trades a form you dislike for a higher bill.",
+          "Which way it comes out depends on your bracket, your state and how long the symphony holds each position. The useful habit is to decide on purpose. Swap where the 1099 fund tracks well and you value simpler paperwork, and keep the K-1 fund where it has no good substitute or where the 60/40 treatment is worth having."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
+  },
+  {
+    "slug": "cash-drag-and-the-cost-of-being-out",
+    "title": "Cash drag and the cost of being out",
+    "category": "execution",
+    "summary": "Most symphonies spend part of their time out of the market. What they hold while out used to make no difference. Since 2023 it has been worth around 4 to 5% a year.",
+    "takeaways": [
+      "Cash drag is the return a strategy gives up by holding something that earns nothing while it waits.",
+      "From 2010 to 2015, short-term Treasury funds like BIL returned roughly zero, so a backtest's risk-off leg barely mattered. In 2023 and 2024 BIL returned 4.9% and 5.2%.",
+      "A strategy that is out of the market 40% of the time picks up about two percentage points a year from that leg at 5% rates. That is often the gap between two strategies being compared.",
+      "When you compare strategies from different eras, or one strategy across eras, check what the risk-off leg held and what it was paying at the time."
+    ],
+    "related_terms": [
+      "annualized-return",
+      "backtesting",
+      "static-allocation"
+    ],
+    "related_tools": [
+      {
+        "label": "Database",
+        "href": "/database.html",
+        "note": "Compare strategies over the same window, so the rate environment is the same for both."
+      }
+    ],
+    "sections": [
+      {
+        "title": "What cash drag is",
+        "paragraphs": [
+          "A symphony that switches between risk-on and risk-off spends some of its time waiting. Cash drag is what that waiting costs when the money sits in something that earns nothing.",
+          "There is a second, smaller version: the leftover cash when a symphony holds funds that cannot be bought in fractions. The guide on sizing a symphony covers that one. This guide is about the risk-off leg."
+        ]
+      },
+      {
+        "title": "What a T-bill fund paid, year by year",
+        "paragraphs": [
+          "BIL holds US Treasury bills maturing in one to three months. It is the closest thing to cash that earns the going short-term rate. Its yearly returns tell the story of the last fifteen years of interest rates:",
+          "From 2010 through 2015, between about 0% and minus 0.1% a year, with rates near zero and the fund's fee slightly larger than its yield. 2016, 0.1%. 2017, 0.7%. 2018, 1.7%. 2019, 2.0%. 2020, 0.4%. 2021, minus 0.1%. 2022, 1.4%, with rates rising through the year. 2023, 4.9%. 2024, 5.2%. 2025, 4.1%. 2026, 3.1% to early December.",
+          "SHV, which holds Treasuries maturing within a year, tracked it closely: 5.0% in 2023 and 5.1% in 2024."
+        ]
+      },
+      {
+        "title": "What it does to a backtest",
+        "paragraphs": [
+          "Take a strategy that is out of the market 40% of the time. In 2024, holding BIL while out added roughly 0.4 times 5.2%, about 2.1 percentage points to the year. In 2014, the same leg added nothing.",
+          "That has two consequences. First, a strategy whose backtest starts in 2010 earned nearly nothing on its risk-off days for six years, and has been earning a real return on them since 2023. Its recent results are flattered relative to its early ones, for a reason unrelated to its signals.",
+          "Second, two strategies are only comparable on the same window. A strategy that is often out of the market, compared with one that rarely is, gains two or more points a year in a high-rate period and nothing in a zero-rate one. Which one looks better can flip with the start date."
+        ]
+      },
+      {
+        "title": "What to do about it",
+        "paragraphs": [
+          "**Make the risk-off leg earn the going rate.** Where a symphony's off position is meant to be safe and liquid, a T-bill fund such as BIL or SHV does that job without adding meaningful price risk. Longer bond funds are a different decision, covered in the guide on the bond leg.",
+          "**Check the rate when you read a result.** A good year for a strategy that sat out half of 2024 includes about 2.5 points from rates alone. The same signals would not have earned that in 2015.",
+          "**Do not project current rates forward.** BIL's return fell from 5.2% in 2024 to 4.1% in 2025. The risk-off leg's contribution falls with rates, and a backtest dominated by 2023 to 2025 will overstate it if rates keep falling."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
+  },
+  {
+    "slug": "correlation-is-not-diversification",
+    "title": "Correlation is not diversification",
+    "category": "instrument-risk",
+    "summary": "A low correlation in the past is a measurement, not a promise. In 2022 the classic hedge turned positive with stocks, and the legs that held up were the ones built to.",
+    "takeaways": [
+      "Correlation is measured over a window, and it can change sign. Long Treasuries moved against the S&P 500 for years, then moved with it from 2022 onward.",
+      "In 2022 a daily rebalanced 60/40 mix of SPY and TLT lost 22.8%, more than SPY's 18.2% on its own.",
+      "The legs that held up in 2022, managed futures and the anti-beta fund BTAL, each had a reason to go up when stocks fell. A low correlation with no reason behind it is a weaker hedge.",
+      "A hedge can be correlated day to day and still protect you over the year. Gold had a slightly positive daily correlation with SPY in 2022 and finished nearly flat."
+    ],
+    "related_terms": [
+      "managed-futures",
+      "static-allocation",
+      "max-drawdown",
+      "standard-deviation"
+    ],
+    "related_tools": [
+      {
+        "label": "Database",
+        "href": "/database.html",
+        "note": "Look at how strategies with bond or managed futures legs fared through 2022."
+      }
+    ],
+    "sections": [
+      {
+        "title": "A statistic with a window",
+        "paragraphs": [
+          "Correlation measures how closely two return series move together over some period. A value of minus 1 means they always move in opposite directions, plus 1 that they always move together, and zero that one tells you nothing about the other.",
+          "The number belongs to the period it was measured on. Here is the daily correlation of TLT, the long Treasury fund, with SPY, year by year: minus 0.55 in 2010, minus 0.71 in 2011, minus 0.65 in 2012, minus 0.46 in 2019, minus 0.48 in 2020, minus 0.14 in 2021. Then plus 0.08 in 2022, plus 0.13 in 2023, plus 0.06 in 2024, plus 0.10 in 2025 and plus 0.15 in 2026 so far.",
+          "Anyone who measured the relationship before 2021 had a decade of evidence that long bonds hedged stocks. The relationship then changed sign and has not changed back."
+        ]
+      },
+      {
+        "title": "What 2022 did to the classic mix",
+        "paragraphs": [
+          "2022 was the year it mattered. SPY fell 18.2%. QQQ fell 32.6%. TLT fell 31.2%, and the shorter IEF fell 15.2%. A 60/40 mix of SPY and TLT, rebalanced daily, lost 22.8%, worse than holding SPY alone. TQQQ lost 79.1%.",
+          "The guide on the bond leg explains why bonds fell: rates rose fast, and long bonds are the most sensitive to rates. The point here is different. The diversification failed precisely in the year it was needed, and no amount of looking at earlier correlations would have warned you. Bonds have tended to hedge stocks when fear about growth drives the market, and to fail when inflation and rising rates do.",
+          "Compare 2020, a crash driven by something else. SPY made 18.3% and TLT 18.2%, with a correlation of minus 0.48. The same hedge, in a different kind of bad year, did its job."
+        ]
+      },
+      {
+        "title": "What did hold up, and why",
+        "paragraphs": [
+          "Three legs made money in 2022. The managed futures funds DBMF and KMLM gained 21.6% and 24.2%, with daily correlations to SPY of minus 0.39 and minus 0.34. BTAL gained 20.5%, with a correlation of minus 0.70.",
+          "Each had a reason. Managed futures funds follow trends across stocks, bonds, currencies and commodities, and can go short. 2022 had long, persistent trends: rates up, bonds down, the dollar up. BTAL holds low-beta stocks and shorts high-beta ones, so it is built to rise when riskier stocks fall. Its correlation with SPY was negative in every year we measured, because the negative correlation is part of its design rather than something observed in it.",
+          "That is the test worth applying to any hedge. Ask what makes it go up when your main holding goes down. If the answer is only that it has in the past, the hedge depends on the past repeating. Managed futures still depend on trends being there to follow. They did well in 2022 because the year suited them, not because they are guaranteed to."
+        ]
+      },
+      {
+        "title": "Correlation is not the whole picture",
+        "paragraphs": [
+          "Daily correlation and yearly protection are different things. In 2022 GLD had a daily correlation with SPY of plus 0.19, about the same as IEF's, yet GLD finished the year down only 0.8% while IEF fell 15.2%. A hedge with a positive correlation can still hold its value while stocks fall, and a hedge with a negative correlation can still lose money if both move a lot.",
+          "BIL, a T-bill fund, returned 1.4% in 2022. It is not a hedge in the sense of rising when stocks fall. It is simply something that does not fall. In a year when the usual hedge broke, that turned out to be worth a lot.",
+          "When you build a risk-off leg, test it on the year its mechanism failed, not only on the years it worked. For bonds, that year is 2022."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
+  },
+  {
+    "slug": "sizing-across-two-symphonies",
+    "title": "Sizing across two symphonies",
+    "category": "execution",
+    "summary": "Running two symphonies is only diversification if they behave differently. Two that both lean on TQQQ are one bet at double the size. Here is what real pairs from the site did together.",
+    "takeaways": [
+      "Each symphony's backtest is measured alone. Once you run two, what matters is how they behave together.",
+      "The Holy Grail and TQQQ For The Long Term had a daily correlation of 0.90. Splitting money between them gave a 48% worst drawdown, no better than the two alone at 47% and 54%.",
+      "Simon's KMLM Switcher and Safe Sectors or Bonds had a correlation of 0.01. Split evenly, their worst drawdown was 15%, smaller than either alone at 32% and 21%.",
+      "A low correlation does not save you from a very deep drawdown in one half. Pairing Safe Sectors or Bonds with Beta Ballers, which fell 78%, still produced a 50% drawdown."
+    ],
+    "related_terms": [
+      "max-drawdown",
+      "leveraged-etfs",
+      "static-allocation",
+      "herfindahl-index"
+    ],
+    "related_tools": [
+      {
+        "label": "Database",
+        "href": "/database.html",
+        "note": "Check what each symphony holds before you run them side by side."
+      },
+      {
+        "label": "Strategies",
+        "href": "/strategies.html",
+        "note": "The curated strategies used in the examples on this page."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Two backtests are not a portfolio",
+        "paragraphs": [
+          "Every symphony's backtest describes that symphony on its own. When you run two side by side, each gets its own money and trades on its own, but your account experiences the sum. If both hold TQQQ on the same day, your exposure to TQQQ that day is the total of both, and neither backtest shows it.",
+          "The guide on sizing a symphony covers how much to put into one. This guide is about what happens once there are two."
+        ]
+      },
+      {
+        "title": "Three real pairs",
+        "paragraphs": [
+          "These pairs use the daily returns of curated strategies on this site, split 50/50 and rebalanced daily, over the period where both have data.",
+          "**The Holy Grail (Original) and TQQQ For The Long Term (Original),** October 2011 to September 2026. Daily correlation 0.90. Worst drawdowns 47% and 54% on their own. Together, 48%. Each holds a single fund every day, and that fund was TQQQ on 83.4% and 85.3% of their days respectively, so they rise and fall together. Running both is close to running one at double the size.",
+          "**Simon's KMLM Switcher (Original) and Safe Sectors or Bonds (Original),** April 2022 to September 2026. Daily correlation 0.01. Worst drawdowns 32% and 21% on their own. Together, 15%. Because their bad days rarely coincided, each one's losses were partly offset by the other, and the pair's drawdown was smaller than either alone.",
+          "**Safe Sectors or Bonds (Original) and Beta Ballers (Original).** Daily correlation minus 0.03. Worst drawdowns 28% and 78% on their own. Together, 50%. The correlation was as low as the previous pair's, but Beta Ballers fell so far that half of it was still enough to sink the combination. Low correlation shrinks the drawdown of the pair. It cannot make a 78% fall small."
+        ]
+      },
+      {
+        "title": "What to check before running two",
+        "paragraphs": [
+          "**Look at the holdings, not the names.** Two symphonies with different names and different logic can hold the same leveraged fund most of the time. If both list TQQQ, SOXL or similar, assume they overlap until the daily returns show otherwise.",
+          "**Look at the correlation of daily returns.** Anything near 1 means the second symphony adds little diversification. Near zero means it adds a lot.",
+          "**Size each half by its own worst case.** An even split is not automatically right. A symphony with a 78% drawdown deserves less money than one with 21%, whatever the correlation. Decide what loss you could sit through on the combined account, and size each half so that its own worst drawdown fits inside that.",
+          "**Treat the combined drawdown as a floor, not a forecast.** These numbers are from history. The next bad period can line up the two symphonies' losses in a way the backtest never saw, as 2022 did for stocks and bonds."
+        ]
+      }
+    ],
+    "last_updated": "2026-12-08"
   }
 ]
