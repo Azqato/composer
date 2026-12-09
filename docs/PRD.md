@@ -788,7 +788,7 @@ Chrome 100+, Firefox 100+, Safari 15+, Edge 100+. No IE11. Requires: `fetch()`, 
 
 | Feature | Approach |
 |---|---|
-| Client-side search | Fuse.js filter over loaded JSON |
+| Client-side search | **Built 2026-12-08** as a plain token match over the loaded JSON; Fuse.js proved unnecessary at this size |
 | Tag filtering on index | Vanilla JS DOM filter |
 | Performance charts | Chart.js or uPlot: loaded as a module script |
 | Build system upgrade | Migrate to Astro 5.x |
@@ -3243,7 +3243,7 @@ reason, and each remains a legitimate future item.
 | Per-ticker handling of reformed funds (SVXY's 2018 change from -1x to -0.5x) | **Explicitly waived by the owner** | Accepted known tradeoff |
 | Tiebreak on "watched by N" popularity in the dedupe pipeline | **Shipped 2026-12-08** | Unblocked by V2.9, which pulls `watchers` into `database.json`. `dedupe_symphonies.py` now keeps the most-watched member of an identical group, then the oldest `oos_date`, then the earliest `symphony_id`. Applies to future runs; the script still only touches `flag == null` rows. Of the 3 rows flagged `duplicate` at the time, 2 had kept the less-watched copy (ENIv7HRFOYK5q7CW91NX 67 over cH7lV9dslF2sMHkglLC1 340; syMn9OgFREE0wo8LtYsG 167 over 2Jbph7DrhfBvRoCZgaKW 316). Not swapped: both current keepers are in the public set and the more-watched copies are not, so a swap would change the public list, which is the owner's call |
 | User accounts, saved strategies | **Removed permanently** | Will never be built. Not iceboxed |
-| Client-side search (Fuse.js or similar) | Backlog | Never started |
+| Client-side search (Fuse.js or similar) | **Shipped 2026-12-08** | Built without Fuse.js: a search button in the nav (also `/` or Ctrl+K) opens a dialog over the visible curated strategies, guides, glossary and the tool pages (97 items). Every query word must match; title matches outrank description matches. The three data files load on first open only. Code: `initSiteSearch` in `js/app.js`. The unlisted `/backtest/` page is deliberately not indexed |
 | Strategy comparison view, per-strategy performance chart | Backlog | Never started |
 | Price data for UPRO, AGG, CORP and STIP (`refresh_prices.py`) | **Shipped 2026-12-08** (requested 2026-10-19) | Signal tickers in the owner's Wash Sale Symphony that the price set lacks (UPRO is used 41 times). Needed before the RSI Backtester or any full-symphony simulation can evaluate that symphony end to end |
 | Twitch Check (compare live trading to the backtest) | **Backlog, requested 2026-10-19, data source TBD** | A sibling of Overfit Check. It would line up a symphony's live daily returns against the backtest's daily returns over the same days and report the share of days that match within a tolerance, the share where live beat the backtest, and the share where it fell short. The user sets the tolerance (default 0.25 percentage points per day). Blocked on data: live returns are account-scoped in Composer's API (`portfolio/accounts/{acct}/symphonies/{id}` needs auth) and are not public, so the source is open (pasted data or a local script are the candidates). Distinct from Overfit Check, whose OOS is a backtest re-run after the last logic edit, not real fills |
@@ -6097,7 +6097,7 @@ stating so a later reader does not go looking for a dependency that does not exi
   **Inception is now largely inert as a tiebreak.** With `START_DATE` at 2010-01-01, any fund listing before then has 100% coverage regardless of how much earlier it launched, so the rule only discriminates for post-2010 listings. Every pair in the table above except SVIX had 100% coverage on both sides.
 
 
-- [ ] Client-side search (Fuse.js or similar)
+- [x] Client-side search (shipped 2026-12-08, no library; see the deferred-items table)
 - [x] **Tag-based filtering on the strategy index (built 2026-08-15, v1.17.0)**: the tags already carried by every strategy are now selectable filters on `strategies.html`, not just read-only labels. A filter bar above the grid groups them into **Signal** / **Risk metric** / **Asset class** / **Collection** (plus an automatic "Other" group so any new tag in the data can never silently go missing from the UI), each chip showing its match count. Only tags actually present in the data are offered, so the bar can never present a combination that returns nothing. **Multiple tags combine with AND** (a strategy must carry every selected tag), which is what makes pairing a signal tag with an asset-class tag useful; the count line switches to "N of 31 strategies" while filtered, and an empty result explains the AND behavior and offers a reset. Selections are mirrored into a **`?tags=` query param** via `history.replaceState`, so a filtered view is linkable and survives a refresh or a back-navigation from a detail page. New CSS: `.tagfilter*` (inactive chips are dimmed so selected ones clearly stand out).
 - [ ] Strategy comparison view
 - [ ] Performance chart per strategy

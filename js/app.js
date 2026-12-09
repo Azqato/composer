@@ -329,6 +329,10 @@ function renderNav() {
         ${desktopLinks}
       </div>
       <div class="nav-actions">
+        <button class="theme-toggle site-search-btn" id="site-search-btn" type="button"
+          aria-label="Search the site" title="Search (/ or Ctrl+K)">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button"
           aria-label="Switch to light mode" title="Switch to light mode">
           <span aria-hidden="true">☀️</span>
@@ -870,9 +874,179 @@ function renderReferralBanner() {
   });
 }
 
+// ---- Site search (2026-12-08) ----
+// One search box over every page a visitor might be looking for: the curated
+// strategies, the guides, the glossary and the tools. No library (the PRD's
+// old note suggested Fuse.js): four small data files and a token match are
+// enough at this size, and nothing here needs fuzzy matching. The data files
+// load on first open, not on page load, so no page gets heavier.
+const SEARCH_PAGES = [
+  ['/strategies.html', 'Strategies', 'Curated Composer.trade strategies with backtested metrics, risk profiles and a breakdown of their logic.'],
+  ['/database.html', 'Database', 'Community Composer symphonies with a leaderboard, screener, creators and full backtested metrics.'],
+  ['/rsi.html', 'RSI Signals', 'Live 10-day RSI for every ETF used as a signal in Frontrunner-family strategies, refreshed daily.'],
+  ['/signal-miner.html', 'Signal Miner', 'Backtest thousands of RSI, return and volatility rules to find IF/THEN signals in your browser.'],
+  ['/converter.html', 'Converter', 'Turn a Composer symphony into clean JSON and a readable IF/ELSE logic tree.'],
+  ['/nodes.html', 'Nodes', 'Count the nodes in a Composer symphony, with a breakdown by node type.'],
+  ['/k1.html', 'K1 Lookup', 'Check whether an ETF issues a Schedule K-1 instead of a 1099.'],
+  ['/rsi-backtest.html', 'RSI Backtester', 'Pick a signal ticker, an RSI level and a fund, and backtest it with a robustness check.'],
+  ['/rsi-backtest-advanced.html', 'Advanced RSI Backtester', 'The full RSI backtest: verdict, Sharpe and worst drop per level, and year-by-year results.'],
+  ['/overfit.html', 'Overfit Check', 'See whether a symphony\'s live record kept the promise of its backtest.'],
+  ['/ticker.html', 'Ticker Lookup', 'Price chart, RSI, distance from the 200-day average and trailing returns for a ticker.'],
+  ['/etf-cloner.html', 'ETF Cloner', 'Clone an ETF\'s top holdings into a Composer symphony.'],
+  ['/guides.html', 'Guides', 'Practical guides on testing a strategy, live trading versus the backtest, and instrument risk.'],
+  ['/glossary.html', 'Glossary', 'Plain-English definitions of indicators, risk metrics and strategy concepts.'],
+  ['/referral.html', 'Referral', 'Get $50 when you join Composer with a referral code.'],
+  ['/about.html', 'About', 'What Composer Atlas is and how it works.'],
+];
+
+let searchIndex = null;
+
+function searchLoadData(src, globalName) {
+  if (window[globalName]) return Promise.resolve();
+  return new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = u('/data/' + src);
+    s.onload = s.onerror = () => resolve();
+    document.head.appendChild(s);
+  });
+}
+
+async function buildSearchIndex() {
+  if (searchIndex) return searchIndex;
+  await Promise.all([
+    searchLoadData('strategies.js', 'STRATEGIES_DATA'),
+    searchLoadData('guides.js', 'GUIDES_DATA'),
+    searchLoadData('glossary.js', 'GLOSSARY_DATA'),
+  ]);
+  const items = [];
+  (window.STRATEGIES_DATA || []).filter(s => !s.hidden).forEach(s => items.push({
+    type: 'Strategy', title: s.name, text: s.description || '',
+    href: u('/strategies.html?slug=' + s.slug), weight: 3,
+  }));
+  (window.GUIDES_DATA || []).forEach(g => items.push({
+    type: 'Guide', title: g.title, text: [g.summary, g.category].filter(Boolean).join(' '),
+    href: u('/guides.html?slug=' + g.slug), weight: 2,
+  }));
+  (window.GLOSSARY_DATA || []).forEach(c => items.push({
+    type: 'Glossary', title: c.name, text: [c.description, c.category].filter(Boolean).join(' '),
+    href: u('/glossary.html?slug=' + c.slug), weight: 2,
+  }));
+  SEARCH_PAGES.forEach(([path, title, text]) => items.push({
+    type: 'Page', title, text, href: u(path), weight: 4,
+  }));
+  items.forEach(it => {
+    it.t = it.title.toLowerCase();
+    it.b = it.text.toLowerCase();
+  });
+  searchIndex = items;
+  return items;
+}
+
+// Every query word has to appear somewhere. A word in the title counts far
+// more than one in the description, a title that starts with the query wins,
+// and pages and tools edge out the rest on a tie.
+function searchRun(query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length || !searchIndex) return [];
+  const q = words.join(' ');
+  const scored = [];
+  searchIndex.forEach(it => {
+    let score = 0;
+    for (const w of words) {
+      if (it.t.includes(w)) score += it.t.split(/[^a-z0-9]+/).includes(w) ? 30 : 20;
+      else if (it.b.includes(w)) score += 5;
+      else return;
+    }
+    if (it.t === q) score += 100;
+    else if (it.t.startsWith(q)) score += 50;
+    scored.push({ it, score: score + it.weight });
+  });
+  return scored.sort((a, b) => b.score - a.score || a.it.title.localeCompare(b.it.title))
+    .slice(0, 12).map(s => s.it);
+}
+
+function initSiteSearch() {
+  const btn = document.getElementById('site-search-btn');
+  if (!btn) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'site-search-overlay';
+  overlay.hidden = true;
+  overlay.innerHTML = `
+    <div class="site-search-panel" role="dialog" aria-modal="true" aria-label="Search Composer Atlas">
+      <input type="search" class="site-search-input" placeholder="Search strategies, guides, glossary and tools"
+        aria-label="Search" autocomplete="off" spellcheck="false">
+      <ul class="site-search-results" role="listbox"></ul>
+      <p class="site-search-hint">Enter to open &middot; &uarr; &darr; to move &middot; Esc to close</p>
+    </div>`;
+  document.body.appendChild(overlay);
+  const input = overlay.querySelector('.site-search-input');
+  const list = overlay.querySelector('.site-search-results');
+  let results = [];
+  let active = 0;
+
+  function render() {
+    const q = input.value.trim();
+    if (!q) {
+      list.innerHTML = '';
+      return;
+    }
+    if (!results.length) {
+      list.innerHTML = `<li class="site-search-empty">No results for "${escapeHtml(q)}"</li>`;
+      return;
+    }
+    list.innerHTML = results.map((r, i) => `
+      <li role="option" aria-selected="${i === active}">
+        <a class="site-search-result${i === active ? ' active' : ''}" href="${r.href}">
+          <span class="site-search-type">${r.type}</span>
+          <span class="site-search-title">${escapeHtml(r.title)}</span>
+          <span class="site-search-text">${escapeHtml(r.text.length > 120 ? r.text.slice(0, 120) + '…' : r.text)}</span>
+        </a>
+      </li>`).join('');
+  }
+
+  function update() {
+    results = searchRun(input.value);
+    active = 0;
+    render();
+  }
+
+  async function open() {
+    overlay.hidden = false;
+    input.focus();
+    input.select();
+    await buildSearchIndex();
+    update();
+  }
+
+  function close() {
+    overlay.hidden = true;
+    btn.focus();
+  }
+
+  btn.addEventListener('click', open);
+  input.addEventListener('input', update);
+  overlay.addEventListener('click', ev => { if (ev.target === overlay) close(); });
+  input.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown' && results.length) { active = (active + 1) % results.length; render(); ev.preventDefault(); }
+    else if (ev.key === 'ArrowUp' && results.length) { active = (active - 1 + results.length) % results.length; render(); ev.preventDefault(); }
+    else if (ev.key === 'Enter' && results[active]) { window.location.href = results[active].href; }
+    else if (ev.key === 'Escape') { close(); }
+  });
+  document.addEventListener('keydown', ev => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)
+      || (document.activeElement && document.activeElement.isContentEditable);
+    if ((ev.key === 'k' && (ev.ctrlKey || ev.metaKey)) || (ev.key === '/' && !typing)) {
+      if (overlay.hidden) { ev.preventDefault(); open(); }
+    } else if (ev.key === 'Escape' && !overlay.hidden) {
+      close();
+    }
+  });
+}
+
 // ---- Init ----
 document.addEventListener('DOMContentLoaded', () => {
   renderNav();
+  initSiteSearch();
   renderFooter();
   renderReferral();
   renderReferralBanner();

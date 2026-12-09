@@ -5,6 +5,16 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Site search
+
+- A **search button** in the nav, next to the theme toggle, opens a search box over every curated strategy, guide, glossary term and tool page. It also opens with `/` or Ctrl+K. Arrow keys move, Enter opens, Esc closes.
+- No library, and nothing extra loads until the box is first opened.
+- Verified in headless Edge: "rsi", "frontrunner", "sharpe ratio" and "wash sale" return the expected pages first, an unknown word shows "No results", and Esc closes it.
+
+**Files changed:** `js/app.js`, `css/main.css`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Database: Creators tab (V2.12)
 
 - New **Creators** tab on the Database page, between Screener and Metrics. One row per creator, ranked by how many symphonies they have in the database, labelled the same way as the Creator filter.
