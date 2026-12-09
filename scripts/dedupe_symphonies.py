@@ -28,11 +28,14 @@ Pipeline:
    fetch-failed row's refresh_date doesn't match any group's, it's left
    ungrouped (skipped) rather than forcing a fresh refresh mid-run.
 5. Tiebreak within each identical sub-group (2+ members): keep the row
-   with the longest oos_date (smallest/oldest calendar date - a null
-   oos_date is treated as worst). Tie -> lexicographically earliest
-   symphony_id. No name-based priority (confirmed decision - the
-   symphony_id sort is used exactly as-is even when it produces a
-   counterintuitive keeper).
+   with the most watchers (Composer's "Watched by N", pulled into
+   database.json by scripts/pull_public_records.py since V2.9; a missing
+   count is treated as worst). Tie -> the longest oos_date (smallest/
+   oldest calendar date - a null oos_date is treated as worst). Tie ->
+   lexicographically earliest symphony_id. Watchers became the primary
+   key on 2026-12-08 at the owner's request (the 2026-07-15 audit found
+   the old oos_date rule kept the most-watched copy in only 2 of 13
+   clusters). No name-based priority.
 6. Every other row in the sub-group gets flag="duplicate",
    error="Duplicate of <kept symphony_id>".
 
@@ -144,13 +147,16 @@ def metrics_close(a, b):
     return True
 
 
-def oos_sort_key(entry):
+def keeper_sort_key(entry):
+    """min() over this picks the keeper: most watchers, then oldest oos_date, then id."""
+    w = entry.get("watchers")
+    watchers = w if isinstance(w, (int, float)) else -1
     v = entry.get("oos_date")
     try:
         d = date.fromisoformat(v) if v else date.max
     except ValueError:
         d = date.max
-    return (d, entry["symphony_id"])
+    return (-watchers, d, entry["symphony_id"])
 
 
 def build_clusters(entries):
@@ -233,7 +239,7 @@ def main():
             for group in by_hash.values():
                 if len(group) < 2:
                     continue
-                keeper = min(group, key=oos_sort_key)
+                keeper = min(group, key=keeper_sort_key)
                 for loser in group:
                     if loser is keeper:
                         continue

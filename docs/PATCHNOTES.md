@@ -5,6 +5,15 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Duplicate detection keeps the most-watched copy
+
+- `scripts/dedupe_symphonies.py` now picks the keeper of an identical group by **most watchers** first, then the oldest `oos_date`, then the earliest `symphony_id`. Possible since V2.9 brought Composer's watcher counts into the database. Takes effect on the next run.
+- Existing flags are unchanged. Two of the three current duplicate pairs kept the less-watched copy; swapping them would change the public set, so they are left for the owner to decide (listed in the PRD backlog row).
+
+**Files changed:** `scripts/dedupe_symphonies.py`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Screener exports Excel files
 
 - The Screener's two export buttons now write **.xlsx** instead of .csv: **Export view .xlsx** and **Export all fields .xlsx**. Same rows as before (the whole filtered set, not the visible page), but numbers open as numbers, percent columns in the view export show as 0.00%, dates are real Excel dates, and the header row is bold, frozen and has filter arrows.
