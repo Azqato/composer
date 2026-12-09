@@ -1023,20 +1023,18 @@
       },
     };
 
-    // ---- CSV export (Screener) ----------------------------------------
-    // Split deliberately in two: screenerCsv() builds the text and returns it,
-    // csvDownload() puts it on disk. The build half is then testable from the
-    // console without fighting the browser's download plumbing, which is how
-    // this was verified.
-
-    // RFC-4180. Quote any field holding a comma, a quote or a newline, and
-    // double the quotes inside it. Symphony names are user-authored and do
-    // contain commas.
-    function csvCell(v) {
-      if (v === null || v === undefined) return '';
-      const s = String(v);
-      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-    }
+    // ---- XLSX export (Screener) ---------------------------------------
+    // Was CSV until 2026-12-08; the owner asked for Excel files instead, so
+    // numbers, percentages and dates open typed and formatted, with a frozen
+    // header row and filter arrows. Written natively (a stored, uncompressed
+    // zip of six XML parts, about a hundred lines) rather than with SheetJS:
+    // no ~400 KB dependency and no CDN, matching how the ETF Cloner already
+    // reads .xlsx without a library.
+    //
+    // Split deliberately in two: screenerTable() builds the header and typed
+    // rows and returns them, xlsxDownload() puts the file on disk. The build
+    // half is then testable from the console without fighting the browser's
+    // download plumbing.
 
     // Rank, tier and score live in rankBySymphonyId, not on the entry, and an
     // un-refreshed row is in the Screener pool but absent from the ranking.
@@ -1075,11 +1073,11 @@
     }
 
     // kind: 'view' for the active column view, 'all' for every scalar field.
-    // Values are written raw (0.4264), never display-formatted (42.64%),
-    // because the export exists to be calculated on and a percent sign turns
-    // every cell into text the moment it opens in a spreadsheet.
-    function screenerCsv(kind) {
-      let header, rows;
+    // Values stay raw (0.4264), never display-formatted text; in the view
+    // export a percent column carries a 0.00% number format instead, so the
+    // cell shows 42.64% and still calculates.
+    function screenerTable(kind) {
+      let header, rows, pct = [];
       if (kind === 'all') {
         const fields = allScalarFields(screenerFiltered);
         header = ['Rank', 'Tier', 'Score'].concat(fields);
@@ -1088,6 +1086,7 @@
       } else {
         const cols = SCREENER_VIEWS[screenerView].columns;
         header = cols.map(c => c.label).concat(['Symphony ID', 'URL']);
+        pct = cols.map(c => c.fmt === formatPct);
         rows = screenerFiltered.map(e => {
           const t = rankTriple(e);
           const cells = cols.map(c => {
@@ -1100,23 +1099,132 @@
           return cells.concat([e.symphony_id, e.symphony_url || '']);
         });
       }
-      const text = [header].concat(rows)
-        .map(r => r.map(csvCell).join(',')).join('\r\n');
       const stamp = new Date().toISOString().slice(0, 10);
       const label = kind === 'all' ? 'all-fields' : screenerView;
       return {
         filename: 'composer-atlas-screener-' + label + '-'
-          + screenerFiltered.length + 'rows-' + stamp + '.csv',
-        text: text,
+          + screenerFiltered.length + 'rows-' + stamp + '.xlsx',
+        header, rows, pct,
       };
     }
 
-    function csvDownload(kind) {
-      const out = screenerCsv(kind);
-      // The BOM is not decoration. Without it Excel reads the file as the
-      // system codepage and mangles every non-ASCII symphony name, and plenty
-      // of them carry accents and emoji.
-      const blob = new Blob(['\ufeff' + out.text], { type: 'text/csv;charset=utf-8' });
+    const XLSX_CRC = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+    function xlsxCrc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = XLSX_CRC[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    // Minimal zip, store method (no compression): local headers, data, central
+    // directory, end record. Timestamps are fixed at 1980-01-01, the zip epoch.
+    function xlsxZip(files) {
+      const enc = new TextEncoder();
+      const chunks = [], central = [];
+      let offset = 0;
+      const u16 = n => [n & 0xFF, (n >>> 8) & 0xFF];
+      const u32 = n => [n & 0xFF, (n >>> 8) & 0xFF, (n >>> 16) & 0xFF, (n >>> 24) & 0xFF];
+      files.forEach(([name, text]) => {
+        const nameB = enc.encode(name), data = enc.encode(text), crc = xlsxCrc32(data);
+        const common = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21),
+          ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nameB.length), ...u16(0)];
+        const local = new Uint8Array([...u32(0x04034b50), ...common]);
+        chunks.push(local, nameB, data);
+        central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...common,
+          ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), nameB);
+        offset += local.length + nameB.length + data.length;
+      });
+      const cdSize = central.reduce((s, c) => s + c.length, 0);
+      const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0),
+        ...u16(files.length), ...u16(files.length), ...u32(cdSize), ...u32(offset), ...u16(0)]);
+      return new Blob([...chunks, ...central, end],
+        { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+
+    function xlsxColName(i) {
+      let s = '';
+      for (i += 1; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s;
+      return s;
+    }
+
+    // Style ids in styles.xml: 1 = bold header, 2 = 0.00%, 3 = yyyy-mm-dd.
+    function xlsxSheet(header, rows, pct) {
+      const esc = s => String(s)
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
+      const cell = (ref, v, i, isHead) => {
+        if (v === null || v === undefined || v === '') return '';
+        if (isHead) return `<c r="${ref}" s="1" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"${pct[i] ? ' s="2"' : ''}><v>${v}</v></c>`;
+        if (typeof v === 'boolean') return `<c r="${ref}" t="b"><v>${v ? 1 : 0}</v></c>`;
+        const m = typeof v === 'string' && v.match(ISO);
+        if (m) {
+          const serial = (Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 86400000;
+          return `<c r="${ref}" s="3"><v>${serial}</v></c>`;
+        }
+        return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+      };
+      const all = [header].concat(rows);
+      const body = all.map((r, ri) => `<row r="${ri + 1}">`
+        + r.map((v, ci) => cell(xlsxColName(ci) + (ri + 1), v, ci, ri === 0)).join('')
+        + '</row>').join('');
+      const last = xlsxColName(header.length - 1) + all.length;
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        + '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+        + `<sheetData>${body}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`;
+    }
+
+    function xlsxDownload(kind) {
+      const out = screenerTable(kind);
+      const NS = 'http://schemas.openxmlformats.org/';
+      const blob = xlsxZip([
+        ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + `<Types xmlns="${NS}package/2006/content-types">`
+          + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/>'
+          + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+          + '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+          + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+          + '</Types>'],
+        ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + `<Relationships xmlns="${NS}package/2006/relationships">`
+          + `<Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>`
+          + '</Relationships>'],
+        ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + `<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships">`
+          + '<sheets><sheet name="Screener" sheetId="1" r:id="rId1"/></sheets>'
+          + '<definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Screener!$A$1:$'
+          + xlsxColName(out.header.length - 1) + '$' + (out.rows.length + 1) + '</definedName></definedNames>'
+          + '</workbook>'],
+        ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + `<Relationships xmlns="${NS}package/2006/relationships">`
+          + `<Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>`
+          + `<Relationship Id="rId2" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/>`
+          + '</Relationships>'],
+        ['xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + `<styleSheet xmlns="${NS}spreadsheetml/2006/main">`
+          + '<numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/></numFmts>'
+          + '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+          + '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>'
+          + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+          + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+          + '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+          + '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+          + '<xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
+          + '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>'
+          + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+          + '</styleSheet>'],
+        ['xl/worksheets/sheet1.xml', xlsxSheet(out.header, out.rows, out.pct)],
+      ]);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = out.filename;
@@ -1124,6 +1232,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(a.href), 0);
+      return blob;
     }
 
     let screenerFiltered = [];
@@ -1334,8 +1443,8 @@
             <span class="db-count-pill">${screenerFiltered.length.toLocaleString()} results</span>
           </div>
           <div class="db-export">
-            <button class="btn btn-outline btn-sm" id="screener-export-view"${screenerFiltered.length ? '' : ' disabled'}>Export view .csv</button>
-            <button class="btn btn-outline btn-sm" id="screener-export-all"${screenerFiltered.length ? '' : ' disabled'}>Export all fields .csv</button>
+            <button class="btn btn-outline btn-sm" id="screener-export-view"${screenerFiltered.length ? '' : ' disabled'}>Export view .xlsx</button>
+            <button class="btn btn-outline btn-sm" id="screener-export-all"${screenerFiltered.length ? '' : ' disabled'}>Export all fields .xlsx</button>
             <button class="btn btn-outline btn-sm" id="screener-copy-link" title="Copy a link that reopens the Screener with these filters">Copy link</button>
           </div>
         </div>
@@ -1358,8 +1467,8 @@
         </div>
       `;
 
-      document.getElementById('screener-export-view').addEventListener('click', () => csvDownload('view'));
-      document.getElementById('screener-export-all').addEventListener('click', () => csvDownload('all'));
+      document.getElementById('screener-export-view').addEventListener('click', () => xlsxDownload('view'));
+      document.getElementById('screener-export-all').addEventListener('click', () => xlsxDownload('all'));
 
       const copyLinkBtn = document.getElementById('screener-copy-link');
       copyLinkBtn.addEventListener('click', () => {

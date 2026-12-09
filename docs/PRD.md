@@ -3238,7 +3238,7 @@ reason, and each remains a legitimate future item.
 | OR combining, and Composer's `any`/`all` multi-ticker conditions | **Deferred indefinitely** | Asked for directly by the owner and still worth doing. It is the largest single expansion of what the Miner can express, and it is genuinely two features that were conflated in discussion and must be kept apart. Full write-up retained below |
 | Option B: single source of truth for curated metrics | **Deferred, not rejected** | Would stop `strategies.json` backtesting the curated set independently of `database.json`. Option A (cross-link only) was chosen first because it is purely additive navigation |
 | Signal Miner sparklines | Deferred | Explicitly, at V2.1 |
-| XLSX export of a filtered screener result set (was CSV) | Deferred; **format changed to .xlsx by the owner, 2026-12-08** | Never built; still a reasonable equivalent of the Finviz reference. Excel rather than CSV so numbers, percentages and dates arrive typed and formatted and the header row can be frozen. Needs a client-side writer (SheetJS or similar, ~400 KB): load it lazily on the Export click so page weight is unchanged, and vendor or pin the version |
+| XLSX export of a filtered screener result set (was CSV) | **Shipped 2026-12-08** | Replaced the v1.32.2 CSV buttons. Written natively, without SheetJS: no dependency, nothing to lazy-load. See the V1.12 Screener checklist later in this section |
 | De-duplicating near-identical Signal Miner result rows | **Declined by the owner, 2026-08-20** | Not considered a real problem. Recorded so it is not re-proposed as new |
 | Per-ticker handling of reformed funds (SVXY's 2018 change from -1x to -0.5x) | **Explicitly waived by the owner** | Accepted known tradeoff |
 | Tiebreak on "watched by N" popularity in the dedupe pipeline | Wanted, blocked | The API this pipeline uses does not expose it |
@@ -3775,7 +3775,16 @@ Screener link, and the loader uses that to call `activateDbTab('screener')`.
 - [x] `SCREENER_VIEWS`: three switchable column sets, Overview (ARR/1Y/Max DD/Sharpe/Calmar/Backtest), Risk-Adjusted (Sharpe/Calmar/Sortino/Win Rate/Max DD/Std Dev), Distribution (Median/Skewness/Kurtosis/Tail Ratio/three Concentration columns), each reusing the same `.db-table` rendering pattern with a different `columns` array
 - [x] View-switch tabs render as `.db-tab` buttons nested inside the Screener panel (visually distinct row from the top-level All Strategies/Leaderboard/Screener/Metrics tabs)
 - [x] Own sort state and pagination, independent of All Strategies' (switching views resets sort, since different views expose different sortable columns)
-- [x] **CSV export of the filtered result set (done v1.32.2).** Two buttons in the Screener
+- [x] **Excel (.xlsx) export of the filtered result set (CSV in v1.32.2, changed to .xlsx
+  2026-12-08 by owner request).** The .xlsx is written natively in `database.html`
+  (`xlsxZip`/`xlsxSheet`: a stored zip of six XML parts, no library, no CDN). Numbers stay
+  numbers, the view export gives percent columns a `0.00%` number format (value still raw),
+  ISO date strings become real Excel dates, and the header row is bold, frozen and filterable.
+  Verified 2026-12-08 by generating both files in headless Edge and reading them back with
+  openpyxl: 6,421 rows each, 12 and 42 columns. The CSV notes below are kept as history; the
+  BOM detail no longer applies, and the other two carry over unchanged.
+
+  Original CSV notes. Two buttons in the Screener
   toolbar, by owner ruling when asked to pick one: **Export view .csv** writes the active column
   view plus `symphony_id` and the Composer URL, and **Export all fields .csv** writes every scalar
   field the database holds. Both export the **whole filtered set, not the visible page**, which is

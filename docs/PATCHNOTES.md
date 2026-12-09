@@ -5,6 +5,16 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Screener exports Excel files
+
+- The Screener's two export buttons now write **.xlsx** instead of .csv: **Export view .xlsx** and **Export all fields .xlsx**. Same rows as before (the whole filtered set, not the visible page), but numbers open as numbers, percent columns in the view export show as 0.00%, dates are real Excel dates, and the header row is bold, frozen and has filter arrows.
+- Written natively in the page (a small zip and XML writer, no library and no CDN), so the page is no heavier.
+- Verified in headless Edge, read back with openpyxl: 6,421 rows in both files, 12 and 42 columns.
+
+**Files changed:** `database.html`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Price data: UPRO, AGG, CORP, STIP
 
 - Added four tickers to the Signal Miner price set (`scripts/refresh_prices.py`): UPRO (Leverage), and AGG, CORP and STIP (Bonds). They are signal tickers in the Wash Sale Symphony that the set lacked. The set is now 80 tickers; `data/prices.json` grew from 2.50 MB to 2.63 MB.
