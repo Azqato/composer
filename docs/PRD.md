@@ -3238,7 +3238,7 @@ reason, and each remains a legitimate future item.
 | OR combining, and Composer's `any`/`all` multi-ticker conditions | **Deferred indefinitely** | Asked for directly by the owner and still worth doing. It is the largest single expansion of what the Miner can express, and it is genuinely two features that were conflated in discussion and must be kept apart. Full write-up retained below |
 | Option B: single source of truth for curated metrics | **Deferred, not rejected** | Would stop `strategies.json` backtesting the curated set independently of `database.json`. Option A (cross-link only) was chosen first because it is purely additive navigation |
 | Signal Miner sparklines | Deferred | Explicitly, at V2.1 |
-| CSV export of a filtered screener result set | Deferred | Never built; still a reasonable equivalent of the Finviz reference |
+| XLSX export of a filtered screener result set (was CSV) | Deferred; **format changed to .xlsx by the owner, 2026-12-08** | Never built; still a reasonable equivalent of the Finviz reference. Excel rather than CSV so numbers, percentages and dates arrive typed and formatted and the header row can be frozen. Needs a client-side writer (SheetJS or similar, ~400 KB): load it lazily on the Export click so page weight is unchanged, and vendor or pin the version |
 | De-duplicating near-identical Signal Miner result rows | **Declined by the owner, 2026-08-20** | Not considered a real problem. Recorded so it is not re-proposed as new |
 | Per-ticker handling of reformed funds (SVXY's 2018 change from -1x to -0.5x) | **Explicitly waived by the owner** | Accepted known tradeoff |
 | Tiebreak on "watched by N" popularity in the dedupe pipeline | Wanted, blocked | The API this pipeline uses does not expose it |
