@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Price data: UPRO, AGG, CORP, STIP
+
+- Added four tickers to the Signal Miner price set (`scripts/refresh_prices.py`): UPRO (Leverage), and AGG, CORP and STIP (Bonds). They are signal tickers in the Wash Sale Symphony that the set lacked. The set is now 80 tickers; `data/prices.json` grew from 2.50 MB to 2.63 MB.
+
+**Files changed:** `scripts/refresh_prices.py`, `data/prices.json`, `data/prices.js`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Referral page: marketing-first rewrite
 
 - `/referral` now sells the reader on claiming their own $50 with the site's code. New title "Get $50 when you join Composer". Sections: Why use this code, How to claim your $50, Key terms, Common questions, Notes. "Sharing your own code" and the referrer-side detail are removed.

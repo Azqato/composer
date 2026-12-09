@@ -101,6 +101,9 @@ TICKERS = [
     ("BNDW", "Vanguard Total World Bond ETF",            "Bonds"),
     ("BSV",  "Vanguard Short-Term Bond ETF",             "Bonds"),
     ("BIL",  "SPDR Bloomberg 1-3 Month T-Bill",          "Bonds"),
+    ("AGG",  "iShares Core US Aggregate Bond ETF",       "Bonds"),
+    ("CORP", "PIMCO Investment Grade Corporate Bond",    "Bonds"),
+    ("STIP", "iShares 0-5 Year TIPS Bond ETF",           "Bonds"),
     # --- Commodities, FX & crypto ---
     ("GLD",  "SPDR Gold Shares",                         "Commodities, FX & crypto"),
     ("SLV",  "iShares Silver Trust",                     "Commodities, FX & crypto"),
@@ -121,6 +124,7 @@ TICKERS = [
     ("QLD",  "ProShares Ultra QQQ 2x",                   "Leverage"),
     ("SPXL", "Direxion Daily S&P 500 Bull 3x",           "Leverage"),
     ("SSO",  "ProShares Ultra S&P500 2x",                "Leverage"),
+    ("UPRO", "ProShares UltraPro S&P500 3x",             "Leverage"),
     ("UDOW", "ProShares UltraPro Dow30 3x",              "Leverage"),
     ("SOXL", "Direxion Daily Semiconductor Bull 3x",     "Leverage"),
     ("USD",  "ProShares Ultra Semiconductors 2x",        "Leverage"),
