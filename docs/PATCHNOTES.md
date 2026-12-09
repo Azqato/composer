@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Referral page: shorter disclosure
+
+- The disclosure on `/referral` is now two sentences: "Disclosure: The code on this page is the site author's own. If you sign up with it, the author receives a referral bonus from Composer."
+
+**Files changed:** `referral.html`, `docs/PATCHNOTES.md`
+
+---
+
 ## [1.117.1] - 2026-12-04 - Ticker page: Popular row matches the headline
 
 - **Fix: the Popular row for the ticker on screen could show a different price from the headline** (reported with VIG: 245.19, down 0.59%, in the headline against 244.99, down 0.67%, in the panel). Both were real Yahoo prices against the same previous close, fetched minutes apart by two different calls: the full lookup behind the headline and the batch call behind the panel. The panel picked by date only, so on the same day the batch always won, however old.
