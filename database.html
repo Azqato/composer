@@ -55,6 +55,7 @@
         <button class="db-tab active" role="tab" aria-selected="true" data-tab="all">All Strategies</button>
         <button class="db-tab" role="tab" aria-selected="false" data-tab="leaderboard">Leaderboard</button>
         <button class="db-tab" role="tab" aria-selected="false" data-tab="screener">Screener</button>
+        <button class="db-tab" role="tab" aria-selected="false" data-tab="creators">Creators</button>
         <button class="db-tab" role="tab" aria-selected="false" data-tab="metrics">Metrics</button>
       </div>
 
@@ -72,6 +73,12 @@
 
       <div id="tab-screener" class="db-tab-panel db-wide" role="tabpanel" hidden>
         <div id="screener-content">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <div id="tab-creators" class="db-tab-panel db-wide" role="tabpanel" hidden>
+        <div id="creators-content">
           <div class="loading"><div class="spinner"></div></div>
         </div>
       </div>
@@ -156,7 +163,7 @@
   </script>
   <script src="js/app.js"></script>
   <script>
-    // Opens one of the four Database tabs. Assigned inside the tab-switching
+    // Opens one of the five Database tabs. Assigned inside the tab-switching
     // closure below; declared out here so the shared-link reader can call it.
     let activateDbTab = () => { };
 
@@ -172,12 +179,13 @@
         all: document.getElementById('tab-all'),
         leaderboard: document.getElementById('tab-leaderboard'),
         screener: document.getElementById('tab-screener'),
+        creators: document.getElementById('tab-creators'),
         metrics: document.getElementById('tab-metrics'),
       };
       // Assigned into the module-scope binding above so a shared Screener link
       // can open the Screener tab on load without repeating this DOM work.
       // The selector is evaluated now, before any .db-tab button is rendered
-      // into a panel, so it holds these four and only these four.
+      // into a panel, so it holds these five and only these five.
       activateDbTab = (name) => {
         const target = Array.from(tabs).find(t => t.dataset.tab === name);
         if (!target) return;
@@ -2022,6 +2030,171 @@
       }
     });
 
+    // ---- Creators tab (V2.12, 2026-12-08) ----
+    // One row per creator, ranked by how many symphonies they have here. It
+    // reads whatever set the page loaded: the full database when opened on the
+    // owner's machine, the public set on the live site (owner decision). Counts
+    // and totals cover every row; the medians and the A-or-better count use
+    // Working rows only (flagged backtests excluded, as on the Leaderboard).
+    // "Best Symphony" is the creator's highest canonical Leaderboard rank.
+    const CREATOR_PAGE_SIZE = 42;
+    let creatorRows = [];
+    let creatorSortField = 'count';
+    let creatorSortDir = 'desc';
+    let creatorPage = 1;
+    const CREATOR_COLUMNS = [
+      { key: 'label', label: 'Creator', sortable: false },
+      { key: 'count', label: 'Symphonies', fmt: formatCount },
+      { key: 'watchers', label: 'Total Watchers', fmt: formatCount },
+      { key: 'remixes', label: 'Total Remixes', fmt: formatCount },
+      { key: 'topTier', label: 'A or Better', fmt: formatCount,
+        title: 'Symphonies ranked S+, S or A on the Leaderboard' },
+      { key: 'bestRank', label: 'Best Symphony', asc: true,
+        title: 'The creator\'s highest-ranked symphony on the Leaderboard' },
+      { key: 'medArr', label: 'Median ARR', fmt: formatPct, colored: true },
+      { key: 'medDd', label: 'Median Max DD', fmt: formatPct, colored: true },
+      { key: 'medSharpe', label: 'Median Sharpe', fmt: formatRatio, colored: true },
+      { key: 'latest', label: 'Latest Symphony', isDate: true,
+        title: 'Creation date of their newest symphony here' },
+      { key: '_view', label: '', sortable: false },
+    ];
+
+    function medianOf(xs) {
+      const v = xs.filter(x => typeof x === 'number' && isFinite(x)).sort((a, b) => a - b);
+      if (!v.length) return null;
+      const m = v.length >> 1;
+      return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+    }
+
+    function recomputeCreators() {
+      creatorRows = [];
+      creatorIndex.forEach((c, id) => {
+        const all = c.entries;
+        const working = applyFlagMode(all, 'default');
+        let best = null;
+        let topTier = 0;
+        all.forEach(e => {
+          const r = rankBySymphonyId.get(e.symphony_id);
+          if (!r) return;
+          if (r.tier === 'S+' || r.tier === 'S' || r.tier === 'A') topTier++;
+          if (!best || r.rank < best.r.rank) best = { e, r };
+        });
+        const created = all.map(e => e.created_date).filter(Boolean).sort();
+        const sum = (k) => all.reduce((s, e) => s + (typeof e[k] === 'number' ? e[k] : 0), 0);
+        creatorRows.push({
+          id, c, label: c.label, count: all.length,
+          watchers: sum('watchers'), remixes: sum('remixes'), topTier,
+          best, bestRank: best ? best.r.rank : null,
+          medArr: medianOf(working.map(e => e.annualized_rate_of_return)),
+          medDd: medianOf(working.map(e => e.max_drawdown)),
+          medSharpe: medianOf(working.map(e => e.sharpe_ratio)),
+          latest: created.length ? created[created.length - 1] : null,
+        });
+      });
+      applyCreatorSort();
+    }
+
+    function applyCreatorSort() {
+      const dir = creatorSortDir === 'asc' ? 1 : -1;
+      const f = creatorSortField;
+      creatorRows.sort((a, b) => {
+        const av = a[f], bv = b[f];
+        const an = av === null || av === undefined, bn = bv === null || bv === undefined;
+        if (an && bn) return b.watchers - a.watchers;
+        if (an) return 1;
+        if (bn) return -1;
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
+        return b.watchers - a.watchers || String(a.label).localeCompare(String(b.label));
+      });
+    }
+
+    function creatorSortIndicator(key) {
+      if (creatorSortField !== key) return '<span class="db-sort-arrow">&#8597;</span>';
+      return `<span class="db-sort-arrow active">${creatorSortDir === 'asc' ? '&#9650;' : '&#9660;'}</span>`;
+    }
+
+    function renderCreatorsPage() {
+      const totalPages = Math.max(1, Math.ceil(creatorRows.length / CREATOR_PAGE_SIZE));
+      creatorPage = Math.min(Math.max(1, creatorPage), totalPages);
+      const start = (creatorPage - 1) * CREATOR_PAGE_SIZE;
+      const pageRows = creatorRows.slice(start, start + CREATOR_PAGE_SIZE);
+
+      const headerCells = '<th class="db-col-narrow">#</th>' + CREATOR_COLUMNS.map(col => {
+        const t = col.title ? ` title="${escapeHtml(col.title)}"` : '';
+        if (col.sortable === false) return `<th${t}>${col.label}</th>`;
+        return `<th class="sortable" data-csort="${col.key}"${t}>${col.label} ${creatorSortIndicator(col.key)}</th>`;
+      }).join('');
+
+      const rows = pageRows.map((row, i) => {
+        const cells = CREATOR_COLUMNS.map(col => {
+          if (col.key === 'label') {
+            return `<td><span title="${escapeHtml(creatorDetail(row.c).replace(/&middot;/g, '·'))}">${escapeHtml(row.label)}</span></td>`;
+          }
+          if (col.key === 'bestRank') {
+            if (!row.best) return '<td class="text-secondary">–</td>';
+            const n = row.best.e.name || row.best.e.symphony_id;
+            const short = n.length > 26 ? n.slice(0, 26) + '…' : n;
+            const tc = TIER_LABEL_CLASS[row.best.r.tier] || 'f';
+            return `<td><div class="db-name-cell"><span class="tier-badge tier-${tc}">${row.best.r.tier}</span>`
+              + `<button class="db-detail-link" data-detail="${escapeHtml(row.best.e.symphony_id)}" title="${escapeHtml(n)} (rank ${row.best.r.rank.toLocaleString()})">${escapeHtml(short)}</button></div></td>`;
+          }
+          if (col.key === '_view') {
+            return `<td><button class="btn btn-outline btn-sm" data-creator-filter="${escapeHtml(row.id)}">View All</button></td>`;
+          }
+          const v = row[col.key];
+          if (col.isDate) return `<td class="text-secondary">${v ? formatDate(v) : '–'}</td>`;
+          const cls = col.colored && typeof v === 'number' ? colorClass(v) : '';
+          return `<td class="${cls}">${formatMetric(v, col.fmt)}</td>`;
+        }).join('');
+        return `<tr><td class="db-col-narrow text-secondary">${(start + i + 1).toLocaleString()}</td>${cells}</tr>`;
+      }).join('');
+
+      document.getElementById('creators-content').innerHTML = `
+        <div class="db-toolbar">
+          <div>
+            <h2>Creators</h2>
+            <span class="db-count-pill">${creatorRows.length.toLocaleString()} creators</span>
+          </div>
+        </div>
+        <p class="text-secondary" style="font-size:0.875rem;margin:-8px 0 16px">
+          Ranked by how many of their symphonies are in the database. Medians cover each creator's
+          working symphonies; Best Symphony is their highest place on the Leaderboard. View All opens
+          their symphonies in All Strategies.
+        </p>
+        <div class="db-table-wrap">
+          <table class="db-table">
+            <thead><tr>${headerCells}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="db-pagination">
+          <button class="btn btn-outline btn-sm" id="creators-first" aria-label="First page" ${creatorPage === 1 ? 'disabled' : ''}>&laquo;</button>
+          <button class="btn btn-outline btn-sm" id="creators-prev" aria-label="Previous page" ${creatorPage === 1 ? 'disabled' : ''}>&lsaquo;</button>
+          <span class="text-secondary" style="font-size:0.875rem">Page ${creatorPage.toLocaleString()} of ${totalPages.toLocaleString()}</span>
+          <button class="btn btn-outline btn-sm" id="creators-next" aria-label="Next page" ${creatorPage === totalPages ? 'disabled' : ''}>&rsaquo;</button>
+          <button class="btn btn-outline btn-sm" id="creators-last" aria-label="Last page" ${creatorPage === totalPages ? 'disabled' : ''}>&raquo;</button>
+        </div>
+      `;
+
+      document.querySelectorAll('#creators-content th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.csort;
+          const col = CREATOR_COLUMNS.find(c => c.key === key);
+          if (creatorSortField === key) creatorSortDir = creatorSortDir === 'asc' ? 'desc' : 'asc';
+          else { creatorSortField = key; creatorSortDir = col && col.asc ? 'asc' : 'desc'; }
+          applyCreatorSort();
+          creatorPage = 1;
+          renderCreatorsPage();
+        });
+      });
+      const go = (p) => { creatorPage = p; renderCreatorsPage(); };
+      document.getElementById('creators-first').addEventListener('click', () => go(1));
+      document.getElementById('creators-prev').addEventListener('click', () => go(creatorPage - 1));
+      document.getElementById('creators-next').addEventListener('click', () => go(creatorPage + 1));
+      document.getElementById('creators-last').addEventListener('click', () => go(totalPages));
+    }
+
     function fmtScoreValue(v) {
       return Math.round(v * 10) / 10;
     }
@@ -2335,6 +2508,10 @@
 
       recomputeLeaderboard();
       renderLeaderboardPage();
+
+      // After recomputeGlobalRanking: Best Symphony and A or Better read it.
+      recomputeCreators();
+      renderCreatorsPage();
     })().catch(err => {
       const errorHtml = `
         <div class="error-state">
@@ -2344,6 +2521,7 @@
       document.getElementById('content').innerHTML = errorHtml;
       document.getElementById('screener-content').innerHTML = errorHtml;
       document.getElementById('leaderboard-content').innerHTML = errorHtml;
+      document.getElementById('creators-content').innerHTML = errorHtml;
     });
   </script>
 </body>

@@ -5,6 +5,17 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-08 - Database: Creators tab (V2.12)
+
+- New **Creators** tab on the Database page, between Screener and Metrics. One row per creator, ranked by how many symphonies they have in the database, labelled the same way as the Creator filter.
+- Columns: Symphonies, Total Watchers, Total Remixes, A or Better (symphonies ranked S+, S or A on the Leaderboard), Best Symphony (their highest Leaderboard rank, with its tier; opens the Details dialog), Median ARR, Median Max DD, Median Sharpe (Working symphonies only), and Latest Symphony. Every column sorts; **View All** opens their symphonies in All Strategies.
+- Uses whichever set the page loaded: the full database when opened locally, the public set on the live site.
+- Verified in headless Edge: 518 creators locally and 82 on the public set; View All returned exactly each creator's count.
+
+**Files changed:** `database.html`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Duplicate detection keeps the most-watched copy
 
 - `scripts/dedupe_symphonies.py` now picks the keeper of an identical group by **most watchers** first, then the oldest `oos_date`, then the earliest `symphony_id`. Possible since V2.9 brought Composer's watcher counts into the database. Takes effect on the next run.
