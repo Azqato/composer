@@ -72,7 +72,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.702128,
       "size": 188
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -148,7 +148,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.518018,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -224,7 +224,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -300,7 +300,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531532,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -375,7 +375,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527027,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -470,7 +470,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.504505,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -573,7 +573,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468468,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -651,7 +651,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545045,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -727,7 +727,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468468,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -803,7 +803,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495495,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -878,7 +878,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.518018,
       "size": 222
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -957,7 +957,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.506787,
       "size": 221
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -1010,8 +1010,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 1795,
-    "remixes": 6570,
+    "watchers": 1809,
+    "remixes": 6588,
     "node_count": 25,
     "created_date": "2023-08-13",
     "logic_changed": "2022-07-20",
@@ -1038,7 +1038,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55163,
       "size": 1104
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1125,7 +1125,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.541894,
       "size": 1098
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1208,7 +1208,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55754,
       "size": 1008
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -1264,8 +1264,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 608,
-    "remixes": 2734,
+    "watchers": 609,
+    "remixes": 2742,
     "node_count": 90,
     "created_date": "2023-08-13",
     "logic_changed": "2023-03-14",
@@ -1292,7 +1292,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532412,
       "size": 941
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 162,
     "creator_composer": 84
@@ -1368,7 +1368,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555789,
       "size": 950
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1476,7 +1476,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543774,
       "size": 1028
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -1557,7 +1557,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520501,
       "size": 878
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 137,
     "creator_composer": 222378
@@ -1610,8 +1610,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 1360,
-    "remixes": 3078,
+    "watchers": 1361,
+    "remixes": 3079,
     "node_count": 35,
     "created_date": "2023-08-13",
     "logic_changed": "2023-01-24",
@@ -1638,7 +1638,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553846,
       "size": 975
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1716,7 +1716,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553417,
       "size": 1039
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 186,
     "creator_composer": 500
@@ -1797,7 +1797,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551595,
       "size": 1066
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1887,7 +1887,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554229,
       "size": 1005
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1970,7 +1970,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530065,
       "size": 1081
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -2059,7 +2059,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554393,
       "size": 956
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 42,
     "creator_composer": 1816
@@ -2138,7 +2138,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548944,
       "size": 1042
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 130,
     "creator_composer": 257704
@@ -2217,7 +2217,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552783,
       "size": 1042
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 130,
     "creator_composer": 257704
@@ -2280,7 +2280,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2024-07-22",
     "remixed_from": null,
     "creator_id": "pWb9uF2w1TYCOeIqQOg8hE27hF72",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "An aggressive switcher that bets on short-term reversals: it buys fear when stocks look overheated, buys risky growth funds after sharp drops, and turns defensive when tech looks weaker than a crisis-friendly trend fund.",
       "how_it_works": "This strategy looks for markets that have moved too far, too fast over the last 10 days.<br><br>If many stock areas look overheated, it buys UVXY, a fund that tends to jump when market fear spikes.<br>If certain aggressive stock funds look badly beaten down, it buys those for a rebound.<br>Otherwise, it compares tech strength to KMLM, a trend-following fund often stronger in rough markets, and then chooses either aggressive trades or defensive ones.",
@@ -2301,7 +2301,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545757,
       "size": 601
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -2385,7 +2385,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552284,
       "size": 985
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -2466,7 +2466,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520935,
       "size": 1027
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -2547,7 +2547,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53406,
       "size": 734
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 41,
     "creator_composer": 13676
@@ -2637,7 +2637,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547059,
       "size": 1020
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -2730,7 +2730,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547689,
       "size": 1017
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -2789,7 +2789,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2022-06-20",
     "remixed_from": "hpzRR4ZjAgqCRONRYkua",
     "creator_id": "J2rS1vxaYxWeujuMK8MGtZ1CG7m2",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A fast-moving strategy that makes all-in bets on leveraged tech, market fear, bearish Nasdaq exposure, or short-term bonds based on long-term trend and very recent market momentum.",
       "how_it_works": "Each day, the strategy checks whether TQQQ (a turbo-charged fund tied to big tech stocks like Apple, Microsoft, Nvidia, Amazon, and Google) is above or below its 200-day average price.<br><br>If it’s above, it usually buys TQQQ. But if TQQQ has risen too fast recently, it switches to UVXY, a fund that tends to jump when market fear spikes.<br><br>If TQQQ is below its 200-day average, the strategy looks for either a sharp rebound in tech (buy TECL), or else it picks between short-term bonds (BSV) and a fund that profits when the Nasdaq falls (SQQQ).",
@@ -2810,7 +2810,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549822,
       "size": 1124
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 88,
     "creator_composer": 1297
@@ -2869,7 +2869,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2024-07-08",
     "remixed_from": null,
     "creator_id": "pWb9uF2w1TYCOeIqQOg8hE27hF72",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very aggressive Nasdaq trading strategy: usually leveraged long big US tech, but it switches to a fear trade or bearish positions when the market looks overheated or vulnerable.",
       "how_it_works": "This strategy is a high-risk market timer centered on the Nasdaq-100 (big US tech/growth stocks).<br><br>First, it checks whether many parts of the market have risen too far, too fast over the last 10 days. If so, it buys UVXY, a fund that tends to rise when market fear jumps.<br><br>If not, it usually buys a leveraged Nasdaq fund (TQQQ or QLD). It then uses longer-term Nasdaq trends to decide when to stay aggressive, scale back, or even bet against the market with PSQ or SQQQ.",
@@ -2890,7 +2890,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551555,
       "size": 611
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -3009,7 +3009,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559211,
       "size": 912
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3091,7 +3091,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548356,
       "size": 1034
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -3152,7 +3152,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 230,
+    "watchers": 231,
     "remixes": 524,
     "node_count": 95,
     "created_date": "2024-03-04",
@@ -3180,7 +3180,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543171,
       "size": 637
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -3262,7 +3262,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552731,
       "size": 1062
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -3343,7 +3343,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548325,
       "size": 1045
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -3437,7 +3437,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.589147,
       "size": 1032
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -3545,7 +3545,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519268,
       "size": 1038
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 147,
     "creator_composer": 195412
@@ -3632,7 +3632,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.522453,
       "size": 913
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3715,7 +3715,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552106,
       "size": 902
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 291,
     "creator_composer": 120232
@@ -3809,7 +3809,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553794,
       "size": 883
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -3894,7 +3894,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548458,
       "size": 908
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4027,7 +4027,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545364,
       "size": 1003
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -4138,7 +4138,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.512054,
       "size": 1037
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -4221,7 +4221,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530782,
       "size": 601
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -4271,7 +4271,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 135,
+    "watchers": 136,
     "remixes": 232,
     "node_count": 14,
     "created_date": "2023-08-13",
@@ -4299,7 +4299,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530144,
       "size": 1045
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -4436,7 +4436,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.541073,
       "size": 913
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4517,7 +4517,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2023-04-22",
     "remixed_from": "AoeBHDAmsciOMkedIHaK",
     "creator_id": "AeJDSk9QESdWTwEo6it2THfeau92",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A fast-moving, high-risk strategy that tries to ride strong stock trends, buy sharp dips, and jump into fear-related or defensive funds when markets look overheated or unstable.",
       "how_it_works": "This is an aggressive market-timing strategy. It constantly checks whether stocks look overheated, weak, or panicky using recent price-move signals.<br><br>If markets look stretched, it often buys UVXY, a fund that usually rises when fear spikes. Otherwise it rotates among leveraged tech/stock funds, dividend funds, bonds, gold, commodities, and other defensive holdings. In calm periods it often buys market dips; in dangerous periods it shifts toward volatility or safer assets.",
@@ -4538,7 +4538,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550931,
       "size": 913
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4675,7 +4675,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54655,
       "size": 913
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4785,7 +4785,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.514918,
       "size": 1039
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -4859,7 +4859,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 201,
-    "remixes": 423,
+    "remixes": 424,
     "node_count": 38,
     "created_date": "2023-03-21",
     "logic_changed": "2022-11-18",
@@ -4886,7 +4886,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.539293,
       "size": 1018
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -5015,7 +5015,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543264,
       "size": 913
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5196,7 +5196,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545908,
       "size": 1002
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -5252,7 +5252,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 529,
-    "remixes": 929,
+    "remixes": 930,
     "node_count": 17,
     "created_date": "2023-08-13",
     "logic_changed": "2023-02-24",
@@ -5279,7 +5279,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.524659,
       "size": 953
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5365,7 +5365,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.641624,
       "size": 985
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 53,
     "creator_composer": 224774
@@ -5449,7 +5449,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543909,
       "size": 1059
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -5536,7 +5536,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.498489,
       "size": 993
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5616,7 +5616,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.639868,
       "size": 908
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5700,7 +5700,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546769,
       "size": 1176
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 88,
     "creator_composer": 1297
@@ -5761,8 +5761,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 312,
-    "remixes": 931,
+    "watchers": 313,
+    "remixes": 932,
     "node_count": 182,
     "created_date": "2024-10-14",
     "logic_changed": "2024-10-14",
@@ -5789,7 +5789,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.47786,
       "size": 542
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 37,
     "creator_composer": 330576
@@ -5887,7 +5887,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495238,
       "size": 1050
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -5968,7 +5968,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550877,
       "size": 570
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -6087,7 +6087,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.508754,
       "size": 971
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -6169,7 +6169,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545455,
       "size": 924
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -6275,7 +6275,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526212,
       "size": 1011
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 63,
     "creator_composer": 247388
@@ -6358,7 +6358,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.472897,
       "size": 535
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 17,
     "creator_composer": 302526
@@ -6447,7 +6447,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535171,
       "size": 1052
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 65,
     "creator_composer": 1357
@@ -6538,7 +6538,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 160,
+    "watchers": 161,
     "remixes": 499,
     "node_count": 1006,
     "created_date": "2023-03-16",
@@ -6566,7 +6566,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530351,
       "size": 939
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 126,
     "creator_composer": 1329
@@ -6669,7 +6669,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529002,
       "size": 862
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -6741,7 +6741,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2023-02-05",
     "remixed_from": null,
     "creator_id": "Ksh06VocpbZWVMxdwA2dKfJwl3v1",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A daily market-timing strategy that flips between aggressive growth, defense, and rising-rate hedges based on Nasdaq and Treasury stress signals.",
       "how_it_works": "This strategy checks the Nasdaq-100 (QQQ) every day as a market stress gauge.<br><br>If QQQ looks extremely overheated, it buys UVXY, a fund that tends to rise when market fear jumps.<br>If QQQ looks deeply oversold, it buys whichever looks more washed out: leveraged Nasdaq (TQQQ) or short-term bonds (BSV).<br>If stocks are falling hard, it shifts to defense using managed futures (DBMF) or a bearish Nasdaq fund (SQQQ).<br>If bond volatility is high, it prefers DBMF or TMV, which benefits when long-term Treasury prices fall and interest rates rise.<br>Otherwise it spreads across several bullish 3x funds, with smaller weights in the more volatile ones.",
@@ -6762,7 +6762,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536232,
       "size": 966
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 114,
     "creator_composer": 411
@@ -6822,7 +6822,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2022-09-21",
     "remixed_from": null,
     "creator_id": "VEEogAMFtyZ2kEx8aLfLDORTrDD2",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A stock-market timing strategy that usually bets on the S&P 500, gets aggressive after pullbacks, and shifts to gold, the U.S. dollar, or a panic hedge when markets look stressed.",
       "how_it_works": "This strategy asks a simple question: are U.S. stocks healthy or in trouble?<br><br>If the broad market (SPY, the S&P 500) is in a strong long-term uptrend, it usually owns stocks—sometimes plain SPY, sometimes SPXL, which is a much more aggressive version that moves about 3x as much each day.<br><br>If stocks look overheated, fall too fast, or fear suddenly spikes, it backs away from stocks and moves into gold (GLD), the U.S. dollar (UUP), or sometimes UVXY, a fund that tends to jump when market panic rises.<br><br>In short: lean bullish in good times, but switch to protection when conditions look dangerous.",
@@ -6843,7 +6843,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549057,
       "size": 1060
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -6923,7 +6923,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520428,
       "size": 1028
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -6990,7 +6990,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 82,
-    "remixes": 186,
+    "remixes": 187,
     "node_count": 119,
     "created_date": "2023-08-13",
     "logic_changed": "2023-08-05",
@@ -7017,7 +7017,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55648,
       "size": 841
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 42,
     "creator_composer": 1816
@@ -7094,7 +7094,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544843,
       "size": 892
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -7182,7 +7182,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53235,
       "size": 881
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -7246,13 +7246,13 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 109,
-    "remixes": 208,
+    "remixes": 210,
     "node_count": 91,
     "created_date": "2024-08-15",
     "logic_changed": "2024-08-15",
     "remixed_from": null,
     "creator_id": "pWb9uF2w1TYCOeIqQOg8hE27hF72",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very aggressive all-in trading strategy that usually flips between 3x bullish or bearish tech funds, with special overrides that buy or short semiconductors when the Nasdaq looks extremely washed out or overheated.",
       "how_it_works": "This strategy is an aggressive switcher that is always 100% in one leveraged bet.<br><br>First, it watches QQQ (the Nasdaq-100). If QQQ has fallen very hard recently, it buys SOXL, a 3x bullish semiconductor fund. If QQQ looks extremely overheated, it buys SOXS, a 3x bearish semiconductor fund.<br><br>If neither extreme is present, it switches to tech stocks instead: it chooses between TECL (3x up on tech) and TECS (3x down on tech). It compares tech’s recent strength to KMLM, a managed-futures fund used here as a defensive yardstick.",
@@ -7273,7 +7273,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54717,
       "size": 583
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -7380,7 +7380,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557908,
       "size": 803
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7467,7 +7467,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526227,
       "size": 591
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -7524,7 +7524,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 4473,
-    "remixes": 4609,
+    "remixes": 4610,
     "node_count": 11,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -7551,7 +7551,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526012,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -7628,7 +7628,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.639868,
       "size": 908
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -7712,7 +7712,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544118,
       "size": 680
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7789,7 +7789,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.698087,
       "size": 732
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7877,7 +7877,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507605,
       "size": 1052
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -7960,7 +7960,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527842,
       "size": 862
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -8038,7 +8038,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542179,
       "size": 1221
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 327,
     "creator_composer": 1486
@@ -8118,7 +8118,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 91,
-    "remixes": 170,
+    "remixes": 168,
     "node_count": 134,
     "created_date": "2023-03-21",
     "logic_changed": "2022-10-31",
@@ -8145,7 +8145,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534884,
       "size": 1032
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -8228,7 +8228,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552124,
       "size": 777
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -8309,7 +8309,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545283,
       "size": 1060
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -8403,7 +8403,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537572,
       "size": 865
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -8480,7 +8480,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556522,
       "size": 1035
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 255,
     "creator_composer": 2067
@@ -8606,7 +8606,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558574,
       "size": 589
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 52,
     "creator_composer": 277597
@@ -8684,7 +8684,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.584288,
       "size": 611
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -8783,7 +8783,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 210,
+    "watchers": 209,
     "remixes": 463,
     "node_count": 527,
     "created_date": "2024-11-07",
@@ -8811,7 +8811,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.518868,
       "size": 106
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -8890,7 +8890,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.466403,
       "size": 1012
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 268,
     "creator_composer": 1037
@@ -8976,7 +8976,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.448276,
       "size": 174
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -9105,7 +9105,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532847,
       "size": 411
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -9160,7 +9160,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 202,
+    "watchers": 203,
     "remixes": 351,
     "node_count": 15,
     "created_date": "2023-06-20",
@@ -9188,7 +9188,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.511973,
       "size": 877
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 216,
     "creator_composer": 117607
@@ -9241,8 +9241,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 1258,
-    "remixes": 965,
+    "watchers": 1259,
+    "remixes": 968,
     "node_count": 11,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -9269,7 +9269,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549133,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -9348,7 +9348,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552567,
       "size": 409
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 104,
     "creator_composer": 275910
@@ -9440,13 +9440,13 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 1209,
-    "remixes": 3282,
+    "remixes": 3281,
     "node_count": 517,
     "created_date": "2024-08-03",
     "logic_changed": "2024-08-02",
     "remixed_from": "ZZBdsz1rsxLABLzmNIQW",
     "creator_id": "3XNUbsjLvdNnbwc1HgsjPObazbL2",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very active 60/40 trading system: 60% rotates into the strongest market sector, while 40% hedges with bonds, volatility trades, cash, and occasional bearish positions.",
       "how_it_works": "This strategy splits money 60/40.<br><br>60% chases the strongest U.S. stock market sector, often using amplified funds. If sectors look too overheated, it shifts into a “fear” fund tied to market volatility.<br><br>40% runs several hedge systems that rotate among bonds, cash-like Treasury funds, volatility funds, and even funds that rise when stocks fall. It adapts daily based on short-term market strength, weakness, and trend.",
@@ -9467,7 +9467,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.579392,
       "size": 592
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -9544,7 +9544,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.516102,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -9614,7 +9614,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2024-09-17",
     "remixed_from": "w6CWf3tLem7JL7M9mCFF",
     "creator_id": "0R9OksimNRhSjDNyze2abcH58t63",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A concentrated strategy that buys the 2 strongest recent big-name U.S. stocks, but only if their trend still looks healthy; otherwise it shifts that money into short-term Treasury bond funds.",
       "how_it_works": "Each day, the strategy looks at 10 well-known U.S. stocks and stock funds and picks the 2 that rose the most over the last month.<br><br>It then double-checks each pick: is the price trend still up, and is the stock strong without looking too overheated? If yes, it buys it. If not, that money moves into a safety mix of short-term U.S. Treasury bond funds.",
@@ -9635,7 +9635,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531194,
       "size": 561
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 357,
     "creator_composer": 398762
@@ -9686,7 +9686,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 59,
-    "remixes": 76,
+    "remixes": 77,
     "node_count": 10,
     "created_date": "2023-08-13",
     "logic_changed": "2022-10-06",
@@ -9713,7 +9713,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548141,
       "size": 1049
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -9822,7 +9822,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.50504,
       "size": 992
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -9880,7 +9880,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2023-07-23",
     "remixed_from": "1itvP9hvNTVthBHNTX3Z",
     "creator_id": "i97p4ua2j7NME6A7oPEyn8uRzQF3",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A daily, all-in strategy that makes aggressive bets on short-term reversals in tech stocks using leveraged funds, and otherwise parks in short-term bonds.",
       "how_it_works": "This strategy checks the market every day and puts all the money in just one holding.<br><br>If tech stocks have surged unusually fast, it bets on a pullback using SQQQ, a fund that rises when the Nasdaq falls.<br>If tech stocks have fallen unusually hard, it buys TQQQ, which rises when the Nasdaq rises.<br>If neither extreme happened but tech still looks beaten down, it buys TECL, a more concentrated tech bet.<br>Otherwise, it waits in BSV, a short-term bond fund.",
@@ -9901,7 +9901,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53584,
       "size": 851
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -10065,7 +10065,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536885,
       "size": 976
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 14,
     "creator_composer": 1188
@@ -10142,7 +10142,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543478,
       "size": 460
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -10314,7 +10314,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.477011,
       "size": 174
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 9,
     "creator_composer": 309423
@@ -10373,7 +10373,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2023-10-09",
     "remixed_from": "PwBjqoVOLoj2s4T0z1np",
     "creator_id": "FhU8RKmwcNUhvNo8Y3HULHxnDUw1",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A rule-based strategy that mostly bets on big U.S. tech stocks, gets more aggressive after sharp drops, and turns defensive—or even bearish—when market trends weaken.",
       "how_it_works": "This strategy mainly tries to own big U.S. growth stocks through QQQ, and sometimes QLD, which is a much more aggressive version of QQQ.<br><br>First it checks whether the overall U.S. stock market is healthy by seeing if SPY is above its 200-day average. If yes, it usually holds QQQ, unless QQQ has risen too far too fast, in which case it switches to PSQ, which goes up when QQQ falls.<br><br>If the market looks weaker, it hunts for bounce opportunities: it buys QLD if QQQ looks deeply beaten down, or SPY if the broad market looks deeply beaten down. If neither is true, it either hides in SHY (short-term Treasury bonds), bets against QQQ with PSQ, or returns to QQQ if short-term strength improves.",
@@ -10394,7 +10394,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.567127,
       "size": 797
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -10483,7 +10483,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547535,
       "size": 568
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -10570,7 +10570,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.512977,
       "size": 655
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -10628,8 +10628,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 97,
-    "remixes": 227,
+    "watchers": 98,
+    "remixes": 226,
     "node_count": 39,
     "created_date": "2025-03-29",
     "logic_changed": "2025-03-29",
@@ -10656,7 +10656,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.570093,
       "size": 428
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -10738,7 +10738,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537572,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -10854,7 +10854,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546787,
       "size": 887
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -10915,7 +10915,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 68,
+    "watchers": 67,
     "remixes": 172,
     "node_count": 115,
     "created_date": "2023-08-13",
@@ -10943,7 +10943,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560706,
       "size": 906
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -11051,7 +11051,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.816598,
       "size": 976
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -11150,7 +11150,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.509901,
       "size": 202
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -11241,7 +11241,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 424,
+    "watchers": 423,
     "remixes": 1530,
     "node_count": 404,
     "created_date": "2025-05-25",
@@ -11269,7 +11269,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532134,
       "size": 389
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 55,
     "creator_composer": 285366
@@ -11330,7 +11330,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2025-04-05",
     "remixed_from": "0ASgI41PIF9xDhxUEq3W",
     "creator_id": "xA1Cg8SO1fN6pmnoUQbJwbX7tqv2",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that leans hard into leveraged Nasdaq/tech when conditions look good, and shifts to bearish Nasdaq bets, Treasury bonds, or cash-like bills when conditions weaken.",
       "how_it_works": "This strategy checks the broad U.S. stock market first. If the market looks healthy, it usually buys a turbocharged Nasdaq fund (QLD), but may sit in Treasury bills if tech is losing momentum. If the market looks weak, it rotates among bearish Nasdaq funds, U.S. Treasury bond funds, or occasional oversold bounce trades in leveraged tech/S&P funds. It makes these choices daily.",
@@ -11351,7 +11351,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.583924,
       "size": 423
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 99,
     "creator_composer": 340531
@@ -11439,7 +11439,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535921,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -11517,7 +11517,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551834,
       "size": 627
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -11657,7 +11657,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560894,
       "size": 895
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -11791,7 +11791,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542393,
       "size": 861
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 56,
     "creator_composer": 194345
@@ -11890,7 +11890,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.480947,
       "size": 971
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -11968,7 +11968,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 55,
+    "watchers": 56,
     "remixes": 89,
     "node_count": 68,
     "created_date": "2023-08-13",
@@ -11996,7 +11996,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543632,
       "size": 848
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -12074,7 +12074,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54005,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -12169,7 +12169,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.584454,
       "size": 669
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -12251,7 +12251,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.597246,
       "size": 581
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 92,
     "creator_composer": 285367
@@ -12338,7 +12338,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49345,
       "size": 687
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -12410,7 +12410,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519405,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -12486,7 +12486,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.572254,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -12566,7 +12566,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558069,
       "size": 663
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -12639,8 +12639,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 421,
-    "remixes": 742,
+    "watchers": 424,
+    "remixes": 748,
     "node_count": 184,
     "created_date": "2024-05-03",
     "logic_changed": "2024-05-04",
@@ -12667,7 +12667,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.568147,
       "size": 653
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 84,
     "creator_composer": 286777
@@ -12825,7 +12825,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536913,
       "size": 149
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -12907,7 +12907,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549959,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -12996,7 +12996,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520974,
       "size": 739
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 129,
     "creator_composer": 981
@@ -13097,7 +13097,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554217,
       "size": 581
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -13182,7 +13182,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529711,
       "size": 589
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 84,
     "creator_composer": 286777
@@ -13266,7 +13266,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560694,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -13342,7 +13342,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53014,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -13420,7 +13420,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.494822,
       "size": 869
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -13507,14 +13507,14 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 145,
-    "remixes": 294,
+    "watchers": 146,
+    "remixes": 293,
     "node_count": 1084,
     "created_date": "2025-01-26",
     "logic_changed": "2025-08-28",
     "remixed_from": null,
     "creator_id": "a7wuyA7N7TP3FJXUgo0RjSQajJ72",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A fast-moving sector strategy that shifts daily among U.S. market sectors, sometimes betting on rebounds, sometimes on declines, and sometimes hiding in bonds or volatility funds.",
       "how_it_works": "This strategy is a daily-updated market machine that spreads money across 3 mini-strategies. One hunts for sector rebounds, one rotates into stronger sectors defensively, and one does a more aggressive version using leveraged sector funds.<br><br>It constantly checks whether sectors look too hot or too weak, then buys the regular sector fund, a bearish fund, bonds, cash-like T-bills, or a volatility hedge.",
@@ -13535,7 +13535,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.580247,
       "size": 324
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -13625,7 +13625,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.471264,
       "size": 174
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -13796,7 +13796,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 118,
+    "watchers": 117,
     "remixes": 329,
     "node_count": 1764,
     "created_date": "2025-06-06",
@@ -13824,7 +13824,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543307,
       "size": 381
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 121,
     "creator_composer": 276520
@@ -13910,7 +13910,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.580392,
       "size": 510
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 153,
     "creator_composer": 304309
@@ -13992,7 +13992,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.513295,
       "size": 865
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -14058,8 +14058,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 140,
-    "remixes": 190,
+    "watchers": 139,
+    "remixes": 191,
     "node_count": 405,
     "created_date": "2025-04-29",
     "logic_changed": "2025-05-05",
@@ -14086,7 +14086,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.571782,
       "size": 404
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 121,
     "creator_composer": 276520
@@ -14200,7 +14200,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533443,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -14284,7 +14284,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534269,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -14548,7 +14548,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 160,
-    "remixes": 334,
+    "remixes": 335,
     "node_count": 4381,
     "created_date": "2025-04-04",
     "logic_changed": "2026-10-16",
@@ -14575,7 +14575,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.512821,
       "size": 39
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -14683,7 +14683,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558411,
       "size": 428
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -14760,7 +14760,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.656489,
       "size": 393
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -14839,7 +14839,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55314,
       "size": 414
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -14924,7 +14924,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557391,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -15013,7 +15013,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.494799,
       "size": 673
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 10,
     "creator_composer": 286974
@@ -15097,7 +15097,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532618,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -15146,7 +15146,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 27,
-    "remixes": 126,
+    "remixes": 128,
     "node_count": 12,
     "created_date": "2025-03-21",
     "logic_changed": "2025-03-25",
@@ -15173,7 +15173,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.481481,
       "size": 432
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -15250,7 +15250,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.515277,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -15431,7 +15431,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.504202,
       "size": 238
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -15516,14 +15516,14 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 46,
-    "remixes": 180,
+    "watchers": 48,
+    "remixes": 183,
     "node_count": 1016,
     "created_date": "2024-10-16",
     "logic_changed": "2025-08-13",
     "remixed_from": null,
     "creator_id": "U6qEmKVG9ddu0FcYmwh4R92CJT03",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that tries to survive crashes, buy rebounds, and chase strong short-term trends using leveraged stock, bond, and volatility funds.",
       "how_it_works": "This strategy checks the market every day for signs of panic, overheating, or changing trends.<br><br>If stocks are crashing, it may hide in cash, buy fear-related funds, or bet against stocks.<br>If stocks look deeply beaten down, it may buy aggressive rebound funds tied to tech, semiconductors, or the S&P 500.<br>If trends are calmer, it picks whichever short-term theme looks strongest: growth stocks, bonds, commodities, the dollar, or defense.",
@@ -15544,7 +15544,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.755224,
       "size": 335
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -15619,7 +15619,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 58,
-    "remixes": 257,
+    "remixes": 258,
     "node_count": 1067,
     "created_date": "2025-09-15",
     "logic_changed": "2025-11-08",
@@ -15641,7 +15641,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531136,
       "size": 273
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 62,
     "creator_composer": 398662
@@ -15723,7 +15723,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468401,
       "size": 269
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -15804,7 +15804,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530966,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -15859,7 +15859,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 150,
-    "remixes": 666,
+    "remixes": 665,
     "node_count": 74,
     "created_date": "2024-07-31",
     "logic_changed": "2024-12-09",
@@ -15881,7 +15881,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54672,
       "size": 503
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 104,
     "creator_composer": 275910
@@ -15973,7 +15973,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49768,
       "size": 862
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -16046,7 +16046,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510322,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -16126,7 +16126,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.498507,
       "size": 335
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -16203,7 +16203,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49789,
       "size": 474
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 94,
     "creator_composer": 363466
@@ -16352,7 +16352,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468132,
       "size": 455
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 28,
     "creator_composer": 153793
@@ -16429,7 +16429,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 512
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -16487,7 +16487,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2024-02-15",
     "remixed_from": null,
     "creator_id": "i97p4ua2j7NME6A7oPEyn8uRzQF3",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A high-risk switching strategy that moves between leveraged long-term bonds, leveraged tech, a volatility fund, and short-term Treasuries based on whether stocks look overheated, bonds look strong, or tech looks washed out.",
       "how_it_works": "This strategy always puts 100% of the money into just one holding.<br><br>It first checks if US stocks look overheated. If big tech (QQQ) or the broad market (SPY) has risen too fast recently, it buys VIXY, which tends to rise when market fear jumps.<br><br>If not, it checks whether long-term Treasury bonds look stronger than cash-like Treasury bills. If they do, it usually buys TMF, a leveraged fund tied to long-term US government bonds, unless conditions look too stretched.<br><br>If bonds are not the better setup, it looks for a rebound in tech. When tech has fallen hard recently, it buys TECL, a leveraged technology fund. Otherwise it hides in SHV, a very short-term Treasury fund.",
@@ -16508,7 +16508,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.788136,
       "size": 708
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -16599,7 +16599,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542857,
       "size": 455
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -16683,7 +16683,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.448198,
       "size": 444
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -16771,7 +16771,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.465116,
       "size": 129
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -16886,7 +16886,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557391,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -16994,7 +16994,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550784,
       "size": 1211
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_composer": null
   },
   {
@@ -17140,7 +17140,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548235,
       "size": 425
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -17263,7 +17263,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546341,
       "size": 410
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 52,
     "creator_composer": 277597
@@ -17422,7 +17422,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552163,
       "size": 393
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 162,
     "creator_composer": 84
@@ -17503,7 +17503,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55051,
       "size": 1079
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 116,
     "creator_composer": 28
@@ -17587,7 +17587,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.622038,
       "size": 844
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -17667,7 +17667,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555198,
       "size": 933
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -17777,7 +17777,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507788,
       "size": 963
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 112,
     "creator_composer": 237974
@@ -17905,7 +17905,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.524242,
       "size": 990
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -17987,7 +17987,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547389,
       "size": 1034
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -18067,7 +18067,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529297,
       "size": 1024
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -18154,7 +18154,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.45977,
       "size": 174
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -18234,7 +18234,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557325,
       "size": 942
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -18320,7 +18320,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555016,
       "size": 618
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 137,
     "creator_composer": 222378
@@ -18398,7 +18398,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533333,
       "size": 120
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 187,
     "creator_composer": 326
@@ -18481,7 +18481,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542587,
       "size": 317
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -18590,7 +18590,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.514423,
       "size": 208
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 71,
     "creator_composer": 223390
@@ -18689,7 +18689,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.32967,
       "size": 182
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 440,
     "creator_composer": 380003
@@ -18790,7 +18790,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.492424,
       "size": 132
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 345,
     "creator_composer": 252538
@@ -18891,7 +18891,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526012,
       "size": 173
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 512,
     "creator_composer": 282278
@@ -19001,7 +19001,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.455752,
       "size": 226
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 535,
     "creator_composer": 233583
@@ -19097,7 +19097,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 347,
-    "remixes": 801,
+    "remixes": 802,
     "node_count": 408,
     "created_date": "2026-01-30",
     "logic_changed": "2026-01-30",
@@ -19124,7 +19124,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.573394,
       "size": 218
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 521,
     "creator_composer": 426598
@@ -19226,8 +19226,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 493,
-    "remixes": 1152,
+    "watchers": 495,
+    "remixes": 1156,
     "node_count": 434,
     "created_date": "2026-02-02",
     "logic_changed": "2026-02-15",
@@ -19254,7 +19254,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.565217,
       "size": 207
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 521,
     "creator_composer": 426598
@@ -19395,7 +19395,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.577778,
       "size": 225
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 335,
     "creator_composer": 308028
@@ -19497,7 +19497,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528,
       "size": 125
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 472,
     "creator_composer": 416552
@@ -19624,7 +19624,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 111,
+    "watchers": 110,
     "remixes": 312,
     "node_count": 6017,
     "created_date": "2024-03-20",
@@ -19652,7 +19652,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544,
       "size": 125
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -19751,7 +19751,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.502959,
       "size": 169
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 512,
     "creator_composer": 282278
@@ -19942,7 +19942,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.505263,
       "size": 95
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 335,
     "creator_composer": 308028
@@ -20032,7 +20032,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.466981,
       "size": 424
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 389,
     "creator_composer": 229372
@@ -20095,7 +20095,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 60,
+    "watchers": 59,
     "remixes": 235,
     "node_count": 152,
     "created_date": "2024-02-02",
@@ -20123,7 +20123,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558442,
       "size": 77
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 71,
     "creator_composer": 223390
@@ -20213,7 +20213,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.474609,
       "size": 512
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 243,
     "creator_composer": 280393
@@ -20331,7 +20331,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.493976,
       "size": 498
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -20389,7 +20389,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2025-04-10",
     "remixed_from": "AAOU5t84PZoGPZerL4I5",
     "creator_id": "mQ8wtD50OwWq424VbMRN5Pd4jWv1",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that swings between 3x bullish tech, 3x bearish tech plus gold, or a volatility hedge, based on whether stocks look overheated, washed out, or weaker than a defensive trend fund.",
       "how_it_works": "This strategy is an on/off switch for aggressive tech exposure.<br><br>It first checks whether the market has moved too far, too fast using RSI, a short-term “temperature gauge” of recent price moves. If the Nasdaq (QQQ) or broad market (SPY) looks overheated, it moves fully into VIXY, a fund that tends to rise when market fear jumps.<br><br>If the market instead looks unusually beaten down, it buys TQQQ, a very aggressive fund that aims to deliver 3x the daily move of the Nasdaq-100.<br><br>If neither extreme is happening, it compares technology stocks (XLK) with KMLM, a managed-futures fund that often does better in strong non-stock trends. If tech is stronger, it owns TQQQ. If not, it takes a defensive mix: 50% SQQQ (which rises when the Nasdaq falls) and 50% gold (GLD).",
@@ -20410,7 +20410,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55,
       "size": 420
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 324,
     "creator_composer": 330663
@@ -20558,7 +20558,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.522727,
       "size": 396
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -20662,7 +20662,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560071,
       "size": 566
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 341,
     "creator_composer": 254198
@@ -20726,7 +20726,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 75,
-    "remixes": 197,
+    "remixes": 196,
     "node_count": 88,
     "created_date": "2024-09-10",
     "logic_changed": "2024-09-10",
@@ -20753,7 +20753,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533569,
       "size": 566
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 341,
     "creator_composer": 254198
@@ -20837,7 +20837,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540107,
       "size": 561
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 37,
     "creator_composer": 330576
@@ -20915,7 +20915,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536383,
       "size": 481
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 292,
     "creator_composer": 295525
@@ -20974,7 +20974,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 128,
-    "remixes": 272,
+    "remixes": 273,
     "node_count": 43,
     "created_date": "2025-12-13",
     "logic_changed": "2025-12-27",
@@ -21001,7 +21001,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545833,
       "size": 240
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 320,
     "creator_composer": 222021
@@ -21068,7 +21068,7 @@ window.DATABASE_PUBLIC_DATA = [
     "logic_changed": "2025-04-23",
     "remixed_from": null,
     "creator_id": "fAPBnLVDCoWuVklLco5wIYG19du1",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A fast-moving strategy that bets on market fear rising or falling using SVIX, VXX, and cash-like BIL, based on short-term extremes in SPY and other stock-market funds.",
       "how_it_works": "This strategy tries to guess whether market fear is about to rise or fall.<br><br>It watches SPY and a few stock-market funds for very stretched short-term moves. If markets look panicky after a drop, it buys SVIX, which benefits when fear cools down. If markets look overheated after a fast rise, it buys VXX, which benefits when fear jumps. If signals are unclear or risk looks unusually high, it parks in BIL, a very short-term Treasury fund.",
@@ -21089,7 +21089,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.575243,
       "size": 412
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 153,
     "creator_composer": 304309
@@ -21172,7 +21172,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530547,
       "size": 311
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 292,
     "creator_composer": 295525
@@ -21356,7 +21356,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540179,
       "size": 448
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 369,
     "creator_composer": 1155
@@ -21447,7 +21447,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558528,
       "size": 897
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 353,
     "creator_composer": 612
@@ -21527,7 +21527,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527426,
       "size": 237
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 503,
     "creator_composer": 384459
@@ -21632,7 +21632,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5625,
       "size": 224
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 509,
     "creator_composer": 311332
@@ -21786,7 +21786,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.573913,
       "size": 575
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 56,
     "creator_composer": 194345
@@ -21866,7 +21866,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.445607,
       "size": 478
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 13,
     "creator_composer": 191364
@@ -21948,7 +21948,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.446655,
       "size": 553
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 361,
     "creator_composer": 326039
@@ -22032,7 +22032,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526839,
       "size": 503
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -22121,7 +22121,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.44921,
       "size": 443
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 403,
     "creator_composer": 150187
@@ -22201,7 +22201,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510166,
       "size": 541
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 361,
     "creator_composer": 326039
@@ -22254,7 +22254,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 21,
-    "remixes": 37,
+    "remixes": 38,
     "node_count": 17,
     "created_date": "2026-07-15",
     "logic_changed": "2026-09-01",
@@ -22281,7 +22281,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.464789,
       "size": 71
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22354,7 +22354,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.505263,
       "size": 95
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22432,7 +22432,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.4625,
       "size": 80
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22488,14 +22488,14 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 198,
-    "remixes": 336,
+    "watchers": 199,
+    "remixes": 337,
     "node_count": 78,
     "created_date": "2026-04-09",
     "logic_changed": "2024-07-22",
     "remixed_from": "u5iBJE751BM5FKPRJvKf",
     "creator_id": "kadilXXqJRa5v5V7JmrhUQ6DG5s2",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that usually bets on a volatility spike after stocks get too hot, but sometimes rotates into leveraged tech/semis, short-volatility, or defensive hedges.",
       "how_it_works": "This strategy watches many stock-market areas over the last 10 trading days and asks: “Has something gone up too far, too fast?” It uses RSI, a speedometer for recent price moves—high RSI means a move may be overheated; low RSI means it may be washed out.<br><br>If many growth, value, tech, consumer, or broad-market funds look overheated, it buys UVXY, a fund that tends to rise when market fear jumps.<br><br>If markets are not overheated, it looks for beaten-down leveraged stock funds like TECL or SOXL. If none are especially weak, it compares technology (XLK) with KMLM, a managed-futures fund often used as a defensive diversifier. If tech is stronger, it buys 2 of TECL, SOXL, and SVIX that have pulled back the most. If tech is weaker, it picks either SQQQ or TLT—whichever has stronger recent momentum.",
@@ -22516,7 +22516,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545757,
       "size": 601
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 584,
     "creator_composer": 151416
@@ -22569,14 +22569,14 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-13",
     "flag": null,
     "error": null,
-    "watchers": 306,
-    "remixes": 638,
+    "watchers": 310,
+    "remixes": 643,
     "node_count": 25,
     "created_date": "2026-06-04",
     "logic_changed": "2022-07-20",
     "remixed_from": "MmQbpf2U5TMQFmr9Nt2e",
     "creator_id": "YNIh3x8f7mNHEc4je87YnsRNU682",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy focused on leveraged tech funds. It usually bets on tech, but may switch to a fear trade, a short bet, or short-term bonds when conditions change.",
       "how_it_works": "This strategy watches a small group of very aggressive funds tied mostly to big U.S. tech stocks.<br><br>It uses TQQQ as its main “market thermometer.” If tech looks healthy, it usually buys TQQQ. If tech looks too overheated, it switches to UVXY, which tends to jump when markets get scary.<br><br>If tech looks weak overall, it tries to buy sharp dips in tech or chips (TECL or SOXL). If weakness continues, it either bets against tech with SQQQ or hides in short-term bonds (BSV).",
@@ -22597,7 +22597,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55163,
       "size": 1104
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 581,
     "creator_composer": 445620
@@ -22664,13 +22664,13 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 149,
-    "remixes": 275,
+    "remixes": 277,
     "node_count": 53,
     "created_date": "2024-03-20",
     "logic_changed": "2024-08-15",
     "remixed_from": null,
     "creator_id": "uSGZWUjOhXZuAaJGrOXLClv8yHy1",
-    "review_status": "REJECTED",
+    "review_status": "ACTIVE",
     "ai_summary": {
       "summary": "A market-timing strategy that is aggressive in healthy markets, but switches to defensive or hedged holdings—and sometimes buys sharp semiconductor dips—when market conditions weaken.",
       "how_it_works": "This strategy first asks: are regular U.S. stocks acting weaker than defensive stocks over the last few months?<br>If no, it owns a growth-focused basket: insurance, medical devices, semiconductors, Wall Street firms, and a bet against the Japanese yen.<br>If yes, it gets cautious. It then looks for extreme short-term selloffs to buy semiconductors for a rebound; otherwise it shifts toward safer or hedged positions like gold, utilities, staples, Treasuries, and funds that rise when certain stock markets fall.",
@@ -22691,7 +22691,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559177,
       "size": 583
     },
-    "record_date": "2026-12-13",
+    "record_date": "2026-12-14",
     "creator_atlas": null,
     "creator_solarwolf": 369,
     "creator_composer": 1155
