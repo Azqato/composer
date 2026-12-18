@@ -54,6 +54,7 @@ from xml.sax.saxutils import escape
 BASE_DIR = Path(__file__).resolve().parent.parent
 STRATEGIES_JSON_PATH = BASE_DIR / "data" / "strategies.json"
 GUIDES_JSON_PATH = BASE_DIR / "data" / "guides.json"
+GLOSSARY_JSON_PATH = BASE_DIR / "data" / "glossary.json"
 SITEMAP_PATH = BASE_DIR / "sitemap.xml"
 
 SITE_URL = "https://composeratlas.com"
@@ -127,11 +128,8 @@ def collect_guides():
     runs JavaScript. These are long-form pages and the whole point of them is
     being findable.
 
-    NOTE, and it is a real gap rather than a decision: glossary.html?slug=
-    pages are NOT in this sitemap and never have been. There are 28 of them,
-    built the same way. Adding them is a separate change because it would alter
-    the sitemap for content that has been live for months, and that deserves
-    its own verification rather than riding along with a new section.
+    Glossary terms are collected the same way by collect_glossary() (added
+    2026-12-18; they had been missing since the glossary shipped).
     """
     if not GUIDES_JSON_PATH.exists():
         print("  skipped: data/guides.json not found")
@@ -148,6 +146,22 @@ def collect_guides():
             lastmod = None
         urls.append((f"{SITE_URL}/guides?slug={slug}", lastmod))
     return urls
+
+
+def collect_glossary():
+    """One URL per glossary term, as glossary.html?slug=<slug>.
+
+    glossary.html sets a per-term title, description and canonical, so each
+    term is its own document. No lastmod: terms carry no per-entry date, and a
+    guessed one is worse than none.
+    """
+    if not GLOSSARY_JSON_PATH.exists():
+        print("  skipped: data/glossary.json not found")
+        return []
+    entries = json.loads(GLOSSARY_JSON_PATH.read_text(encoding="utf-8"))
+    if isinstance(entries, dict):
+        entries = entries.get("terms", [])
+    return [(f"{SITE_URL}/glossary?slug={e['slug']}", None) for e in entries if e.get("slug")]
 
 
 def build_entry(loc, lastmod):
@@ -177,6 +191,9 @@ def main():
     urls.extend(collect_guides())
     guide_count = len(urls) - page_count - strategy_count
 
+    urls.extend(collect_glossary())
+    glossary_count = len(urls) - page_count - strategy_count - guide_count
+
     body = "\n".join(build_entry(loc, lastmod) for loc, lastmod in urls)
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -190,6 +207,7 @@ def main():
     print(f"  {page_count} page(s)")
     print(f"  {strategy_count} strategy page(s)")
     print(f"  {guide_count} guide page(s)")
+    print(f"  {glossary_count} glossary page(s)")
     print(f"  {SITEMAP_PATH.stat().st_size / 1024:.1f} KB")
 
 

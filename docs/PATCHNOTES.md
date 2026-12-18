@@ -5,6 +5,18 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-18 - Search indexing fixes
+
+- **Strategy, guide and glossary pages now declare their own canonical URL** from the first moment the page loads, instead of naming the listing page and correcting it later. Search Console had been filing many of them as duplicates of the listing.
+- **Unknown links** such as a mistyped strategy name now tell search engines not to index the "not found" page.
+- **Internal links on composeratlas.com go straight to the final address**, without the `.html` redirect.
+- **The sitemap now lists every glossary term and the seven newest guides** (105 addresses, up from 69).
+- Verified in headless Edge: each page has exactly one canonical pointing at the right address, unknown slugs get `noindex`, and a slug containing HTML is shown as text.
+
+**Files changed:** `strategies.html`, `guides.html`, `glossary.html`, `js/app.js`, `scripts/build_sitemap.py`, `sitemap.xml`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-08 - Seven new guides
 
 - The Guides collection grows from 8 to 15. New: **What the Signal Miner is doing to your p-value**, **Permutation testing and the walk-forward knee** (with a section on profit factor), **The mean reversion death spiral and the volatility switch**, **Swapping a K-1 fund for a 1099 equivalent**, **Cash drag and the cost of being out**, **Correlation is not diversification** and **Sizing across two symphonies**.

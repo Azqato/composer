@@ -26,7 +26,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Composer Atlas">
   <meta property="og:url" content="https://composeratlas.com/guides">
-  <link rel="canonical" href="https://composeratlas.com/guides">
+  <!-- Canonical is written here, not as a static tag: one file serves the
+       listing and every ?slug= document, and Google advises against a static
+       canonical that JavaScript later changes (it may keep the static one,
+       which filed every detail page as an alternate of the listing). -->
+  <script>(function(){var s=new URLSearchParams(location.search).get('slug');var l=document.createElement('link');l.rel='canonical';l.href='https://composeratlas.com/guides'+(s?'?slug='+encodeURIComponent(s):'');document.head.appendChild(l);})();</script>
   <meta property="og:title" content="Guides to Building and Testing Symphonies">
   <meta property="og:description" content="Practical guides on testing a strategy before you trust it, on the gap between live trading and the backtest, and on what the instruments inside a symphony can actually do.">
   <meta name="twitter:card" content="summary">
@@ -151,6 +155,7 @@
         const guide = guides.find(g => g.slug === wanted);
 
         if (!guide) {
+          markNotFound('https://composeratlas.com/guides');
           document.getElementById('content').innerHTML = '' +
             '<div class="empty-state">' +
               '<p class="empty-eyebrow">Not Found</p>' +

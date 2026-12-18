@@ -1289,6 +1289,39 @@ git push origin main
 
 ---
 
+### Search Console Indexing Fixes (2026-12-18)
+
+The owner's Search Console report on 2026-12-18 showed 91 pages indexed and 611 not indexed:
+387 "Alternate page with proper canonical tag", 156 "Page with redirect", 34 "Crawled - currently
+not indexed", 19 "Soft 404", 7 "Discovered - currently not indexed", 5 "Duplicate without
+user-selected canonical", 3 "Not found (404)". Fixes shipped, each aimed at one bucket:
+
+- **Canonical on the slug pages.** `strategies.html`, `guides.html` and `glossary.html` each serve
+  the listing and every `?slug=` document from one file. Each carried a static canonical naming the
+  listing, which JavaScript then repointed per slug. Google advises against exactly that and may
+  keep the static value, which files every detail page as an alternate of the listing. The static
+  tag is replaced by an inline head script that writes the right canonical before anything renders.
+  Glossary terms had no repoint at all; they now call `setPageUrl()` like strategies and guides.
+- **Unknown slugs.** A `?slug=` that matches nothing used to render "not found" with a 200 and a
+  self canonical, the definition of a soft 404. `markNotFound()` in `js/app.js` now points the
+  canonical at the listing and adds `noindex`. The slug is also escaped in the message on
+  strategies and glossary (it was interpolated raw; guides already escaped it).
+- **Redirecting internal links.** Cloudflare answers `/page.html` with a 307 to `/page`, and every
+  internal link went through `u('/page.html')`. On `composeratlas.com` only, `u()` now drops the
+  `.html`. Localhost and the GitHub Pages mirror are unchanged, because `python -m http.server`
+  does not serve extensionless paths. Hardcoded `href="x.html"` links in page markup are not
+  rewritten and still redirect; they are few.
+- **Sitemap.** Adds the 29 glossary terms and the 7 guides from 2026-12-08 (105 URLs, was 69).
+
+**Not addressed, and why.** Most of the "Alternate page" bucket is expected and correct: tool
+states such as `ticker.html?t=`, `k1.html?t=` and database filter URLs canonicalise to their tool
+page on purpose. The soft 404, crawled-not-indexed, duplicate and 404 rows need the example URLs
+from Search Console before anything else is changed. **The larger open item** is that every
+strategy, guide and glossary page is rendered by JavaScript from `data/*.js`. Google renders it;
+most AI crawlers do not, so to them those pages are close to empty. Prerendering one static HTML
+file per document at build time would fix both. It changes URLs and the build, so it waits for the
+owner.
+
 ### Regenerating the Sitemap
 
 `scripts/build_sitemap.py` (added v1.25.1) writes `sitemap.xml` at the repository root. **Never hand-edit
@@ -9844,10 +9877,9 @@ along with the standing rule that the collection is capped at roughly a dozen. T
 item is a year-end wash sale guide, requested by the owner, whose own technique and the five rule
 mechanics the guide must get right are recorded there.
 
-**Open item: the sitemap does not list `glossary.html?slug=` pages.** It now lists
-`guides.html?slug=` pages, because `collect_guides()` was added alongside the collection. The 27
-glossary detail pages have never been in it. That is a real gap and a separate change, flagged in
-`scripts/build_sitemap.py` where someone will meet it.
+**Closed 2026-12-18: the sitemap now lists `glossary.html?slug=` pages** through
+`collect_glossary()`, alongside the `guides.html?slug=` pages. See "Search Console Indexing Fixes"
+in Section 11.
 
 ### How the Brand Work Is Deployed, Which Is To Say It Is Not
 

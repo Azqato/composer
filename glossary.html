@@ -26,7 +26,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Composer Atlas">
   <meta property="og:url" content="https://composeratlas.com/glossary">
-  <link rel="canonical" href="https://composeratlas.com/glossary">
+  <!-- Canonical is written here, not as a static tag: one file serves the
+       listing and every ?slug= document, and Google advises against a static
+       canonical that JavaScript later changes (it may keep the static one,
+       which filed every detail page as an alternate of the listing). -->
+  <script>(function(){var s=new URLSearchParams(location.search).get('slug');var l=document.createElement('link');l.rel='canonical';l.href='https://composeratlas.com/glossary'+(s?'?slug='+encodeURIComponent(s):'');document.head.appendChild(l);})();</script>
   <meta property="og:title" content="Glossary of Systematic Investing Terms">
   <meta property="og:description" content="Definitions, formulas, and worked context for the indicators, risk metrics, and strategy concepts used across this site, written for people who are not quants.">
   <meta name="twitter:card" content="summary">
@@ -134,11 +138,12 @@
       const concept = glossary.find(x => x.slug === slug);
 
       if (!concept) {
+        markNotFound('https://composeratlas.com/glossary');
         document.getElementById('content').innerHTML = `
           <div class="empty-state">
             <p class="empty-eyebrow">Not Found</p>
             <h1 class="empty-title">Concept not found</h1>
-            <p class="empty-desc text-secondary">No concept with slug "${slug}".</p>
+            <p class="empty-desc text-secondary">No concept with slug "${escapeHtml(slug)}".</p>
             <div class="empty-actions">
               <a href="${u('/glossary.html')}" class="btn btn-green">Browse Glossary</a>
             </div>
@@ -147,6 +152,8 @@
       }
 
       document.title = `${concept.name}: Composer Atlas Glossary`;
+      // each term is its own document, listed in the sitemap at this URL
+      setPageUrl('https://composeratlas.com/glossary?slug=' + encodeURIComponent(concept.slug));
       document.querySelector('meta[name="description"]').setAttribute('content', concept.description);
 
       renderBreadcrumb('breadcrumb-root', [

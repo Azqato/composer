@@ -26,7 +26,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Composer Atlas">
   <meta property="og:url" content="https://composeratlas.com/strategies">
-  <link rel="canonical" href="https://composeratlas.com/strategies">
+  <!-- Canonical is written here, not as a static tag: one file serves the
+       listing and every ?slug= document, and Google advises against a static
+       canonical that JavaScript later changes (it may keep the static one,
+       which filed every detail page as an alternate of the listing). -->
+  <script>(function(){var s=new URLSearchParams(location.search).get('slug');var l=document.createElement('link');l.rel='canonical';l.href='https://composeratlas.com/strategies'+(s?'?slug='+encodeURIComponent(s):'');document.head.appendChild(l);})();</script>
   <meta property="og:title" content="Featured Strategies, Fully Broken Down">
   <meta property="og:description" content="A curated set of Composer.trade strategies with backtested performance metrics, risk profiles, and a full breakdown of the logic each one runs on.">
   <meta name="twitter:card" content="summary">
@@ -203,11 +207,12 @@
       const s = raw ? resolveStrategyTokens(raw) : raw;
 
       if (!s) {
+        markNotFound('https://composeratlas.com/strategies');
         document.getElementById('content').innerHTML = `
           <div class="empty-state">
             <p class="empty-eyebrow">Not Found</p>
             <h1 class="empty-title">Strategy not found</h1>
-            <p class="empty-desc text-secondary">No strategy with slug "${slug}".</p>
+            <p class="empty-desc text-secondary">No strategy with slug "${escapeHtml(slug)}".</p>
             <div class="empty-actions">
               <a href="${u('/strategies.html')}" class="btn btn-green">Browse Strategies</a>
             </div>

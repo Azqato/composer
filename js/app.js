@@ -19,8 +19,19 @@ const BASE = (window.location.hostname.endsWith('.github.io') && _seg) ? '/' + _
 // ---- URL helper ----
 // On HTTP/HTTPS: prepends BASE for absolute paths (works on both localhost and GitHub Pages).
 // On file://: strips the leading slash since all pages are at root depth.
+//
+// On composeratlas.com the ".html" is dropped: Cloudflare answers /page.html
+// with a 307 to /page, so every internal link written with the extension was a
+// redirect, and Search Console counted each one as "Page with redirect". Only
+// on that host: localhost (python -m http.server) does not serve extensionless
+// paths, and the GitHub Pages mirror is left exactly as it was.
 function u(path) {
-  if (window.location.protocol !== 'file:') return BASE + path;
+  if (window.location.protocol !== 'file:') {
+    if (window.location.hostname === 'composeratlas.com') {
+      path = path.replace(/^\/index\.html(?=$|[?#])/, '/').replace(/\.html(?=$|[?#])/, '');
+    }
+    return BASE + path;
+  }
   const [pathPart, qs] = path.split('?');
   const rel = pathPart === '/' ? 'index.html' : pathPart.replace(/^\//, '');
   return rel + (qs ? '?' + qs : '');
@@ -35,6 +46,19 @@ function setPageUrl(url) {
   if (link) link.setAttribute('href', url);
   const og = document.querySelector('meta[property="og:url"]');
   if (og) og.setAttribute('content', url);
+}
+
+// A ?slug= that matches nothing renders a "not found" message with a 200
+// status, which Search Console reports as a soft 404. Point the canonical back
+// at the listing and ask crawlers not to index the empty view.
+function markNotFound(listingUrl) {
+  setPageUrl(listingUrl);
+  if (!document.querySelector('meta[name="robots"]')) {
+    const m = document.createElement('meta');
+    m.name = 'robots';
+    m.content = 'noindex';
+    document.head.appendChild(m);
+  }
 }
 
 // ---- HTML escaping ----
