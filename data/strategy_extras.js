@@ -43,7 +43,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.4036557825684146,
     "spy_best_day_baseline": {
       "days": 2862,
-      "top_five_percent_day_contribution": 2.208959
+      "top_five_percent_day_contribution": 2.191582
     },
     "symphony_id": "HAx2CLC7knePDxP4PlXQ",
     "tail_ratio": 0.9751249217469266,
@@ -186,7 +186,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.8915724682913675,
     "spy_best_day_baseline": {
       "days": 1775,
-      "top_five_percent_day_contribution": 2.328657
+      "top_five_percent_day_contribution": 2.277868
     },
     "symphony_id": "mlgAKFuUIPZiCT0aV7ho",
     "tail_ratio": 1.4766314769159843,
@@ -224,7 +224,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.9355965614388548,
     "spy_best_day_baseline": {
       "days": 3812,
-      "top_five_percent_day_contribution": 1.978568
+      "top_five_percent_day_contribution": 1.962
     },
     "symphony_id": "0HCtnEKGw1PRt8Om77a3",
     "tail_ratio": 1.2488084295761759,
@@ -262,7 +262,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.2765038124840238,
     "spy_best_day_baseline": {
       "days": 4238,
-      "top_five_percent_day_contribution": 2.079437
+      "top_five_percent_day_contribution": 2.067971
     },
     "symphony_id": "ltYJfAbjNyUjIrA2TQyS",
     "tail_ratio": 1.1268408933449003,
@@ -308,7 +308,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 0.9464687542463212,
     "spy_best_day_baseline": {
       "days": 3996,
-      "top_five_percent_day_contribution": 2.137308
+      "top_five_percent_day_contribution": 2.107274
     },
     "symphony_id": "u4G9ZR0PQzMcg1oJlUVu",
     "tail_ratio": 0.9740135393739225,
@@ -461,7 +461,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.202433950300059,
     "spy_best_day_baseline": {
       "days": 3987,
-      "top_five_percent_day_contribution": 2.148466
+      "top_five_percent_day_contribution": 2.133876
     },
     "symphony_id": "vWMM10oxpSNOXY6vPuJ6",
     "tail_ratio": 0.9934035966228995,
@@ -499,7 +499,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.2336516897338616,
     "spy_best_day_baseline": {
       "days": 4094,
-      "top_five_percent_day_contribution": 2.015464
+      "top_five_percent_day_contribution": 2.012446
     },
     "symphony_id": "aaHtRCvsjPXEsM60s3XT",
     "tail_ratio": 0.9587498115125542,
@@ -745,7 +745,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 3.856240000407581,
     "spy_best_day_baseline": {
       "days": 3758,
-      "top_five_percent_day_contribution": 1.963552
+      "top_five_percent_day_contribution": 1.957996
     },
     "symphony_id": "vkJ5YCvzJLBu2KKF6Oy0",
     "tail_ratio": 1.1790343505727299,
@@ -797,7 +797,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.221717993734172,
     "spy_best_day_baseline": {
       "days": 1440,
-      "top_five_percent_day_contribution": 2.257463
+      "top_five_percent_day_contribution": 2.225863
     },
     "symphony_id": "tlDwKY3NRXjYU61jCt0g",
     "tail_ratio": 1.4287433786008885,
@@ -928,7 +928,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.8360480790678264,
     "spy_best_day_baseline": {
       "days": 3822,
-      "top_five_percent_day_contribution": 1.957623
+      "top_five_percent_day_contribution": 1.934577
     },
     "symphony_id": "MmQbpf2U5TMQFmr9Nt2e",
     "tail_ratio": 1.0525248586055875,
@@ -1010,7 +1010,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.734033098206904,
     "spy_best_day_baseline": {
       "days": 3822,
-      "top_five_percent_day_contribution": 1.957623
+      "top_five_percent_day_contribution": 1.934577
     },
     "symphony_id": "KJqNBGxYyyKuCcEfdHhq",
     "tail_ratio": 1.003007252046384,
@@ -1069,7 +1069,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.711429958532719,
     "spy_best_day_baseline": {
       "days": 3609,
-      "top_five_percent_day_contribution": 2.00226
+      "top_five_percent_day_contribution": 1.987612
     },
     "symphony_id": "HgK8mCeBnH4fQFNcfZ7q",
     "tail_ratio": 1.1625132347045295,
@@ -1215,7 +1215,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.2405267126467372,
     "spy_best_day_baseline": {
       "days": 1885,
-      "top_five_percent_day_contribution": 2.22589
+      "top_five_percent_day_contribution": 2.214178
     },
     "symphony_id": "jbmgniwubCEFBt1aClhM",
     "tail_ratio": 0.8984622325901387,
@@ -1324,7 +1324,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.2436525520567976,
     "spy_best_day_baseline": {
       "days": 1885,
-      "top_five_percent_day_contribution": 2.22589
+      "top_five_percent_day_contribution": 2.214178
     },
     "symphony_id": "S2upNguFd69jPjHYuFa8",
     "tail_ratio": 0.9321399942057227,
@@ -1467,7 +1467,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 6.214784869746587,
     "spy_best_day_baseline": {
       "days": 1506,
-      "top_five_percent_day_contribution": 2.132169
+      "top_five_percent_day_contribution": 2.094601
     },
     "symphony_id": "sEUgeRfSayPbBh8mJxSy",
     "tail_ratio": 1.5502320283164712,
@@ -1638,7 +1638,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.657704005376722,
     "spy_best_day_baseline": {
       "days": 680,
-      "top_five_percent_day_contribution": 2.103766
+      "top_five_percent_day_contribution": 1.87328
     },
     "symphony_id": "K8ql2SKFd4VDBemIstEr",
     "tail_ratio": 1.3094745227025761,
@@ -1746,7 +1746,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.418578697565414,
     "spy_best_day_baseline": {
       "days": 1173,
-      "top_five_percent_day_contribution": 2.447325
+      "top_five_percent_day_contribution": 2.258182
     },
     "symphony_id": "u5iBJE751BM5FKPRJvKf",
     "tail_ratio": 1.4666977854697156,
@@ -1809,7 +1809,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.985072523413215,
     "spy_best_day_baseline": {
       "days": 3822,
-      "top_five_percent_day_contribution": 1.957623
+      "top_five_percent_day_contribution": 1.934577
     },
     "symphony_id": "MyRyWhvbdxTsRfzHmE1U",
     "tail_ratio": 1.3733435121464337,
@@ -1860,7 +1860,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.393887032505378,
     "spy_best_day_baseline": {
       "days": 3969,
-      "top_five_percent_day_contribution": 2.145129
+      "top_five_percent_day_contribution": 2.127321
     },
     "symphony_id": "CW8oWU12S6vEvn2Hh7jD",
     "tail_ratio": 1.2150564740959224,
@@ -1903,7 +1903,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.062016879040157,
     "spy_best_day_baseline": {
       "days": 3738,
-      "top_five_percent_day_contribution": 1.997973
+      "top_five_percent_day_contribution": 1.998221
     },
     "symphony_id": "7PBSP926Mp40r6bPnP0j",
     "tail_ratio": 1.252796482146526,
@@ -2007,7 +2007,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.7662830243972671,
     "spy_best_day_baseline": {
       "days": 3609,
-      "top_five_percent_day_contribution": 2.00226
+      "top_five_percent_day_contribution": 1.987612
     },
     "symphony_id": "rtyBIBOKEY2cPSbJSQX8",
     "tail_ratio": 1.1283540115962158,
@@ -2168,7 +2168,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.9649488061241733,
     "spy_best_day_baseline": {
       "days": 3743,
-      "top_five_percent_day_contribution": 1.998917
+      "top_five_percent_day_contribution": 1.974154
     },
     "symphony_id": "zTV33nu3o0h5fKpT6IqL",
     "tail_ratio": 1.1970605214085461,
@@ -2212,7 +2212,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.3459198931505798,
     "spy_best_day_baseline": {
       "days": 1993,
-      "top_five_percent_day_contribution": 2.084892
+      "top_five_percent_day_contribution": 2.063787
     },
     "symphony_id": "6lLWbBtodpMpQjZlP1Od",
     "tail_ratio": 0.9649937165096232,
@@ -2263,7 +2263,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.4301155646451815,
     "spy_best_day_baseline": {
       "days": 4194,
-      "top_five_percent_day_contribution": 2.174468
+      "top_five_percent_day_contribution": 2.150234
     },
     "symphony_id": "GgJ8sChXZn6IXmiylDNw",
     "tail_ratio": 1.0373385477461488,
@@ -2361,7 +2361,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.654135988222633,
     "spy_best_day_baseline": {
       "days": 2901,
-      "top_five_percent_day_contribution": 2.25289
+      "top_five_percent_day_contribution": 2.194725
     },
     "symphony_id": "wadbe3IfwvSES5vk6yiu",
     "tail_ratio": 1.4246922647621036,
@@ -2414,7 +2414,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.853591058174053,
     "spy_best_day_baseline": {
       "days": 3822,
-      "top_five_percent_day_contribution": 1.957623
+      "top_five_percent_day_contribution": 1.934577
     },
     "symphony_id": "HukRwDJLlYPLMbrQbua5",
     "tail_ratio": 1.0739784604797125,
@@ -2469,7 +2469,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.2059447959560226,
     "spy_best_day_baseline": {
       "days": 3738,
-      "top_five_percent_day_contribution": 1.997973
+      "top_five_percent_day_contribution": 1.998221
     },
     "symphony_id": "g0J87gnk7SausotpUoCt",
     "tail_ratio": 1.3228088307553103,
@@ -2516,7 +2516,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 1.9267274890197805,
     "spy_best_day_baseline": {
       "days": 3822,
-      "top_five_percent_day_contribution": 1.957623
+      "top_five_percent_day_contribution": 1.934577
     },
     "symphony_id": "0jPwZ5Lm2Y3xH24oEijB",
     "tail_ratio": 0.9959196105322323,
@@ -2574,7 +2574,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 3.1998095714302575,
     "spy_best_day_baseline": {
       "days": 1157,
-      "top_five_percent_day_contribution": 2.147872
+      "top_five_percent_day_contribution": 1.928808
     },
     "symphony_id": "kl2dR0Rlp4RgZUHAJY2k",
     "tail_ratio": 1.2633942220415182,
@@ -2626,7 +2626,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 6.096593823381014,
     "spy_best_day_baseline": {
       "days": 2238,
-      "top_five_percent_day_contribution": 2.403234
+      "top_five_percent_day_contribution": 2.373768
     },
     "symphony_id": "4aI4kVT5cEc0XJpTLei3",
     "tail_ratio": 7.585673689613611,
@@ -2672,7 +2672,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.9105855893911246,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "YIiBr33X4rRTVlOWhCNq",
     "tail_ratio": 1.1297790356040902,
@@ -2722,7 +2722,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.0241482191057605,
     "spy_best_day_baseline": {
       "days": 2240,
-      "top_five_percent_day_contribution": 2.391261
+      "top_five_percent_day_contribution": 2.370462
     },
     "symphony_id": "zPBn8HkmTIQ5BEJdff0v",
     "tail_ratio": 1.1648523677279277,
@@ -2768,7 +2768,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.619899050215777,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "Y2xvfu7iFNyO6up77gBI",
     "tail_ratio": 1.0555254380675008,
@@ -2816,7 +2816,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 3.8165952010939543,
     "spy_best_day_baseline": {
       "days": 1504,
-      "top_five_percent_day_contribution": 2.155922
+      "top_five_percent_day_contribution": 2.081615
     },
     "symphony_id": "4AuTagHMeiS4usdZEuDK",
     "tail_ratio": 1.347814897603305,
@@ -2862,7 +2862,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.51290318811082,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "U6lT1G0PdE9fUxoy2opg",
     "tail_ratio": 1.0869416577537818,
@@ -2960,7 +2960,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 3.601694031696038,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "cCi1mupGsluFmre7HpOm",
     "tail_ratio": 1.2369567039054514,
@@ -3002,7 +3002,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.5094261270026847,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "RLt1Rzz79I6Fa2X9QKqY",
     "tail_ratio": 1.0625508067568747,
@@ -3046,7 +3046,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 4.15106944403034,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "uAaEkEq8cPOmGgfEWTOU",
     "tail_ratio": 1.3618433838107489,
@@ -3096,7 +3096,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.9474427941632197,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "wcEUcb13v7M8bEluRc1h",
     "tail_ratio": 1.210322258165634,
@@ -3140,7 +3140,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.693030469359581,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "ZBpjzxS9RkLzft9NNWhO",
     "tail_ratio": 1.053992013672561,
@@ -3186,7 +3186,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.480073923752828,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "yIMvLUHfzAMATCpOKr9T",
     "tail_ratio": 1.0494943344339756,
@@ -3232,7 +3232,7 @@ window.STRATEGY_EXTRAS_DATA = {
     "sortino_ratio": 2.724300315644215,
     "spy_best_day_baseline": {
       "days": 3694,
-      "top_five_percent_day_contribution": 2.057691
+      "top_five_percent_day_contribution": 2.003029
     },
     "symphony_id": "9ETFQi5cmSWq2mT4ZH2d",
     "tail_ratio": 1.0582056213929307,
