@@ -72,7 +72,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.699482,
       "size": 193
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -148,7 +148,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.524229,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -224,7 +224,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.506608,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -300,7 +300,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528634,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -375,7 +375,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53304,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -470,7 +470,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.506608,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -573,7 +573,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.475771,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -651,7 +651,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54185,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -727,7 +727,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.475771,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -803,7 +803,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.502203,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -878,7 +878,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.524229,
       "size": 227
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -957,7 +957,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.50885,
       "size": 226
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -1010,8 +1010,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 1844,
-    "remixes": 6694,
+    "watchers": 1847,
+    "remixes": 6699,
     "node_count": 25,
     "created_date": "2023-08-13",
     "logic_changed": "2022-07-20",
@@ -1038,7 +1038,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551849,
       "size": 1109
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1122,7 +1122,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542158,
       "size": 1103
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1204,7 +1204,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556762,
       "size": 1013
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -1260,8 +1260,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 625,
-    "remixes": 2776,
+    "watchers": 627,
+    "remixes": 2778,
     "node_count": 90,
     "created_date": "2023-08-13",
     "logic_changed": "2023-03-14",
@@ -1288,7 +1288,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531712,
       "size": 946
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 162,
     "creator_composer": 84
@@ -1364,7 +1364,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556021,
       "size": 955
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1472,7 +1472,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545015,
       "size": 1033
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -1553,7 +1553,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520951,
       "size": 883
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 137,
     "creator_composer": 222378
@@ -1606,7 +1606,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 1367,
+    "watchers": 1368,
     "remixes": 3088,
     "node_count": 35,
     "created_date": "2023-08-13",
@@ -1634,7 +1634,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554082,
       "size": 980
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1712,7 +1712,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55364,
       "size": 1044
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 186,
     "creator_composer": 500
@@ -1793,7 +1793,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552754,
       "size": 1071
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1856,7 +1856,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 393,
-    "remixes": 758,
+    "remixes": 759,
     "node_count": 121,
     "created_date": "2023-03-16",
     "logic_changed": "2022-12-08",
@@ -1883,7 +1883,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555446,
       "size": 1010
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1966,7 +1966,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530387,
       "size": 1086
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -2056,7 +2056,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554631,
       "size": 961
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 42,
     "creator_composer": 1816
@@ -2135,7 +2135,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549188,
       "size": 1047
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 130,
     "creator_composer": 257704
@@ -2214,7 +2214,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553964,
       "size": 1047
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 130,
     "creator_composer": 257704
@@ -2270,8 +2270,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 826,
-    "remixes": 2948,
+    "watchers": 827,
+    "remixes": 2949,
     "node_count": 78,
     "created_date": "2024-07-22",
     "logic_changed": "2024-07-22",
@@ -2298,7 +2298,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544554,
       "size": 606
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -2383,7 +2383,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553535,
       "size": 990
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -2464,7 +2464,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.521318,
       "size": 1032
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -2545,7 +2545,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533153,
       "size": 739
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 41,
     "creator_composer": 13676
@@ -2636,7 +2636,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547317,
       "size": 1025
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -2729,7 +2729,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547945,
       "size": 1022
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -2809,7 +2809,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550044,
       "size": 1129
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 88,
     "creator_composer": 1297
@@ -2889,7 +2889,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550325,
       "size": 616
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -3008,7 +3008,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560523,
       "size": 917
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3090,7 +3090,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548604,
       "size": 1039
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -3179,7 +3179,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545171,
       "size": 642
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -3261,7 +3261,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553889,
       "size": 1067
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -3342,7 +3342,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549524,
       "size": 1050
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -3428,7 +3428,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.590164,
       "size": 1037
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -3536,7 +3536,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520614,
       "size": 1043
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 147,
     "creator_composer": 195412
@@ -3623,7 +3623,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.521786,
       "size": 918
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3706,7 +3706,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55237,
       "size": 907
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 291,
     "creator_composer": 120232
@@ -3800,7 +3800,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554054,
       "size": 888
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -3885,7 +3885,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54874,
       "size": 913
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4019,7 +4019,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545635,
       "size": 1008
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -4130,7 +4130,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.514395,
       "size": 1042
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -4213,7 +4213,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529703,
       "size": 606
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -4291,7 +4291,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531429,
       "size": 1050
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -4431,7 +4431,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.541394,
       "size": 918
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4533,7 +4533,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551198,
       "size": 918
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4673,7 +4673,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546841,
       "size": 918
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4783,7 +4783,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.516284,
       "size": 1044
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -4884,7 +4884,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.539589,
       "size": 1023
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -5013,7 +5013,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543573,
       "size": 918
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5193,7 +5193,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546177,
       "size": 1007
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -5248,7 +5248,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 531,
+    "watchers": 530,
     "remixes": 937,
     "node_count": 17,
     "created_date": "2023-08-13",
@@ -5276,7 +5276,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.525052,
       "size": 958
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5362,7 +5362,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.640404,
       "size": 990
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 53,
     "creator_composer": 224774
@@ -5445,7 +5445,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545113,
       "size": 1064
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -5533,7 +5533,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.497996,
       "size": 998
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5613,7 +5613,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.63965,
       "size": 913
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5693,7 +5693,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545301,
       "size": 1181
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 88,
     "creator_composer": 1297
@@ -5782,7 +5782,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.478976,
       "size": 547
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 37,
     "creator_composer": 330576
@@ -5880,7 +5880,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.494787,
       "size": 1055
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -5961,7 +5961,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551304,
       "size": 575
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -6083,7 +6083,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510246,
       "size": 976
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -6165,7 +6165,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545748,
       "size": 929
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -6271,7 +6271,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.525591,
       "size": 1016
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 63,
     "creator_composer": 247388
@@ -6354,7 +6354,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.475926,
       "size": 540
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 17,
     "creator_composer": 302526
@@ -6441,7 +6441,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535478,
       "size": 1057
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 65,
     "creator_composer": 1357
@@ -6562,7 +6562,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53178,
       "size": 944
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 126,
     "creator_composer": 1329
@@ -6665,7 +6665,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530565,
       "size": 867
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -6752,7 +6752,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53656,
       "size": 971
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 114,
     "creator_composer": 411
@@ -6832,7 +6832,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549296,
       "size": 1065
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -6912,7 +6912,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520813,
       "size": 1033
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -7005,7 +7005,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55792,
       "size": 846
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 42,
     "creator_composer": 1816
@@ -7082,7 +7082,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545151,
       "size": 897
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -7170,7 +7170,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532731,
       "size": 886
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -7233,8 +7233,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 116,
-    "remixes": 223,
+    "watchers": 117,
+    "remixes": 224,
     "node_count": 91,
     "created_date": "2024-08-15",
     "logic_changed": "2024-08-15",
@@ -7261,7 +7261,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545918,
       "size": 588
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -7368,7 +7368,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558168,
       "size": 808
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7455,7 +7455,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526846,
       "size": 596
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -7511,8 +7511,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 4477,
-    "remixes": 4615,
+    "watchers": 4478,
+    "remixes": 4616,
     "node_count": 11,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -7539,7 +7539,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526316,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -7616,7 +7616,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.63965,
       "size": 913
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -7700,7 +7700,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544526,
       "size": 685
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7777,7 +7777,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.697422,
       "size": 737
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7864,7 +7864,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507096,
       "size": 1057
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -7947,7 +7947,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527105,
       "size": 867
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -8025,7 +8025,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542414,
       "size": 1226
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 327,
     "creator_composer": 1486
@@ -8132,7 +8132,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535198,
       "size": 1037
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -8215,7 +8215,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55243,
       "size": 782
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -8295,7 +8295,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546479,
       "size": 1065
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -8389,7 +8389,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537931,
       "size": 870
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -8466,7 +8466,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555769,
       "size": 1040
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 255,
     "creator_composer": 2067
@@ -8579,7 +8579,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560606,
       "size": 594
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 52,
     "creator_composer": 277597
@@ -8657,7 +8657,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.584416,
       "size": 616
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -8785,7 +8785,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.522523,
       "size": 111
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -8864,7 +8864,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468043,
       "size": 1017
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 268,
     "creator_composer": 1037
@@ -8950,7 +8950,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.446927,
       "size": 179
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -9079,7 +9079,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533654,
       "size": 416
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -9135,7 +9135,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 207,
-    "remixes": 356,
+    "remixes": 357,
     "node_count": 15,
     "created_date": "2023-06-20",
     "logic_changed": "2023-06-14",
@@ -9162,7 +9162,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.511338,
       "size": 882
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 216,
     "creator_composer": 117607
@@ -9216,7 +9216,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 1270,
-    "remixes": 972,
+    "remixes": 973,
     "node_count": 11,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -9243,7 +9243,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54852,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -9322,7 +9322,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55314,
       "size": 414
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 104,
     "creator_composer": 275910
@@ -9442,7 +9442,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.579564,
       "size": 597
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -9519,7 +9519,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.516447,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -9608,7 +9608,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535336,
       "size": 566
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 357,
     "creator_composer": 398762
@@ -9686,7 +9686,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547438,
       "size": 1054
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -9795,7 +9795,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.50652,
       "size": 997
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -9874,7 +9874,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536215,
       "size": 856
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -10038,7 +10038,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537207,
       "size": 981
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 14,
     "creator_composer": 1188
@@ -10115,7 +10115,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544086,
       "size": 465
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -10287,7 +10287,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.47486,
       "size": 179
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 9,
     "creator_composer": 309423
@@ -10367,7 +10367,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.568579,
       "size": 802
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -10456,7 +10456,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547993,
       "size": 573
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -10543,7 +10543,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.513636,
       "size": 660
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -10602,7 +10602,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 105,
-    "remixes": 232,
+    "remixes": 233,
     "node_count": 39,
     "created_date": "2025-03-29",
     "logic_changed": "2025-03-29",
@@ -10629,7 +10629,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.568129,
       "size": 433
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -10683,7 +10683,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 2135,
+    "watchers": 2136,
     "remixes": 3396,
     "node_count": 28,
     "created_date": "2023-08-13",
@@ -10711,7 +10711,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537829,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -10826,7 +10826,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545964,
       "size": 892
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -10915,7 +10915,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560922,
       "size": 911
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -11023,7 +11023,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.816514,
       "size": 981
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -11122,7 +11122,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.512077,
       "size": 207
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -11214,7 +11214,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 423,
-    "remixes": 1529,
+    "remixes": 1530,
     "node_count": 404,
     "created_date": "2025-05-25",
     "logic_changed": "2025-05-25",
@@ -11241,7 +11241,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527919,
       "size": 394
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 55,
     "creator_composer": 285366
@@ -11323,7 +11323,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.584112,
       "size": 428
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 99,
     "creator_composer": 340531
@@ -11411,7 +11411,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536184,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -11490,7 +11490,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552215,
       "size": 632
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -11631,7 +11631,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.56,
       "size": 900
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -11769,7 +11769,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54388,
       "size": 866
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 56,
     "creator_composer": 194345
@@ -11868,7 +11868,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.479508,
       "size": 976
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -11974,7 +11974,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543962,
       "size": 853
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -12052,7 +12052,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540296,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -12148,7 +12148,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.58457,
       "size": 674
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -12230,7 +12230,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.59727,
       "size": 586
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 92,
     "creator_composer": 285367
@@ -12317,7 +12317,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49422,
       "size": 692
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -12389,7 +12389,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519737,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -12437,7 +12437,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 374,
+    "watchers": 375,
     "remixes": 422,
     "node_count": 4,
     "created_date": "2023-08-13",
@@ -12465,7 +12465,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.573191,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -12546,7 +12546,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558383,
       "size": 668
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -12618,8 +12618,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 436,
-    "remixes": 773,
+    "watchers": 438,
+    "remixes": 776,
     "node_count": 184,
     "created_date": "2024-05-03",
     "logic_changed": "2024-05-04",
@@ -12646,7 +12646,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.566869,
       "size": 658
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 84,
     "creator_composer": 286777
@@ -12806,7 +12806,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.538961,
       "size": 154
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -12888,7 +12888,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550164,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -12977,7 +12977,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.522849,
       "size": 744
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 129,
     "creator_composer": 981
@@ -13078,7 +13078,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556314,
       "size": 586
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -13162,7 +13162,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526936,
       "size": 594
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 84,
     "creator_composer": 286777
@@ -13219,7 +13219,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 333,
-    "remixes": 212,
+    "remixes": 213,
     "node_count": 7,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -13246,7 +13246,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560855,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -13322,7 +13322,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530428,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -13400,7 +13400,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495423,
       "size": 874
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -13488,7 +13488,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 145,
-    "remixes": 294,
+    "remixes": 293,
     "node_count": 1084,
     "created_date": "2025-01-26",
     "logic_changed": "2025-08-28",
@@ -13515,7 +13515,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.577508,
       "size": 329
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -13605,7 +13605,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.469274,
       "size": 179
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -13796,7 +13796,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 119,
+    "watchers": 121,
     "remixes": 332,
     "node_count": 1764,
     "created_date": "2025-06-06",
@@ -13824,7 +13824,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544041,
       "size": 386
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 121,
     "creator_composer": 276520
@@ -13910,7 +13910,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.576699,
       "size": 515
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 153,
     "creator_composer": 304309
@@ -13992,7 +13992,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.513793,
       "size": 870
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -14084,7 +14084,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.574572,
       "size": 409
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 121,
     "creator_composer": 276520
@@ -14198,7 +14198,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533717,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -14282,7 +14282,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534539,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -14577,7 +14577,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.522727,
       "size": 44
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -14685,7 +14685,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556582,
       "size": 433
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -14762,7 +14762,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.655779,
       "size": 398
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -14842,7 +14842,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556086,
       "size": 419
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -14927,7 +14927,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557566,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -15016,7 +15016,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.4941,
       "size": 678
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 10,
     "creator_composer": 286974
@@ -15100,7 +15100,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532072,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -15176,7 +15176,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.480549,
       "size": 437
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -15253,7 +15253,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.514803,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -15430,7 +15430,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.502058,
       "size": 243
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -15543,7 +15543,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.755882,
       "size": 340
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -15640,7 +15640,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535971,
       "size": 278
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 62,
     "creator_composer": 398662
@@ -15722,7 +15722,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.467153,
       "size": 274
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -15801,7 +15801,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530428,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -15878,7 +15878,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547244,
       "size": 508
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 104,
     "creator_composer": 275910
@@ -15970,7 +15970,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.497116,
       "size": 867
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -16043,7 +16043,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.509868,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -16123,7 +16123,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 340
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -16200,7 +16200,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.496868,
       "size": 479
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 94,
     "creator_composer": 363466
@@ -16349,7 +16349,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.469565,
       "size": 460
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 28,
     "creator_composer": 153793
@@ -16426,7 +16426,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.500967,
       "size": 517
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -16505,7 +16505,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.788219,
       "size": 713
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -16597,7 +16597,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543478,
       "size": 460
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -16680,7 +16680,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.449889,
       "size": 449
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -16768,7 +16768,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.470149,
       "size": 134
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -16883,7 +16883,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557566,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -16991,7 +16991,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550987,
       "size": 1216
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_composer": null
   },
   {
@@ -17147,7 +17147,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548837,
       "size": 430
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -17264,7 +17264,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546988,
       "size": 415
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 52,
     "creator_composer": 277597
@@ -17407,7 +17407,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550251,
       "size": 398
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 162,
     "creator_composer": 84
@@ -17488,7 +17488,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551661,
       "size": 1084
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 116,
     "creator_composer": 28
@@ -17572,7 +17572,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.62073,
       "size": 849
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -17652,7 +17652,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555437,
       "size": 938
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -17762,7 +17762,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.509298,
       "size": 968
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 112,
     "creator_composer": 237974
@@ -17893,7 +17893,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.525628,
       "size": 995
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -17975,7 +17975,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548604,
       "size": 1039
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -18055,7 +18055,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.52964,
       "size": 1029
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -18142,7 +18142,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.458101,
       "size": 179
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -18223,7 +18223,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558606,
       "size": 947
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -18309,7 +18309,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555377,
       "size": 623
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 137,
     "creator_composer": 222378
@@ -18387,7 +18387,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544,
       "size": 125
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 187,
     "creator_composer": 326
@@ -18470,7 +18470,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543478,
       "size": 322
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -18551,8 +18551,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 65,
-    "remixes": 227,
+    "watchers": 66,
+    "remixes": 228,
     "node_count": 592,
     "created_date": "2025-04-26",
     "logic_changed": "2026-02-13",
@@ -18579,7 +18579,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.516432,
       "size": 213
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 71,
     "creator_composer": 223390
@@ -18678,7 +18678,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.320856,
       "size": 187
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 440,
     "creator_composer": 380003
@@ -18779,7 +18779,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49635,
       "size": 137
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 345,
     "creator_composer": 252538
@@ -18880,7 +18880,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.52809,
       "size": 178
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 512,
     "creator_composer": 282278
@@ -18990,7 +18990,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.458874,
       "size": 231
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 535,
     "creator_composer": 233583
@@ -19086,7 +19086,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 352,
-    "remixes": 807,
+    "remixes": 808,
     "node_count": 408,
     "created_date": "2026-01-30",
     "logic_changed": "2026-01-30",
@@ -19113,7 +19113,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.569507,
       "size": 223
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 521,
     "creator_composer": 426598
@@ -19215,8 +19215,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 534,
-    "remixes": 1193,
+    "watchers": 538,
+    "remixes": 1197,
     "node_count": 434,
     "created_date": "2026-02-02",
     "logic_changed": "2026-02-15",
@@ -19243,7 +19243,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561321,
       "size": 212
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 521,
     "creator_composer": 426598
@@ -19385,7 +19385,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.569565,
       "size": 230
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 335,
     "creator_composer": 308028
@@ -19488,7 +19488,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530769,
       "size": 130
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 472,
     "creator_composer": 416552
@@ -19643,7 +19643,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546154,
       "size": 130
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -19742,7 +19742,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.494253,
       "size": 174
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 512,
     "creator_composer": 282278
@@ -19938,7 +19938,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.51,
       "size": 100
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 335,
     "creator_composer": 308028
@@ -20028,7 +20028,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468531,
       "size": 429
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 389,
     "creator_composer": 229372
@@ -20119,7 +20119,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560976,
       "size": 82
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 71,
     "creator_composer": 223390
@@ -20209,7 +20209,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.475822,
       "size": 517
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 243,
     "creator_composer": 280393
@@ -20327,7 +20327,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49503,
       "size": 503
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -20406,7 +20406,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550588,
       "size": 425
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 324,
     "creator_composer": 330663
@@ -20564,7 +20564,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.523691,
       "size": 401
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -20668,7 +20668,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.56042,
       "size": 571
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 341,
     "creator_composer": 254198
@@ -20758,7 +20758,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534151,
       "size": 571
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 341,
     "creator_composer": 254198
@@ -20842,7 +20842,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540636,
       "size": 566
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 37,
     "creator_composer": 330576
@@ -20920,7 +20920,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534979,
       "size": 486
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 292,
     "creator_composer": 295525
@@ -20978,7 +20978,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-20",
     "flag": null,
     "error": null,
-    "watchers": 135,
+    "watchers": 136,
     "remixes": 280,
     "node_count": 43,
     "created_date": "2025-12-13",
@@ -21006,7 +21006,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546939,
       "size": 245
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 320,
     "creator_composer": 222021
@@ -21066,7 +21066,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 220,
-    "remixes": 561,
+    "remixes": 562,
     "node_count": 336,
     "created_date": "2025-02-23",
     "logic_changed": "2025-04-23",
@@ -21093,7 +21093,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.57554,
       "size": 417
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 153,
     "creator_composer": 304309
@@ -21176,7 +21176,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528481,
       "size": 316
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 292,
     "creator_composer": 295525
@@ -21362,7 +21362,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.538631,
       "size": 453
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 369,
     "creator_composer": 1155
@@ -21453,7 +21453,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559867,
       "size": 902
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 353,
     "creator_composer": 612
@@ -21533,7 +21533,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.524793,
       "size": 242
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 503,
     "creator_composer": 384459
@@ -21643,7 +21643,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.563319,
       "size": 229
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 509,
     "creator_composer": 311332
@@ -21799,7 +21799,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.57069,
       "size": 580
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 56,
     "creator_composer": 194345
@@ -21879,7 +21879,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.447205,
       "size": 483
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 13,
     "creator_composer": 191364
@@ -21960,7 +21960,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.448029,
       "size": 558
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 361,
     "creator_composer": 326039
@@ -22044,7 +22044,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527559,
       "size": 508
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -22133,7 +22133,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.446429,
       "size": 448
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 403,
     "creator_composer": 150187
@@ -22213,7 +22213,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.512821,
       "size": 546
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 361,
     "creator_composer": 326039
@@ -22293,7 +22293,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.473684,
       "size": 76
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22366,7 +22366,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.51,
       "size": 100
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22444,7 +22444,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.458824,
       "size": 85
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22528,7 +22528,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544554,
       "size": 606
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 584,
     "creator_composer": 151416
@@ -22582,7 +22582,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 317,
-    "remixes": 662,
+    "remixes": 664,
     "node_count": 25,
     "created_date": "2026-06-04",
     "logic_changed": "2022-07-20",
@@ -22609,7 +22609,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551849,
       "size": 1109
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 581,
     "creator_composer": 445620
@@ -22679,7 +22679,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 160,
-    "remixes": 291,
+    "remixes": 294,
     "node_count": 53,
     "created_date": "2024-03-20",
     "logic_changed": "2024-08-15",
@@ -22706,7 +22706,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.557823,
       "size": 588
     },
-    "record_date": "2026-12-20",
+    "record_date": "2026-12-21",
     "creator_atlas": null,
     "creator_solarwolf": 369,
     "creator_composer": 1155
