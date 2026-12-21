@@ -3257,6 +3257,7 @@ numbering schemes; they answer different questions.
 | V2.16 | **A deleveraging signal based on TQQQ's cumulative return over time.** Owner's wording: "Create deleveraging symphony signal based on cumulative return of TQQQ over time." A signal that steps exposure down from 3x (e.g. TQQQ to QLD to QQQ) when TQQQ's cumulative return over a window is extended or deteriorating. Open questions: the lookback window(s); whether high or low cumulative return triggers deleveraging, or both; what it steps down to and in how many rungs; whether it is a standalone symphony or a block for V2.15. Test for overfitting before shipping (fire counts per path, nudge the window and thresholds) | Requested by the owner 2026-12-19 | **Backlog** |
 | V2.17 | **A relative-momentum Frontrunner symphony.** Owner's wording: "if SOXL is outperforming TQQQ go SOXL, if TQQQ is outperforming SPXL go TQQQ FTLT, and so on down the chain based on relative momentum." A cascade: compare each leveraged fund with the next one down the chain and hold the first that is outperforming; TQQQ's rung hands off to TQQQ For The Long Term (FTLT) rather than holding TQQQ outright. Open questions: how "outperforming" is measured (cumulative return over N days, moving average of returns, or RSI) and over what window; the full chain below SPXL and what it ends in (bonds, BIL, or a Bear strategy); whether the existing Frontrunner's overbought checks stay on top; how often it is allowed to switch. Likely a Frontrunner candidate for V2.15 | Requested by the owner 2026-12-19 | **Backlog** |
 | V2.18 | **A Popular Signals section on Composer Atlas.** Owner's wording: "Add a popular signals section to ComposerAtlas featuring bare signals like KMLM vs XLK or SPY 200-day MA." Bare signals, not whole symphonies: the individual conditions that recur across community symphonies, each shown on its own. Examples given: KMLM versus XLK, and SPY versus its 200-day moving average. Open questions: which signals make the list and how they are chosen (frequency in the database, the CBUS signal library, owner picks); what each one shows (today's state, history, how often it flips, a backtest of acting on it alone); whether it is a new page or an extension of RSI Signals; refresh cadence (daily, like RSI Signals, fits the existing automation) | Requested by the owner 2026-12-19 | **Backlog** |
+| V2.19 | **Prerendered pages for crawlers that do not run JavaScript.** Serve the full text of every strategy, guide and glossary page in the HTML itself. Full plan, pilot evidence and owner decisions in the V2.19 section | Requested by the owner 2026-12-20 ("make sure you figure out the most efficient and accurate way possible") | **Planned, waiting on the owner's go-ahead and three decisions** |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
@@ -7011,6 +7012,110 @@ Composer's out-of-sample stats; `check_database_keys.py` PASS; 21 headless Edge 
 (sort by Watchers, Details, Remixed From, creator filter count, AI-summary search, Community view).
 
 **Release:** v1.92.0. **Follow-up v1.92.1:** Details was cut off (13 columns plus Details needed 1,591px in a 1,230px space). By owner choice Details moved into the pinned name cell, the table panels widen to up to 1,680px on this page only, and cells were tightened, so all columns fit from a 1440px window up (DESIGN.md, Symphony Details).
+
+### V2.19: Prerendered Pages for Crawlers (plan, 2026-12-20)
+
+**The problem, measured 2026-12-20.** Fetched the way most AI crawlers fetch (no JavaScript),
+`composeratlas.com/strategies?slug=holy-grail` has the title "Strategies: Composer Atlas" and never
+mentions "Holy Grail" or "TQQQ"; `guides?slug=cash-drag-and-the-cost-of-being-out` never mentions
+"cash drag". Every strategy, guide and glossary page is drawn by JavaScript from `data/*.js`, so to
+GPTBot, ClaudeBot, PerplexityBot and Common Crawl the 88 detail pages (44 strategies, 15 guides, 29
+glossary terms) and the three listing pages look like empty copies of one another. Google runs the
+JavaScript; most AI crawlers do not. Also verified the same day: Cloudflare is not blocking any of
+those crawlers (all got a 200 with no challenge), so this is the remaining barrier.
+
+**Approach: snapshot the real renderer at build time.** A headless browser opens each page on a
+local server, lets the existing page code render it, and saves the finished HTML as a static file.
+Chosen because it is accurate by construction: there is still one renderer, so the static text cannot
+drift from what visitors see. Rejected alternatives:
+
+- **Python templates that re-implement the page code.** Fast at build time, but a second renderer
+  that must be kept in step with the JavaScript forever; every page change risks the two disagreeing.
+- **A Cloudflare Worker that injects content per request.** Would keep the `?slug=` URLs, but it is
+  server-side code, against the no-hosting decision.
+- **`<noscript>` summaries.** Partial and duplicated; crawlers still miss most of the page.
+
+**Pilot, run 2026-12-20 in headless Edge against a local server.** 1.4 to 1.6 seconds per page.
+Holy Grail rendered 3,190 words with the right title and heading, the cash drag guide 707, the RSI
+glossary term 1,220. None of these pages draws a canvas or SVG chart inside the content, so a
+snapshot loses nothing. One catch found: relative dates ("4 days ago", "yesterday") are baked in at
+snapshot time and go stale, so the prerender must write absolute dates and let the page's JavaScript
+restore the relative wording for visitors.
+
+**URLs.** A static file cannot vary by query string, so each document gets a path:
+`/strategies/<slug>`, `/guides/<slug>`, `/glossary/<slug>`, served from `strategies/<slug>.html`
+and so on (extensionless, like every other page). Old `?slug=` links keep working: on
+composeratlas.com the page sends them to the new path (`location.replace`) and its canonical names the
+new path. A Cloudflare Redirect Rule could make that a true 301 **if** its expression language can
+read the `slug` parameter; that is untested and must be tested before it is relied on. The JavaScript
+redirect plus canonical works without it.
+
+**What each generated file contains.**
+
+1. The source page, with `#content` filled by the rendered HTML.
+2. Title, meta description, canonical and `og:url` written statically for that document.
+3. Asset paths rewritten to `../` so the file works one folder down, on both composeratlas.com and
+   the GitHub Pages mirror.
+4. `window.__SLUG__` set, so the page code reads the slug from it when the URL has no `?slug=`, and
+   re-renders the same content on load (so the interactive parts work as today).
+5. Internal links written as their production paths (`/strategies/<slug>`, not `.html?slug=`).
+6. Absolute dates in place of relative ones (see the pilot catch).
+
+The three listing pages (`strategies.html`, `guides.html`, `glossary.html`) get their rendered list
+written in place between marker comments, so crawlers see the list and its links. Hidden strategies
+are not prerendered, matching the sitemap.
+
+**Build.** `scripts/prerender.py`: starts a local server, renders all pages with four browsers in
+parallel (Edge locally, Chrome in CI, which GitHub's Ubuntu runners include), and writes the files.
+Expected under a minute for all 88. Runs before `build_sitemap.py`, which switches to the new paths.
+`u()` in `js/app.js` maps `/strategies.html?slug=x` to `/strategies/x` on composeratlas.com, the way it
+already drops `.html`.
+
+**Where it runs.** Output is committed, because Cloudflare builds from the git tree with
+`npx wrangler deploy` and has no browser. Three triggers:
+
+- **Locally**, in any session that changes a strategy, guide, glossary term or the page code, the same
+  way the sitemap is regenerated today.
+- **In `update-metrics.yml`**, the weekly job that rewrites `data/strategies.json`, after the metrics
+  step and before the sitemap step.
+- **A new `prerender.yml`** on pushes that touch the inputs, as a backstop that commits any missed
+  regeneration.
+
+Size: about 5.6 MB of generated HTML (44 x ~96 KB, 15 x ~27 KB, 29 x ~35 KB), far under Cloudflare's
+per-file limit.
+
+**Checks, so accuracy is proven rather than assumed** (`scripts/check_prerender.py`):
+
+1. Every visible slug has a file, and no file exists for a hidden or deleted slug.
+2. Each file's title, heading, description and canonical match the data.
+3. The text a crawler sees equals the text a visitor sees: for every page, compare the content with
+   JavaScript off against the content after it runs.
+4. No `.html?slug=` links remain in generated files.
+5. Each file records a hash of its inputs, so a stale file is reported. Advisory at first, because a
+   human push lands before the CI backstop regenerates.
+
+After the first live deploy: fetch three pages as GPTBot and confirm the names and key terms are
+present, confirm old URLs reach the new ones, resubmit the sitemap, and use URL Inspection in Search
+Console.
+
+**Phases.**
+
+1. **Pilot one page live.** Holy Grail only, end to end, deployed and checked with a crawler fetch.
+   This is the only way to confirm Cloudflare serves `strategies/holy-grail.html` at
+   `/strategies/holy-grail` next to `strategies.html` at `/strategies`; the local test server does not
+   serve extensionless paths.
+2. **All 88 pages plus the three listings**, the sitemap, internal links, old-URL redirects and every
+   check above.
+3. **Automation** in `update-metrics.yml` and `prerender.yml`.
+4. **Optional:** structured data (JSON-LD) for each page type, and lighter pages that skip loading
+   data the static content already contains.
+
+**Owner decisions needed before starting.**
+
+1. **Change the page addresses** to `/strategies/<slug>` and so on. Recommended, and the only fully
+   static way. Old links keep working.
+2. **Commit about 90 generated files**, refreshed weekly by the metrics job.
+3. **Run the Phase 1 pilot first** and review it live before the rest is built.
 
 ### V2.10: Composer's Own Symphonies as Curated Strategies
 
