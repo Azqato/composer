@@ -1703,6 +1703,8 @@
     function autoRefresh() {
       if (document.hidden) return;
       sparkFetch(popSymbols()); // skips every price still under five minutes old
+      var M = state.macro; // a live yield's 1D bars, on the same five-minute clock
+      if (M && M.intra && state.range === '1D' && !M.intraBusy && Date.now() - M.intra.at > INTRA_TTL && !root.contains(document.activeElement)) loadYieldIntra(M);
       var t = state.ticker;
       if (!t || state.macro || !state.series || state.liveStatus === 'checking' || autoBusy) return;
       if (root.contains(document.activeElement)) return; // try again on the next check
@@ -1931,7 +1933,8 @@
       if (!yieldsLatest) yieldsLatest = loadFile('data/yields/_latest.js').then(function () { return window.__YIELDS_LATEST__ || null; });
       return yieldsLatest;
     }
-    function yieldRanges() { return RANGES.filter(function (r) { return !r.intra; }); }
+    // 1D only where intraday bars exist: the live yields (US5Y, US10Y, US30Y).
+    function yieldRanges(key) { return RANGES.filter(function (r) { return !r.intra || !!(key && LIVE_YIELDS[key]); }); }
     function openMacro(key) {
       var V = MACRO_VIEWS[key];
       if (V.yield) return openYield(key);
@@ -2029,7 +2032,7 @@
     function openYield(key) {
       var V = MACRO_VIEWS[key];
       state.ticker = key; state.alias = null; state.series = null; state.meta = null; state.liveStatus = null;
-      if (!yieldRanges().some(function (x) { return x.id === state.range; })) state.range = '1Y';
+      if (!yieldRanges(key).some(function (x) { return x.id === state.range; })) state.range = '1Y';
       syncUrl(); setPop(false);
       document.title = V.name + ': Ticker Lookup: Composer Atlas';
       root.innerHTML = skel('Loading the ' + V.short + (V.ffr ? '' : ' yield') + '...');
@@ -2059,6 +2062,30 @@
     // headline, Day Change, tiles and chart all agree; Treasury's close then
     // shows as Previous Close. Tomorrow's file replaces it with the official
     // figure. Returns true when the shown live reading changed.
+    // Yahoo's 5-minute bars for a live yield's latest session (the 1D range).
+    // I.day is that session's New York date, so the chart's dashed rule is
+    // Treasury's close on the day before it.
+    function loadYieldIntra(X) {
+      var sym = LIVE_YIELDS[X.key]; if (!sym || X.intraBusy) return;
+      X.intraBusy = true;
+      var path = '/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=5m&range=1d';
+      relayJson('https://query1.finance.yahoo.com' + path)
+        .catch(function () { return relayJson('https://query2.finance.yahoo.com' + path); })
+        .then(function (j) {
+          var res = j && j.chart && j.chart.result && j.chart.result[0], q = res && res.indicators && res.indicators.quote && res.indicators.quote[0];
+          if (!res || !res.timestamp || !q) throw new Error('no intraday data');
+          var ts = [], vals = [];
+          res.timestamp.forEach(function (s, i) { var v = q.close[i]; if (v != null && v > 0) { ts.push(s); vals.push(v / 100); } });
+          if (ts.length < 2) throw new Error('too few bars');
+          X.intra = { at: Date.now(), ts: ts, vals: vals, day: new Date(ts[0] * 1000).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) };
+        })
+        .catch(function () { if (X.intra && !X.intra.err) X.intra.at = Date.now(); else X.intra = { at: Date.now(), err: true }; })
+        .then(function () {
+          X.intraBusy = false;
+          var r = RANGES.filter(function (x) { return x.id === state.range; })[0];
+          if (state.macro === X && r && r.intra) drawMacro();
+        });
+    }
     function applyLiveYield(X) {
       var sym = X && X.V.yield && !X.V.tips && !X.V.ffr && LIVE_YIELDS[X.key];
       if (!sym) return false;
@@ -2080,10 +2107,12 @@
       function stat(label, val) { return '<div class="tk-stat"><dt>' + label + '</dt><dd>' + val + '</dd></div>'; }
       var y0 = Vv[n - 1], d1 = y0 - Vv[n - 2];
       // The headline follows the selected range, as on a stock page.
-      var RGy = yieldRanges(), rSel = RGy.filter(function (x) { return x.id === state.range; })[0] || RGy[RGy.length - 4];
-      var hs = rangeStart(D, rSel), hc = y0 - Vv[hs];
-      var hl = rSel.all ? 'since ' + fmtShort(D[0]) : RANGE_WORDS[rSel.id] || 'from ' + fmtShort(D[hs]);
+      var RGy = yieldRanges(X.key), rSel = RGy.filter(function (x) { return x.id === state.range; })[0] || RGy[RGy.length - 4];
+      // 1D: the change since the previous close, like Day Change below.
+      var hs = rSel.intra ? n - 2 : rangeStart(D, rSel), hc = y0 - Vv[hs];
+      var hl = rSel.intra ? 'today' : rSel.all ? 'since ' + fmtShort(D[0]) : RANGE_WORDS[rSel.id] || 'from ' + fmtShort(D[hs]);
       var tiles = RGy.map(function (r) {
+        if (r.intra) return ['1D', d1];
         var id = r.id, i = rangeStart(D, r);
         var from = r.days ? new Date(parseD(last).getTime() - r.days * 864e5).toISOString().slice(0, 10) : r.ytd || r.all ? D[0] : isoMinusMonths(last, r.months);
         return [id, D[0] <= from ? y0 - Vv[i] : null];
@@ -2256,10 +2285,30 @@
     function drawMacro() {
       var el = document.getElementById('tk-chart'), X = state.macro; if (!el || !X) return;
       // Monthly (CPI, keys YYYY-MM) or daily (yields, keys YYYY-MM-DD).
-      var RG = X.daily ? yieldRanges() : macroRanges();
+      var RG = X.daily ? yieldRanges(X.key) : macroRanges();
       var r = RG.filter(function (x) { return x.id === state.range; })[0] || RG[RG.length - 4];
-      var off = rangeStart(X.daily ? X.keys : X.keys.map(function (d) { return d + '-01'; }), r);
-      var months = X.keys.slice(off), a = X.vals.slice(off), n = months.length;
+      // 1D on a live yield page: Yahoo's 5-minute bars for the latest session
+      // (loadYieldIntra), keyed by Unix seconds, with a dashed rule at
+      // Treasury's close before that session.
+      var intra = !!r.intra, I = X.intra;
+      if (intra && (!I || I.err)) {
+        el.innerHTML = '<p class="tk-asof" style="padding-top:40px;text-align:center">' + (I && I.err
+          ? 'Intraday yields could not be loaded from Yahoo Finance right now. The other ranges use the Treasury&rsquo;s daily closes.'
+          : 'Loading the latest session from Yahoo Finance...') + '</p>';
+        if (!I || Date.now() - I.at > 30000) loadYieldIntra(X);
+        state.table = null; fillData(); setCap('Latest Session');
+        return;
+      }
+      if (intra && Date.now() - I.at > INTRA_TTL) loadYieldIntra(X); // redraws when newer bars arrive
+      var base = null;
+      if (intra) {
+        var od = X.off ? X.off.dates : X.Yd.dates, ov = X.off ? X.off.values : X.Yd.values, bi = od.length - 1;
+        while (bi >= 0 && od[bi] >= I.day) bi--;
+        if (bi >= 0) base = { v: ov[bi] / 100, d: od[bi] };
+      }
+      var off = intra ? 0 : rangeStart(X.daily ? X.keys : X.keys.map(function (d) { return d + '-01'; }), r);
+      var months = intra ? I.ts : X.keys.slice(off), a = intra ? I.vals : X.vals.slice(off), n = months.length;
+      function tLbl(sec, hourOnly) { return new Date(sec * 1000).toLocaleTimeString([], hourOnly ? { hour: 'numeric' } : { hour: 'numeric', minute: '2-digit' }); }
       // The axis always reaches 0 (v1.90.5), so the fill reads as the level
       // of the rate. A rate that went negative (CPI deflation) sits below the
       // solid 0 line. When 0 is far below the data (more than a quarter of
@@ -2272,19 +2321,19 @@
       // 6M shows the next 6 months, 1Y and longer the next 12. A window with
       // no meeting ahead in it (1W, often 1M) shows no path.
       var FW = null;
-      if (X.V.ffr && X.daily && window.__FEDWATCH__ && n > 1 && fwOn()) {
+      if (!intra && X.V.ffr && X.daily && window.__FEDWATCH__ && n > 1 && fwOn()) {
         var spanD0 = (parseD(months[n - 1]) - parseD(months[0])) / 864e5;
         var lastT = parseD(months[n - 1]).getTime(), endT = lastT + Math.min(spanD0, 365) * 864e5;
         var fm = window.__FEDWATCH__.meetings.filter(function (m) { return m.date > months[n - 1] && m.vol >= FW_MIN_VOL && parseD(m.date).getTime() <= endT; });
         if (fm.length) FW = { m: fm, dpi: spanD0 / (n - 1), lastT: lastT, endT: endT };
       }
-      var all = a.filter(function (v) { return v != null; }).concat(X.goal ? [0.02] : [], FW ? FW.m.map(function (m) { return m.rate / 100; }) : []);
+      var all = a.filter(function (v) { return v != null; }).concat(X.goal ? [0.02] : [], FW ? FW.m.map(function (m) { return m.rate / 100; }) : [], base ? [base.v] : []);
       var dlo = Math.min.apply(null, all), dhi = Math.max.apply(null, all);
       // A minimum span (v1.91.1), so a small move is drawn small: 1
       // percentage point for fed funds (a 25 bps Fed move fills a quarter of
       // the height, not all of it), 0.5 for yields and CPI. Centred on the
       // data, and never pushed below 0 when the data is not.
-      var minSpan = X.V.ffr ? 0.01 : 0.005;
+      var minSpan = intra ? 0.001 : X.V.ffr ? 0.01 : 0.005; // 1D: 10 bps, so a session's few bps still show
       if (dhi - dlo < minSpan) {
         var mid = (dlo + dhi) / 2; dlo = mid - minSpan / 2; dhi = mid + minSpan / 2;
         var dmin = Math.min.apply(null, all);
@@ -2350,12 +2399,16 @@
         grid += '<line class="goal" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(0.02).toFixed(1) + '" y2="' + Y(0.02).toFixed(1) + '"/>';
         gl.push({ y: Y(0.02), txt: 'Goal 2%', cls: 'lbl goal', pri: 2, nudge: true });
       }
+      if (base) {
+        grid += '<line class="goal" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(base.v).toFixed(1) + '" y2="' + Y(base.v).toFixed(1) + '"/>';
+        gl.push({ y: Y(base.v), txt: 'Prev ' + (base.v * 100).toFixed(2) + '%', cls: 'lbl goal', pri: 2, nudge: true });
+      }
       ax += gutter(gl, padL - 8);
-      var spanDays = X.daily ? ((FW ? FW.endT : parseD(months[n - 1]).getTime()) - parseD(months[0])) / 864e5 : 0;
+      var spanDays = intra ? 0 : X.daily ? ((FW ? FW.endT : parseD(months[n - 1]).getTime()) - parseD(months[0])) / 864e5 : 0;
       var nt = Math.min(6, Math.max(2, Math.floor(W / 130)));
       for (var k = 0; k < nt; k++) {
         var i = FW ? k * nSpan / (nt - 1) : Math.round(k * (n - 1) / (nt - 1)), dd = FW ? posDate(i) : months[i];
-        var lab = X.daily
+        var lab = intra ? tLbl(months[i]) : X.daily
           ? (spanDays / Math.max(1, nt - 1) >= 365 ? dd.slice(0, 4) : spanDays > 200 ? MO[+dd.slice(5, 7) - 1] + ' &rsquo;' + dd.slice(2, 4) : MO[+dd.slice(5, 7) - 1] + ' ' + (+dd.slice(8, 10)))
           : r.months && r.months <= 36 || r.ytd ? monthName(dd, true).replace(/ (\d\d)(\d\d)$/, ' &rsquo;$2') : dd.slice(0, 4);
         ax += '<text x="' + Xp(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (k === 0 ? 'start' : k === nt - 1 ? 'end' : 'middle') + '">' + lab + '</text>';
@@ -2410,7 +2463,7 @@
         var box = svg.getBoundingClientRect(), px = Xp(i);
         hx.setAttribute('x1', px); hx.setAttribute('x2', px); hd.setAttribute('cx', px); hd.setAttribute('cy', Y(a[i]));
         hv.setAttribute('visibility', 'visible');
-        tip.innerHTML = '<b>' + (X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : '') + '</b>' + X.V.short + ' ' + (a[i] * 100).toFixed(2) + '%';
+        tip.innerHTML = '<b>' + (intra ? tLbl(months[i]) : X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : '') + '</b>' + X.V.short + ' ' + (a[i] * 100).toFixed(2) + '%';
         tip.hidden = false;
         var half = tip.offsetWidth / 2, left = px * box.width / W;
         tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
@@ -2436,11 +2489,11 @@
       };
       el.onpointerleave = hideM;
       chartKeys(svg, n, showI, hideM, tip);
-      setCap(CAP[r.id] || (r.all ? 'Since ' + (X.daily ? fmtShort(months[0]) : monthName(months[0], true)) : r.id));
-      var th = X.daily ? thinIdx(months, false) : { idx: months.map(function (x, i) { return i; }).reverse(), note: '' };
-      state.table = { caption: esc(X.V.name) + ', ' + r.id, head: [X.daily ? 'Date' : 'Month', X.V.yield ? (X.V.ffr ? 'Rate' : 'Yield') : '12-Month Rate'],
+      setCap(intra ? 'Latest Session' : CAP[r.id] || (r.all ? 'Since ' + (X.daily ? fmtShort(months[0]) : monthName(months[0], true)) : r.id));
+      var th = intra ? { idx: months.map(function (x, i) { return i; }).reverse(), note: 'Every 5-minute bar from Yahoo Finance (Cboe ' + LIVE_YIELDS[X.key] + '), about 15 minutes delayed' + (base ? '; the dashed rule is Treasury&rsquo;s ' + fmtShort(base.d) + ' close' : '') + '.' } : X.daily ? thinIdx(months, false) : { idx: months.map(function (x, i) { return i; }).reverse(), note: '' };
+      state.table = { caption: esc(X.V.name) + ', ' + r.id, head: [intra ? 'Time' : X.daily ? 'Date' : 'Month', X.V.yield ? (X.V.ffr ? 'Rate' : 'Yield') : '12-Month Rate'],
         rows: th.idx.filter(function (i) { return a[i] != null; }).map(function (i) {
-          return [(X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : ''), (a[i] * 100).toFixed(2) + '%'];
+          return [(intra ? tLbl(months[i]) : X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : ''), (a[i] * 100).toFixed(2) + '%'];
         }), note: th.note };
       fillData();
       el.onpointerdown = el.onpointerup = el.onpointercancel = null;

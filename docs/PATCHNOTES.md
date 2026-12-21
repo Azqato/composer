@@ -5,6 +5,16 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-21 - 1D on the 5Y, 10Y and 30Y yield pages
+
+- The **5-Year, 10-Year and 30-Year** yield pages have a **1D** tile. It shows today's change since the previous close, and its chart draws the latest session from Yahoo's 5-minute Cboe bars, with a dashed **Prev** line at Treasury's close before that session. The bars refresh every five minutes while the page is open, and Show Data lists every bar.
+- Other maturities, TIPS, Fed Funds and CPI have no intraday data, so they keep their existing tiles.
+- Verified in headless Edge: US10Y 1D tile +3 bps, headline "▲ 3 bps today", chart from 5 AM to 9 AM PST with Prev 4.98% (Treasury, Dec 18), Day Change +3 bps; US2Y shows no 1D tile; no script errors.
+
+**Files changed:** `ticker.html`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-21 - Ticker Popular list fixes
 
 - **Live yield rows no longer cut off.** "10-Year · Live" was too long for the row and was truncated. The 5Y, 10Y and 30Y rows now read "US10Y Live" while live and "US10Y 10-Year" otherwise; the full name stays in the hover title. Checked in a headless Edge screenshot at desktop width: every Popular row fits.
