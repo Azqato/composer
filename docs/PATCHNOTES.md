@@ -5,6 +5,15 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-21 - Ticker Popular list fixes
+
+- **Live yield rows no longer cut off.** "10-Year · Live" was too long for the row and was truncated. The 5Y, 10Y and 30Y rows now read "US10Y Live" while live and "US10Y 10-Year" otherwise; the full name stays in the hover title. Checked in a headless Edge screenshot at desktop width: every Popular row fits.
+- **A change that rounds to 0.00% is now neutral**: no arrow, no colour and no plus sign, instead of a green "▲ 0.00%".
+
+**Files changed:** `ticker.html`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-21 - Live yields on the 5Y, 10Y and 30Y pages
 
 - The **5-Year, 10-Year and 30-Year yield pages** now show the live Cboe yield during the trading day (via Yahoo Finance, refreshed every five minutes, about 15 minutes delayed), marked **Cboe via Yahoo · Live** with the fetch time. Treasury's official close shows as Previous Close, and Day Change, the range tiles and the chart all include the live reading. The page redraws when a new reading arrives.

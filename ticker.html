@@ -668,10 +668,13 @@
       if (v == null || !isFinite(v)) return '-';
       var p = v * 100, a = Math.abs(p);
       var s = (a >= 1000 ? a.toLocaleString('en-US', { maximumFractionDigits: 0 }) : a.toFixed(2)) + '%';
-      return (p < 0 ? '-' : sign && p > 0 ? '+' : '') + s;
+      return (a < 0.005 ? '' : p < 0 ? '-' : sign && p > 0 ? '+' : '') + s;
     }
-    function dir(v) { return v > 0 ? 'up' : v < 0 ? 'down' : 'flat'; }
-    function arrow(v) { return v > 0 ? '&#9650;' : v < 0 ? '&#9660;' : ''; }
+    // A change that rounds to 0.00% is flat: no arrow, no colour (a +0.00004
+    // move showed as a green up arrow beside "0.00%", 2026-12-21).
+    function zero(v) { return Math.abs(v) < 0.00005; }
+    function dir(v) { return zero(v) ? 'flat' : v > 0 ? 'up' : 'down'; }
+    function arrow(v) { return zero(v) ? '' : v > 0 ? '&#9650;' : '&#9660;'; }
     var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     function fmtDate(s, withYear) {
       var d = parseD(s);
@@ -1438,7 +1441,7 @@
       }
       var amt = d == null ? '' : String(Math.abs(d));
       return '<li><a href="?t=' + encodeURIComponent(key) + '" data-t="' + esc(key) + '" title="' + esc(full) + '"' + (key === state.ticker ? ' aria-current="true"' : '') + '>' +
-        '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + esc(desc) + (live ? ' &middot; Live' : '') + '</span></span>' +
+        '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + (live ? 'Live' : esc(desc)) + '</span></span>' +
         (cur != null ? '<span class="tk-rel-px">' + cur.toFixed(2) + '%</span><span class="tk-pill ' + (d === 0 ? 'flat' : d > 0 ? 'down' : 'up') + '"' + (why ? ' title="' + why + '"' : '') + '>' +
           (d > 0 ? '&#9650;' : d < 0 ? '&#9660;' : '') + ' ' + amt + unit + '</span>' : '<span class="tk-rel-px">-</span>') + '</a></li>';
     }
