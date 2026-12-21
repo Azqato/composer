@@ -1376,7 +1376,7 @@
             var v = j[k] || {}, ts = v.timestamp || [], cl = v.close || [], pts = [];
             ts.forEach(function (t, i) { if (cl[i] != null && cl[i] > 0) pts.push([new Date(t * 1000).toISOString().slice(0, 10), cl[i]]); });
             if (pts.length < 2) return;
-            st[k.toUpperCase()] = { at: Date.now(), date: pts[pts.length - 1][0], px: pts[pts.length - 1][1], prev: pts[pts.length - 2][1] };
+            st[k.toUpperCase()] = { at: Date.now(), date: pts[pts.length - 1][0], px: pts[pts.length - 1][1], prev: pts[pts.length - 2][1], prevDate: pts[pts.length - 2][0] };
           });
           try { localStorage.setItem(SPARK_KEY, JSON.stringify(st)); } catch (e) {}
           renderPopular();
@@ -1670,10 +1670,35 @@
       if (universe.indexOf(t) < 0) rememberTicker(t, live.name, live.exch);
       render(); return true;
     }
+    // While a fresh price is fetched, show the newest one this browser already
+    // has (2026-12-21), not the site's close: a saved fetch older than five
+    // minutes, or the Popular batch's last two closes (which also fill a day
+    // the site's cache is missing). Whichever is newer wins; on the same date,
+    // the more recently fetched.
+    function useSpark(t, site) {
+      var sp = sparkStore()[t];
+      if (!site || !sp || !sp.prevDate) return false;
+      var last = site.dates[site.dates.length - 1];
+      if (!(sp.date > last) || sp.prevDate < last) return false;
+      var dates = site.dates.slice(), closes = site.closes.slice();
+      if (sp.prevDate > last) { dates.push(sp.prevDate); closes.push(sp.prev); }
+      dates.push(sp.date); closes.push(sp.px);
+      state.series = { dates: dates, closes: closes };
+      state.meta = { at: sp.at, how: 'saved' };
+      render(); return true;
+    }
+    function showSaved(t, site, saved) {
+      var sp = site && sparkStore()[t], sd = saved && saved.dates && saved.dates[saved.dates.length - 1];
+      var spFirst = sp && (!sd || sp.date > sd || (sp.date === sd && sp.at > saved.at));
+      if (spFirst && useSpark(t, site)) return true;
+      if (saved && useLive(t, site, saved, 'saved')) return true;
+      return !spFirst && useSpark(t, site);
+    }
     function goLive(t, site) {
       var saved = readLive(t), fresh = saved && Date.now() - saved.at < LIVE_TTL && (site || saved.dates.length > 300);
       if (fresh && useLive(t, site, saved, 'saved')) return;
-      state.liveStatus = 'checking'; if (site) render();
+      state.liveStatus = 'checking';
+      if (!showSaved(t, site, saved) && site) render();
       fetchLive(t, !site).then(function (live) {
         if (!live) throw new Error('no data');
         saveLive(t, live);
@@ -1682,7 +1707,7 @@
       }).catch(function () {
         if (state.ticker !== t) return;
         state.liveStatus = 'failed';
-        if (saved && useLive(t, site, saved, 'saved')) return;
+        if (showSaved(t, site, saved)) return;
         if (site) render(); else resolveName(t);
       });
     }

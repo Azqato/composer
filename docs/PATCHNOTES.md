@@ -5,6 +5,16 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-21 - Ticker headline uses the newest saved price
+
+- **Opening a ticker now shows the newest price this browser already has** while a fresh one is fetched, instead of the site's saved close. The page picks the newer of a saved fetch (even one older than five minutes) and the Popular list's batch price. The batch now also remembers the previous day's close, so a day missing from the site's cache (Dec 18 at the moment) is filled. Before, clicking VBR showed Dec 17's 231.81 ▲1.54% for a few seconds; now it shows today's price immediately.
+- Unchanged and confirmed: on page load the Popular list refetches any price older than five minutes, then checks every minute while the page is open.
+- Verified in headless Edge with a 3-second network delay: the VBR headline showed 234.01 ▲0.05% from the first frame and stayed there when the live fetch landed; no script errors.
+
+**Files changed:** `ticker.html`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-21 - 1D on the 5Y, 10Y and 30Y yield pages
 
 - The **5-Year, 10-Year and 30-Year** yield pages have a **1D** tile. It shows today's change since the previous close, and its chart draws the latest session from Yahoo's 5-minute Cboe bars, with a dashed **Prev** line at Treasury's close before that session. The bars refresh every five minutes while the page is open, and Show Data lists every bar.
