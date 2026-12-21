@@ -1377,6 +1377,8 @@
           });
           try { localStorage.setItem(SPARK_KEY, JSON.stringify(st)); } catch (e) {}
           renderPopular();
+          var X = state.macro; // a live yield page redraws when its reading changed, not while focus is inside it
+          if (X && state.ticker === X.key && LIVE_YIELDS[X.key] && !root.contains(document.activeElement) && applyLiveYield(X)) keepOpen(renderYield);
         })
         .catch(function () { sparkFailAt = Date.now(); /* relay busy or down: rows keep the site's close */ })
         .then(function () { need.forEach(function (p) { delete sparkBusy[p]; }); });
@@ -1818,7 +1820,7 @@
         'FRED is the Federal Reserve Bank of St. Louis&rsquo;s data service (series CPIAUCSL and CPILFESL, seasonally adjusted). It cannot be read from a browser, so a scheduled job downloads it once a day into a file this site serves; no relay is used and nothing you type is sent anywhere. A new month appears about two weeks after it ends, when BLS publishes it.',
         'Monthly CPI from the U.S. Bureau of Labor Statistics via FRED (Federal Reserve Bank of St. Louis), seasonally adjusted, refreshed daily. Inflation is each month&rsquo;s index against the same month a year earlier; dotted months are estimated where no index was published.'],
       yield: ['Treasury and TIPS yields from the U.S. Treasury&rsquo;s daily par yield curves. Not financial advice.',
-        'The curves (home.treasury.gov) are read from market quotes at about 3:30 PM ET each business day. They cannot be read from a browser, so a scheduled job downloads them once a day into a file this site serves; this page uses no relay and nothing you type is sent anywhere. During the trading day, the Popular list&rsquo;s 5-Year, 10-Year and 30-Year rows also read Cboe&rsquo;s yield indices (^FVX, ^TNX, ^TYX) from Yahoo Finance through the same relay as stock prices, marked Live, until Treasury publishes that day&rsquo;s curve. Over 2026, Cboe&rsquo;s close was within 1 basis point of Treasury&rsquo;s on average.',
+        'The curves (home.treasury.gov) are read from market quotes at about 3:30 PM ET each business day. They cannot be read from a browser, so a scheduled job downloads them once a day into a file this site serves; nothing you type is sent anywhere. During the trading day, the 5-Year, 10-Year and 30-Year (their pages and their Popular rows) also read Cboe&rsquo;s yield indices (^FVX, ^TNX, ^TYX) from Yahoo Finance through the same relay as stock prices, refreshed every five minutes and about 15 minutes delayed, and show that reading as the newest point, marked Live, until Treasury publishes that day&rsquo;s curve. Inversion is always judged on Treasury&rsquo;s curve. Over 2026, Cboe&rsquo;s close was within 1 basis point of Treasury&rsquo;s on average.',
         'Daily Treasury and TIPS yields from the U.S. Treasury&rsquo;s par yield curves, at each day&rsquo;s close, refreshed daily.'],
       ffr: ['The effective federal funds rate from the Federal Reserve Bank of New York. Meeting odds are implied by fed funds futures, not a forecast. Not financial advice.',
         'The New York Fed publishes each business day&rsquo;s rate at about 9 AM ET the next morning; days before July 2000 are FRED&rsquo;s daily series (DFF). The Fed Meeting Odds come from the settlement prices of CME&rsquo;s 30-day fed funds futures (via Yahoo Finance), computed with CME&rsquo;s published FedWatch method; they are this site&rsquo;s own figures, not CME&rsquo;s. A scheduled job downloads both once a day into files this site serves; no relay is used and nothing you type is sent anywhere.',
@@ -2026,6 +2028,7 @@
         var Y = res[0];
         if (!Y || !Y.dates || Y.dates.length < 2) { root.innerHTML = '<p class="tk-asof" role="status">The ' + V.short + (V.ffr ? '' : ' yield') + ' file (data/yields/' + key + '.js) could not be loaded.</p>'; return; }
         state.macro = { key: key, V: V, Yd: Y, L: res[1] || {}, daily: true, keys: Y.dates, vals: Y.values.map(function (v) { return v / 100; }), est: {}, goal: false };
+        applyLiveYield(state.macro);
         renderYield();
         renderPopular();
       });
@@ -2039,6 +2042,25 @@
         if (h === 16) t -= 3600; // daylight time
       } catch (e) {}
       return t;
+    }
+    // Live yield pages (2026-12-21). On US5Y, US10Y and US30Y, a Cboe reading
+    // from Yahoo (the Popular list's spark batch) that is from a newer trading
+    // day than Treasury's latest curve is appended as the newest point, so the
+    // headline, Day Change, tiles and chart all agree; Treasury's close then
+    // shows as Previous Close. Tomorrow's file replaces it with the official
+    // figure. Returns true when the shown live reading changed.
+    function applyLiveYield(X) {
+      var sym = X && X.V.yield && !X.V.tips && !X.V.ffr && LIVE_YIELDS[X.key];
+      if (!sym) return false;
+      var off = X.off || (X.off = { dates: X.Yd.dates.slice(), values: X.Yd.values.slice() });
+      var sp = sparkStore()[sym], oLast = off.dates[off.dates.length - 1], oY = off.values[off.values.length - 1];
+      var use = !!(sp && sp.date > oLast && Math.abs(sp.px - oY) < 0.5);
+      var was = X.live ? X.live.date + '|' + X.live.px : '';
+      X.live = use ? { sym: sym, at: sp.at, date: sp.date, px: sp.px } : null;
+      var dates = use ? off.dates.concat([sp.date]) : off.dates, vals = use ? off.values.concat([sp.px]) : off.values;
+      X.Yd = Object.assign({}, X.Yd, { dates: dates, values: vals });
+      X.keys = dates; X.vals = vals.map(function (v) { return v / 100; });
+      return (X.live ? X.live.date + '|' + X.live.px : '') !== was;
     }
     function renderYield() {
       var X = state.macro, V = X.V, D = X.Yd.dates, Vv = X.Yd.values, n = D.length, last = D[n - 1], L = X.L;
@@ -2060,7 +2082,9 @@
       var chg = [['1W', at(wk)], ['1M', at(isoMinusMonths(last, 1))], ['6M', at(isoMinusMonths(last, 6))],
         ['YTD', at((+last.slice(0, 4) - 1) + '-12-31')], ['1Y', at(isoMinusMonths(last, 12))], ['5Y', at(isoMinusMonths(last, 60))], ['10Y', at(isoMinusMonths(last, 120))]];
       // Status, the report's rule.
-      var inv = YIELDS.filter(function (y) { return !!y[3] === V.tips && y[2] < V.months && L[y[0]] && L[y[0]][0] === last && L[y[0]][1] > y0; })
+      // Inversion compares one curve: Treasury's latest, even when a live point is shown.
+      var oLast = X.off ? X.off.dates[X.off.dates.length - 1] : last, oY0 = X.off ? X.off.values[X.off.values.length - 1] : y0;
+      var inv = YIELDS.filter(function (y) { return !!y[3] === V.tips && y[2] < V.months && L[y[0]] && L[y[0]][0] === oLast && L[y[0]][1] > oY0; })
         .map(function (y) { return y[1]; });
       var m1 = chg[1][1] == null ? null : y0 - chg[1][1];
       var st = inv.length ? ['Inverted', 'r3', 'below the ' + inv.join(', ') + (V.tips ? ' TIPS' : '') + ' yield']
@@ -2077,6 +2101,7 @@
       root.innerHTML = '<div>' +
         '<p class="tk-name">' + V.name + '</p>' +
         (V.ffr ? '<p class="tk-sym"><span class="tk-src" title="The effective federal funds rate (EFFR) for ' + fmtShort(last) + ', the volume-weighted median of overnight fed funds trades, published by the New York Fed at about 9 AM ET the next business day">New York Fed</span> &middot; Rate for ' + fmtShort(last) + '</p>' :
+        X.live ? '<p class="tk-sym"><span class="tk-src" title="Cboe&rsquo;s ' + X.live.sym + ' yield index via Yahoo Finance, about 15 minutes delayed. Treasury publishes the official curve after the close; until then this is the newest point, and Previous Close is Treasury&rsquo;s ' + fmtShort(oLast) + ' figure">Cboe via Yahoo</span> &middot; Live, fetched ' + localTime(Math.round(X.live.at / 1000)) + '</p>' :
         '<p class="tk-sym"><span class="tk-src" title="' + X.key + ', from the Treasury&rsquo;s daily ' + (V.tips ? 'par real yield curve' : 'par yield curve') + ', read from market quotes at about 3:30 PM ET (' + etTime(nyCloseSec(last)) + ')">U.S. Treasury</span> &middot; As of ' + localTime(nyCloseSec(last)) + '</p>') +
         '<div class="tk-price-row"><span class="tk-price">' + y0.toFixed(2) + '%</span>' +
           '<span class="tk-pill ' + cls(hc) + '">' + (Math.round(hc * 100) > 0 ? '&#9650;' : Math.round(hc * 100) < 0 ? '&#9660;' : '') + ' ' + Math.abs(Math.round(hc * 100)) + ' bps</span>' +

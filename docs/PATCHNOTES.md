@@ -5,6 +5,17 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-21 - Live yields on the 5Y, 10Y and 30Y pages
+
+- The **5-Year, 10-Year and 30-Year yield pages** now show the live Cboe yield during the trading day (via Yahoo Finance, refreshed every five minutes, about 15 minutes delayed), marked **Cboe via Yahoo · Live** with the fetch time. Treasury's official close shows as Previous Close, and Day Change, the range tiles and the chart all include the live reading. The page redraws when a new reading arrives.
+- Each evening Treasury's official figure replaces the live point. The Inverted status is always judged on Treasury's official curve, so one curve is never compared against another.
+- The 2-Year, the other maturities, TIPS and Fed Funds are unchanged, because Yahoo has no live data for them.
+- Verified in headless Edge: 10Y 5.02% live against Treasury's 4.98% (+4 bps), 30Y 5.41% against 5.37%; the 2-Year and 10Y TIPS pages unchanged; no script errors.
+
+**Files changed:** `ticker.html`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-21 - Live Treasury yields on the Ticker page
 
 - The Popular list now has a **5-Year** Treasury row, and the **5-Year, 10-Year and 30-Year** rows update live during the trading day, marked **Live**. They read Cboe's yield indices from Yahoo Finance in the same 5-minute refresh as the stock prices, until Treasury publishes that day's official curve.
