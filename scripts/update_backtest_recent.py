@@ -21,6 +21,13 @@ Add tickers (full history, new snapshot files):
 
 Safety: a ticker that fails keeps its previous entry; if more than a fifth fail (Yahoo
 blocking the runner), nothing is written and the script exits non-zero.
+
+Late daily bars: Yahoo can be slow to add a finished session to the daily series (on
+2026-12-18 the 8:38 pm run got Thursday as the last bar for 211 of 217 tickers) while the
+chart's meta already carries that session's official close. When the meta quote is from a
+newer, finished session than the last bar, it is appended as that day's close and counted;
+the next run rewrites the last 30 days from the real bars. If many tickers still end before
+the newest session, the run prints a GitHub Actions warning instead of a clean success.
 """
 import json
 import re
@@ -53,7 +60,9 @@ def snapshot_files():
 
 
 def fetch(ticker, full):
-    """(dates, adjusted closes, volumes) from Yahoo's daily chart."""
+    """(dates, adjusted closes, volumes, filled) from Yahoo's daily chart.
+
+    filled is the date taken from the meta quote when the daily bar for it was missing, else None."""
     span = "period1=0&period2=%d" % int(time.time()) if full else "range=3mo"
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?%s&interval=1d"
            "&includeAdjustedClose=true&events=div%%7Csplit" % (urllib.request.quote(ticker), span))
@@ -84,7 +93,26 @@ def fetch(ticker, full):
     # A run before the close would store today's unfinished price as if final; drop it.
     if dates and dates[-1] >= session_open_date():
         dates, closes, volumes = dates[:-1], closes[:-1], volumes[:-1]
-    return dates, closes, volumes
+    filled = meta_close(result.get("meta") or {}, dates)
+    if filled:
+        dates.append(filled[0])
+        closes.append(filled[1])
+        volumes.append(filled[2])
+    return dates, closes, volumes, filled[0] if filled else None
+
+
+def meta_close(meta, dates):
+    """(date, close, volume) from the chart meta when it is a finished session newer than the last bar.
+
+    The newest day has no pending dividend adjustment, so its plain close matches the adjusted series."""
+    from zoneinfo import ZoneInfo
+    px, ts = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if not dates or not px or px <= 0 or not ts:
+        return None
+    d = datetime.fromtimestamp(ts, tz=ZoneInfo("America/New_York")).date().isoformat()
+    if d <= dates[-1] or d >= session_open_date():
+        return None
+    return d, px, meta.get("regularMarketVolume")
 
 
 def session_open_date():
@@ -106,10 +134,12 @@ def read_recent():
 
 def run_daily(tickers):
     old = read_recent()
-    prices, failed = {}, []
+    prices, failed, filled = {}, [], []
     for t in tickers:
         try:
-            dates, closes, _ = fetch(t, full=False)
+            dates, closes, _, fill = fetch(t, full=False)
+            if fill:
+                filled.append(t)
             if not dates:
                 raise ValueError("no rows")
             prices[t] = {"dates": dates[-RECENT_DAYS:], "closes": [round(c, 6) for c in closes[-RECENT_DAYS:]]}
@@ -127,13 +157,20 @@ def run_daily(tickers):
         "window.__BT_RECENT__ = %s;\n" % (RECENT_DAYS, body), encoding="utf-8", newline="\n")
     print("Wrote %s: %d tickers through %s, %.0f KB. Failed: %d %s"
           % (RECENT.name, len(prices), as_of, RECENT.stat().st_size / 1024, len(failed), failed[:5]))
+    if filled:
+        print("::notice::%d tickers had no daily bar for %s yet; used Yahoo's closing quote instead: %s"
+              % (len(filled), as_of, " ".join(filled[:10]) + (" ..." if len(filled) > 10 else "")))
+    behind = sorted(t for t, p in prices.items() if p["dates"][-1] < as_of)
+    if len(behind) > MAX_FAIL_SHARE * len(prices):
+        print("::warning::%d of %d tickers end before %s; the next run should fill them. First: %s"
+              % (len(behind), len(prices), as_of, " ".join(behind[:10])))
 
 
 def run_full(files):
     failed, written = [], 0
     for t, path in files.items():
         try:
-            dates, closes, volumes = fetch(t, full=True)
+            dates, closes, volumes, _ = fetch(t, full=True)
             old = path.read_text(encoding="utf-8")
             old_n = len(re.search(r'"dates":\[(.*?)\]', old).group(1).split(","))
             if len(dates) < 0.9 * old_n:  # a truncated answer must not shrink a good snapshot
@@ -159,7 +196,7 @@ def add_tickers(tickers):
         if path.exists():
             print("%s already has a snapshot; skipped" % t)
             continue
-        dates, closes, volumes = fetch(t, full=True)
+        dates, closes, volumes, _ = fetch(t, full=True)
         if not dates:
             sys.exit("%s: Yahoo returned no prices" % t)
         entry = {"ticker": t, "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
