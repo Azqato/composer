@@ -1391,10 +1391,17 @@
     // from different Yahoo calls minutes apart, e.g. VIG 245.19 vs 244.99).
     // Other rows take the latest date, and on the same date the most
     // recently fetched source (it used to be the batch, however old).
+    // The open ticker's row copies the headline only when the headline is at
+    // least as new as the best other source (2026-12-21: right after a click
+    // the headline still shows the site's older close until the live price
+    // arrives, so VBR's row jumped from today's 233.70 to an older 231.81).
     function quote(p) {
-      if (p === state.ticker && state.series && state.today && state.today.pct != null && !state.macro) {
-        return { date: state.series.dates[state.series.dates.length - 1], px: state.today.ref, d: state.today.pct };
-      }
+      var head = p === state.ticker && state.series && state.today && state.today.pct != null && !state.macro
+        ? { date: state.series.dates[state.series.dates.length - 1], px: state.today.ref, d: state.today.pct } : null;
+      var best = quoteOther(p);
+      return head && (!best || head.date >= best.date) ? head : best;
+    }
+    function quoteOther(p) {
       var R = (window.__BT_RECENT__ || {}).prices || {}, site = R[p], live = readLive(p), sp = sparkStore()[p], best = null;
       function take(date, px, prev, at) {
         if (px > 0 && prev > 0 && (!best || date > best.date || (date === best.date && at > best.at))) best = { date: date, px: px, d: px / prev - 1, at: at };

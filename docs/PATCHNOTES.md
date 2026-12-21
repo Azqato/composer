@@ -9,6 +9,8 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 - **Live yield rows no longer cut off.** "10-Year · Live" was too long for the row and was truncated. The 5Y, 10Y and 30Y rows now read "US10Y Live" while live and "US10Y 10-Year" otherwise; the full name stays in the hover title. Checked in a headless Edge screenshot at desktop width: every Popular row fits.
 - **A change that rounds to 0.00% is now neutral**: no arrow, no colour and no plus sign, instead of a green "▲ 0.00%".
+- **A Popular row no longer jumps to an older price when you click it.** The open ticker's row copies the page headline so the two agree, but right after a click the headline still shows the site's saved close until the live price arrives. VBR's row jumped from today's 233.70 ▼0.08% to Dec 17's 231.81 ▲1.54% and back. The row now copies the headline only when the headline is at least as new as its own price. Reproduced in headless Edge with a 3-second network delay: the old version jumped to 231.81 ▲1.54%, the new one held today's price.
+- **Found, not yet fixed:** the site's saved prices end on Dec 17. The Friday Dec 18 refresh ran successfully (Dec 19, 01:38 UTC) but stored no Dec 18 close for SPY, VBR and others, although its `asOf` says 2026-12-18. Until the live price loads, a ticker's headline therefore shows Thursday's close.
 
 **Files changed:** `ticker.html`, `docs/PATCHNOTES.md`
 
