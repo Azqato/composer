@@ -5,6 +5,17 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-21 - Live Treasury yields on the Ticker page
+
+- The Popular list now has a **5-Year** Treasury row, and the **5-Year, 10-Year and 30-Year** rows update live during the trading day, marked **Live**. They read Cboe's yield indices from Yahoo Finance in the same 5-minute refresh as the stock prices, until Treasury publishes that day's official curve.
+- The change is shown against Treasury's latest official close, and hovering it shows the source and fetch time. The 2-Year stays daily, because Yahoo has no 2-year yield index.
+- Checked before building: over 248 trading days of 2026, Cboe's close was within 0.6 to 0.8 basis points of Treasury's on average (worst day 4 to 6 bps).
+- Verified in headless Edge with today's data: 5Y 4.86%, 10Y 5.02%, 30Y 5.41%, each marked Live, against Treasury's Dec 18 closes.
+
+**Files changed:** `ticker.html`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
+---
+
 ## [Unreleased] - 2026-12-18 - Search indexing fixes
 
 - **Strategy, guide and glossary pages now declare their own canonical URL** from the first moment the page loads, instead of naming the listing page and correcting it later. Search Console had been filing many of them as duplicates of the listing.

@@ -1336,10 +1336,20 @@
       ['VIG','Dividend',0,'Vanguard Dividend Appreciation ETF'],['VBR','Small Value',0,'Vanguard Small-Cap Value ETF'],
       ['VTI','Domestic',0,'Vanguard Total Stock Market ETF'],['VXUS','International',0,'Vanguard Total International Stock ETF'],
       ['CL=F','Crude Oil','CL','Crude Oil (WTI) Futures'],['GLD','Gold',0,'SPDR Gold Shares'],['BTC-USD','Bitcoin','BTC','Bitcoin (USD)'],
-      ['US2Y','2-Year',0,'2-Year Treasury Yield'],['US10Y','10-Year',0,'10-Year Treasury Yield'],['US30Y','30-Year',0,'30-Year Treasury Yield'],
+      ['US2Y','2-Year',0,'2-Year Treasury Yield'],['US5Y','5-Year',0,'5-Year Treasury Yield'],['US10Y','10-Year',0,'10-Year Treasury Yield'],['US30Y','30-Year',0,'30-Year Treasury Yield'],
       ['CPI','Inflation',0,'CPI Inflation (12-Month)'],['FEDFUNDS','Fed Funds','FFR','Federal Funds Rate']];
     function popShown(x) { return x[2] || x[0]; }
-    function popSymbols() { return POPULAR.filter(function (x) { return !MACRO_VIEWS[x[0]]; }).map(function (x) { return x[0]; }); }
+    // Live yields for the Popular list (2026-12-21). Treasury publishes its curve
+    // once a day after the close, so during the trading day these three rows
+    // read Cboe's yield indices from Yahoo in the same spark batch as the stock
+    // rows. Measured over 248 days of 2026: Cboe's close sat within 0.6 to 0.8
+    // bps of Treasury's on average (max 4 to 6 bps), close enough to sit beside
+    // the official history. Yahoo has no 2-year yield index, so 2Y stays daily.
+    var LIVE_YIELDS = { US5Y: '^FVX', US10Y: '^TNX', US30Y: '^TYX' };
+    function popSymbols() {
+      return POPULAR.filter(function (x) { return !MACRO_VIEWS[x[0]]; }).map(function (x) { return x[0]; })
+        .concat(Object.keys(LIVE_YIELDS).map(function (k) { return LIVE_YIELDS[k]; }));
+    }
     // Side-panel prices. Batched Yahoo calls (v8 spark, 20 symbols a call)
     // cover the Popular panel's three lists, through the same relay, saved in
     // this browser for five minutes, so the panel shows the same day as the
@@ -1402,13 +1412,23 @@
     // (v1.90.4: it only steps at FOMC meetings, so a daily change is nearly
     // always 0); CPI the 12-month rate with the month before, also in bps.
     function econRow(key, desc, shown, full) {
-      var V = MACRO_VIEWS[key], cur = null, d = null, unit = '', why = '';
+      var V = MACRO_VIEWS[key], cur = null, d = null, unit = '', why = '', live = false;
       if (V.yield) {
         var l = (window.__YIELDS_LATEST__ || {})[key];
         if (l) {
           var mo = V.ffr && l.length > 6; // [.., name, month-ago date, value] since v1.90.4
           cur = l[1]; d = Math.round((l[1] - (mo ? l[6] : l[3])) * 100); unit = ' bps';
           if (mo) why = 'Change over the past month, since ' + fmtShort(l[5]);
+          // A live Cboe reading replaces the official one only when it is from a
+          // newer trading day; on the same day Treasury's figure stands. The
+          // change is then against Treasury's latest close. Readings more than
+          // 50 bps from that close are ignored as a bad quote or a scale change.
+          var sp = LIVE_YIELDS[key] && sparkStore()[LIVE_YIELDS[key]];
+          if (sp && sp.date > l[0] && Math.abs(sp.px - l[1]) < 0.5) {
+            cur = sp.px; d = Math.round((sp.px - l[1]) * 100); live = true;
+            why = 'Live Cboe yield (' + LIVE_YIELDS[key] + ') via Yahoo Finance, fetched ' + new Date(sp.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) +
+              '. Change is against Treasury\u2019s ' + fmtShort(l[0]) + ' close of ' + l[1].toFixed(2) + '%.';
+          }
         }
       } else if (window.__MACRO__ && window.__MACRO__.series && window.__MACRO__.series[V.fred]) {
         var a = yoyMap(fillGaps(window.__MACRO__.series[V.fred])), ks = Object.keys(a).filter(function (k) { return k !== 'est'; }).sort();
@@ -1416,7 +1436,7 @@
       }
       var amt = d == null ? '' : String(Math.abs(d));
       return '<li><a href="?t=' + encodeURIComponent(key) + '" data-t="' + esc(key) + '" title="' + esc(full) + '"' + (key === state.ticker ? ' aria-current="true"' : '') + '>' +
-        '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + esc(desc) + '</span></span>' +
+        '<span class="tk-rel-main"><span class="tk-rel-name">' + esc(shown) + '</span><span class="tk-rel-sym">' + esc(desc) + (live ? ' &middot; Live' : '') + '</span></span>' +
         (cur != null ? '<span class="tk-rel-px">' + cur.toFixed(2) + '%</span><span class="tk-pill ' + (d === 0 ? 'flat' : d > 0 ? 'down' : 'up') + '"' + (why ? ' title="' + why + '"' : '') + '>' +
           (d > 0 ? '&#9650;' : d < 0 ? '&#9660;' : '') + ' ' + amt + unit + '</span>' : '<span class="tk-rel-px">-</span>') + '</a></li>';
     }
@@ -1798,7 +1818,7 @@
         'FRED is the Federal Reserve Bank of St. Louis&rsquo;s data service (series CPIAUCSL and CPILFESL, seasonally adjusted). It cannot be read from a browser, so a scheduled job downloads it once a day into a file this site serves; no relay is used and nothing you type is sent anywhere. A new month appears about two weeks after it ends, when BLS publishes it.',
         'Monthly CPI from the U.S. Bureau of Labor Statistics via FRED (Federal Reserve Bank of St. Louis), seasonally adjusted, refreshed daily. Inflation is each month&rsquo;s index against the same month a year earlier; dotted months are estimated where no index was published.'],
       yield: ['Treasury and TIPS yields from the U.S. Treasury&rsquo;s daily par yield curves. Not financial advice.',
-        'The curves (home.treasury.gov) are read from market quotes at about 3:30 PM ET each business day. They cannot be read from a browser, so a scheduled job downloads them once a day into a file this site serves; no relay is used and nothing you type is sent anywhere.',
+        'The curves (home.treasury.gov) are read from market quotes at about 3:30 PM ET each business day. They cannot be read from a browser, so a scheduled job downloads them once a day into a file this site serves; this page uses no relay and nothing you type is sent anywhere. During the trading day, the Popular list&rsquo;s 5-Year, 10-Year and 30-Year rows also read Cboe&rsquo;s yield indices (^FVX, ^TNX, ^TYX) from Yahoo Finance through the same relay as stock prices, marked Live, until Treasury publishes that day&rsquo;s curve. Over 2026, Cboe&rsquo;s close was within 1 basis point of Treasury&rsquo;s on average.',
         'Daily Treasury and TIPS yields from the U.S. Treasury&rsquo;s par yield curves, at each day&rsquo;s close, refreshed daily.'],
       ffr: ['The effective federal funds rate from the Federal Reserve Bank of New York. Meeting odds are implied by fed funds futures, not a forecast. Not financial advice.',
         'The New York Fed publishes each business day&rsquo;s rate at about 9 AM ET the next morning; days before July 2000 are FRED&rsquo;s daily series (DFF). The Fed Meeting Odds come from the settlement prices of CME&rsquo;s 30-day fed funds futures (via Yahoo Finance), computed with CME&rsquo;s published FedWatch method; they are this site&rsquo;s own figures, not CME&rsquo;s. A scheduled job downloads both once a day into files this site serves; no relay is used and nothing you type is sent anywhere.',
