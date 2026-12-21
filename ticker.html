@@ -2321,6 +2321,7 @@
           ? 'Intraday yields could not be loaded from Yahoo Finance right now. The other ranges use the Treasury&rsquo;s daily closes.'
           : 'Loading the latest session from Yahoo Finance...') + '</p>';
         if (!I || Date.now() - I.at > 30000) loadYieldIntra(X);
+        el.onpointermove = el.onpointerdown = el.onpointerup = el.onpointercancel = el.onpointerleave = null;
         state.table = null; fillData(); setCap('Latest Session');
         return;
       }
@@ -2480,22 +2481,52 @@
         '<path d="' + path(true) + '" fill="none" stroke="var(--color-blue)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>' +
         fwSvg +
         '<g class="axis">' + ax + '</g>' +
+        '<g id="tk-sel" visibility="hidden">' +
+          '<rect id="tk-sr" y="' + padT + '" height="' + (H - padT - padB) + '" fill="var(--color-primary)" fill-opacity="0.07"/>' +
+          '<line id="tk-sx" y1="' + padT + '" y2="' + (H - padB) + '" stroke="var(--color-border-strong)" stroke-dasharray="3 3"/>' +
+          '<circle id="tk-sd" r="5" fill="var(--color-blue)" stroke="var(--color-bg)" stroke-width="2"/></g>' +
         '<g id="tk-hover" visibility="hidden"><line id="tk-hx" y1="' + padT + '" y2="' + (H - padB) + '" stroke="var(--color-border-strong)" stroke-dasharray="3 3"/>' +
           '<circle id="tk-hd" r="5" fill="var(--color-blue)" stroke="var(--color-bg)" stroke-width="2"/></g>' +
         '</svg><div class="tk-tip" id="tk-tip" hidden></div>';
       var svg = el.querySelector('svg'), hv = el.querySelector('#tk-hover'), hx = el.querySelector('#tk-hx'), hd = el.querySelector('#tk-hd'), tip = el.querySelector('#tk-tip');
+      // Press and drag (mouse or finger) to measure, as on the price chart:
+      // the span is shaded and the tooltip gives the move in bps, the two
+      // readings and the two dates, earlier first either way. A rise is red
+      // (a falling bond price, or hotter inflation), a fall green.
+      var sel = el.querySelector('#tk-sel'), sr = el.querySelector('#tk-sr'), sx = el.querySelector('#tk-sx'), sd = el.querySelector('#tk-sd');
+      var anchor = null;
+      function lblAt(i) { return (intra ? tLbl(months[i]) : X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : ''); }
+      function nearData(i) { // the closest point with a reading
+        for (var k = 0; k < n; k++) { if (i - k >= 0 && a[i - k] != null) return i - k; if (i + k < n && a[i + k] != null) return i + k; }
+        return i;
+      }
       function showI(i) {
+        i = nearData(i);
         var box = svg.getBoundingClientRect(), px = Xp(i);
         hx.setAttribute('x1', px); hx.setAttribute('x2', px); hd.setAttribute('cx', px); hd.setAttribute('cy', Y(a[i]));
         hv.setAttribute('visibility', 'visible');
-        tip.innerHTML = '<b>' + (intra ? tLbl(months[i]) : X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : '') + '</b>' + X.V.short + ' ' + (a[i] * 100).toFixed(2) + '%';
+        if (anchor !== null && anchor !== i) {
+          var a0 = Math.min(anchor, i), a1 = Math.max(anchor, i), b = Math.round(a[a1] * 1e4) - Math.round(a[a0] * 1e4); // from the readings as shown, so the two always agree
+          sr.setAttribute('x', Xp(a0)); sr.setAttribute('width', Xp(a1) - Xp(a0));
+          sx.setAttribute('x1', Xp(anchor)); sx.setAttribute('x2', Xp(anchor)); sd.setAttribute('cx', Xp(anchor)); sd.setAttribute('cy', Y(a[anchor]));
+          sel.setAttribute('visibility', 'visible');
+          tip.innerHTML = '<span class="tk-chg ' + (b === 0 ? 'flat' : b > 0 ? 'down' : 'up') + '">' + (b > 0 ? '+' : b < 0 ? '-' : '') + Math.abs(b) + ' bps ' + (b > 0 ? '&#9650;' : b < 0 ? '&#9660;' : '') + '</span> ' +
+            (a[a0] * 100).toFixed(2) + '% to ' + (a[a1] * 100).toFixed(2) + '%<br>' + lblAt(a0) + ' to ' + lblAt(a1);
+          tip.hidden = false;
+          var hw = tip.offsetWidth / 2, mid = (Xp(a0) + Xp(a1)) / 2 * box.width / W;
+          tip.style.left = Math.max(hw, Math.min(box.width - hw, mid)) + 'px';
+          return;
+        }
+        sel.setAttribute('visibility', 'hidden');
+        tip.innerHTML = '<b>' + lblAt(i) + '</b>' + X.V.short + ' ' + (a[i] * 100).toFixed(2) + '%';
         tip.hidden = false;
         var half = tip.offsetWidth / 2, left = px * box.width / W;
         tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
       }
-      function hideM() { hv.setAttribute('visibility', 'hidden'); tip.hidden = true; }
+      function hideM() { hv.setAttribute('visibility', 'hidden'); sel.setAttribute('visibility', 'hidden'); tip.hidden = true; anchor = null; }
       function showF(m) {
         var box = svg.getBoundingClientRect(), px = Xt(m.date);
+        sel.setAttribute('visibility', 'hidden');
         hx.setAttribute('x1', px); hx.setAttribute('x2', px); hd.setAttribute('cx', px); hd.setAttribute('cy', Y(m.rate / 100));
         hv.setAttribute('visibility', 'visible');
         tip.innerHTML = '<b>After ' + fmtShort(m.date) + '</b>Market-expected ' + m.rate.toFixed(2) + '%';
@@ -2503,8 +2534,13 @@
         var half = tip.offsetWidth / 2, left = px * box.width / W;
         tip.style.left = Math.max(half, Math.min(box.width - half, left)) + 'px';
       }
+      function idxAt(clientX) {
+        var box = svg.getBoundingClientRect(), x = (clientX - box.left) * W / box.width;
+        return nearData(Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * nSpan))));
+      }
       el.onpointermove = function (e) {
         var box = svg.getBoundingClientRect(), x = (e.clientX - box.left) * W / box.width;
+        if (anchor !== null) return showI(idxAt(e.clientX)); // a drag stays on the published readings
         if (FW && x > Xp(n - 1) + 4) {
           var best = FW.m[0];
           FW.m.forEach(function (m) { if (Math.abs(Xt(m.date) - x) < Math.abs(Xt(best.date) - x)) best = m; });
@@ -2512,8 +2548,19 @@
         }
         showI(Math.max(0, Math.min(n - 1, Math.round((x - padL) / (W - padL - padR) * nSpan))));
       };
-      el.onpointerleave = hideM;
-      chartKeys(svg, n, showI, hideM, tip);
+      el.onpointerdown = function (e) {
+        if (e.button > 0) return;
+        anchor = idxAt(e.clientX);
+        try { el.setPointerCapture(e.pointerId); } catch (x) {}
+        showI(anchor);
+      };
+      el.onpointerup = el.onpointercancel = function (e) {
+        anchor = null;
+        try { el.releasePointerCapture(e.pointerId); } catch (x) {}
+        if (e.pointerType === 'mouse') el.onpointermove(e); else hideM();
+      };
+      el.onpointerleave = function () { if (anchor === null) hideM(); };
+      chartKeys(svg, n, function (i) { anchor = null; showI(i); }, hideM, tip);
       setCap(intra ? 'Latest Session' : CAP[r.id] || (r.all ? 'Since ' + (X.daily ? fmtShort(months[0]) : monthName(months[0], true)) : r.id));
       var th = intra ? { idx: months.map(function (x, i) { return i; }).reverse(), note: 'Every 5-minute bar from Yahoo Finance (Cboe ' + LIVE_YIELDS[X.key] + '), about 15 minutes delayed' + (base ? '; the dashed rule is Treasury&rsquo;s ' + fmtShort(base.d) + ' close' : '') + '.' } : X.daily ? thinIdx(months, false) : { idx: months.map(function (x, i) { return i; }).reverse(), note: '' };
       state.table = { caption: esc(X.V.name) + ', ' + r.id, head: [intra ? 'Time' : X.daily ? 'Date' : 'Month', X.V.yield ? (X.V.ffr ? 'Rate' : 'Yield') : '12-Month Rate'],
@@ -2521,7 +2568,6 @@
           return [(intra ? tLbl(months[i]) : X.daily ? fmtShort(months[i]) : monthName(months[i], true)) + (X.est[months[i]] ? ' (est.)' : ''), (a[i] * 100).toFixed(2) + '%'];
         }), note: th.note };
       fillData();
-      el.onpointerdown = el.onpointerup = el.onpointercancel = null;
     }
 
     // ---- Search ----
@@ -2797,7 +2843,7 @@
           '<li><b>Search</b> by symbol or company name. Stocks, ETFs, funds and indices all work; the ' + universe.length + ' tickers the site tracks load instantly, and anything else comes from Yahoo Finance.</li>' +
           '<li><b>Foreign listings</b> use the exchange suffix, e.g. <code>7203.T</code> Tokyo, <code>MC.PA</code> Paris, <code>NESN.SW</code> Zurich, <code>005930.KS</code> Seoul. Or type the name (LVMH, Toyota) and pick the listing.</li>' +
           '<li><b>Prices</b> are live from Yahoo Finance when the relay answers, otherwise the site&rsquo;s last cached close. The line under the price says which.</li>' +
-          '<li><b>The chart</b>: pick a range with the performance tiles above it, from 1D (the latest session, in 5-minute steps) to Max. Add the 50-Day and 200-Day moving averages or an RSI panel. Hover it, or focus it and use the arrow keys, for the close on any day; press and drag to measure a change. Show Data lists the numbers.</li>' +
+          '<li><b>The chart</b>: pick a range with the performance tiles above it, from 1D (the latest session, in 5-minute steps) to Max. Add the 50-Day and 200-Day moving averages or an RSI panel. Hover it, or focus it and use the arrow keys, for the close on any day; press and drag to measure a change (on yield, fed funds and CPI pages, in bps). Show Data lists the numbers.</li>' +
           '<li><b>Technicals</b> show RSI, with a switch between RSI (10) and RSI (14), the 52-week range, distance from the 20, 50 and 200-day averages and 30-day volatility. The count beside the heading scores RSI (14), the 52-week range and the 200-day average as Strong or Caution, as on the Azqato weekly report.</li>' +
           '<li><b>Inflation</b>: type <a href="?t=CPI" data-macro="CPI">CPI</a> or <a href="?t=CORE%20CPI" data-macro="CORE CPI">core CPI</a> for the 12-month rate since 1948, from BLS via FRED, refreshed daily.</li>' +
           '<li><b>Yields</b>: type <a href="?t=US10Y" data-t="US10Y">10Y</a>, <a href="?t=US2Y" data-t="US2Y">2Y</a>, <a href="?t=US3M" data-t="US3M">3M</a> or <a href="?t=TIPS10Y" data-t="TIPS10Y">10Y TIPS</a> for the daily Treasury and TIPS yields, from the U.S. Treasury since 1990.</li>' +

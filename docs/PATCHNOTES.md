@@ -7,6 +7,7 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ## [Unreleased] - 2026-12-21 - Ticker headline uses the newest saved price
 
+- **Rate charts are click-and-drag measurable**, like the price charts: press and drag on any yield, fed funds or CPI chart (1D included) to shade the span and read the move in bps with both readings and dates, earlier first either way, e.g. "-38 bps ▼ 5.28% to 4.90%, Oct 7 to Dec 16". A rise is red and a fall green, as on the yield tiles. The bps come from the readings as shown, so they always agree. A drag stays on published readings and never enters the fed funds market-expected stretch. Tested in headless Edge with simulated drags on US10Y 3M and 1D, US2Y 1Y, FEDFUNDS 1Y and CPI 1Y, both directions; no script errors.
 - **Opening a ticker now shows the newest price this browser already has** while a fresh one is fetched, instead of the site's saved close. The page picks the newer of a saved fetch (even one older than five minutes) and the Popular list's batch price. The batch now also remembers the previous day's close, so a day missing from the site's cache (Dec 18 at the moment) is filled. Before, clicking VBR showed Dec 17's 231.81 ▲1.54% for a few seconds; now it shows today's price immediately.
 - Unchanged and confirmed: on page load the Popular list refetches any price older than five minutes, then checks every minute while the page is open.
 - Verified in headless Edge with a 3-second network delay: the VBR headline showed 234.01 ▲0.05% from the first frame and stayed there when the live fetch landed; no script errors.
