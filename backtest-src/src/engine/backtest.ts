@@ -6,6 +6,7 @@ import { computeMetrics, computeMonthlyReturns, computeEoyReturns } from './metr
 import { computeDrawdowns } from './drawdown'
 import { runSymphony, symphonyTickers, type RebalanceFrequency } from '../symphony/evaluator'
 import { loadNettingTables } from '../symphony/netting'
+import { engineReady, lastWasmFallback } from '../symphony/wasmEngine'
 
 export type ProgressCallback = (msg: string) => void
 
@@ -41,8 +42,11 @@ export async function runBacktest(
     log('Evaluating symphony...')
     const lookup = buildPriceLookup(priceData, tradingDates)
     const usesNetting = /"step":\s*"(collapse|expand)"/.test(JSON.stringify(input.strategy.symphonyJson))
-    const run = runSymphony(input.strategy.symphonyJson, tradingDates, lookup,
-      usesNetting ? await loadNettingTables() : undefined)
+    await engineReady() // the Rust engine; runSymphony falls back to TypeScript if it cannot load
+    const tables = usesNetting ? await loadNettingTables() : undefined
+    const t0 = performance.now()
+    const run = runSymphony(input.strategy.symphonyJson, tradingDates, lookup, tables)
+    log(`Symphony evaluated in ${Math.round(performance.now() - t0)} ms (${lastWasmFallback ? `TypeScript engine: ${lastWasmFallback}` : 'Rust engine'})`)
     if (run.firstValid < 0) throw new Error("Not enough history to compute the symphony's indicators")
     let from = run.firstValid
     const benchStart = priceData[input.benchmark]?.[0]?.date

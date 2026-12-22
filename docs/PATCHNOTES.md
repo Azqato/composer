@@ -5,6 +5,12 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-21 - Backtester engine in Rust
+
+- **The Backtester's symphony engine now runs in Rust**, compiled to WebAssembly and built into the page (`backtest-src/engine-rs/`). Results are bit-identical to before: a harness ran both engines on 13 real symphonies and 150 generated ones covering every block and indicator, and every day's holdings, order and weights matched exactly, as did every backtest result. Evaluation is 4x to 14.5x faster: in Edge, Rain's Unified Best Signals (1,151 nodes) went from 7.4 s to 1.1 s and The Holy Grail from 187 ms to 38 ms. The run log now says which engine ran and how long it took. Netting blocks and anything unusual still run on the TypeScript engine, which stays as the fallback.
+- Measured before deciding (recorded under V2.14): plain algorithm fixes gave 50 to 60x on the hot calculations and Rust 1.1 to 1.5x on top, 8.5x where the old code built a new array per call. The owner chose Rust with fixes, and Rust/WASM first for processing from now on.
+- Not changed: for a large symphony, loading prices still takes most of the time (about 32 s of 34 s for Rain's in the local test, mostly refreshing each ticker's latest days through the relay).
+
 ## [Unreleased] - 2026-12-21 - Ticker headline uses the newest saved price
 
 - **Rate charts are click-and-drag measurable**, like the price charts: press and drag on any yield, fed funds or CPI chart (1D included) to shade the span and read the move in bps with both readings and dates, earlier first either way, e.g. "-38 bps ▼ 5.28% to 4.90%, Oct 7 to Dec 16". A rise is red and a fall green, as on the yield tiles. The bps come from the readings as shown, so they always agree. A drag stays on published readings and never enters the fed funds market-expected stretch. Tested in headless Edge with simulated drags on US10Y 3M and 1D, US2Y 1Y, FEDFUNDS 1Y and CPI 1Y, both directions; no script errors.

@@ -11,6 +11,7 @@
 //   backtest starts on the first valid day.
 
 import { expand, collapse, type NettingTables } from './netting'
+import { runSymphonyWasm } from './wasmEngine'
 
 type Alloc = Record<string, number>
 type Json = Record<string, unknown>
@@ -57,6 +58,11 @@ export function runSymphony(
 ): SymphonyRun {
   const root = findRoot(json)
   const n = dates.length
+
+  // The Rust/WebAssembly port (engine-rs/) gives the same allocations, faster. It declines
+  // netting blocks and anything unusual, which then run here.
+  const fast = runSymphonyWasm(root, n, prices)
+  if (fast) return { ...fast, rebalance: parseRebalance(root.rebalance), corridor: corridorOf(root) }
 
   // Pass 1: every condition waits for its own data
   const first = evaluate(root, n, prices, undefined, netting)

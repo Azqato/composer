@@ -59,3 +59,4 @@ data/overfit_full.json
 data/overfit_full.js
 # The owner's hand-edited list of extra public symphony_ids (only symphony_id is read).
 data/Public Database.xlsx
+backtest-src/engine-rs/target/
