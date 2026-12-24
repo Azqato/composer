@@ -100,6 +100,17 @@ def collect_pages():
     return pages
 
 
+def collect_research():
+    """The Research section: research/index.html at /research/, each page at
+    /research/<name> (static pages written by scripts/build_research.py)."""
+    folder = BASE_DIR / "research"
+    if not folder.is_dir():
+        return []
+    pages = sorted(p for p in folder.glob("*.html") if is_indexable(p))
+    pages.sort(key=lambda p: (p.name != "index.html", p.name))
+    return [(SITE_URL + "/research/" + ("" if p.name == "index.html" else p.stem), git_last_modified(p)) for p in pages]
+
+
 def collect_strategies():
     entries = json.loads(STRATEGIES_JSON_PATH.read_text(encoding="utf-8"))
     urls = []
@@ -183,6 +194,7 @@ def main():
         # 2026-10-18 while setting up Search Console).
         loc = SITE_URL + "/" + ("" if page.name == "index.html" else page.stem)
         urls.append((loc, git_last_modified(page)))
+    urls.extend(collect_research())
     page_count = len(urls)
 
     urls.extend(collect_strategies())

@@ -147,7 +147,7 @@ Investors curious about algorithmic or rules-based investing who do not yet know
 - `scripts/update_metrics.py`: reusable script to refresh all metrics and logic trees from the Composer API
 
 **Navigation & Structure**
-- Fixed top nav: Home, Strategies, Database, Tools, Guides, Glossary, Referral, Discord, Support (v1.84.2 replaced "Azqato Invests" with "Discord", linking to `https://discord.com/invite/6bnZFtNd5p`; v1.12.1 had added "Azqato Invests" linking to `https://azqato.com/invests`; v1.10.2 previously included direct external links to Individual Stocks and Leveraged Strategies, now presented as a "More From Azqato" section on the About page instead)
+- Fixed top nav: Home, Strategies, Database, Tools, Guides, Research, Glossary, Referral, Discord, Support (Research added 2026-12-24; v1.84.2 replaced "Azqato Invests" with "Discord", linking to `https://discord.com/invite/6bnZFtNd5p`; v1.12.1 had added "Azqato Invests" linking to `https://azqato.com/invests`; v1.10.2 previously included direct external links to Individual Stocks and Leveraged Strategies, now presented as a "More From Azqato" section on the About page instead)
 - Mobile hamburger menu with drawer
 - Breadcrumb navigation on all sub-pages
 - Custom 404 page
@@ -1149,6 +1149,17 @@ The Fed Meeting Odds on the Federal Funds Rate page need every upcoming FOMC dec
 3. **Check.** Run `python scripts/update_fedwatch.py` and confirm the meetings it prints.
 
 **If it is not updated:** the odds stop at the last listed meeting. The rest of the page is unaffected, and nothing errors.
+
+### Research Section (2026-12-24)
+
+Original data studies at `/research/`. Static pages, generated, never hand-edited.
+
+- **Generator:** `python scripts/build_research.py [--force]` writes `research/index.html` (hub), `research/sp500-years-to-double.html` and `research/data/sp500-years-to-double.csv`. Without `--force` it exits when the page's `data-through-year` already covers the latest finished year.
+- **Data ("ours + SPY"):** SPYSIM from `backtest-src/src/assets/data/testfolio-sim.csv` before 1993-01-29, SPY's adjusted closes from Yahoo from then on, spliced by ratio on that date. Only whole calendar years count. Figures are after SPY's 0.0945% fee, so 1930, 1939, 1955, 1966 and 2019 run longer than on an index-only chart; the page explains this.
+- **SPYSIM was corrected once** by `scripts/fix_spysim_history.py` (2026-12-24): every year 1926-1992 equals the S&P 500 total return (Ibbotson SBBI to 1988, official ^SP500TR 1989-1992) less SPY's fee. Cross-checked with Shiller and Damodaran. Do not re-run it as routine; it is a no-op on corrected data.
+- **Yearly:** `.github/workflows/refresh-research.yml`, January 3-12 daily plus the 15th of each month, runs the generator and the sitemap and commits only if something changed.
+- **SEO:** canonical, og tags, JSON-LD (Article, Dataset with a CSV DataDownload, BreadcrumbList; CollectionPage on the hub), static breadcrumb, everything readable without JavaScript. `scripts/build_sitemap.py` lists `research/*.html` via `collect_research()`.
+- **Adding a study:** add a builder to `build_research.py`, append it to `RESEARCH` (the hub list), regenerate the sitemap.
 
 ### Publishing a Symphony to the Live Database (v1.84.0)
 

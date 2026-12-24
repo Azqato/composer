@@ -308,6 +308,7 @@ function renderNav() {
       { href: u('/ticker.html'), label: 'Ticker Lookup' },
     ] },
     { href: u('/guides.html'), label: 'Guides' },
+    { href: u('/research/'), label: 'Research' },
     { href: u('/glossary.html'), label: 'Glossary' },
     { href: u('/referral.html'), label: 'Referral' },
     { href: 'https://discord.com/invite/6bnZFtNd5p', label: 'Discord', external: true },
@@ -435,6 +436,7 @@ function renderFooter() {
       <a href="${u('/rsi.html')}">RSI</a>
       <a href="${u('/signal-miner.html')}">Signal Miner</a>
       <a href="${u('/guides.html')}">Guides</a>
+      <a href="${u('/research/')}">Research</a>
       <a href="${u('/glossary.html')}">Glossary</a>
       <a href="${u('/converter.html')}">Converter</a>
       <a href="${u('/nodes.html')}">Nodes</a>

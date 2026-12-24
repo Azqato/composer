@@ -1,0 +1,51 @@
+name: Refresh Research Pages (yearly)
+
+on:
+  schedule:
+    # Daily at 15:23 UTC on January 3-12: the first runs after a year closes.
+    # scripts/build_research.py exits without writing once the pages already
+    # cover the latest finished year, so only the first successful run of the
+    # window commits; the rest are no-ops. Running across ten days covers a
+    # late Yahoo update or a dropped scheduled run. Offset from the hour like
+    # the other refresh jobs (:00 is GitHub Actions' most congested slot).
+    - cron: '23 15 3-12 1 *'
+    # Safety net: the 15th of every month, in case the whole January window
+    # failed. Same no-op rule, so a page that is current is left alone.
+    - cron: '23 15 15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-research:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # SPY's adjusted closes from Yahoo plus the bundled SPYSIM history
+      # before 1993. Refuses to write if the splice date is missing.
+      - name: Run build_research.py
+        run: python scripts/build_research.py
+
+      - name: Regenerate sitemap
+        run: python scripts/build_sitemap.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/ sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: refresh Research pages with the latest finished year"
+            git pull --rebase
+            git push
+          fi

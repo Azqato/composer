@@ -56,7 +56,8 @@ def sitemap_pages():
         # sitemap URLs are extensionless (Cloudflare 307s /page.html to /page),
         # so /about is about.html. A page that cannot be found is an error, not
         # a skip: silently skipping is how this check once passed on nothing.
-        fn = (path + '.html') if path else 'index.html'
+        # A trailing slash is a folder's index page (/research/ is research/index.html)
+        fn = (path + 'index.html') if (not path or path.endswith('/')) else (path + '.html')
         if not os.path.exists(os.path.join(REPO, fn)):
             raise SystemExit('sitemap entry %r has no file %s' % (loc, fn))
         out.append((fn, loc))
