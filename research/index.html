@@ -34,16 +34,23 @@
     .rs-tile .k { color: var(--color-secondary); font-size: .8125rem; }
     .rs-tile .v { color: var(--color-primary); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
     .rs-tile .s { color: var(--color-secondary); font-size: .8125rem; margin-top: 2px; }
-    .rs-figure { position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px 12px 8px; margin: 0 0 8px; overflow-x: auto; }
-    .rs-chart { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font-sans); }
-    .rs-grid { stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 3 4; }
-    .rs-axis { stroke: var(--color-border-strong); stroke-width: 1; }
-    .rs-tick { fill: var(--color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
-    .rs-note { fill: var(--color-secondary); font-size: 12px; }
-    .rs-bar { fill: var(--color-green); }
-    .rs-open { fill: none; stroke: var(--color-green); stroke-width: 1.5; stroke-dasharray: 3 2; }
+    .rs-figure { position: relative; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+      padding: 14px 10px 10px; margin: 0 0 10px; overflow-x: auto; }
+    .rs-sub { color: var(--color-secondary); font-size: 1.0625rem; margin: 0 0 6px; max-width: 70ch; }
+    .rs-plot { min-width: 760px; }
+    .rs-chart { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+    .rs-grid { stroke: var(--color-border-strong); stroke-width: 2; stroke-dasharray: 2.5 6; stroke-linecap: round; }
+    .rs-base { stroke: var(--color-border-strong); stroke-width: 2; }
+    .rs-ylab { fill: var(--color-secondary); font-size: 26px; font-weight: 700; }
+    .rs-xlab { fill: var(--color-primary); font-size: 31px; font-variant-numeric: tabular-nums; }
+    .rs-bar { fill: var(--color-blue); stroke: var(--color-bg); stroke-width: 1.2; }
+    .rs-pill { fill: var(--color-bg); }
+    .rs-val { fill: var(--color-primary); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rs-fsource { color: var(--color-secondary); font-size: .75rem; text-align: right; margin-top: 4px; min-width: 760px; }
+    .rs-open { fill: rgba(var(--rgb-blue), .3); stroke: var(--color-blue); stroke-width: 2; stroke-dasharray: 5 3.5; }
+    .rs-key-t { fill: var(--color-primary); font-size: 24px; }
     .rs-hit { fill: transparent; cursor: default; }
-    .rs-hit:hover + .rs-hit, .rs-hit:hover { fill: rgba(var(--rgb-slate), .10); }
+    .rs-hit:hover { fill: rgba(var(--rgb-slate), .12); }
     .rs-caption { color: var(--color-secondary); font-size: .8125rem; margin: 0 0 32px; }
     .rs-tip { position: absolute; pointer-events: none; background: var(--color-surface-raised); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: 6px 10px; font-size: .8125rem; color: var(--color-primary); white-space: nowrap; box-shadow: 0 4px 14px rgba(var(--rgb-shadow), .25); }
     .rs-tip b { font-weight: 600; margin-right: 6px; }
@@ -57,7 +64,39 @@
     .rs-card:hover { border-color: var(--color-border-hover); }
     .rs-card h2 { color: var(--color-primary); font-size: 1.125rem; margin: 0 0 6px; }
     .rs-card p { color: var(--color-secondary); margin: 0; }
-    @media print { .rs-figure { overflow: visible; } .rs-tip { display: none; } }
+    .rs-print-only { display: none; }
+    /* Print: two pages at most, so the table is left out (it is online and in the CSV). */
+    @media print {
+      html:root, html:root[data-theme] {
+        --color-bg: #ffffff; --color-surface: #ffffff; --color-surface-raised: #eef1f5;
+        --color-border: #c9ced5; --color-border-strong: #71767d;
+        --color-primary: #20252a; --color-secondary: #454b53; --color-disabled: #5c6168;
+        --color-green: #00712a; --color-blue: #005bc7; --rgb-blue: 0, 91, 199; --rgb-shadow: 0, 0, 0;
+      }
+      @page { margin: 0.5in; }
+      html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10pt; }
+      #nav-root, .nav, .ref-banner, .breadcrumb, #footer-root, footer, .rs-tip, .rs-table-section, .rs-screen-only { display: none !important; }
+      .page { padding-top: 0 !important; }
+      .container { padding: 0 !important; max-width: none !important; }
+      .py-12 { padding-top: 0 !important; padding-bottom: 0 !important; }
+      .rs-wrap { max-width: none; }
+      .rs-meta { margin-bottom: 8px; }
+      .rs-lede { font-size: 10.5pt; margin-bottom: 12px; max-width: none; }
+      .rs-tiles { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+      .rs-tile { padding: 6px 10px; }
+      .rs-tile .v { font-size: 14pt; }
+      .rs-figure { overflow: visible; padding: 12px 12px 8px; break-inside: avoid; border-color: #c9ced5; }
+      .rs-plot, .rs-fsource { min-width: 0; }
+      h1 { font-size: 18pt; }
+      .rs-sub { font-size: 10.5pt; max-width: none; }
+      .rs-hit:hover { fill: transparent; }
+      .rs-caption { margin-bottom: 12px; }
+      .rs-wrap .prose { max-width: none !important; }
+      .rs-wrap .prose h2 { font-size: 12pt; margin: 14px 0 4px; break-after: avoid; }
+      .rs-wrap .prose p, .rs-wrap .prose li { font-size: 9.5pt; line-height: 1.45; margin-bottom: 6px; }
+      .rs-wrap .prose a { color: inherit; text-decoration: none; }
+      .rs-print-only { display: block; font-size: 9pt; color: var(--color-secondary); margin-top: 10px; }
+    }
   </style>
 </head>
 <body>

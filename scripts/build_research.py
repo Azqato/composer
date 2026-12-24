@@ -118,48 +118,73 @@ def build_data():
 # ---------------------------------------------------------------- chart
 
 def svg_chart(rows):
-    W, H = 1000, 440
-    L, R, T, B = 44, 8, 34, 40
-    pw, ph = W - L - R, H - T - B
-    top = max(5, -(-max(r["years"] for r in rows) // 5) * 5)
-    band = pw / len(rows)
-    bw = max(1.0, band - 2)  # 2px surface gap between bars
-    y_of = lambda v: T + ph - v / top * ph
-    out = [f'<svg class="rs-chart" viewBox="0 0 {W} {H}" role="img" aria-labelledby="rs-chart-title rs-chart-desc" preserveAspectRatio="xMidYMid meet">',
+    """The plot, laid out like the reference chart and filling the whole box:
+    one slot per start year through the latest finished year, outlined bars
+    with square tops, each value rotated above its bar on a rounded label,
+    dotted lines at 5/10/15/20 labelled at the right edge over the plot, no
+    left axis, decade labels below. Start years that have not doubled yet get
+    a dashed bar of their years so far."""
+    W, H = 1700, 860
+    L, R, T = 4, 4, 40
+    base = 808
+    slots = len(rows)
+    band = (W - L - R) / slots
+    bw = band - 2.4
+    top = max(22.0, max(r["years"] for r in rows if r["done"]) + 2.4)
+    py = (base - T) / top
+    y_of = lambda v: base - v * py
+    first, last = rows[0]["start"], rows[-1]["start"]
+    out = [f'<svg class="rs-chart" viewBox="0 0 {W} {H}" role="img" aria-labelledby="rs-chart-title rs-chart-desc">',
            '<title id="rs-chart-title">Years for the S&amp;P 500 to double, by starting year</title>',
-           f'<desc id="rs-chart-desc">Bar chart of whole calendar years needed to reach a 100% total return from the start of each year, {rows[0]["start"]} to {rows[-1]["start"]}. The full numbers are in the table below.</desc>']
-    for v in range(0, top + 1, 5):
+           f'<desc id="rs-chart-desc">Bar chart of whole calendar years needed to reach a 100% total return from the start of each year, {first} to {last}. Dashed bars have not doubled yet and show the years so far. The full numbers are in the table below.</desc>']
+    for v in (5, 10, 15, 20):
         y = y_of(v)
-        cls = "rs-axis" if v == 0 else "rs-grid"
-        out.append(f'<line class="{cls}" x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}"/>')
-        out.append(f'<text class="rs-tick" x="{L - 8}" y="{y + 4:.1f}" text-anchor="end">{v}</text>')
-    out.append(f'<text class="rs-tick" x="{L - 8}" y="{T - 16}" text-anchor="end">Years</text>')
-    first_open = None
+        out.append(f'<line class="rs-grid" x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}"/>')
     for i, r in enumerate(rows):
         x = L + i * band + (band - bw) / 2
-        y0, y1 = y_of(0), y_of(r["years"])
-        rad = min(4, bw / 2, (y0 - y1) / 2)
-        d = (f"M{x:.2f},{y0:.2f}V{y1 + rad:.2f}Q{x:.2f},{y1:.2f} {x + rad:.2f},{y1:.2f}"
-             f"H{x + bw - rad:.2f}Q{x + bw:.2f},{y1:.2f} {x + bw:.2f},{y1 + rad:.2f}V{y0:.2f}Z")
+        y1 = y_of(r["years"])
         cls = "rs-bar" if r["done"] else "rs-bar rs-open"
-        if not r["done"] and first_open is None:
-            first_open = (x, y1)
-        out.append(f'<path class="{cls}" d="{d}"/>')
+        out.append(f'<rect class="{cls}" x="{x:.2f}" y="{y1:.2f}" width="{bw:.2f}" height="{base - y1:.2f}"/>')
+    out.append(f'<line class="rs-base" x1="{L}" x2="{W - R}" y1="{base}" y2="{base}"/>')
+    for v in (5, 10, 15, 20):
+        out.append(f'<text class="rs-ylab" x="{W - R - 2}" y="{y_of(v) - 12:.1f}" text-anchor="end">{v} yrs</text>')
+    # Value labels: rotated to read bottom to top, on a pill of the chart's own background
+    for i, r in enumerate(rows):
+        if not r["done"]:
+            continue
+        cx = L + i * band + band / 2
+        y1 = y_of(r["years"])
+        n = len(str(r["years"]))
+        ph = 12 + 11 * n
+        cy = y1 - 4 - ph / 2
+        out.append(f'<g transform="translate({cx:.2f},{cy:.2f}) rotate(-90)">'
+                   f'<rect class="rs-pill" x="{-ph / 2:.1f}" y="-10.5" width="{ph:.1f}" height="21" rx="10.5"/>'
+                   f'<text class="rs-val" x="0" y="6.4" text-anchor="middle">{r["years"]}</text></g>')
+    for i, r in enumerate(rows):
         if r["start"] % 10 == 0:
-            out.append(f'<text class="rs-tick" x="{x + bw / 2:.1f}" y="{H - B + 20}" text-anchor="middle">{r["start"]}</text>')
-    if first_open:
-        # Above the tallest bar under the label's width, so it never sits on a bar
-        n_open = sum(1 for r in rows if not r["done"])
-        under = rows[-(n_open + 9):]
-        y = y_of(max(r["years"] for r in under)) - 10
-        out.append(f'<text class="rs-note" x="{W - R}" y="{y:.1f}" text-anchor="end">Not yet doubled &#8600;</text>')
-    # Hit targets: full-height columns, wider than the bars
+            cx = L + i * band + band / 2
+            out.append(f'<text class="rs-xlab" x="{cx:.1f}" y="{base + 44}" text-anchor="middle">{r["start"]}</text>')
+    # Key, in the empty band above the 1940s-1980s bars
+    if any(not r["done"] for r in rows):
+        kx, ky = L + band * 22, y_of(20) - 22
+        out.append(f'<rect class="rs-bar" x="{kx:.1f}" y="{ky - 17:.1f}" width="20" height="20"/>'
+                   f'<text class="rs-key-t" x="{kx + 30:.1f}" y="{ky:.1f}">Years to double</text>'
+                   f'<rect class="rs-bar rs-open" x="{kx + 290:.1f}" y="{ky - 17:.1f}" width="20" height="20"/>'
+                   f'<text class="rs-key-t" x="{kx + 320:.1f}" y="{ky:.1f}">Not yet doubled (years so far)</text>')
     for i, r in enumerate(rows):
         x = L + i * band
         tip = tooltip(r)
-        out.append(f'<rect class="rs-hit" x="{x:.2f}" y="{T}" width="{band:.2f}" height="{ph}" data-tip="{html.escape(tip)}"><title>{html.escape(tip.replace("|", ": "))}</title></rect>')
+        out.append(f'<rect class="rs-hit" x="{x:.2f}" y="{T - 30}" width="{band:.2f}" height="{base - T + 30}" data-tip="{html.escape(tip)}"><title>{html.escape(tip.replace("|", ": "))}</title></rect>')
     out.append("</svg>")
     return "\n".join(out)
+
+
+def figure(rows):
+    return (
+        '        <figure class="rs-figure">\n'
+        '          <div class="rs-plot">\n' + svg_chart(rows) + '\n          </div>\n'
+        '          <figcaption class="rs-fsource">Total return with dividends reinvested, after SPY&rsquo;s fee; simulated SPY before 1993. Source: Composer Atlas (composeratlas.com)</figcaption>\n'
+        '        </figure>\n')
 
 
 def tooltip(r):
@@ -213,16 +238,23 @@ def head(title, desc, canonical, depth, extra_ld):
     .rs-tile .k {{ color: var(--color-secondary); font-size: .8125rem; }}
     .rs-tile .v {{ color: var(--color-primary); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }}
     .rs-tile .s {{ color: var(--color-secondary); font-size: .8125rem; margin-top: 2px; }}
-    .rs-figure {{ position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px 12px 8px; margin: 0 0 8px; overflow-x: auto; }}
-    .rs-chart {{ display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font-sans); }}
-    .rs-grid {{ stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 3 4; }}
-    .rs-axis {{ stroke: var(--color-border-strong); stroke-width: 1; }}
-    .rs-tick {{ fill: var(--color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }}
-    .rs-note {{ fill: var(--color-secondary); font-size: 12px; }}
-    .rs-bar {{ fill: var(--color-green); }}
-    .rs-open {{ fill: none; stroke: var(--color-green); stroke-width: 1.5; stroke-dasharray: 3 2; }}
+    .rs-figure {{ position: relative; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+      padding: 14px 10px 10px; margin: 0 0 10px; overflow-x: auto; }}
+    .rs-sub {{ color: var(--color-secondary); font-size: 1.0625rem; margin: 0 0 6px; max-width: 70ch; }}
+    .rs-plot {{ min-width: 760px; }}
+    .rs-chart {{ display: block; width: 100%; height: auto; font-family: var(--font-sans); }}
+    .rs-grid {{ stroke: var(--color-border-strong); stroke-width: 2; stroke-dasharray: 2.5 6; stroke-linecap: round; }}
+    .rs-base {{ stroke: var(--color-border-strong); stroke-width: 2; }}
+    .rs-ylab {{ fill: var(--color-secondary); font-size: 26px; font-weight: 700; }}
+    .rs-xlab {{ fill: var(--color-primary); font-size: 31px; font-variant-numeric: tabular-nums; }}
+    .rs-bar {{ fill: var(--color-blue); stroke: var(--color-bg); stroke-width: 1.2; }}
+    .rs-pill {{ fill: var(--color-bg); }}
+    .rs-val {{ fill: var(--color-primary); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }}
+    .rs-fsource {{ color: var(--color-secondary); font-size: .75rem; text-align: right; margin-top: 4px; min-width: 760px; }}
+    .rs-open {{ fill: rgba(var(--rgb-blue), .3); stroke: var(--color-blue); stroke-width: 2; stroke-dasharray: 5 3.5; }}
+    .rs-key-t {{ fill: var(--color-primary); font-size: 24px; }}
     .rs-hit {{ fill: transparent; cursor: default; }}
-    .rs-hit:hover + .rs-hit, .rs-hit:hover {{ fill: rgba(var(--rgb-slate), .10); }}
+    .rs-hit:hover {{ fill: rgba(var(--rgb-slate), .12); }}
     .rs-caption {{ color: var(--color-secondary); font-size: .8125rem; margin: 0 0 32px; }}
     .rs-tip {{ position: absolute; pointer-events: none; background: var(--color-surface-raised); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: 6px 10px; font-size: .8125rem; color: var(--color-primary); white-space: nowrap; box-shadow: 0 4px 14px rgba(var(--rgb-shadow), .25); }}
     .rs-tip b {{ font-weight: 600; margin-right: 6px; }}
@@ -236,7 +268,39 @@ def head(title, desc, canonical, depth, extra_ld):
     .rs-card:hover {{ border-color: var(--color-border-hover); }}
     .rs-card h2 {{ color: var(--color-primary); font-size: 1.125rem; margin: 0 0 6px; }}
     .rs-card p {{ color: var(--color-secondary); margin: 0; }}
-    @media print {{ .rs-figure {{ overflow: visible; }} .rs-tip {{ display: none; }} }}
+    .rs-print-only {{ display: none; }}
+    /* Print: two pages at most, so the table is left out (it is online and in the CSV). */
+    @media print {{
+      html:root, html:root[data-theme] {{
+        --color-bg: #ffffff; --color-surface: #ffffff; --color-surface-raised: #eef1f5;
+        --color-border: #c9ced5; --color-border-strong: #71767d;
+        --color-primary: #20252a; --color-secondary: #454b53; --color-disabled: #5c6168;
+        --color-green: #00712a; --color-blue: #005bc7; --rgb-blue: 0, 91, 199; --rgb-shadow: 0, 0, 0;
+      }}
+      @page {{ margin: 0.5in; }}
+      html, body {{ background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10pt; }}
+      #nav-root, .nav, .ref-banner, .breadcrumb, #footer-root, footer, .rs-tip, .rs-table-section, .rs-screen-only {{ display: none !important; }}
+      .page {{ padding-top: 0 !important; }}
+      .container {{ padding: 0 !important; max-width: none !important; }}
+      .py-12 {{ padding-top: 0 !important; padding-bottom: 0 !important; }}
+      .rs-wrap {{ max-width: none; }}
+      .rs-meta {{ margin-bottom: 8px; }}
+      .rs-lede {{ font-size: 10.5pt; margin-bottom: 12px; max-width: none; }}
+      .rs-tiles {{ grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }}
+      .rs-tile {{ padding: 6px 10px; }}
+      .rs-tile .v {{ font-size: 14pt; }}
+      .rs-figure {{ overflow: visible; padding: 12px 12px 8px; break-inside: avoid; border-color: #c9ced5; }}
+      .rs-plot, .rs-fsource {{ min-width: 0; }}
+      h1 {{ font-size: 18pt; }}
+      .rs-sub {{ font-size: 10.5pt; max-width: none; }}
+      .rs-hit:hover {{ fill: transparent; }}
+      .rs-caption {{ margin-bottom: 12px; }}
+      .rs-wrap .prose {{ max-width: none !important; }}
+      .rs-wrap .prose h2 {{ font-size: 12pt; margin: 14px 0 4px; break-after: avoid; }}
+      .rs-wrap .prose p, .rs-wrap .prose li {{ font-size: 9.5pt; line-height: 1.45; margin-bottom: 6px; }}
+      .rs-wrap .prose a {{ color: inherit; text-decoration: none; }}
+      .rs-print-only {{ display: block; font-size: 9pt; color: var(--color-secondary); margin-top: 10px; }}
+    }}
   </style>
 </head>
 <body>
@@ -305,6 +369,10 @@ def build_page(data):
     join = lambda ys: ", ".join(map(str, ys[:-1])) + (" and " if len(ys) > 1 else "") + str(ys[-1])
 
     title = f"How Long the S&P 500 Takes to Double ({FIRST_YEAR}-{last})"
+    answer_plain = (f"Historically, the S&P 500 has taken about {med_txt} years to double with dividends reinvested: "
+                    f"half of all starting years from {FIRST_YEAR} to {done[-1]['start']} doubled in {med_txt} years or less. "
+                    f"The fastest took {fastest} years (starting {join(fast_years)}) and the slowest {slowest} years (starting {join(slow_years)}).")
+    answer = html.escape(answer_plain)
     desc = (f"How many years the S&P 500 took to double with dividends reinvested, from every starting year since {FIRST_YEAR}. "
             "Chart, full table and CSV.")
     canonical = f"{SITE}/research/sp500-years-to-double"
@@ -320,6 +388,8 @@ def build_page(data):
          "variableMeasured": ["Years to double", "Growth multiple", "Annual total return"],
          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
                            "contentUrl": f"{SITE}/research/data/sp500-years-to-double.csv"}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take the S&P 500 to double?",
+            "acceptedAnswer": {"@type": "Answer", "text": answer_plain}}]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Research", "item": SITE + "/research/"},
@@ -328,10 +398,10 @@ def build_page(data):
     t = [head(title, desc, canonical, 1, ld).replace("<body>", f'<body data-through-year="{last}">', 1)]
     t.append(crumbs([("Home", "../"), ("Research", "./"), ("S&amp;P 500 Years to Double", None)]))
     t.append('      <article class="rs-wrap">\n')
-    t.append(f'        <h1 style="color:var(--color-primary);margin-bottom:8px">Years for the S&amp;P 500 to Double, by Starting Year</h1>\n')
+    t.append('        <h1 style="color:var(--color-primary);margin-bottom:8px">How Long Does It Take the S&amp;P 500 to Double?</h1>\n')
+    t.append(f'        <p class="rs-sub">Years for the S&amp;P 500 to double, by starting year: the number of years to reach a 100% total return from the start of each year, {FIRST_YEAR} to {last}.</p>\n')
     t.append(f'        <p class="rs-meta">Data through {short_date(data["through"])} &middot; Updated every January</p>\n')
-    t.append(f'        <p class="rs-lede">If you put money into the S&amp;P 500 at the start of a given year and reinvested every dividend, how long until it doubled? '
-             f'The answer has ranged from {fastest} to {slowest} years, and the typical wait was about {med_txt}.</p>\n')
+    t.append(f'        <p class="rs-lede">{answer}</p>\n')
     t.append('        <div class="rs-tiles">\n')
     for k, v, s in [("Median Wait", f"{med_txt} years", f"{len(done)} start years that doubled"),
                     ("Fastest", f"{fastest} years", f"Starting {join(fast_years)}"),
@@ -339,9 +409,8 @@ def build_page(data):
                     ("Doubled Within 10 Years", f"{within10 * 100:.0f}%", "of start years")]:
         t.append(f'          <div class="rs-tile"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{s}</div></div>\n')
     t.append('        </div>\n')
-    t.append('        <figure class="rs-figure" style="margin-left:0;margin-right:0">\n' + svg_chart(rows) + '\n        </figure>\n')
-    t.append(f'        <p class="rs-caption">Each bar is a starting year: the whole calendar years until a 100% total return. '
-             f'Dashed bars have not doubled yet and show the years so far. Dotted lines mark 5, 10, 15 and 20 years.</p>\n')
+    t.append(figure(rows))
+    t.append('        <p class="rs-caption rs-screen-only">Hover over a bar for its numbers. Dashed bars have not doubled yet and show the years so far. Dotted lines mark 5, 10, 15 and 20 years. The full table is at the bottom of the page.</p>\n')
 
     p = []
     p.append("<h2>What the Chart Shows</h2>")
@@ -373,11 +442,12 @@ def build_page(data):
              f"checked against four independent records: the Ibbotson SBBI annual returns, the official S&amp;P 500 Total Return index (from 1988), "
              f"Robert Shiller's Yale dataset, and Aswath Damodaran's NYU series. "
              f"The chart idea comes from <em>The Compound</em>; the data, method and chart here are our own.</p>")
-    p.append(f"<p>The page is rebuilt every January once the year is complete. "
-             f"<a href=\"data/sp500-years-to-double.csv\" download>Download the data as CSV</a>.</p>")
-    p.append("<h2>Every Starting Year</h2>")
+    p.append(f"<p>The page is rebuilt every January once the year is complete.<span class=\"rs-screen-only\"> "
+             f"<a href=\"data/sp500-years-to-double.csv\" download>Download the data as CSV</a>.</span></p>")
     t.append('        <div class="prose" style="max-width:70ch">\n          ' + "\n          ".join(p) + "\n        </div>\n")
 
+    t.append(f'        <p class="rs-print-only">Every starting year, with the full table and a CSV download: {canonical.replace("https://", "")}</p>\n')
+    t.append('        <section class="rs-table-section">\n        <div class="prose"><h2>Every Starting Year</h2></div>\n')
     tr = ['        <div class="rs-table-wrap"><table class="rs-table">',
           '          <thead><tr><th scope="col">Start Year</th><th scope="col">Years to Double</th><th scope="col">Doubled By</th>'
           '<th scope="col">Growth</th><th scope="col">Return in Start Year</th></tr></thead>', '          <tbody>']
@@ -390,6 +460,8 @@ def build_page(data):
     t.append("\n".join(tr) + "\n")
     t.append('        <p class="rs-caption" style="margin-top:16px">Growth is the multiple of the starting amount at the year-end it doubled, or at the latest year-end for start years that have not. '
              'Past returns do not predict future returns. Not investment advice.</p>\n')
+    t.append("        </section>\n")
+    t.append('        <p class="rs-print-only">Past returns do not predict future returns. Not investment advice. Source: Composer Atlas.</p>\n')
     t.append("      </article>\n")
     t.append(foot(1, TIP_JS))
     return "".join(t), desc
