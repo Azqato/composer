@@ -1,5 +1,5 @@
 window.K1_DATA = {
- "refreshed_at": "2026-08-30 19:14:02",
+ "refreshed_at": "2026-12-26 15:46:22",
  "source": "etfdb.com",
  "tickers": {
   "AGG": {
@@ -302,6 +302,20 @@ window.K1_DATA = {
    "agrees": true,
    "checked": "2026-08-27",
    "inception": "2010-06-09"
+  },
+  "CORP": {
+   "name": "PIMCO Investment Grade Corporate Bond ETF",
+   "brand": "PIMCO",
+   "structure": "ETF",
+   "distributes_k1": false,
+   "k1": false,
+   "source_field": "distributes_k1",
+   "contested": false,
+   "tax_form": "Form 1099",
+   "st_rate": "39.60%",
+   "lt_rate": "20.00%",
+   "agrees": true,
+   "checked": "2026-12-26"
   },
   "CPER": {
    "name": "United States Copper Index Fund",
@@ -1491,6 +1505,20 @@ window.K1_DATA = {
    "checked": "2026-08-27",
    "inception": "2008-11-25"
   },
+  "SDS": {
+   "name": "ProShares UltraShort S&P 500",
+   "brand": "ProShares",
+   "structure": "ETF",
+   "distributes_k1": false,
+   "k1": false,
+   "source_field": "distributes_k1",
+   "contested": false,
+   "tax_form": "Form 1099",
+   "st_rate": "39.60%",
+   "lt_rate": "20.00%",
+   "agrees": true,
+   "checked": "2026-12-26"
+  },
   "SGOL": {
    "name": "abrdn Physical Gold Shares ETF",
    "brand": "Aberdeen",
@@ -2555,6 +2583,20 @@ window.K1_DATA = {
    "agrees": true,
    "checked": "2026-08-27",
    "inception": "2012-10-16"
+  },
+  "VTV": {
+   "name": "Vanguard Morningstar Value ETF",
+   "brand": "Vanguard",
+   "structure": "ETF",
+   "distributes_k1": false,
+   "k1": false,
+   "source_field": "distributes_k1",
+   "contested": false,
+   "tax_form": "Form 1099",
+   "st_rate": "39.60%",
+   "lt_rate": "20.00%",
+   "agrees": true,
+   "checked": "2026-12-26"
   },
   "VXUS": {
    "name": "Vanguard Total International Stock ETF",
