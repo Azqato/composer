@@ -60,3 +60,7 @@ data/overfit_full.js
 # The owner's hand-edited list of extra public symphony_ids (only symphony_id is read).
 data/Public Database.xlsx
 backtest-src/engine-rs/target/
+
+# Private strategy development (creations/): our own Composer strategies, built
+# from scratch or from others. Local only; never on GitHub or the live site.
+creations/

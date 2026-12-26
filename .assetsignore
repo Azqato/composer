@@ -115,3 +115,7 @@ data/Full Database.xlsx
 
 # Local-only URL archive, untracked since 2026-11-06; never serve a stray copy.
 data/storage.csv
+
+# Private strategy development, gitignored too. Listed so a local wrangler
+# deploy can never publish it.
+creations/
