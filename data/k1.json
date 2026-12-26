@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-26 15:46:22",
+ "refreshed_at": "2026-12-26 15:58:59",
  "source": "etfdb.com",
  "tickers": {
   "AGG": {
@@ -2539,6 +2539,34 @@
    "checked": "2026-08-27",
    "inception": "2011-01-04"
   },
+  "VOOG": {
+   "name": "Vanguard S&P 500 Growth ETF",
+   "brand": "Vanguard",
+   "structure": "ETF",
+   "distributes_k1": false,
+   "k1": false,
+   "source_field": "distributes_k1",
+   "contested": false,
+   "tax_form": "Form 1099",
+   "st_rate": "39.60%",
+   "lt_rate": "20.00%",
+   "agrees": true,
+   "checked": "2026-12-26"
+  },
+  "VOOV": {
+   "name": "Vanguard S&P 500 Value ETF",
+   "brand": "Vanguard",
+   "structure": "ETF",
+   "distributes_k1": false,
+   "k1": false,
+   "source_field": "distributes_k1",
+   "contested": false,
+   "tax_form": "Form 1099",
+   "st_rate": "39.60%",
+   "lt_rate": "20.00%",
+   "agrees": true,
+   "checked": "2026-12-26"
+  },
   "VOX": {
    "name": "Vanguard Communication Services ETF",
    "brand": "Vanguard",
@@ -2553,6 +2581,20 @@
    "agrees": true,
    "checked": "2026-08-27",
    "inception": "2004-09-29"
+  },
+  "VPU": {
+   "name": "Vanguard Utilities ETF",
+   "brand": "Vanguard",
+   "structure": "ETF",
+   "distributes_k1": false,
+   "k1": false,
+   "source_field": "distributes_k1",
+   "contested": false,
+   "tax_form": "Form 1099",
+   "st_rate": "39.60%",
+   "lt_rate": "20.00%",
+   "agrees": true,
+   "checked": "2026-12-26"
   },
   "VTI": {
    "name": "Vanguard Morningstar Total Stock Market ETF",
