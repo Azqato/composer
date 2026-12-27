@@ -216,6 +216,41 @@ OVERRIDES = {
             "way it is a 1099-B and not a K-1."
         ),
     },
+    # Checked 2026-12-26 when the etfdb top-100 lists were added.
+    "BWET": {
+        "k1": True,
+        "tax_form": "Schedule K-1",
+        "override": (
+            "etfdb labels the structure 'ETF' but answers 'Distributes K1: Yes', and the K-1 is "
+            "right. BWET is a series of Amplify Commodity Trust (CIK 1610940), the same registrant "
+            "as BDRY, absent from the 1940-Act fund register. The trust's 10-K filed 2026-09-25 "
+            "says 'Each Fund is registered as a Delaware statutory trust and is treated as a "
+            "partnership for U.S. federal income tax purposes', which is a K-1. The 27.84%/27.84% "
+            "rates on etfdb's page are the 60/40 futures blend every real commodity pool shows."
+        ),
+    },
+    "ETH": {
+        "override": (
+            "A spot ether trust (Grayscale Ethereum Staking Mini ETF, CIK 2020455): a 10-K filer "
+            "absent from the 1940-Act fund register, whose 10-K for 2025 describes preserving 'the "
+            "Trust's status as a grantor trust' and never mentions a Schedule K-1. Same reasoning "
+            "as ETHA: a 1099-B, not a K-1. etfdb's 39.60%/39.60% rates match neither reading."
+        ),
+    },
+    "ETHV": {
+        "override": (
+            "A spot ether trust (VanEck Ethereum ETF, CIK 1860788). Its 10-K filed 2026-03-30 says "
+            "the Sponsor and Trustee 'will treat the Trust as a grantor trust for U.S. federal "
+            "income tax purposes' and never mentions a Schedule K-1: a 1099-B, not a K-1."
+        ),
+    },
+    "ETHW": {
+        "override": (
+            "A spot ether trust (Bitwise Ethereum ETF, CIK 2013744). Its 10-K filed 2026-03-12 "
+            "says the Sponsor takes the position that the Trust is a grantor trust, and never "
+            "mentions a Schedule K-1: a 1099-B, not a K-1."
+        ),
+    },
 }
 
 
