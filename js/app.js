@@ -428,6 +428,11 @@ function renderFooter() {
   const footer = document.getElementById('footer-root');
   if (!footer) return;
   const year = new Date().getFullYear();
+  // The referral line is written into each page's static HTML by
+  // scripts/sync_referral.py (from REFERRAL_CODE), so crawlers that do not run
+  // JavaScript can read it. Keep it rather than redraw it.
+  const keep = footer.querySelector('[data-referral-static]');
+  const referralLine = keep ? keep.outerHTML : '';
   footer.innerHTML = `
     <nav class="footer-links">
       <a href="${u('/')}">Home</a>
@@ -450,6 +455,7 @@ function renderFooter() {
       <a href="https://azqato.com/support.html" target="_blank" rel="noopener noreferrer">Support</a>
       <a href="https://composer.trade" target="_blank" rel="noopener noreferrer">Composer.trade ↗</a>
     </nav>
+    ${referralLine}
     <p class="footer-legal">Not affiliated with Composer Technologies, Inc. All metrics are backtested historical data and do not guarantee future results. Not financial advice.</p>
     <p class="footer-copy">&copy; ${year} Composer Atlas &middot; Built by <a href="https://azqato.com/" target="_blank" rel="noopener noreferrer">Azqato</a></p>
   `;
