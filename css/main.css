@@ -3355,3 +3355,137 @@ textarea,
   color: var(--color-disabled);
   font-size: 0.8125rem;
 }
+
+/* ---- Site search dialog (2026-12-27) ----
+   A modal <dialog> centred near the top, the same pattern as azqato.com.
+   Before this the panel had no styles at all, so it rendered at the bottom of
+   the page and opening it scrolled the visitor down. Colours come from the
+   site's own tokens, so light mode follows automatically. */
+.site-search {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(560px, calc(100vh - 112px));
+  margin: 80px auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.site-search[open] { display: flex; flex-direction: column; }
+.site-search::backdrop { background: rgba(0, 0, 0, 0.55); }
+
+.site-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 60px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.site-search-box > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--color-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.site-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 1.05rem;
+}
+.site-search-input:focus-visible { outline: 2px solid var(--color-green); outline-offset: 0; }
+.site-search-input::placeholder { color: var(--color-secondary); }
+.site-search-close {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.site-search-close:hover { border-color: var(--color-border-hover); color: var(--color-primary); }
+
+.site-search-head {
+  flex: none;
+  margin: 0;
+  padding: 12px 20px 4px;
+  color: var(--color-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.site-search-results {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 4px 8px 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+.site-search-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+}
+.site-search-result:hover,
+.site-search-result.active {
+  background: var(--color-surface-raised);
+  box-shadow: inset 3px 0 0 var(--color-green);
+}
+.site-search-type {
+  grid-row: 1;
+  align-self: center;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.site-search-title { grid-row: 1; font-weight: 600; color: var(--color-primary); }
+.site-search-text { grid-column: 1 / -1; color: var(--color-secondary); font-size: 0.85rem; line-height: 1.4; }
+.site-search-empty { padding: 12px 12px 20px; color: var(--color-secondary); }
+.site-search-foot {
+  flex: none;
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+}
+.site-search-foot kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 600px) {
+  .site-search { width: calc(100vw - 16px); max-height: calc(100vh - 24px); margin-top: 12px; }
+  .site-search-foot { display: none; }
+}
+@media print { .site-search { display: none !important; } }

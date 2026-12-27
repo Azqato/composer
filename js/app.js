@@ -991,32 +991,42 @@ function searchRun(query) {
     .slice(0, 12).map(s => s.it);
 }
 
+// The search opens as a modal <dialog> centred near the top of the screen, the
+// same pattern as azqato.com (owner, 2026-12-27). Until then it had no styles,
+// so the panel rendered at the bottom of the page and focusing its input
+// scrolled the visitor down to it. showModal() puts it in the top layer with a
+// backdrop, keeps focus inside and closes on Esc, and the page never moves.
+const SEARCH_POPULAR = 6;   // pages shown before anything is typed (the first SEARCH_PAGES)
+
 function initSiteSearch() {
   const btn = document.getElementById('site-search-btn');
   if (!btn) return;
-  const overlay = document.createElement('div');
-  overlay.className = 'site-search-overlay';
-  overlay.hidden = true;
-  overlay.innerHTML = `
-    <div class="site-search-panel" role="dialog" aria-modal="true" aria-label="Search Composer Atlas">
-      <input type="search" class="site-search-input" placeholder="Search strategies, guides, glossary and tools"
-        aria-label="Search" autocomplete="off" spellcheck="false">
-      <ul class="site-search-results" role="listbox"></ul>
-      <p class="site-search-hint">Enter to open &middot; &uarr; &darr; to move &middot; Esc to close</p>
-    </div>`;
-  document.body.appendChild(overlay);
-  const input = overlay.querySelector('.site-search-input');
-  const list = overlay.querySelector('.site-search-results');
+  const dlg = document.createElement('dialog');
+  dlg.className = 'site-search';
+  dlg.setAttribute('aria-labelledby', 'site-search-label');
+  dlg.innerHTML = `
+    <div class="site-search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="sr-only" id="site-search-label" for="site-search-input">Search Composer Atlas</label>
+      <input class="site-search-input" id="site-search-input" type="text" role="combobox" aria-expanded="true"
+        aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" spellcheck="false"
+        placeholder="Search strategies, guides, glossary and tools">
+      <button class="site-search-close" type="button">Esc<span class="sr-only"> Close search</span></button>
+    </div>
+    <p class="site-search-head" id="site-search-head">Popular</p>
+    <ul class="site-search-results" id="site-search-results" role="listbox" aria-labelledby="site-search-head"></ul>
+    <p class="site-search-foot"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>`;
+  document.body.appendChild(dlg);
+  const input = dlg.querySelector('.site-search-input');
+  const list = dlg.querySelector('.site-search-results');
+  const head = dlg.querySelector('.site-search-head');
   let results = [];
   let active = 0;
 
   function render() {
     const q = input.value.trim();
-    if (!q) {
-      list.innerHTML = '';
-      return;
-    }
-    if (!results.length) {
+    head.textContent = q ? 'Results' : 'Popular';
+    if (q && !results.length) {
       list.innerHTML = `<li class="site-search-empty">No results for "${escapeHtml(q)}"</li>`;
       return;
     }
@@ -1028,16 +1038,21 @@ function initSiteSearch() {
           <span class="site-search-text">${escapeHtml(r.text.length > 120 ? r.text.slice(0, 120) + '…' : r.text)}</span>
         </a>
       </li>`).join('');
+    const cur = list.querySelector('.active');
+    if (cur) cur.scrollIntoView({ block: 'nearest' });
   }
 
   function update() {
-    results = searchRun(input.value);
+    const q = input.value.trim();
+    results = q ? searchRun(q)
+      : (searchIndex || []).filter(it => it.type === 'Page').slice(0, SEARCH_POPULAR);
     active = 0;
     render();
   }
 
   async function open() {
-    overlay.hidden = false;
+    if (dlg.open) return;
+    dlg.showModal();
     input.focus();
     input.select();
     await buildSearchIndex();
@@ -1045,26 +1060,29 @@ function initSiteSearch() {
   }
 
   function close() {
-    overlay.hidden = true;
-    btn.focus();
+    if (dlg.open) dlg.close();
   }
 
   btn.addEventListener('click', open);
+  dlg.querySelector('.site-search-close').addEventListener('click', close);
+  dlg.addEventListener('close', () => btn.focus());
+  // a click on the backdrop lands on the dialog element itself, outside its box
+  dlg.addEventListener('click', ev => {
+    if (ev.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) close();
+  });
   input.addEventListener('input', update);
-  overlay.addEventListener('click', ev => { if (ev.target === overlay) close(); });
   input.addEventListener('keydown', ev => {
     if (ev.key === 'ArrowDown' && results.length) { active = (active + 1) % results.length; render(); ev.preventDefault(); }
     else if (ev.key === 'ArrowUp' && results.length) { active = (active - 1 + results.length) % results.length; render(); ev.preventDefault(); }
     else if (ev.key === 'Enter' && results[active]) { window.location.href = results[active].href; }
-    else if (ev.key === 'Escape') { close(); }
   });
   document.addEventListener('keydown', ev => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)
       || (document.activeElement && document.activeElement.isContentEditable);
     if ((ev.key === 'k' && (ev.ctrlKey || ev.metaKey)) || (ev.key === '/' && !typing)) {
-      if (overlay.hidden) { ev.preventDefault(); open(); }
-    } else if (ev.key === 'Escape' && !overlay.hidden) {
-      close();
+      if (!dlg.open) { ev.preventDefault(); open(); }
     }
   });
 }
