@@ -517,7 +517,7 @@ def main():
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     write_csv(data)
     HUB.write_text(build_hub({"sp500-years-to-double": desc}), encoding="utf-8", newline="\n")
-    # The static referral line in the footer (see sync_referral.py), or --check fails the deploy.
+    # Keep the static referral code copies current (see sync_referral.py), or --check fails the deploy.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from sync_referral import apply_to
     for p in (PAGE, HUB):

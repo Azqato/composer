@@ -2299,15 +2299,6 @@ footer {
 
 .footer-links a:hover { color: var(--color-primary); }
 
-.footer-referral {
-  font-size: 0.75rem;
-  color: var(--color-secondary);
-  line-height: 1.6;
-  max-width: 560px;
-  margin: 0 auto 0.5rem;
-}
-.footer-referral a { color: inherit; text-decoration: underline; }
-
 .footer-legal {
   font-size: 0.75rem;
   color: var(--color-secondary);

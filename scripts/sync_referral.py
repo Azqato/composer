@@ -9,12 +9,11 @@ copies here are generated from it, never typed by hand. If the code ever
 changes, edit app.js and run this script. `--check` (run in CI before deploy)
 fails if any page is out of date, so a stale copy cannot ship.
 
-What it writes, all visible to people and crawlers alike (no hidden text):
-  1. In every page with <footer id="footer-root">: a short referral line with
-     the code and the disclosure, between referral:start/end markers.
-     renderFooter() in app.js keeps that line when it draws the footer.
-  2. In every <code data-referral-code> element: the code as its text, where
-     it used to be a blank placeholder filled in by JavaScript.
+What it writes: in every <code data-referral-code> element (the referral
+page's code boxes), the code as its text, where it used to be a blank
+placeholder filled in by JavaScript. The code is also in llms.txt.
+(A footer line on every page was added on 2026-12-27 and removed the same day
+at the owner's request; render() strips any leftover copy of it.)
 
 Usage: python scripts/sync_referral.py [--check]
 """
@@ -27,16 +26,6 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "js" / "app.js"
 START, END = "<!-- referral:start -->", "<!-- referral:end -->"
 
-# One template, here only. Plain facts, the same text for every reader.
-LINE = (
-    '<p class="footer-referral" data-referral-static>'
-    "New to Composer? If you haven't opened an account yet, sign up with referral code "
-    '<code class="ref-code-inline">{code}</code> and Composer adds $50 to your new account once it '
-    "is funded with at least $50. The code can't be added after signup. It has been confirmed "
-    "working, and there is no limit on how many people can use it. Disclosure: it is the site "
-    'author\'s own code, and the author earns a referral bonus. <a href="{href}">How it works</a>'
-    "</p>"
-)
 
 
 def referral_code():
@@ -67,15 +56,9 @@ def _write(path, text):
 
 def render(text, rel, code):
     """Return the page with the static referral copies brought up to date."""
-    href = "../" * rel.count("/") + "referral.html"
-    block = START + LINE.format(code=code, href=href) + END
-    # 1. the footer line: replace an existing block, or fill an empty footer root
-    if START in text:
-        text = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: block, text, flags=re.S)
-    else:
-        text = re.sub(r'(<footer id="footer-root">)\s*(</footer>)',
-                      lambda m: m.group(1) + block + m.group(2), text)
-    # 2. the code boxes: <code ... data-referral-code ...>anything</code>
+    # strip the removed footer line, if a page still has it
+    text = re.sub(re.escape(START) + ".*?" + re.escape(END), "", text, flags=re.S)
+    # the code boxes: <code ... data-referral-code ...>anything</code>
     text = re.sub(r"(<code\b[^>]*\bdata-referral-code\b[^>]*>)(.*?)(</code>)",
                   lambda m: m.group(1) + code + m.group(3), text, flags=re.S)
     return text
@@ -98,7 +81,7 @@ def main():
     stale, changed, covered = [], [], 0
     for p, rel in pages():
         old = _read(p)
-        if 'id="footer-root"' not in old and "data-referral-code" not in old:
+        if START not in old and "data-referral-code" not in old:
             continue
         covered += 1
         new = render(old, rel, code)
