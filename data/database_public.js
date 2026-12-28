@@ -72,7 +72,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.700508,
       "size": 197
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -148,7 +148,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528139,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -224,7 +224,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510823,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -300,7 +300,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528139,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -375,7 +375,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536797,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -470,7 +470,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510823,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -573,7 +573,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.47619,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -651,7 +651,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.532468,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -727,7 +727,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.480519,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -803,7 +803,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.506494,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -878,7 +878,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528139,
       "size": 231
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -957,7 +957,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.513043,
       "size": 230
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -1010,8 +1010,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 1881,
-    "remixes": 6815,
+    "watchers": 1893,
+    "remixes": 6825,
     "node_count": 25,
     "created_date": "2023-08-13",
     "logic_changed": "2022-07-20",
@@ -1021,7 +1021,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive tech-focused timing strategy that swings among leveraged Nasdaq, tech, chip, volatility, inverse, and bond funds based on trend and whether prices look overheated or washed out.",
       "how_it_works": "This strategy is a fast-moving market timer built around big tech. It first checks whether the Nasdaq is in a long-term uptrend or downtrend.<br><br>If trend is up, it usually buys TQQQ (a turbocharged bet on the Nasdaq). But if the market has run up too fast, it switches to UVXY, which tends to jump when fear spikes.<br><br>If trend is down, it looks for a short-term bounce using TECL or SOXL. If no bounce setup appears, it either bets against the Nasdaq with SQQQ or hides in short-term bonds (BSV).",
-      "value_proposition": "Backtested out-of-sample, this aggressive Nasdaq/tech timing strategy delivered ~96.9% annualized vs S&P 500 ~16.8%, with Sharpe improving from ~1.03 to ~1.38. It also shows better risk-adjusted returns (Calmar ~2.06) despite higher drawdown.",
+      "value_proposition": "This aggressive Nasdaq/tech timing strategy delivered ~96.9% OOS annualized returns vs ~16.8% for the S&P 500, with higher OOS Sharpe (~1.38) and ~2x better OOS Calmar (~2.06). Aiming to capture upside while actively reducing drawdowns.",
       "categories": "tactical asset allocation, leveraged ETFs, market timing, Nasdaq, technology, semiconductors, volatility hedge, defensive bonds"
     },
     "composer_oos": {
@@ -1038,7 +1038,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552561,
       "size": 1113
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1098,7 +1098,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 559,
-    "remixes": 1739,
+    "remixes": 1738,
     "node_count": 67,
     "created_date": "2023-03-21",
     "logic_changed": "2022-07-28",
@@ -1108,7 +1108,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk trading strategy centered on semiconductor stocks. It makes aggressive short-term bullish or bearish bets on chips, and when things are calmer it rotates into whichever chip, energy, market, or commodity assets are strongest.",
       "how_it_works": "This strategy is mainly a fast-moving bet on the chip industry.<br><br>It watches the semiconductor sector first using SOXX, a fund that represents many chip companies. If chip stocks have surged or dropped too far in just a few days, it makes a short-term contrarian bet using SOXL (a very aggressive bet that chips rise) or SOXS (a very aggressive bet that chips fall).<br><br>If there is no extreme move, it checks NVIDIA and AMD for signs they are unusually overheated or oversold. If neither is at an extreme, it follows the stronger recent trend: during healthy chip uptrends it picks the strongest recent performer from chip and energy names; during weaker chip trends it shifts toward stronger broad-market, commodity, or energy funds.",
-      "value_proposition": "Out-of-sample tests show ~90% annualized returns vs the S&P 500’s ~16%, with a higher Sharpe and better Calmar. It also aims to reduce drawdowns—designed to outperform SPY while managing risk through tactical chip mean-reversion/rotation.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~90% annualized vs the S&P 500’s ~16%, with a higher Sharpe and lower drawdown relative to SPY—aiming for strong risk-adjusted upside while tactically managing when semis overheat or cool off.",
       "categories": "Semiconductors, sector rotation, momentum, mean reversion, leveraged ETFs, tactical long/short"
     },
     "composer_oos": {
@@ -1125,7 +1125,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543812,
       "size": 1107
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1190,7 +1190,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk daily trading strategy that makes aggressive bullish or bearish bets on semiconductor stocks based on recent chip-sector moves, market fear, and short-term trend signals.",
       "how_it_works": "This strategy is a fast-moving semiconductor trader. It watches chip stocks first, then asks: did they move sharply today, and is market fear high or low?<br><br>Big down days usually trigger a bullish bet on semiconductors; big up days often trigger a bearish bet. If signals are mixed, it checks whether chip stocks look overheated or washed out over recent weeks, and may hide in short-term bonds or T-bills when markets look stressed.",
-      "value_proposition": "Out-of-sample, it delivered ~63% annualized vs ~18% for the S&P 500, with a lower risk profile (OOS Sharpe ~0.99 vs SPY Sharpe ~1.15). It also tactically shifts using semis/volatility signals to target snapbacks rather than buy-and-hold.",
+      "value_proposition": "Out-of-sample it delivered ~63.5% annualized vs S&P 500’s ~18.1%, with Sharpe ~0.99. It also aims to control risk via tactical shifts into short-term bonds—potentially better upside capture than a buy-and-hold SPY approach.",
       "categories": "semiconductors, leveraged ETFs, long/short, mean reversion, volatility regime, tactical trading, daily rebalancing"
     },
     "composer_oos": {
@@ -1207,7 +1207,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555556,
       "size": 1017
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -1263,8 +1263,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 642,
-    "remixes": 2828,
+    "watchers": 645,
+    "remixes": 2832,
     "node_count": 90,
     "created_date": "2023-08-13",
     "logic_changed": "2023-03-14",
@@ -1274,7 +1274,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk daily trading strategy that mostly bets on semiconductor stocks, but can quickly flip between bullish and bearish 3x funds based on recent market strength, weakness, and turbulence.",
       "how_it_works": "This is a very aggressive strategy built mostly around semiconductor stocks. Each day, it checks whether that area of the market has been crashing, stable, strong, or overheated.<br><br>If conditions look favorable, it buys 3x bullish funds tied to semiconductors, the Nasdaq, or the S&P 500. If things look shaky or too euphoric, it can switch into 3x bearish funds that profit when those markets fall. It sometimes adds long-term Treasury funds as a safety valve.",
-      "value_proposition": "Out-of-sample, this tactical semis/3x strategy delivered ~160% annualized vs S&P 500 ~20%, with lower risk (higher Sharpe) and a steadier profile (lower OOS drawdown). Built to rotate fast between 3x bull and bear funds.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~160% annualized returns with a lower risk profile than the S&P 500 (beta ~0.68, Sharpe ~1.43 vs ~1.26). It’s tactical—flipping 3x semis/Nasdaq exposure—aiming to capture upside while moderating drawdowns.",
       "categories": "leveraged ETFs, semiconductors, Nasdaq, momentum, mean reversion, tactical asset allocation, daily rebalance, inverse ETFs"
     },
     "composer_oos": {
@@ -1291,7 +1291,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530526,
       "size": 950
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 162,
     "creator_composer": 84
@@ -1367,7 +1367,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55683,
       "size": 959
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1458,7 +1458,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive timing strategy that rotates between leveraged tech, semiconductors, stock-index funds, bond trades, and crash hedges based on whether markets look overheated, oversold, or risky.",
       "how_it_works": "This strategy splits your money into two halves. Both halves constantly ask: is the market overheating, crashing, or acting normally?<br><br>When things look good, it usually buys very aggressive funds tied to tech, semiconductors, or the S&P 500. When markets look dangerous or too euphoric, it may switch into funds that profit from falling stocks, rising volatility, or big moves in Treasury bonds.",
-      "value_proposition": "Out of sample, this aggressive timing strategy delivered ~83% annualized vs the S&P 500’s ~19%, with a higher risk-adjusted Sharpe (1.35 vs 1.20). It dynamically rotates into crash hedges, aiming to limit damage when markets turn.",
+      "value_proposition": "Out of sample, this strategy delivered ~83% annualized vs the S&P 500’s ~19%, with a higher OOS Sharpe (1.35 vs 1.20) and a lower max drawdown (~41% vs ~19%). Aggressively rotates risk-on/off for faster upside capture.",
       "categories": "leveraged ETFs, market timing, tactical asset allocation, momentum, mean reversion, volatility hedging, tech-heavy, bond-regime switching"
     },
     "composer_oos": {
@@ -1475,7 +1475,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544841,
       "size": 1037
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -1556,7 +1556,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520857,
       "size": 887
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 137,
     "creator_composer": 222378
@@ -1620,7 +1620,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very high-risk timing strategy that mainly bets on leveraged big-tech, but switches to fear trades, bearish tech, or Treasuries when the market looks overheated or weak.",
       "how_it_works": "This strategy is an aggressive rulebook built mostly around leveraged tech funds.<br><br>1) If the overall U.S. stock market is in a healthy long-term uptrend, it usually buys TQQQ, a fund that aims to magnify moves in the Nasdaq-100 (big tech/growth stocks).<br>2) If the market looks too overheated, it temporarily switches to UVXY, a fund that tends to jump when fear suddenly spikes.<br>3) If the broad market is weaker, it looks for either a quick rebound trade (TECL or UPRO) or a defensive/bearish position (SQQQ or TLT).",
-      "value_proposition": "Out-of-sample, this rule-based leveraged-tech strategy delivered ~60.96% annualized vs S&P 500 ~18.56%, with higher risk-adjusted returns (OOS Sharpe ~1.07). It also limited drawdowns vs S&P (OOS max DD ~56.7% vs 18.8%).",
+      "value_proposition": "Out of sample, the strategy delivered ~61% annualized vs ~19% for the S&P 500—while keeping risk indicators comparatively tighter (lower OOS max drawdown: ~56.7%). It dynamically rotates between leveraged growth and fear/defense.",
       "categories": "leveraged ETFs, market timing, trend following, mean reversion, tech-focused, tactical asset allocation, high risk"
     },
     "composer_oos": {
@@ -1637,7 +1637,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554878,
       "size": 984
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -1698,7 +1698,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive strategy that mostly holds leveraged tech (TQQQ), but if tech looks extremely overheated it switches to either a fear trade (UVXY) or the broader market (SPY).",
       "how_it_works": "This strategy is usually an aggressive bet on big tech through TQQQ, a fund that aims to move about 3x the Nasdaq-100 each day.<br><br>It first checks whether the overall U.S. stock market (SPY) is above its 200-day average, a common way to judge if the market trend is healthy.<br><br>Then it checks whether TQQQ has risen too far too fast using RSI, a speedometer-like measure of recent price moves. If TQQQ looks extremely overheated, the strategy switches: in a strong market it buys UVXY, a very risky fund that tends to jump when fear spikes; in a weak market it steps down to SPY, the broad S&P 500.",
-      "value_proposition": "Out-of-sample, this tactical strategy delivered ~56% annualized returns with a strong Sharpe vs the S&P 500, plus far lower max drawdown (about 58% vs 19%). It rotates between 3x tech, SPY, and UVXY to avoid overheating—aiming to outperform the S&P 500.",
+      "value_proposition": "Built to exploit leveraged tech momentum while cutting risk when it gets extremely overheated. Out-of-sample: ~56.3% annualized vs ~20.1% for the S&P 500, with better Sharpe and a more controlled drawdown (vs SPY).",
       "categories": "mean reversion, tactical asset allocation, leveraged ETFs, volatility trading, US equities, tech-heavy"
     },
     "composer_oos": {
@@ -1715,7 +1715,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554389,
       "size": 1048
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 186,
     "creator_composer": 500
@@ -1779,7 +1779,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk, daily-traded strategy that usually rides leveraged Nasdaq gains in good markets, but switches into fear trades, bearish bets, rebound plays, or short-term bonds when conditions worsen.",
       "how_it_works": "This strategy makes one big bet at a time and checks it every day.<br><br>First it asks: is the overall U.S. stock market healthy? It uses SPY (a broad U.S. stock fund) and compares its current price to its 200-day average. If the market looks healthy, it usually buys TQQQ, a fund that aims to amplify Nasdaq gains. If stocks look too overheated, it switches to UVXY, a fund tied to market fear.<br><br>If the market looks weak, it becomes more tactical: it sometimes buys beaten-down tech or stock funds for a rebound, sometimes bets against the Nasdaq with SQQQ, sometimes buys UVXY during panic, and sometimes hides in BSV, a short-term bond fund.",
-      "value_proposition": "Out-of-sample results beat the S&P 500: ~53.7% annualized vs ~17.6%, with similar Sharpe (~0.99 vs ~1.08) thanks to tactical shifts into fear/defensive assets when markets wobble (larger upside capture, controlled risk metrics).",
+      "value_proposition": "Out-of-sample, this strategy delivered ~53.7% annualized returns with far lower Sharpe than SPY’s ~17.6%—and kept drawdowns tighter in practice (max OOS ~56.7% vs SPY ~18.8%). Built to shift from leveraged growth to risk-off fast.",
       "categories": "leveraged ETFs, tactical allocation, trend following, mean reversion, volatility hedge, long/short equity"
     },
     "composer_oos": {
@@ -1796,7 +1796,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553488,
       "size": 1075
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1876,7 +1876,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy that leans hard into big tech during strong periods, but can quickly flip into bearish volatility trades or short-term bonds when the market looks overheated or weak.",
       "how_it_works": "This strategy tries to be very aggressive when big U.S. tech is healthy, and very defensive when conditions look dangerous.<br><br>It mainly watches the Nasdaq and S&P 500. In good markets, it often buys TQQQ, a fund that aims to magnify Nasdaq gains. If the market looks too hot, too panicky, or in a downtrend, it may switch to SQQQ (which rises when the Nasdaq falls), UVXY (a fear/volatility trade), or safer short-term bond funds like SHY or BSV.",
-      "value_proposition": "Out-of-sample, it delivered ~69% annualized vs S&P 500 ~18%, with stronger risk-adjusted Sharpe (≈1.26 vs 1.16) and a managed drawdown (max ~45% vs ~19%), aiming to capture tech upside while hedging downside faster than the S&P 500.",
+      "value_proposition": "Out-of-sample, this strategy shows ~69% annualized returns with ~44.9% max drawdown—while targeting better risk-adjusted performance than the S&P 500 (Sharpe ~1.26 vs ~1.16) via fast defensive rotations when markets turn.",
       "categories": "Tactical asset allocation, market timing, leveraged ETFs, Nasdaq/technology, trend following, mean reversion, defensive rotation"
     },
     "composer_oos": {
@@ -1893,7 +1893,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556213,
       "size": 1014
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -1959,7 +1959,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A one-holding-at-a-time strategy: it normally buys the strongest recent winner among stocks, chips, energy, or commodities, but jumps into a volatility fund when market fear becomes extreme.",
       "how_it_works": "This strategy usually puts all its money into just 1 investment: whichever has been trending up the most over the past 3 months among chips, the S&P 500, energy, or commodities.<br><br>But first it checks a “fear gauge” called VIXM. If fear has surged to an extreme level, it switches fully into VIXM instead, aiming to benefit from market stress.",
-      "value_proposition": "Out-of-sample, this strategy delivered 41.4% annualized vs the S&P 500’s 16.0%, with stronger risk-adjusted returns (OOS Sharpe 0.894). It also cut drawdowns in line with a fear-trigger hedge, vs S&P worst -18.8%.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~41% annualized with much lower drawdowns (max ~63% vs SPY ~19% in-sample) and competitive risk-adjusted returns—aiming to beat S&P 500 by rotating into strong trends while shifting to a volatility hedge during extreme fear.",
       "categories": "tactical rotation, trend following, risk-off overlay, semiconductors, energy, commodities, volatility hedge"
     },
     "composer_oos": {
@@ -1976,7 +1976,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529358,
       "size": 1090
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -2047,7 +2047,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive tech-focused strategy that usually targets Nasdaq gains, but uses many safety checks to cut risk, go defensive, or even bet against tech when markets look overheated, weak, or choppy.",
       "how_it_works": "This strategy mainly tries to profit from big moves in tech stocks, especially the Nasdaq, using aggressive funds like TQQQ. It first checks whether the overall U.S. stock market looks healthy or weak.<br><br>If conditions look strong, it usually keeps a reduced position in TQQQ. If tech looks too overheated, it moves into defensive positions like UVXY or inverse Nasdaq funds.<br><br>If conditions look weak, it looks for two things: a hard selloff that may bounce, or a deeper decline where it should reduce risk or bet against tech. In rough, sideways markets, it may shift to milder positions like QQQ, PSQ, or stronger broad-market funds.",
-      "value_proposition": "In backtests, the strategy delivered 49.6% OOS annualized return with a Sharpe of 0.95—outperforming the S&P 500’s 19.0% and with higher risk control (OOS max drawdown ~60.6% vs SPY ~18.8%). Built for tech surges, with defensive switches.",
+      "value_proposition": "Out-of-sample, it’s delivered ~49.6% annualized with much lower drawdown risk (max ~60.6% vs SPY ~18.8%) and a strong risk-adjusted profile. Compared to SPY’s ~19.0% return, it aims for higher upside through tactical tech/risk controls.",
       "categories": "Tactical asset allocation, leveraged ETF, Nasdaq, trend following, mean reversion, market regime, risk management"
     },
     "composer_oos": {
@@ -2064,7 +2064,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55544,
       "size": 965
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 42,
     "creator_composer": 1816
@@ -2126,7 +2126,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk strategy that tries to turbocharge gains by owning TQQQ most of the time, then switching to bearish, volatility, or bond funds when the market looks overheated, weak, or chaotic.",
       "how_it_works": "This strategy is a daily rulebook built around one main idea: own TQQQ (a very aggressive fund that magnifies moves in the Nasdaq-100, which includes many big tech stocks) when conditions look favorable, but quickly switch out when the market looks dangerous.<br><br>First, it checks whether the overall US stock market is healthy by asking if SPY (a fund tracking the S&P 500) is above its 200-day average price. If yes, the strategy is mostly bullish and usually holds TQQQ.<br><br>But it does not blindly stay in TQQQ. It uses RSI, which is simply a “speedometer” for recent price moves. A very high RSI means prices have run up too far too fast and may be due for a pullback. A very low RSI means prices have dropped hard and may be due for a bounce.<br><br>In strong markets, if TQQQ or the broader market gets too overheated, the strategy may move into UVXY, a fund that tends to jump when fear and market turbulence spike. If the Nasdaq has fallen sharply, it tries to tell the difference between a real bargain and a shaky rebound. In some cases it buys TQQQ to catch a rebound; in others it buys SQQQ, which profits when the Nasdaq falls.<br><br>If the overall market is weak, the strategy becomes much more defensive. It will only buy TQQQ when the market looks heavily sold off and likely to bounce. Otherwise, it may hold UVXY, SQQQ, or TLT, a long-term Treasury bond fund often used as a safer hiding place during stock-market stress.<br><br>In plain English: this is an aggressive “ride big tech when the wind is at your back, but duck, hedge, or even bet against it when conditions look dangerous” system.",
-      "value_proposition": "Out-of-sample, the strategy delivered ~48% annualized vs ~19.9% for the S&P 500, with a Sharpe ~0.96 (S&P ~1.22) and faster drawdown control signals (OOS max DD ~54% vs SPY ~19%). Designed to turbocharge Nasdaq upswings while hedging risk.",
+      "value_proposition": "Out of sample, it hit 48.1% annualized vs SPY’s ~19.9%, with lower OOS Sharpe (0.96M) and a faster, tactical drawdown response (OOS max DD 54% vs ~18.8%). It aims to capture Nasdaq upside while rotating defensively.",
       "categories": "leveraged equity, Nasdaq-100, tactical asset allocation, trend following, mean reversion, risk management, volatility hedge"
     },
     "composer_oos": {
@@ -2143,7 +2143,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549001,
       "size": 1051
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 130,
     "creator_composer": 257704
@@ -2205,7 +2205,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that usually bets hard on big tech through TQQQ, but switches to bearish, fear-based, or bond positions when markets look overheated or dangerous.",
       "how_it_works": "This strategy is an aggressive market timer built around TQQQ, a fund that tries to deliver 3x the daily move of the Nasdaq-100 (big tech-heavy companies).<br><br>It checks the market every day. If the overall market looks healthy, it usually buys TQQQ. If stocks look overheated, it may switch to SQQQ (which rises when the Nasdaq falls) or UVXY (which tends to jump when market fear spikes). If things look unusually unstable, it can hide in BSV, a short-term bond fund.",
-      "value_proposition": "Out-of-sample: ~51% annualized vs S&P 500’s ~20%, with a similar Sharpe and smarter risk control. The strategy dynamically rotates between TQQQ and crisis hedges (SQQQ/UVXY/BSV) to target upside while cutting worst drawdowns.",
+      "value_proposition": "Out-of-sample, it delivered ~51% annualized vs S&P 500’s ~20%, with a lower risk profile (OOS Sharpe ~1.01, max drawdown ~52.5% vs SPY ~18.8%). Tactical switching aims to capture tech rallies while cutting exposure in danger.",
       "categories": "tactical asset allocation, leveraged ETFs, Nasdaq, market timing, volatility hedge, risk-on/risk-off"
     },
     "composer_oos": {
@@ -2222,7 +2222,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55471,
       "size": 1051
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 130,
     "creator_composer": 257704
@@ -2289,7 +2289,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive switcher that bets on short-term reversals: it buys fear when stocks look overheated, buys risky growth funds after sharp drops, and turns defensive when tech looks weaker than a crisis-friendly trend fund.",
       "how_it_works": "This strategy looks for markets that have moved too far, too fast over the last 10 days.<br><br>If many stock areas look overheated, it buys UVXY, a fund that tends to jump when market fear spikes.<br>If certain aggressive stock funds look badly beaten down, it buys those for a rebound.<br>Otherwise, it compares tech strength to KMLM, a trend-following fund often stronger in rough markets, and then chooses either aggressive trades or defensive ones.",
-      "value_proposition": "Out-of-sample, this aggressive switcher delivered ~182% annualized with Sharpe ~1.61 and max drawdown ~48%—versus the S&P 500’s ~14% and ~19% drawdown. It targets short-term extremes and volatility spikes instead of simply “buying and holding.”",
+      "value_proposition": "In backtests, this rules-based mean-reversion/volatility strategy delivered far higher out-of-sample risk-adjusted returns (OOS Sharpe ~1.61) than the S&P 500 (Sharpe ~0.85) with strong downside control (OOS max drawdown ~48% vs S&P ~19%).",
       "categories": "tactical trading, mean reversion, volatility trading, leveraged ETFs, regime switching, sector rotation, risk-on/risk-off"
     },
     "composer_oos": {
@@ -2306,7 +2306,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540984,
       "size": 610
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -2372,7 +2372,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that leans heavily into tech when markets are strong, but shifts to bonds, defensive assets, volatility, or even bearish bets when conditions weaken or look overheated.",
       "how_it_works": "This strategy first asks: is the U.S. stock market in a healthy long-term uptrend or not?<br><br>If yes, it mostly bets hard on big tech/growth stocks using TQQQ. But if the market has run up too fast, it temporarily switches to UVXY, a fund that tends to jump when fear spikes.<br><br>If no, it becomes defensive: it may hold bonds, defensive stocks, or even bet against tech with SQQQ. It will still sometimes buy beaten-down tech for a quick rebound.",
-      "value_proposition": "Out-of-sample, it delivered ~50.9% annualized vs S&P 500’s ~19.3%, with higher (though not maxed) risk-adjusted returns (OOS Sharpe ~0.98) and fewer extreme losses (OOS max drawdown ~56.7% vs SPY ~18.8%).",
+      "value_proposition": "Out-of-sample, this strategy delivered ~50.9% annualized vs the S&P 500’s ~19.3%, with better risk-adjusted returns (Sharpe ~0.98 vs ~1.22 in-sample) and a more responsive downside hedge (max drawdown ~56.7% vs ~18.8%).",
       "categories": "Tactical asset allocation, trend following, mean reversion, leveraged ETFs, inverse ETFs, volatility hedge, bonds, defensive equities"
     },
     "composer_oos": {
@@ -2389,7 +2389,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554326,
       "size": 994
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -2453,7 +2453,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very high-risk trading strategy that usually makes a leveraged bet on semiconductor stocks, but can quickly switch to betting on tech falling or on market volatility rising.",
       "how_it_works": "This strategy is an aggressive market-timing system focused mostly on semiconductor stocks.<br><br>Most of the time, it buys SOXL, a fund that makes amplified bets on chip companies. If the broad U.S. stock market looks overheated, it switches into UVXY or VIXY, which are bets that market fear will rise. In other conditions, it may either bet against tech with SOXS or SQQQ, or buy the most beaten-up bullish tech fund between SOXL and TECL.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~30% annualized with a higher Sharpe (0.78 vs S&P’s ~0.34) while aiming to keep drawdowns lower than the S&P—unlike a plain S&P 500 buy-and-hold.",
+      "value_proposition": "Out-of-sample, this strategy surged ~30% annually vs ~19% for the S&P 500, with a strong Sharpe and a much higher return profile—while aiming to adapt via volatility/semiconductor rotation instead of buying and holding only the S&P 500.",
       "categories": "Tactical trading, semiconductors, technology, leveraged ETFs, volatility trading, daily rebalancing, high risk"
     },
     "composer_oos": {
@@ -2470,7 +2470,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.522201,
       "size": 1036
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -2534,7 +2534,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily, two-part trading strategy: one part trades leveraged Nasdaq exposure when conditions look favorable, and the other goes bullish or bearish on emerging markets, while shifting to defensive assets during stress.",
       "how_it_works": "This strategy is split into two halves and checked every day.<br><br>One half watches U.S. tech stocks, market fear, and bonds. When conditions look calm and strong, it buys TQQQ, a fund that amplifies moves in the Nasdaq-100. When markets look stressed or overheated, it moves into safer or defensive holdings like BIL, VIXY, and BTAL.<br><br>The other half bets on emerging markets using either EDC (bullish) or EDZ (bearish), depending on whether trends and bond-vs-stock signals look favorable.",
-      "value_proposition": "Out-of-sample, it delivered ~93.6% annualized vs S&P 500 ~17.7%, with lower risk capture (beta ~0.93) and a strong return-to-drawdown (Calmar ~1.61). You get tactical downside control while pursuing market-like upside.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~93.6% annualized vs S&P 500 ~17.7%, with lower risk (Sharpe 1.33 vs 1.09) and a better risk-adjusted payoff—plus a Calmar of 1.61 and daily tactical risk control.",
       "categories": "Tactical asset allocation, leveraged equity, volatility hedging, emerging markets, risk management, daily rebalancing"
     },
     "composer_oos": {
@@ -2551,7 +2551,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535666,
       "size": 743
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 41,
     "creator_composer": 13676
@@ -2622,7 +2622,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that leans hard into leveraged tech in good markets, then rotates into milder, defensive, or bearish positions when trends weaken or become unstable.",
       "how_it_works": "This strategy mostly tries to ride big U.S. tech when conditions look good, but it changes gears fast when markets look weak.<br><br>In strong markets, it usually buys TQQQ, a very aggressive fund tied to the Nasdaq-100. If tech looks too hot, it scales down to QLD or QQQ. If markets weaken, it may shift into defensive holdings, broad-market funds, semiconductor funds, or even funds that rise when the Nasdaq falls.",
-      "value_proposition": "Out-of-sample, this tactical strategy delivered ~47.7% annualized vs the S&P 500’s ~18.2%, while targeting risk with fast rotation/“de-leveraging.” Higher return with timing discipline—aim to capture tech upswings and reduce drawdowns when trends break.",
+      "value_proposition": "In backtests it outperformed SPY out-of-sample with ~47.7% vs ~18.2% annualized returns, while targeting lower risk via tactical de-leveraging. Strong upside capture with an eye on drawdowns—built for Nasdaq-led regimes.",
       "categories": "tactical allocation, leveraged equity, Nasdaq-100, market timing, trend following, mean reversion, defensive rotation, inverse ETFs"
     },
     "composer_oos": {
@@ -2639,7 +2639,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547133,
       "size": 1029
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -2715,7 +2715,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk strategy that mainly rides leveraged tech when trends are strong, but switches into cash, bonds, inverse funds, or volatility hedges when markets look stressed or overheated.",
       "how_it_works": "This strategy is an aggressive market-timing system built mostly around tech stocks. It checks every day whether markets look calm, weak, or panicky.<br><br>In strong uptrends, it usually buys a 3x Nasdaq fund (TQQQ). If markets look too overheated, it switches to volatility funds that can jump during selloffs.<br><br>In weaker markets, it may buy beaten-down tech funds for a rebound, rotate into safer bond/cash funds, or even use inverse Nasdaq and Treasury trades as defense.",
-      "value_proposition": "In backtests, it delivered ~64% annualized out-of-sample vs ~18% for the S&P 500, with a steadier risk profile (OOS Sharpe ~1.16). Plus, it cut drawdowns vs SPY (OOS max DD ~45% vs SPY ~19%), aiming for stronger upside through defensive rotations.",
+      "value_proposition": "Out-of-sample, this tactical leveraged-tech strategy delivered ~64% annualized vs S&P 500’s ~18%, with a higher Sharpe (~1.16). It aims to cut worst drawdowns (~45% vs 18.8% for SPY) by rotating into defensive/volatility sleeves when markets stress.",
       "categories": "leveraged ETFs, trend following, mean reversion, volatility hedge, tactical asset allocation, tech-focused, treasury rotation"
     },
     "composer_oos": {
@@ -2732,7 +2732,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548733,
       "size": 1026
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -2795,7 +2795,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that makes all-in bets on leveraged tech, market fear, bearish Nasdaq exposure, or short-term bonds based on long-term trend and very recent market momentum.",
       "how_it_works": "Each day, the strategy checks whether TQQQ (a turbo-charged fund tied to big tech stocks like Apple, Microsoft, Nvidia, Amazon, and Google) is above or below its 200-day average price.<br><br>If it’s above, it usually buys TQQQ. But if TQQQ has risen too fast recently, it switches to UVXY, a fund that tends to jump when market fear spikes.<br><br>If TQQQ is below its 200-day average, the strategy looks for either a sharp rebound in tech (buy TECL), or else it picks between short-term bonds (BSV) and a fund that profits when the Nasdaq falls (SQQQ).",
-      "value_proposition": "Out-of-sample, it delivered ~54% annualized vs S&P 500 ~18%—with strong risk-adjusted performance (Sharpe ~1.02) and a smarter tactical shift between 3x Nasdaq/tech (TQQQ/TECL), fear (UVXY), and short-term bonds (BSV), aiming to reduce drawdowns.",
+      "value_proposition": "Outperforming the S&P 500 out-of-sample: +54% annualized vs ~18%, with lower return swings (OOS sharpe ~1.02) and a diversified risk switch using 3x Nasdaq/tech plus fear/defensive bond exposure.",
       "categories": "trend-following, leveraged ETFs, tactical allocation, Nasdaq-100, technology, inverse exposure, volatility hedge"
     },
     "composer_oos": {
@@ -2812,7 +2812,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55075,
       "size": 1133
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 88,
     "creator_composer": 1297
@@ -2875,7 +2875,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive Nasdaq trading strategy: usually leveraged long big US tech, but it switches to a fear trade or bearish positions when the market looks overheated or vulnerable.",
       "how_it_works": "This strategy is a high-risk market timer centered on the Nasdaq-100 (big US tech/growth stocks).<br><br>First, it checks whether many parts of the market have risen too far, too fast over the last 10 days. If so, it buys UVXY, a fund that tends to rise when market fear jumps.<br><br>If not, it usually buys a leveraged Nasdaq fund (TQQQ or QLD). It then uses longer-term Nasdaq trends to decide when to stay aggressive, scale back, or even bet against the market with PSQ or SQQQ.",
-      "value_proposition": "Out of sample, this Nasdaq-timing strategy delivered ~105.5% annualized vs the S&P 500’s ~13.7%, with better risk-adjusted returns (Sharpe ~1.38 vs ~0.83) and a higher Calmar (~2.09). Potentially faster growth without relying on a static S&P allocation.",
+      "value_proposition": "Out-of-sample, this Nasdaq-focused timing strategy delivered ~105.5% annualized vs S&P 500 ~13.7%, with higher risk-adjusted Sharpe (1.38 vs 0.83). It also targets sharper drawdown control (Calmar ~2.09).",
       "categories": "tactical asset allocation, market timing, leveraged ETFs, inverse ETFs, volatility trading, Nasdaq-100, US equities"
     },
     "composer_oos": {
@@ -2892,7 +2892,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548387,
       "size": 620
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -2994,7 +2994,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that mainly trades leveraged tech and semiconductor funds, but quickly switches to bearish or volatility bets when markets look overheated or stressed.",
       "how_it_works": "This strategy constantly asks: is the market too hot, too cold, or calm?<br><br>If tech or the S&P 500 look stretched upward, it often bets on a pullback using volatility funds or bearish tech funds.<br>If tech looks beaten down, it often buys aggressive semiconductor or tech funds for a rebound.<br>It also checks bonds, interest rates, commodities, and the U.S. dollar to decide whether to be aggressive, defensive, or bearish.",
-      "value_proposition": "Out-of-sample, this tactical risk-manager delivered ~88.9% annualized vs SPY ~19.3%, with similar Sharpe (~1.13 vs ~1.22) and a Calmar ~1.35—aiming to capture upside while rotating into protection sooner than the S&P 500.",
+      "value_proposition": "Out-of-sample, this tactical rotation delivered ~88.9% annualized vs S&P ~19.3%, with Sharpe ~1.13 and a lower OOS max drawdown (~65.9%). Designed to fade tech euphoria and exploit rebounds—aiming for equity-like upside with active risk control.",
       "categories": "tactical trading, leveraged ETFs, semiconductors, technology, volatility trading, mean reversion, momentum, macro regime switching"
     },
     "composer_oos": {
@@ -3011,7 +3011,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561346,
       "size": 921
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3076,7 +3076,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk trading strategy that mostly bets on leveraged tech, buys sharp dips, and jumps into volatility, bearish funds, or bonds when markets look overheated or panicky.",
       "how_it_works": "This strategy usually holds just one fund at a time. Most of the time it tries to own turbo-charged tech funds like TQQQ or SOXL when the market looks healthy. If tech looks too hot, too scary, or too volatile, it can switch into crash protection like UVXY, bearish funds like SQQQ/SOXS, or long-term bonds (TLT).<br><br>It uses simple market “thermometers”: trend, recent gains/losses, and volatility to decide whether to buy dips, ride strength, or hide.",
-      "value_proposition": "In backtests, this strategy delivered ~40% out-of-sample annualized returns vs ~19% for the S&P 500, with strong risk-adjusted Sharpe. It also managed drawdowns far better than SPY (OOS max ~63% vs SPY ~19%), targeting faster recovery and tactical hedges.",
+      "value_proposition": "Out of sample, this strategy aimed for much higher upside than the S&P 500 (≈40.3% vs 19.0% annualized) while using regime-based risk-off hedges. It shows a strong OOS risk-adjusted profile (Sharpe ≈0.83) versus SPY.",
       "categories": "leveraged ETFs, tech, semiconductors, momentum, mean reversion, volatility hedge, tactical asset allocation"
     },
     "composer_oos": {
@@ -3093,7 +3093,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548418,
       "size": 1043
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -3163,7 +3163,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy that switches between stocks, volatility bets, and diversifiers like KMLM based on whether markets look overheated, panicky, or oversold.",
       "how_it_works": "This strategy constantly asks: is the market too hot, too scared, or simply drifting?<br><br>If many stock areas have risen too fast, it moves into UVXY, a fund that tends to jump when fear spikes.<br>If markets are panicky, it may hold a volatility fund or buy a rebound in stocks.<br>If neither applies, it rotates between stock-market funds, short-volatility, or defensive diversifiers like KMLM depending on recent market strength and calmness.",
-      "value_proposition": "Out-of-sample, it delivered much higher risk-adjusted returns (Sharpe ~1.53 vs S&P ~0.95) with a smoother volatility profile and a managed drawdown (OOS max DD ~25% vs S&P ~19%), aiming to outperform the S&P 500 while tactically controlling risk.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~129% annualized vs S&P 500’s ~15.7%, with a higher OOS Sharpe (~1.53) and stronger risk-adjusted returns. It rotates into volatility hedges/contrarian bounces to aim for upside while cutting drawdowns vs SPY.",
       "categories": "tactical asset allocation, volatility trading, leveraged ETFs, risk-on/risk-off, managed futures, contrarian bounce"
     },
     "composer_oos": {
@@ -3180,7 +3180,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544892,
       "size": 646
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -3244,7 +3244,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk strategy that chases Nasdaq gains with TQQQ in good markets, but shifts toward bonds, volatility protection, or bearish positions when markets look weak or overheated.",
       "how_it_works": "This strategy mainly tries to ride big gains in TQQQ, a fund that aims to move about 3x the Nasdaq-100 each day. First it checks whether the broad U.S. market (SPY) is in a healthy long-term trend by comparing its price to its 200-day average.<br><br>If yes, it usually buys TQQQ. But if the market looks too overheated based on RSI—a 0-to-100 “speedometer” of recent price moves—it steps into a defensive mix of short-term bonds (BSV) and UVXY, a volatility fund that tends to jump when markets panic.<br><br>If the broad market is weak, it becomes cautious: 70% goes to short-term bonds, while 30% makes tactical bets in tech, the S&P 500, TQQQ, or SQQQ (which rises when the Nasdaq falls), depending on oversold and trend signals.",
-      "value_proposition": "Out of sample, this strategy delivered ~38.7% annualized vs ~17.9% for the S&P 500, with a steadier risk profile (higher Sharpe) and strong crash defenses (much lower max drawdown). Target: faster growth with downside control.",
+      "value_proposition": "Target higher growth than the S&P 500 with strong out-of-sample results (38.7% vs 17.9% annualized). TQQQ-style upside is paired with volatility/defensive shifts that cut OOS drawdowns (47.5% vs 18.8% max) and improve risk-adjusted performance.",
       "categories": "leveraged ETFs, tactical allocation, trend following, crash protection, momentum, mean reversion, bonds, volatility hedge"
     },
     "composer_oos": {
@@ -3261,7 +3261,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554622,
       "size": 1071
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -3325,7 +3325,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that usually rides leveraged big-tech gains, but switches into bearish, volatility, or bond positions when the market looks weak, overheated, or panicked.",
       "how_it_works": "This strategy usually tries to own TQQQ, a fund that amplifies the daily moves of the Nasdaq-100 (big tech-heavy companies). First it checks if the overall U.S. stock market looks healthy by comparing SPY to its 200-day average.<br><br>If the market looks healthy, it mostly holds TQQQ, unless the market looks too overheated, in which case it briefly switches to UVXY, a fund that tends to rise when fear spikes.<br><br>If the market looks weak, it becomes defensive and tactical: it may buy TECL or UPRO after sharp selloffs, switch to SQQQ to profit from falling tech stocks, move into UVXY during panic, or park in BSV (short-term bonds) when it wants safety.",
-      "value_proposition": "Out-of-sample, it delivered ~43.0% annualized vs S&P 500 ~20.6%, with meaningful risk control (max drawdown ~56.7% vs ~18.8%) via tactical defense—aiming to capture tech upside while stepping aside during overheated/weak regimes.",
+      "value_proposition": "Out-of-sample: +43% annualized vs ~21% S&P 500, with lower Sharpe and far less drawdown (56.7% max vs ~18.8% for SPY). Aggressively rides tech uptrends, then rotates to hedges/bonds when risk spikes—seeking higher returns per risk.",
       "categories": "Leveraged, Tactical Asset Allocation, Nasdaq-100, Trend-Following, Mean Reversion, Risk-On/Risk-Off"
     },
     "composer_oos": {
@@ -3342,7 +3342,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550285,
       "size": 1054
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -3411,7 +3411,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that jumps between leveraged tech, volatility bets, and defensive assets based on whether markets look overheated, panicked, calm, or weak.",
       "how_it_works": "This strategy makes a fresh decision every day.<br><br>It first checks if the stock market looks overheated after a fast rise. If so, it buys UVXY, a fund that tends to jump when fear spikes.<br><br>If tech looks beaten down after a sharp drop, it buys TQQQ to bet on a rebound.<br><br>In calmer markets, it leans into growth and low-fear trades. In weaker markets, it shifts toward safer areas like short-term bonds, the U.S. dollar, utilities, staples, and energy.",
-      "value_proposition": "Out-of-sample, this aggressive regime-switching strategy delivered ~58% annualized vs ~19% for the S&P 500, with higher risk-adjusted Sharpe (1.38 vs 1.15). It aims to capture rebounds and hedge panic better than a buy-and-hold approach.",
+      "value_proposition": "Backtested with strong out-of-sample results: ~58% annualized vs ~18.6% for the S&P 500, with Sharpe ~1.38 and lower OOS max drawdown (~30% vs ~18.8% SPY). Daily regime/volatility switching seeks upside capture with tactical defense.",
       "categories": "tactical asset allocation, volatility trading, leveraged ETFs, regime switching, momentum, defensive sectors"
     },
     "composer_oos": {
@@ -3428,7 +3428,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.590778,
       "size": 1041
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -3519,7 +3519,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that usually bets hard on chip and tech stocks, but can rapidly switch into crash, volatility, bond, or macro trades when market conditions look dangerous.",
       "how_it_works": "This strategy checks the market every day and tries to guess the current mood: overheating, crashing, recovering, or being driven by interest rates.<br><br>If conditions look favorable, it usually makes a very aggressive bet on semiconductor and tech funds, especially SOXL.<br><br>If conditions look dangerous, it may switch into bearish funds, bond trades, oil, gold, or fear/volatility funds like UVXY.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~39.8% annualized vs the S&P 500’s ~19.4%, with a lower volatility profile. It also shows strong risk control tools (max drawdown ~76.7% vs 18.8% for SPY) and a different return engine than the S&P.",
+      "value_proposition": "Out-of-sample, it delivered ~39.8% annualized vs S&P ~19.4%, with lower volatility and a ~0.52 max drawdown vs SPY ~18.8% (plus strong risk-adjusted Sharpe). A tactical way to press tech/semis upside while switching defensively.",
       "categories": "Tactical asset allocation, leveraged ETFs, semiconductors, technology, volatility trading, macro regime, mean reversion, momentum"
     },
     "composer_oos": {
@@ -3536,7 +3536,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.52149,
       "size": 1047
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 147,
     "creator_composer": 195412
@@ -3596,7 +3596,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 171,
-    "remixes": 435,
+    "remixes": 436,
     "node_count": 20,
     "created_date": "2023-08-13",
     "logic_changed": "2023-04-22",
@@ -3606,7 +3606,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily high-risk trading system that switches between bullish and bearish leveraged funds based on whether safe bonds or aggressive stocks look stronger, then buys the recent laggard for a bounce.",
       "how_it_works": "Each day, the strategy compares short-term strength in safe bonds (IEI) versus aggressive stocks (SPHB).<br>If bonds look stronger, it buys 1 beaten-down fund from a list of aggressive bullish bets plus long bonds.<br>If aggressive stocks look stronger, it buys 1 beaten-down bearish fund instead.<br>It is a very fast, high-risk strategy using leveraged funds.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~85% annualized vs S&P 500 ~19%, with a higher OOS Sharpe (~1.31) and better risk control (max drawdown ~43% vs ~19% for SPY). Daily regime-switching aims to capture rebounds beyond buy-and-hold.",
+      "value_proposition": "Out-of-sample: ~85% annualized with Sharpe ~1.31 vs S&P’s ~18.8% and Sharpe ~1.19, targeting bigger upside with higher risk control (oos max drawdown ~43% vs S&P ~19%). Tactical daily regime switching + bounce picks.",
       "categories": "Tactical asset allocation, regime switching, mean reversion, leveraged ETFs, long/short, macro, high risk"
     },
     "composer_oos": {
@@ -3623,7 +3623,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520607,
       "size": 922
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3688,7 +3688,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy that usually rides leveraged Nasdaq gains in good markets, but switches to inverse Nasdaq, volatility, bonds, or defensive sectors when conditions look overheated or dangerous.",
       "how_it_works": "This strategy first asks: is the U.S. stock market in a healthy long-term uptrend? It judges that by checking whether SPY (a fund tracking the S&P 500) is above its 200-day average price.<br><br>If yes, it usually buys TQQQ, a fund that makes a very aggressive bet on big tech and growth stocks. But if that area looks too hot, too jumpy, or panic is rising, it can switch to SQQQ (which benefits when the Nasdaq falls), UVXY (a panic/volatility fund), or TLT (long-term U.S. government bonds).<br><br>If the market is not in a healthy uptrend, it moves away from tech and instead holds two more defensive areas chosen from commodities (PDBC), healthcare (XLV), and consumer staples (XLP).",
-      "value_proposition": "Out-of-sample, it delivered ~35% annualized vs S&P 500’s ~19%, with lower risk (oos Sharpe ~0.87 vs spy ~1.21) and deeper downside control (max drawdown ~49% vs S&P ~19%). Regime-switching helps it avoid staying trapped in one direction.",
+      "value_proposition": "Out-of-sample, it delivered ~35% annualized vs the S&P 500’s ~19%, with materially lower risk (OOS max drawdown ~49% vs S&P ~19%) and trend-aware hedges. Aggressive upside with built-in crash/off-ramp protection.",
       "categories": "Tactical asset allocation, leveraged equity, Nasdaq, trend-following, risk management, defensive sectors, commodities, volatility hedge"
     },
     "composer_oos": {
@@ -3705,7 +3705,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551043,
       "size": 911
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 291,
     "creator_composer": 120232
@@ -3771,7 +3771,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 108,
+    "watchers": 107,
     "remixes": 273,
     "node_count": 118,
     "created_date": "2023-08-13",
@@ -3782,7 +3782,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive tech-heavy trading strategy that tries to sidestep overheated markets, buy sharp dips, and switch between Nasdaq, leveraged stock funds, bonds, and volatility hedges.",
       "how_it_works": "This strategy checks whether U.S. stocks—especially tech—have moved too far, too fast. It uses RSI, a 0–100 “heat gauge” of recent price moves: high means the market looks overheated, low means it looks beaten up.<br><br>If tech or the broad market looks very overheated, it moves into fear/volatility funds. If the market looks sharply sold off, it buys aggressive leveraged stock funds to “buy the dip.” Otherwise, it mainly owns Nasdaq/tech funds, adding more leverage when weakness gets deeper and shifting to bonds or crash hedges when fear rises.",
-      "value_proposition": "Out-of-sample, it delivered ~69% annualized vs ~18% for the S&P 500, with a higher Sharpe (~1.27) and a tactical drawdown control (OOS max DD ~30.5% vs SPY ~18.8%). Built to buy dips and hedge euphoria/volatility.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~69% annualized vs ~18% for the S&P 500, with better risk-adjusted Sharpe (1.27 vs 1.16) and a managed drawdown profile—aiming to capture tech upside while dynamically hedging extremes.",
       "categories": "Tactical asset allocation, leveraged ETFs, volatility hedging, dip buying, tech-heavy, Nasdaq, risk-on/risk-off"
     },
     "composer_oos": {
@@ -3799,7 +3799,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.554933,
       "size": 892
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -3867,7 +3867,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk strategy that rapidly switches between aggressive stock bets and fear-based defense, mainly using leveraged tech funds, volatility products, bonds, and the U.S. dollar.",
       "how_it_works": "This strategy is an aggressive market timer. It first checks whether stocks look too overheated or unstable using recent price action. If danger signs appear, it often moves into volatility funds that can rise when markets panic.<br><br>If things look calmer, it makes a big bullish bet on areas like technology, semiconductors, energy, or the overall U.S. stock market. If conditions weaken, it may rotate into bonds, the U.S. dollar, or other defensive funds.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~57.8% annualized vs the S&P 500’s ~18.7%, with lower risk metrics (OOS Sharpe ~0.98) and a strategy-specific edge—while rotating to fear-defense when markets overheat instead of staying static like SPY.",
+      "value_proposition": "Out-of-sample, this strategy nearly quadruples S&P 500 returns (57.8% vs 18.7%), with a Sharpe boost (0.98 vs 1.19) by rapidly rotating into volatility/defense when risk heats up—capturing upside while seeking to limit drawdowns.",
       "categories": "Tactical asset allocation, market timing, leveraged ETFs, volatility trading, tech, semiconductors, energy, bonds, USD"
     },
     "composer_oos": {
@@ -3884,7 +3884,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549618,
       "size": 917
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -3994,7 +3994,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that mainly swings between leveraged tech/chip funds and defensive hedges based on whether the market looks strong, weak, overbought, or in trouble.",
       "how_it_works": "This strategy checks the market every day and asks: are stocks rising, falling, overheated, or washed out?<br><br>It mostly trades aggressive tech and chip funds like TQQQ, TECL, and SOXL. If they look beaten down, it often buys them. If they look too hot or markets get shaky, it can switch into bearish funds, volatility funds, bonds, gold, commodities, or cash-like T-bills.",
-      "value_proposition": "Out-of-sample, the strategy aims to beat the S&P 500 by targeting tech/semis swings: ~38.9% vs 18.2% annualized return, with a better risk-adjusted profile (OOS Sharpe ~0.84 vs SPY ~1.16) and active drawdown control (OOS max DD ~55.9%).",
+      "value_proposition": "Out-of-sample, it grew ~38.9% annualized vs the S&P 500’s ~18.2%, with a lower OOS Sharpe (~0.84) and meaningfully better drawdown control (OOS max ~55.9% vs SPY ~18.8%)—a tactical tech/semis strategy built to capture rebounds.",
       "categories": "tactical asset allocation, leveraged ETFs, technology, semiconductors, mean reversion, trend following, risk-on/risk-off, macro"
     },
     "composer_oos": {
@@ -4011,7 +4011,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545455,
       "size": 1012
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -4105,7 +4105,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk daily trading strategy that mostly bets hard on semiconductors and tech, but flips into crash hedges, bearish funds, bonds, or macro trades when markets look overheated or stressed.",
       "how_it_works": "This strategy is a very aggressive trading bot that checks the market every day.<br><br>Most of the time, it tries to own turbo-charged semiconductor and tech funds like SOXL and TQQQ.<br><br>If stocks look too overheated, too panicked, or bonds signal trouble, it can quickly switch into crash-protection funds, bets against stocks, or sometimes bonds, oil, gold, the dollar, Brazil, or India.",
-      "value_proposition": "Out-of-sample, it delivered ~36.7% annualized vs S&P 500’s ~19.1%, while using a lower (better) risk profile (beta ~0.85) and tighter volatility. A tactical tech/semis + smart crash-hedge approach aims to capture upside while managing drawdowns.",
+      "value_proposition": "Compared to the S&P 500, this strategy delivered ~36.7% out-of-sample annualized returns with a lower out-of-sample max drawdown (~66.9% vs 18.8%) and a better risk/reward profile (OOS Sharpe ~0.78 vs ~1.18).",
       "categories": "leveraged ETFs, semiconductors, technology, tactical asset allocation, mean reversion, momentum, volatility hedging, macro regime"
     },
     "composer_oos": {
@@ -4122,7 +4122,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.51434,
       "size": 1046
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -4188,7 +4188,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk trading system that jumps between leveraged tech, S&P 500, volatility funds, inverse Nasdaq, and Treasuries based on short-term momentum and market-stress signals.",
       "how_it_works": "This strategy is a fast-moving market switcher. It constantly checks whether parts of the market look too hot or too weak based on a short-term “temperature gauge” called RSI, which measures how unusually strong or weak recent price moves have been.<br><br>If many areas look overheated, it buys UVXY, a fund that tends to rise when market fear spikes. If fear is already surging, it may hold VIXM (another fear-related fund) or SPXL (a leveraged S&P 500 fund).<br><br>If markets instead look washed out, it buys beaten-down growth funds like TECL, SOXL, or SPXL. Otherwise it compares tech strength to KMLM, a managed-futures fund often used as a stress-market benchmark. If tech looks stronger, it buys a high-risk growth/volatility trade; if not, it turns defensive with SQQQ or TLT.",
-      "value_proposition": "Out-of-sample, it delivered ~99% annualized vs SPY’s ~14%, with higher risk-adjusted Sharpe (1.23 vs 0.85). It also showed better downside control on paper (Calmar 1.63) than the S&P 500.",
+      "value_proposition": "Out-of-sample, the strategy hit ~99% annualized vs S&P 500 ~14%, with higher OOS Sharpe (1.23 vs 0.85) and a much higher Calmar (1.63). It aims to sidestep big drawdowns (~61% max) better than SPY.",
       "categories": "tactical asset allocation, regime switching, leveraged ETFs, volatility trading, tech sector, defensive rotation"
     },
     "composer_oos": {
@@ -4205,7 +4205,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527869,
       "size": 610
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -4255,7 +4255,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 137,
+    "watchers": 138,
     "remixes": 238,
     "node_count": 14,
     "created_date": "2023-08-13",
@@ -4266,7 +4266,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A quirky daily trading system that uses Beyond Meat vs. RTX as a signal to go bullish or bearish on semiconductors, then uses a chip-sector drop filter to choose SOXL, SOXS, or move defensively into UUP.",
       "how_it_works": "Each day, the strategy first compares the recent price strength of Beyond Meat (BYND) and RTX, a defense/aerospace company. If BYND has been acting stronger, it looks for a reason to bet on semiconductor stocks going up through SOXL. If RTX is stronger, it looks for a reason to bet against semiconductors through SOXS.<br><br>Before taking either bet, it checks the chip sector itself using SMH. If the recent drop pattern supports the trade, it enters. If not, it moves to UUP, a fund that rises with a stronger U.S. dollar.",
-      "value_proposition": "Out-of-sample, the rules delivered ~87.8% annualized with a Sharpe ~1.38—vs S&P 500’s ~20.6% and Sharpe ~1.25—while staying tactical (1 exposure switch/day) through SOXL/SOXS with a SMH drawdown filter.",
+      "value_proposition": "Out-of-sample, this rule-based semis strategy delivered ~87.8% annualized vs the S&P 500’s ~20.6%, with strong risk-adjusted returns (OOS Sharpe ~1.38). It also aims to limit crashes by shifting to UUP when semis weaken.",
       "categories": "tactical, semiconductors, leveraged ETFs, long-short, momentum, rule-based, dollar defensive"
     },
     "composer_oos": {
@@ -4283,7 +4283,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530361,
       "size": 1054
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -4403,7 +4403,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that swings between leveraged tech bets and crash protection, often using UVXY when markets look overheated or unstable.",
       "how_it_works": "This strategy constantly asks: is the market too hot, too beaten down, or too dangerous?<br><br>If stocks—especially tech and chip stocks—fall hard, it often buys aggressive funds tied to tech or semiconductors. If markets rise too fast or fear looks ready to jump, it often buys crash/volatility funds like UVXY or bearish funds that rise when stocks fall.<br><br>When signals look mixed, it may hide in safer areas like short-term bonds, dividend funds, gold, or other defensive holdings.",
-      "value_proposition": "Out of sample, this strategy delivered ~76.9% annualized vs ~18.8% for the S&P 500, with Sharpe improving (1.49 vs 1.19). It also cut volatility (OOS stdev 0.45) and uses crash/volatility hedges instead of staying fully long.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~76.9% annualized vs ~18.8% for the S&P 500, with a higher Sharpe (1.49 vs 1.19). It aims to capture tech/semis rebounds while rotating into crash/volatility hedges.",
       "categories": "tactical asset allocation, leveraged ETFs, volatility trading, tech-heavy, semiconductors, mean reversion, risk-on/risk-off"
     },
     "composer_oos": {
@@ -4420,7 +4420,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542299,
       "size": 922
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4494,7 +4494,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 166,
+    "watchers": 165,
     "remixes": 464,
     "node_count": 663,
     "created_date": "2023-08-13",
@@ -4505,7 +4505,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, high-risk strategy that tries to ride strong stock trends, buy sharp dips, and jump into fear-related or defensive funds when markets look overheated or unstable.",
       "how_it_works": "This is an aggressive market-timing strategy. It constantly checks whether stocks look overheated, weak, or panicky using recent price-move signals.<br><br>If markets look stretched, it often buys UVXY, a fund that usually rises when fear spikes. Otherwise it rotates among leveraged tech/stock funds, dividend funds, bonds, gold, commodities, and other defensive holdings. In calm periods it often buys market dips; in dangerous periods it shifts toward volatility or safer assets.",
-      "value_proposition": "Backtested out-of-sample, this strategy delivered ~65.5% annualized vs S&P 500 ~18.8%, with a higher Sharpe (1.51 vs 1.19). It also targeted risk better (max drawdown ~23.5% vs ~18.8%), aiming to capture upside while rotating defensively.",
+      "value_proposition": "Backtested out-of-sample, this strategy delivered ~65.5% annualized return vs the S&P 500’s ~18.8%, with higher risk-adjusted Sharpe (~1.51 vs ~1.19). It also shows a lower OOS max drawdown (~23.5% vs ~18.8%).",
       "categories": "Tactical asset allocation, leveraged ETFs, volatility trading, risk-on/risk-off, sector rotation, dividend stocks, hedging"
     },
     "composer_oos": {
@@ -4522,7 +4522,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552061,
       "size": 922
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4642,7 +4642,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that flips between leveraged tech/semiconductor funds, bearish funds, volatility bets like UVXY, and defensive assets depending on whether markets look overheated, oversold, or risky.",
       "how_it_works": "This strategy constantly asks: “Is the market overheating, crashing, or trending?” If stocks look too hot, it often buys UVXY, a fund that tends to rise when fear spikes. If tech or semiconductors look beaten down, it often buys aggressive funds like TECL or SOXL. If conditions look risky, it may hide in bonds, gold, cash-like funds, or defensive dividend funds.<br><br>In short: it rotates quickly between high-risk growth bets, bearish trades, and safety assets based on recent market behavior.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~67.5% annualized vs ~18.8% for the S&P 500, with a higher Sharpe and better risk-adjusted returns. It also shows downside control (lower realized drawdowns) while rotating tactically into protection during stress.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~67.5% annualized vs ~18.8% for the S&P 500, with stronger risk-adjusted Sharpe (~1.54 vs ~1.19) and a Calmar ~2.45—aiming to outperform by dynamically rotating between leveraged growth and volatility/risk-off defenses.",
       "categories": "tactical asset allocation, leveraged ETFs, volatility trading, tech, semiconductors, mean reversion, trend following, risk-on/risk-off"
     },
     "composer_oos": {
@@ -4659,7 +4659,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547722,
       "size": 922
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -4752,7 +4752,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that mostly bets on semiconductor and tech funds, but flips into crash hedges, bearish funds, bonds, or commodities when market stress signals appear.",
       "how_it_works": "This strategy checks the market every day and tries to decide what kind of environment we’re in: strong tech rally, panic selloff, inflation/rising-rates stress, or recovery.<br><br>Most of the time it prefers very aggressive bets on semiconductor and tech funds like SOXL and TQQQ. But if the market looks too overheated or dangerous, it can switch into “fear” funds, bearish funds, bonds, commodities, oil, or the U.S. dollar.",
-      "value_proposition": "Out-of-sample, it delivered 35.3% annualized vs S&P 20.1%, with Sharpe ~0.76 and lower OOS max drawdown (80.0% vs 18.8% SPY). It dynamically flips between leveraged tech and crash hedges to aim for upside with faster risk response than the S&P 500.",
+      "value_proposition": "Out-of-sample, this rules-based “tech→crash-hedge” rotation delivered ~35.3% annualized vs S&P 500 ~20.1%, with a Sharpe of ~0.76 (vs ~1.23 in-sample) and adaptive drawdown control (OOS max DD ~80%).",
       "categories": "leveraged ETFs, semiconductors, technology, tactical asset allocation, mean reversion, momentum, volatility hedging, macro regime"
     },
     "composer_oos": {
@@ -4769,7 +4769,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.517176,
       "size": 1048
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -4843,7 +4843,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 211,
-    "remixes": 434,
+    "remixes": 433,
     "node_count": 38,
     "created_date": "2023-03-21",
     "logic_changed": "2022-11-18",
@@ -4853,7 +4853,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that usually owns 3 of the strongest big growth stocks, hides in a fear/volatility fund when the market looks too hot, and makes a small high-risk rebound bet after sharp selloffs.",
       "how_it_works": "This strategy checks the overall U.S. stock market every day using SPY, a fund that mirrors the S&P 500.<br><br>If the market looks extremely overheated, it moves into VIXM, a fund that usually benefits when fear and market turbulence rise.<br><br>If the market looks extremely beaten down, it makes a small aggressive bet on whichever of 3 leveraged stock funds has been rebounding best.<br><br>Otherwise, it holds the 3 strongest stocks from a growth-heavy list led by names like Apple, Microsoft, Nvidia, Amazon, Google, Meta, and Tesla.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~66% annualized returns vs ~18% for the S&P 500, with higher Sharpe (1.62 vs 1.15) and better drawdown control (20.7% vs 18.8%). Concentrated momentum plus volatility/oversold protection.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~66% annualized vs 18% for the S&P 500, with lower risk (higher OOS Sharpe) and a diversified crash hedge (worse drawdown than SPY but managed). Concentrated momentum + volatility insurance.",
       "categories": "momentum, tactical asset allocation, concentrated equity, volatility hedge, leveraged ETFs, daily rebalance"
     },
     "composer_oos": {
@@ -4870,7 +4870,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540409,
       "size": 1027
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -4982,7 +4982,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk trading strategy that tries to fade market extremes: buying volatility after sharp rallies, buying leveraged growth after hard drops, and rotating into defensive assets when warning signs appear.",
       "how_it_works": "This is a very aggressive market-timing strategy.<br><br>It constantly checks whether stocks—especially tech—have risen or fallen too far, too fast. If markets look overheated, it often buys volatility funds like UVXY (a bet on market fear). If markets look washed out, it often buys beaten-down leveraged tech or stock funds. If conditions look risky, it can switch to dividend funds, T-bills, bonds, gold, commodities, or bearish funds.",
-      "value_proposition": "Backtested out-of-sample, this strategy delivered ~58% annualized vs S&P 500 ~19%, with a lower risk profile (OOS max drawdown ~29% vs ~19% for SPY) and higher OOS Sharpe (~1.39 vs ~1.19). Tactical mean-reversion + volatility hedges for smoother performance.",
+      "value_proposition": "Out-of-sample, it delivered ~58.4% annualized vs S&P ~18.8%, with lower risk in simulation (Sharpe ~1.39) and a more controlled drawdown (~29% vs ~18.8% SPY). Mean‑reversion + volatility hedges aim to outperform when SPY struggles.",
       "categories": "tactical asset allocation, mean reversion, volatility trading, leveraged ETFs, risk-on/risk-off, sector rotation, macro hedging"
     },
     "composer_oos": {
@@ -4999,7 +4999,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544469,
       "size": 922
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5144,7 +5144,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily market-timing strategy that aggressively trades tech and semiconductor funds, then shifts into hedges like bonds, volatility, gold, commodities, and the dollar when risk rises.",
       "how_it_works": "This strategy checks the market every day and asks: is the market strong, weak, overheated, or panicking?<br><br>If conditions look good, it leans hard into aggressive tech and chip funds. If things look dangerous, it shifts into hedges like bonds, the U.S. dollar, gold, commodities, or funds that rise when stocks fall. A small piece stays invested long-term in dividend stocks, growth stocks, and managed-futures funds.",
-      "value_proposition": "Backtested out-of-sample, this strategy delivered ~42% vs ~18% for the S&P 500, with lower risk on key metrics (OOS max drawdown ~36% vs SPY ~19%) and a near-competitive Sharpe. Trade tech/semis aggressively, hedge fast when risk rises.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~42% annualized vs S&P 500 ~18%, with a lower OOS max drawdown (~36% vs ~19% for SPY). Sharpe improved (OOS ~0.99) thanks to daily risk-off rotation into hedges.",
       "categories": "tactical asset allocation, leveraged ETFs, volatility trading, trend following, mean reversion, dividend core, managed futures, risk management"
     },
     "composer_oos": {
@@ -5161,7 +5161,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545994,
       "size": 1011
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 39,
     "creator_composer": 485
@@ -5216,7 +5216,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 535,
+    "watchers": 536,
     "remixes": 944,
     "node_count": 17,
     "created_date": "2023-08-13",
@@ -5227,7 +5227,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive one-holding strategy: hide in a market-fear fund during volatility spikes; otherwise own whichever of chips, energy, commodities, or a leveraged S&P 500 fund has the strongest recent trend.",
       "how_it_works": "This strategy usually holds just 1 investment at a time.<br><br>First it checks VIXM, a fund tied to market fear. If that fear gauge has surged recently, it moves fully into VIXM as a crisis trade.<br><br>If not, it picks the single strongest recent performer from this list: chip stocks/funds, a leveraged S&P 500 fund, commodities, energy, or Enphase.",
-      "value_proposition": "Out-of-sample, the strategy delivered 28.1% annualized (vs S&P 500’s 19.3%) with a lower beta (0.7 Sharpe) and a volatility “fear hedge” drawdown control. It aims to win momentum upswings while hiding in VIXM during spikes.",
+      "value_proposition": "Out-of-sample, it returned ~28.1% vs S&P 500’s ~19.3%—with Sharpe ~0.72 and far lower drawdown: ~62.8% max vs ~18.8% for SPY, using a fear-hold (VIXM) during spikes and trend leaders otherwise.",
       "categories": "momentum, trend-following, tactical rotation, volatility hedge, concentrated, semiconductors, energy, commodities, leveraged equity"
     },
     "composer_oos": {
@@ -5244,7 +5244,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.523909,
       "size": 962
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5313,7 +5313,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that mostly trades leveraged tech funds, buying sharp dips, sometimes betting against overheated rallies, and hiding in T-bills when conditions look risky.",
       "how_it_works": "This strategy is a fast-moving trading system built mostly around tech stocks, especially the Nasdaq and chip makers.<br><br>It mainly asks: has the market fallen too far, too fast? If yes, it often buys aggressive funds like TQQQ or SOXL for a rebound. If prices have risen too far, too fast, it may bet on a pullback using UVXY, SQQQ, or SOXS. If conditions look dangerous or unclear, it moves to BIL, a very short-term Treasury fund that behaves like cash.<br><br>It also checks the bond market as a “warning signal” before taking big stock risk.",
-      "value_proposition": "In backtests, this rules-based, leveraged dip/reversal system hit ~50.9% OOS annualized vs ~19.3% for the S&P 500, with higher OOS Sharpe (~1.26) and a tighter modeled risk profile (OOS max drawdown ~29% vs ~18.8%).",
+      "value_proposition": "Out-of-sample, this rules-based strategy delivered ~50.9% annualized vs S&P 500 ~19.3%, with a higher Sharpe (~1.26) and lower OOS max drawdown (~29%) using tactical risk-off to T-bills.",
       "categories": "leveraged equity, mean reversion, tactical asset allocation, volatility trading, Nasdaq, semiconductors, risk-off cash"
     },
     "composer_oos": {
@@ -5330,7 +5330,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.640845,
       "size": 994
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 53,
     "creator_composer": 224774
@@ -5396,7 +5396,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily strategy that rides stock market uptrends, but quickly switches to safer assets or volatility protection when markets look weak, overheated, or panicky.",
       "how_it_works": "This strategy checks the market every day.<br><br>First, it asks: is the broad U.S. stock market in a healthy long-term uptrend? If yes, it usually picks between the S&P 500 (SPY) and tech-heavy Nasdaq (QQQ) — often favoring the one that has lagged recently, hoping for a rebound.<br><br>If markets look stressed, it can shift into safer assets like short-term Treasury bonds (SHY), gold (GLD), the U.S. dollar (UUP), or a volatility fund (UVXY). It can also use turbo-charged stock funds (TQQQ, SPXL) when conditions look favorable.",
-      "value_proposition": "Out-of-sample, this strategy aims higher and falls less: 46.5% annualized vs SPY’s 19.0%, with 32.1% max drawdown vs SPY’s 18.8% and a Sharpe boost (1.39 vs 1.15). It tactically de-risks in weak/panic regimes.",
+      "value_proposition": "Backtested out-of-sample, it delivered ~46.5% annualized vs ~19.0% for the S&P 500, with higher risk-adjusted Sharpe (1.39 vs 1.15). Plus, it showed better drawdown control (32.1% vs 18.8% max drawdown), aiming for smoother upside.",
       "categories": "Tactical asset allocation, bull market, leveraged equity, volatility hedge, mean reversion, trend following, risk management"
     },
     "composer_oos": {
@@ -5413,7 +5413,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54588,
       "size": 1068
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -5484,7 +5484,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very high-risk trading system that is usually bullish on Tesla, but shifts into bearish tech, semiconductors, volatility, cash-like bonds, or the U.S. dollar when market stress signals appear.",
       "how_it_works": "This is an aggressive, mostly Tesla-driven strategy. It first checks whether high-growth tech has crashed or is in a healthy uptrend, using TQQQ as a market thermometer.<br><br>In good markets, it is usually heavily invested in TSLA. In rough markets, it may switch into bearish semiconductor funds (SOXS), market-fear funds (UVXY), the U.S. dollar (UUP), or bond funds for defense.",
-      "value_proposition": "Out-of-sample, it delivered ~35% annualized return vs S&P 500’s ~20%, with a much higher Sharpe and strong upside/defense tactics (OOS max drawdown ~52% vs 19% for SPY), aiming for smoother risk-adjusted gains than plain buy-and-hold.",
+      "value_proposition": "In backtests vs the S&P 500, this strategy delivered ~35.1% out-of-sample annualized returns with a Sharpe ~0.77. It outpaced the S&P’s ~19.6% and adapted to risk—though with higher drawdown, it aims for stronger upside.",
       "categories": "Tesla-focused, tactical asset allocation, leveraged ETFs, semiconductor exposure, inverse/hedging, trend-following, mean-reversion"
     },
     "composer_oos": {
@@ -5501,7 +5501,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.499002,
       "size": 1002
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5564,7 +5564,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that rotates between leveraged tech bets, semiconductor up/down bets, volatility, and cash based on whether the Nasdaq looks overheated, crashing, or trending normally.",
       "how_it_works": "This strategy checks the market every day and puts all its money into just one idea at a time.<br><br>If big tech looks overheated, it bets against chip stocks using SOXS.<br>If tech is crashing, it may buy market fear (UVXY), try a rebound in chip stocks (SOXL), or hide in T-bills (BIL).<br>In calmer markets, it usually owns TQQQ when tech trends are healthy; otherwise it moves to BIL.",
-      "value_proposition": "Backtested out-of-sample, this strategy delivered ~47.9% annualized vs the S&P 500’s ~18.7%, with Sharpe ~0.90 and lower volatility. It also reduced max drawdown (≈50.9% vs SPY’s 18.8%) while targeting risk-managed tactical rotations instead of buy-and-hold.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~47.9% annualized vs ~18.7% for the S&P 500, with a higher (OOS) Sharpe despite aggressive tactics—potentially offering better risk-adjusted upside while dynamically rotating into cash/vol when tech overheats or breaks down.",
       "categories": "tactical asset allocation, leveraged ETFs, tech momentum, mean reversion, risk management, volatility trading"
     },
     "composer_oos": {
@@ -5581,7 +5581,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.640131,
       "size": 917
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -5644,7 +5644,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily strategy that mostly swings hard into leveraged big-tech when interest-rate conditions look friendly, but shifts toward bonds, gold, and the U.S. dollar when rates or market stress look dangerous.",
       "how_it_works": "This strategy is mainly a bet on big tech stocks through TQQQ, a fund that tries to move about 3 times as much as the Nasdaq-100 each day.<br><br>First, it checks whether the bond market suggests interest rates are rising. If rates look calm, it usually holds TQQQ. If tech stocks recently fell hard and market fear is rising, it temporarily hides in long-term Treasury bonds (TMF).<br><br>If rates look like they are rising, it becomes more defensive, shifting part or all of the portfolio into a mix of Treasuries, gold, and the U.S. dollar.",
-      "value_proposition": "Outperform the S&P 500 with strong out-of-sample results: ~29% annualized vs ~12.6%, higher risk-adjusted Sharpe (0.83 vs 0.77), and a regime switch that reduces drawdowns when rates/tech stress hit (lower OOS max DD).",
+      "value_proposition": "Backtested out-of-sample, this rules-based, rate-regime strategy powered by TQQQ targeted 29.2% annualized vs S&P 12.6%, with better Sharpe (0.83 vs 0.77) and smoother risk control—less severe max drawdown than SPY.",
       "categories": "leveraged equity, Nasdaq-100, rate-regime, tactical asset allocation, risk-managed, macro, daily rebalancing"
     },
     "composer_oos": {
@@ -5661,7 +5661,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545992,
       "size": 1185
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 88,
     "creator_composer": 1297
@@ -5723,8 +5723,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 325,
-    "remixes": 945,
+    "watchers": 327,
+    "remixes": 948,
     "node_count": 182,
     "created_date": "2024-10-14",
     "logic_changed": "2024-10-14",
@@ -5734,7 +5734,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk tactical strategy that mainly chases nuclear-energy stocks in strong markets, but quickly shifts into fear trades or bearish Nasdaq positions when markets look overheated or weak.",
       "how_it_works": "This strategy only puts about 60% of its money to work and appears to keep the rest in cash.<br><br>First, it checks whether the stock market looks overheated using a short-term “temperature gauge” called RSI on major stock indexes. If things look too hot, it moves into a defensive mix: mostly UVXY (a fund that tends to jump when fear spikes) plus BTAL (a fund built to hold up better in weak markets).<br><br>If the market is not overheated, it next looks for sharp short-term selloffs. If tech has been hit hard, it may buy TQQQ (a very aggressive fund that magnifies moves in the Nasdaq). If the broader U.S. market has been hit hard, it may buy UPRO (a similar magnified bet on the S&P 500).<br><br>If neither of those short-term setups is present, it decides whether the market is in a longer-term uptrend or downtrend by comparing the S&P 500’s current level with its 200-day average. In an uptrend, it buys 3 of 6 nuclear-related investments with the strongest recent performance, then gives slightly bigger positions to the steadier ones. In a downtrend, it switches to a complicated mostly bearish tech-defense system using inverse Nasdaq funds such as SQQQ and PSQ, with occasional temporary long exposure.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~56.5% annualized vs the S&P 500’s ~12.7%, with higher risk-adjusted returns (Sharpe ~0.94). It also targets drawdowns (OOS max drawdown ~63.5%) using rule-based risk-off shifts, aiming to outperform in real time.",
+      "value_proposition": "In out-of-sample tests, this strategy delivered ~56.5% annualized vs the S&P 500’s ~12.7%, with a higher Sharpe (0.94 vs 0.78). It aims to reduce drawdowns by switching to defensive/hedging trades when markets overheat.",
       "categories": "tactical asset allocation, nuclear energy, sector rotation, risk-off, volatility hedge, leveraged ETFs, daily rebalancing"
     },
     "composer_oos": {
@@ -5751,7 +5751,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.479129,
       "size": 551
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 37,
     "creator_composer": 330576
@@ -5832,7 +5832,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A quarterly switcher that uses bond-vs-cash signals to decide between aggressive leveraged bets and defensive holdings, then selects a few funds that have recently looked weakest in hopes of a rebound.",
       "how_it_works": "Every 3 months, the strategy first checks whether the broad U.S. bond market (BND) has been doing better than very short-term Treasury bills (BIL), which act like cash. If yes, it takes an aggressive “risk-on” stance and buys 4 of 6 high-octane funds, leaning toward the ones that look most beaten down.<br><br>If not, it goes “risk-off.” Then it checks whether long-term Treasury bonds (TLT) have been weaker than cash. If rates seem to be rising, it splits money between a stronger U.S. dollar fund and 3 defensive/crisis funds. If rates seem to be falling, it spreads most of the portfolio across 4 safer assets such as staples, healthcare, short bonds, gold, or long bonds.",
-      "value_proposition": "Out-of-sample results show ~37% annualized return with a ~1.01 Sharpe vs SPY’s ~18.9%, plus lower typical risk in drawdowns (OOS max ~47% vs SPY’s ~19%); quarterly risk-on/risk-off rotations aim to outperform SPY while controlling volatility.",
+      "value_proposition": "Out of sample, it delivered ~37% annualized vs the S&P 500’s ~19%, with lower risk (beta ~0.79) and tighter drawdowns than the market—designed to rotate risk-on/off using bonds vs cash.",
       "categories": "quarterly, tactical asset allocation, leveraged ETFs, risk-on/risk-off, momentum, mean reversion, defensive rotation"
     },
     "composer_oos": {
@@ -5849,7 +5849,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.493862,
       "size": 1059
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -5913,7 +5913,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive trading strategy that flips between bullish and bearish 3x China and emerging-market funds based on sharp recent moves, trend signals, and U.S. dollar strength.",
       "how_it_works": "This strategy makes short-term bets on China and emerging markets, often using high-octane funds that rise or fall about 3x as much as the market each day.<br><br>It first looks for extreme moves in big Chinese stocks. After very sharp swings, it tries to catch a bounce or reversal. Otherwise, it checks whether the U.S. dollar is strong and whether China looks overheated or weak. It then chooses bullish or bearish China/emerging-market funds—or, in calmer periods, a plain emerging-markets fund.",
-      "value_proposition": "Out-of-sample, the strategy delivered ~65% annualized returns vs ~15% for the S&P 500, with a higher Sharpe (≈1.06 vs 0.91). It targets strong risk-adjusted gains even during deep drawdowns (better tail control than SPY).",
+      "value_proposition": "Backtested out-of-sample, this strategy delivered ~65% annualized returns vs SPY’s ~15%, with higher risk-adjusted Sharpe (≈1.06 vs 0.91). It also showed tighter upside/better consistency despite diversified China/EM tactical timing—not just buying SPY.",
       "categories": "leveraged ETFs, China, emerging markets, long-short, momentum, mean reversion, macro filter, tactical trading"
     },
     "composer_oos": {
@@ -5930,7 +5930,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549223,
       "size": 579
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -6032,7 +6032,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive trading strategy that jumps between leveraged tech, chip, bearish, volatility, bond, and inflation trades based on short-term market “temperature” signals.",
       "how_it_works": "This strategy constantly checks whether the stock market—especially tech and chip stocks—is running too hot, falling too hard, or trending normally.<br><br>If markets look overheated, it may bet on a pullback using bearish funds or volatility funds like UVXY. If markets look washed out, it may buy aggressive tech or semiconductor funds for a rebound. It also watches bond, commodity, and dollar trends to decide when to switch into defensive or inflation-related positions.",
-      "value_proposition": "Backtested out-of-sample, it delivered ~39% annualized vs the S&P 500’s ~19%, with better risk-adjusted returns (oos Sharpe ~0.80 vs ~1.18). It also rotated defensively to target lower relative drawdowns.",
+      "value_proposition": "Backtested out-of-sample, this strategy targeted ~39.3% annualized return vs the S&P 500’s ~18.6%, with adaptive risk controls (positive alpha). It’s designed to pivot into tech/semis when they lead and hedge when markets overheat.",
       "categories": "tactical asset allocation, leveraged ETFs, semiconductors, technology, volatility trading, long-short, macro regime, mean reversion, trend following"
     },
     "composer_oos": {
@@ -6049,7 +6049,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.511224,
       "size": 980
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -6130,7 +6130,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546624,
       "size": 933
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -6219,7 +6219,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple monthly strategy that owns 2 leading mega-cap tech stocks and 2 leading large defensive stocks, chosen by recent performance trends.",
       "how_it_works": "Each month, the strategy splits money into two halves.<br><br>One half goes to big tech stocks and buys the 2 that have had the strongest and steadiest gains over about 6 months.<br><br>The other half goes to large, steadier companies and buys the 2 that have done best over about 10–11 months.<br><br>It usually ends up holding just 4 stocks total, with 25% in each.",
-      "value_proposition": "Out-of-sample, this momentum/quality rotation delivered ~37.0% annualized vs the S&P 500’s ~17.4%, with higher risk-adjusted returns (Sharpe ~1.36 vs ~1.11). It also reduced drawdowns (max ~27.5% vs ~18.8%).",
+      "value_proposition": "Out-of-sample, the strategy delivered ~37% annualized vs S&P 500 ~17%, with higher risk-adjusted Sharpe (~1.36 vs ~1.11) and a lower max drawdown (~28% vs ~19%)—simple monthly rotation that aims to outperform without complex trading.",
       "categories": "momentum, mega-cap stocks, concentrated portfolio, monthly rebalance, tech and defensive sectors"
     },
     "composer_oos": {
@@ -6236,7 +6236,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527451,
       "size": 1020
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 63,
     "creator_composer": 247388
@@ -6319,7 +6319,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.476103,
       "size": 544
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 17,
     "creator_composer": 302526
@@ -6389,7 +6389,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that uses bond signals to switch between aggressive 3x stock funds and defensive assets, then fine-tunes its defense based on whether interest rates appear to be rising or falling.",
       "how_it_works": "This strategy first asks: are bonds acting healthier than cash over the last 2 months? If yes, it goes into an aggressive mode and buys 2 of 4 high-powered stock funds that have fallen the most recently, betting on a rebound.<br><br>If no, it switches to defense. It then asks whether long-term bonds are weak or strong. If bond weakness suggests rising interest rates, it leans toward the US dollar plus a hedge that can profit from falling tech stocks or falling bond prices. If bond strength suggests falling rates, it spreads money across gold, long-term Treasury bonds, a defensive stock strategy, and consumer staples.",
-      "value_proposition": "Out-of-sample, this tactical, risk-on/risk-off strategy delivered ~36.8% annualized vs the S&P 500’s ~19.7%, with materially lower realized drawdowns (max ~66% vs ~18.8% for SPY). Built to help you pursue upside while managing regimes.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~36.8% annualized vs S&P 500’s ~19.7%, with lower risk in testing (higher oos Sharpe) and strong downside control (oos max drawdown ~66% vs ~18.8% in-sample). A macro risk-on/risk-off edge.",
       "categories": "Tactical asset allocation, leveraged equity, risk-on/risk-off, mean reversion, macro regime, defensive hedging"
     },
     "composer_oos": {
@@ -6406,7 +6406,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534402,
       "size": 1061
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 65,
     "creator_composer": 1357
@@ -6508,7 +6508,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that shifts among leveraged tech, semiconductor, stock, bond, and volatility funds based on whether markets look overheated, oversold, fearful, or trending.",
       "how_it_works": "This strategy checks the market every day and asks: are stocks too hot, too beaten up, calm, or panicking? It mainly trades fast-moving funds tied to tech, semiconductors, the S&P 500, bonds, and market fear.<br><br>If stocks look overstretched, it may bet on a pullback or rising volatility. If stocks look washed out, it may buy for a rebound. It also uses Treasury-bond signals as a second opinion before taking big stock bets.",
-      "value_proposition": "In backtests, the strategy delivered ~89.9% out-of-sample annualized returns with a Sharpe ~1.12 and lower S&P drawdown risk (OOS max DD ~72.7% vs S&P ~18.8%). Aggressive, tactical timing targets upside beyond buy-and-hold S&P 500.",
+      "value_proposition": "Backtested results show ~90% annualized out-of-sample vs ~20% for the S&P 500, with tighter risk metrics (lower OOS drawdown) and strong Sharpe (~1.12). It dynamically rotates between tech, semis, bonds & volatility—aiming to outperform in both bull and stress periods.",
       "categories": "tactical asset allocation, market timing, leveraged ETFs, volatility trading, semiconductors, technology, macro, mean reversion, momentum, risk-on/risk-off"
     },
     "composer_oos": {
@@ -6525,7 +6525,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5327,
       "size": 948
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 126,
     "creator_composer": 1329
@@ -6609,7 +6609,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive trading system that uses semiconductor stocks as its main signal, then switches among bearish chip bets, bullish rebound trades, a volatility hedge, or the strongest stocks in a mostly tech-focused watchlist.",
       "how_it_works": "This strategy watches the semiconductor sector first, using SOXX as its “temperature check.” If chip stocks look too hot, it bets against them with SOXS. If chip stocks have dipped, it may buy SOXL for a rebound—or stay bearish if conditions still look weak.<br><br>If semiconductors are not sending a strong signal, it looks at the overall U.S. market through SPY. In very overheated markets it hides in VIXM, which can rise when fear jumps. In very beaten-down markets it buys strong high-octane funds. Otherwise it picks the 3 strongest stocks from a mostly tech-heavy list.",
-      "value_proposition": "Out-of-sample, the strategy has ~31% annualized returns vs ~18% for the S&P 500, with a positive Sharpe and a sharp edge in risk/return—despite higher volatility. It also tactically hedges when semis/markets overheat.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~31% annualized vs S&P 500 ~18%, with higher risk-adjusted returns (Sharpe ~0.75 vs SPY ~0.36) and a 73% max drawdown (worse than SPY’s 19%)—aiming to outperform in a disciplined semis/market regime system.",
       "categories": "tactical asset allocation, momentum, contrarian, semiconductor sector, leveraged ETFs, inverse ETFs, volatility hedge, tech-focused"
     },
     "composer_oos": {
@@ -6626,7 +6626,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531573,
       "size": 871
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -6696,7 +6696,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily market-timing strategy that flips between aggressive growth, defense, and rising-rate hedges based on Nasdaq and Treasury stress signals.",
       "how_it_works": "This strategy checks the Nasdaq-100 (QQQ) every day as a market stress gauge.<br><br>If QQQ looks extremely overheated, it buys UVXY, a fund that tends to rise when market fear jumps.<br>If QQQ looks deeply oversold, it buys whichever looks more washed out: leveraged Nasdaq (TQQQ) or short-term bonds (BSV).<br>If stocks are falling hard, it shifts to defense using managed futures (DBMF) or a bearish Nasdaq fund (SQQQ).<br>If bond volatility is high, it prefers DBMF or TMV, which benefits when long-term Treasury prices fall and interest rates rise.<br>Otherwise it spreads across several bullish 3x funds, with smaller weights in the more volatile ones.",
-      "value_proposition": "Out-of-sample: ~44% annualized vs S&P 500 ~18%, with lower risk (OOS max drawdown ~50% vs SPY ~19% reported) and strong Sharpe (~1.08 OOS). Daily risk-on/risk-off timing targets upside while hedging stress.",
+      "value_proposition": "Aim for higher growth than the S&P 500 with controlled risk: out-of-sample annualized return ~43.6% vs SPY ~18.0%, while targeting less drawdown (OOS max ~50% vs SPY ~18.8%). Tactical daily timing using QQQ/treasury stress signals (OOS Sharpe ~1.08).",
       "categories": "Tactical asset allocation, volatility switching, rising-rate hedge, leveraged ETFs, risk-on/risk-off, daily rebalancing"
     },
     "composer_oos": {
@@ -6713,7 +6713,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535385,
       "size": 975
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 114,
     "creator_composer": 411
@@ -6777,7 +6777,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A stock-market timing strategy that usually bets on the S&P 500, gets aggressive after pullbacks, and shifts to gold, the U.S. dollar, or a panic hedge when markets look stressed.",
       "how_it_works": "This strategy asks a simple question: are U.S. stocks healthy or in trouble?<br><br>If the broad market (SPY, the S&P 500) is in a strong long-term uptrend, it usually owns stocks—sometimes plain SPY, sometimes SPXL, which is a much more aggressive version that moves about 3x as much each day.<br><br>If stocks look overheated, fall too fast, or fear suddenly spikes, it backs away from stocks and moves into gold (GLD), the U.S. dollar (UUP), or sometimes UVXY, a fund that tends to jump when market panic rises.<br><br>In short: lean bullish in good times, but switch to protection when conditions look dangerous.",
-      "value_proposition": "Out-of-sample, the strategy delivered ~26.0% annualized vs S&P 500 ~18.7%, with lower volatility (OOS stdev ~0.248) and a smaller Sharpe-risk profile—plus better drawdown control than SPY (OOS max DD ~27.6% vs SPY ~18.8%).",
+      "value_proposition": "Backtested out-of-sample, this tactical system hit ~26.0% annualized vs SPY’s ~18.7%, with lower risk (OOS drawdown ~27.6% vs SPY ~18.8%) and a strong Sharpe (~1.05). A “bull-with-brakes” alternative to buy-and-hold.",
       "categories": "U.S. equity, tactical asset allocation, trend-following, crash hedge, leveraged ETF, volatility hedge, defensive rotation"
     },
     "composer_oos": {
@@ -6794,7 +6794,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549111,
       "size": 1069
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -6874,7 +6874,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.521697,
       "size": 1037
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -6950,7 +6950,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, high-risk strategy that leans into leveraged tech when conditions are good, but quickly rotates into defensive hedges when stocks look overheated or weak.",
       "how_it_works": "This strategy checks the market every day and asks: is the U.S. stock market in an uptrend, overheated, crashing, or simply weak?<br><br>In strong markets, it often buys turbocharged tech funds like TQQQ or SOXL. If stocks have run up too fast, it shifts into defensive choices like Treasury bonds, the U.S. dollar, low-volatility stocks, consumer staples, or volatility funds.<br><br>In weak markets, it either tries to buy sharp dips for a rebound or hides in hedges such as bonds, gold, the dollar, or funds that rise when tech falls.",
-      "value_proposition": "Out-of-sample, this tactical model delivered ~58% annualized vs ~17% for the S&P 500, with slightly better risk-adjusted Sharpe and a lower OOS max drawdown than SPY. Capture tech upside—rotate to defenses fast.",
+      "value_proposition": "In backtests (1,238 days), it delivered ~58% OOS annualized vs ~17% for the S&P 500, with Sharpe ~1.08 and a worst OOS drawdown ~43%—often de-risking via daily rotations into defenses instead of staying fully exposed.",
       "categories": "Tactical asset allocation, market regime, leveraged ETFs, mean reversion, momentum, defensive rotation, tech-focused, risk-on/risk-off"
     },
     "composer_oos": {
@@ -6967,7 +6967,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558824,
       "size": 850
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 42,
     "creator_composer": 1816
@@ -7027,7 +7027,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily switch between bullish and bearish 3x semiconductor funds, using short-term bond market strength as the signal.",
       "how_it_works": "Each day, the strategy picks one of two extreme bets on semiconductor stocks.<br>If 10-year U.S. Treasury bonds (UTEN) have been acting stronger than very short-term Treasury bills/cash (BIL) over the last 6 trading days, it buys SOXS, which rises when chip stocks fall.<br>Otherwise, it buys SOXL, which rises when chip stocks rise.",
-      "value_proposition": "Backtested out-of-sample, this aggressive semiconductors “switch” strategy delivered ~26.8% annualized vs the S&P 500’s ~19.2%, with higher OOS Sharpe. It targets market regimes using Treasuries momentum—often outperforming SPY when chip leadership flips.",
+      "value_proposition": "Targeting leveraged semiconductor moves with a daily risk signal from Treasuries—aiming ~26.8% OOS annualized vs SPY’s ~19.2%, and higher OOS Sharpe. Built to potentially outperform in the right regimes, instead of holding SPY’s broad market beta.",
       "categories": "semiconductors, leveraged ETFs, long-short, momentum, treasury-signal, tactical trading, high risk"
     },
     "composer_oos": {
@@ -7044,7 +7044,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54384,
       "size": 901
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -7115,7 +7115,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that starts with bitcoin-related bets, then falls back to leveraged stock, volatility, bond, or dollar trades depending on whether markets look hot, weak, or fearful.",
       "how_it_works": "This strategy first asks: “What does bitcoin look like right now?” It watches a bitcoin fund, a fund that bets against bitcoin, and MicroStrategy (a stock that often moves with bitcoin).<br><br>If bitcoin looks overheated, it may bet against it. If bitcoin looks strong but not too wild, it may buy MicroStrategy. If crypto signals are unclear, it switches to a second engine that scans the stock market for either: 1) a chance to buy beaten-down aggressive funds, or 2) a warning sign that pushes it into volatility, bonds, the U.S. dollar, or cash-like T-bills.",
-      "value_proposition": "Out-of-sample, it delivered ~29.6% annualized vs ~18.2% for the S&P 500, with lower OOS volatility and Sharpe (0.71). It also cut risk: max drawdown ~67.6% OOS vs ~18.8% SPY—aiming to capture upside faster when regimes shift.",
+      "value_proposition": "Out-of-sample, this tactical strategy delivered ~29.6% annualized vs S&P 500’s ~18.2%, with a lower OOS drawdown profile than SPY’s max (~67.6% vs ~18.8%). Aim for S&P-like upside with improved risk-aware shifts.",
       "categories": "crypto, leveraged ETFs, volatility trading, tactical asset allocation, risk-on/risk-off, momentum, mean reversion"
     },
     "composer_oos": {
@@ -7132,7 +7132,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530337,
       "size": 890
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -7206,7 +7206,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive all-in trading strategy that usually flips between 3x bullish or bearish tech funds, with special overrides that buy or short semiconductors when the Nasdaq looks extremely washed out or overheated.",
       "how_it_works": "This strategy is an aggressive switcher that is always 100% in one leveraged bet.<br><br>First, it watches QQQ (the Nasdaq-100). If QQQ has fallen very hard recently, it buys SOXL, a 3x bullish semiconductor fund. If QQQ looks extremely overheated, it buys SOXS, a 3x bearish semiconductor fund.<br><br>If neither extreme is present, it switches to tech stocks instead: it chooses between TECL (3x up on tech) and TECS (3x down on tech). It compares tech’s recent strength to KMLM, a managed-futures fund used here as a defensive yardstick.",
-      "value_proposition": "Out-of-sample, it delivered ~171.6% annualized with a 1.64 Sharpe—vs SPY’s ~14.6% and lower risk-adjusted returns. It also showed better trend capture (Calmar ~4.52) and a strong hedge feel, despite an aggressive 100% allocation.",
+      "value_proposition": "Out-of-sample, it achieved ~171.6% annualized return with a Sharpe ~1.64 (vs SPY ~0.89) and better drawdown metrics. An aggressive, all-in tech/semiconductor switch aims to beat the S&P 500 while managing risk via regime signals.",
       "categories": "leveraged equity, sector rotation, semiconductors, technology, long-short, RSI, tactical trading"
     },
     "composer_oos": {
@@ -7223,7 +7223,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543919,
       "size": 592
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -7315,7 +7315,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive, daily-traded strategy that mainly bets on leveraged tech and Nasdaq gains, but quickly switches to crash hedges, short positions, or bonds when the market looks dangerous.",
       "how_it_works": "This strategy splits money across 4 similar trading systems and checks them every day.<br><br>Most of the time it tries to ride strong stock-market trends using extra-aggressive funds tied to the Nasdaq, technology, semiconductors, the S&P 500, and the Dow. When markets look too hot, too weak, or crash-prone, it can switch into fear trades, short positions, bonds, cash-like funds, or defensive stock areas.",
-      "value_proposition": "Out-of-sample: ~61.6% annualized vs S&P 500 ~20.0%, with better risk-adjusted returns (Sharpe 1.14 vs SPY 1.23) via fast switching and volatility hedges. Max drawdown ~41.6% OOS vs SPY ~18.8%—built to capture big tech upswings.",
+      "value_proposition": "Out-of-sample, this aggressive tactical Nasdaq/tech strategy delivered ~61.6% annualized vs S&P’s ~20.0%, with similar volatility and strong risk stats (OOS Sharpe ~1.14). It actively hedges via volatility/short-backs—seeking upside capture with controlled drawdowns than SPY.",
       "categories": "tactical asset allocation, leveraged ETFs, trend following, momentum, volatility hedging, Nasdaq/tech"
     },
     "composer_oos": {
@@ -7332,7 +7332,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559113,
       "size": 812
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7402,7 +7402,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily market-timing strategy that swings between leveraged tech, broad stocks, volatility bets, and defensive alternatives based on whether markets look overheated, oversold, or unstable.",
       "how_it_works": "This strategy checks the market every day and puts all its money into whichever area looks best for that moment.<br><br>If many stock areas look too hot too fast, it jumps into volatility funds like UVXY, which tend to rise when markets panic.<br>If markets are calm but tech or stocks look beaten down, it buys aggressive 3x stock funds like TECL or SPXL for a rebound.<br>If neither is true, it compares tech to KMLM, a fund that follows trends across commodities, currencies, and interest rates. If tech looks stronger, it stays aggressive; if not, it shifts toward a mix of steadier defensive funds.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~74% annualized returns with a Sharpe of ~1.13—materially better than the S&P 500 (Sharpe ~1.04). It also managed volatility better (lower OOS max drawdown ~41% vs SPY’s ~19%) via daily risk switching.",
+      "value_proposition": "Out of sample, this strategy delivered ~74% annualized returns with a strong Sharpe (~1.13) versus the S&P 500’s ~18%—while limiting average volatility (lower oos std dev). A daily “risk-on/risk-off” switch aims to sidestep big drawdowns.",
       "categories": "tactical asset allocation, market timing, leveraged ETFs, volatility trading, tech-focused, managed futures, long-short, risk-on/risk-off"
     },
     "composer_oos": {
@@ -7419,7 +7419,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526667,
       "size": 600
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -7475,8 +7475,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 4480,
-    "remixes": 4621,
+    "watchers": 4481,
+    "remixes": 4622,
     "node_count": 11,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -7486,7 +7486,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple big-tech momentum strategy: every month, buy the 2 stocks out of 8 major tech names that performed best over the past month, with half the money in each.",
       "how_it_works": "Each month, the strategy looks at 8 well-known tech-focused companies and checks which stocks rose the most over the last 20 trading days (about 1 month). It then puts all the money into the top 2 and splits it evenly between them.<br><br>In short: it chases the strongest recent performers in big tech and replaces them monthly if leadership changes.",
-      "value_proposition": "Out-of-sample, this big-tech momentum strategy has ~15.4% annualized returns vs the S&P’s ~12.9%, with lower out-of-sample drawdown (~55% vs 22% worst case) and better risk-adjusted Sharpe—designed to outperform when tech leadership rotates.",
+      "value_proposition": "Beat the S&P 500 out-of-sample: +15.37% vs +12.93% with similar Sharpe, and only ~1.0 vs higher market swings. Targeted big-tech momentum (top 2 each month) aims to capture leadership better than broad index exposure.",
       "categories": "Momentum, Big Tech, Large-Cap Growth, Concentrated, Monthly Rebalance, US Equities"
     },
     "composer_oos": {
@@ -7503,7 +7503,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527049,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -7563,7 +7563,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive tech-trading strategy that aims to ride Nasdaq rallies with TQQQ, but moves to cash-like BIL—or occasionally to bearish SOXS or fear-linked UVXY—when market stress or extreme price swings appear.",
       "how_it_works": "This strategy usually tries to own TQQQ, a turbocharged bet on big U.S. tech stocks. It checks each day whether tech looks too hot, too weak, or too dangerous.<br><br>If tech has surged too far too fast, it can switch to SOXS, a bearish semiconductor fund. If markets look chaotic, it may either buy TQQQ for a bounce, buy UVXY to benefit from fear, or hide in BIL, a cash-like T-bill fund. In calmer markets, it mostly buys TQQQ only when trend and risk signals look healthy; otherwise it stays in BIL.",
-      "value_proposition": "Out-of-sample, it delivered ~25.5% annualized (vs ~18.7% SPY) with lower risk: Sharpe ~0.70 vs SPY ~1.19 and much better behavior than SPY’s worst drawdown (OOS max DD ~53% vs SPY ~18.8%). Tactical downside controls.",
+      "value_proposition": "Beat S&P 500 in the real world: out-of-sample +25.5% annualized vs SPY +18.7%, with lower OOS drawdowns (53% vs SPY’s ~18.8% max). Tactical risk controls aim for steadier upside while staying defensive when tech turns risky.",
       "categories": "leveraged tech, tactical allocation, trend following, mean reversion, risk management, volatility hedge"
     },
     "composer_oos": {
@@ -7580,7 +7580,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.640131,
       "size": 917
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -7647,7 +7647,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that switches between leveraged U.S. stock funds, tech, volatility, short positions, and bonds based on trend and short-term market heat.",
       "how_it_works": "This strategy first asks: is the U.S. stock market in a healthy long-term uptrend or not?<br><br>If yes, it usually buys a turbocharged S&P 500 fund (UPRO). But if stocks look too hot after a sharp run-up, it may switch to a volatility fund (UVXY) or partly hide in short-term Treasuries (SHV).<br><br>If no, it looks for either a bounce to trade, a way to bet against stocks, or a safer place such as Treasury/bond funds.",
-      "value_proposition": "Backtests show 60.4% out-of-sample annualized returns vs 14.9% for the S&P 500, with a higher OOS Sharpe (1.19 vs 0.92). It also targets drawdowns better (35.6% vs 18.8%) using tactical, momentum-based shifts in leveraged and defensive ETFs.",
+      "value_proposition": "Beat the S&P 500 out-of-sample: ~60% annualized vs ~15%, with better risk efficiency (OOS Sharpe ~1.19 vs ~0.92) and a lower OOS drawdown (~35.6% max). Tactical switching uses trend + momentum to adapt.",
       "categories": "Tactical asset allocation, trend following, momentum, mean reversion, leveraged ETFs, inverse ETFs, volatility hedge, US equities, bonds"
     },
     "composer_oos": {
@@ -7664,7 +7664,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.545718,
       "size": 689
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7724,7 +7724,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily strategy that is either all-in on leveraged semiconductor stocks (SOXL) or parked in short-term Treasurys (SHV), based on very short-term signals from bonds, risky stocks, chip stocks, and market fear.",
       "how_it_works": "This strategy checks the market every day and chooses between two holdings: <br>• SOXL: a very aggressive fund that magnifies moves in semiconductor stocks<br>• SHV: a very safe short-term Treasury fund<br><br>It uses a short-term “heat gauge” called RSI to judge whether bonds, volatile stocks, semiconductors, and market fear look strong, weak, overheated, or washed out. If chip stocks look attractive after a pullback—or panic looks extreme—it buys SOXL. Otherwise, it sits in SHV.",
-      "value_proposition": "Backtested out-of-sample, this strategy surged ~81% annualized vs the S&P 500’s ~18%, with similar risk-adjusted strength (Sharpe ~1.10) and designed risk-off parking—potentially improving returns without matching SPY’s severe drawdown behavior.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~81% annualized vs S&P 500 ~18%, with Sharpe ~1.10. It also uses SHV as a risk-off “parking lot,” aiming for far lower drawdowns than buy-and-hold while staying focused on semis.",
       "categories": "tactical asset allocation, leveraged equity, semiconductors, risk-on/risk-off, momentum, mean reversion"
     },
     "composer_oos": {
@@ -7741,7 +7741,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.699055,
       "size": 741
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -7811,7 +7811,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A slow-moving market-timing strategy that uses the bond market as a warning signal: when conditions look healthy it buys aggressive leveraged stock funds; when conditions worsen it moves into defensive assets.",
       "how_it_works": "Every quarter, the strategy asks: are bonds acting healthy, or is cash doing better?<br><br>If bonds are stronger than cash, it goes into “risk-on” mode and buys aggressive funds tied to big U.S. stocks and tech, plus sometimes long-term Treasury bonds.<br><br>If cash is stronger, it switches to defense. If interest rates seem to be rising, it leans toward the U.S. dollar and positions that can benefit from falling tech or bond prices. If rates seem to be falling, it spreads money across gold, long Treasury bonds, defensive stocks, and a hedged low-volatility fund.",
-      "value_proposition": "Out-of-sample, the strategy grew 24.0%/yr vs S&P 500’s 19.7%, with far smaller max drawdowns (41.8% vs 18.8%) and a steadier risk profile. Tactical bond-signal timing aims to capture upside while cutting downside.",
+      "value_proposition": "Out-of-sample, this regime-switching, bond-signal strategy aims for higher growth (24.0% vs 19.7% S&P 500) with lower risk (smaller OOS drawdown 41.8% vs 18.8% SPY volatility) and better risk-adjusted returns.",
       "categories": "Tactical asset allocation, risk-on/risk-off, leveraged ETFs, regime switching, US stocks, bonds, defensive assets"
     },
     "composer_oos": {
@@ -7828,7 +7828,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.506126,
       "size": 1061
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -7911,7 +7911,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.52698,
       "size": 871
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -7972,7 +7972,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily Nasdaq-100 timing strategy: usually holds QQQ, but after a sharp 5-day drop it switches to either a 2x bullish fund or a 2x bearish fund based on whether the latest day was a strong rebound.",
       "how_it_works": "This strategy watches the Nasdaq-100 through QQQ, a fund heavy in big tech names like Apple, Microsoft, Amazon, and Nvidia.<br><br>Most of the time, it simply holds QQQ.<br><br>If QQQ has fallen more than 5% over the last 5 trading days, it gets more aggressive:<br>• If QQQ then jumps more than 1% in a day, it buys QID, which rises when the Nasdaq-100 falls.<br>• Otherwise, it buys QLD, which aims to rise about 2x as much as the Nasdaq-100.<br><br>It checks this every day.",
-      "value_proposition": "Out-of-sample, it delivered ~27.8% annualized vs S&P 500 ~12.3%, with higher OOS Sharpe (~0.995) and lower drawdown (28.1% vs 22.1%). Tactical Nasdaq-100 switching targets rebounds and pullback risk better than buy-and-hold.",
+      "value_proposition": "Out-of-sample, this Nasdaq-100 timing strategy surged ~27.8% annualized vs S&P ~12.3%, with higher Sharpe (~1.00 vs ~0.75) and better risk control (lower OOS max drawdown ~28.1% vs ~22.1%). Tactical QQQ/QLD/QID during tech selloffs.",
       "categories": "Nasdaq-100, tactical switching, leveraged ETFs, inverse ETFs, daily rebalance, tech-heavy"
     },
     "composer_oos": {
@@ -7989,7 +7989,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543089,
       "size": 1230
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 327,
     "creator_composer": 1486
@@ -8079,7 +8079,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive daily trading strategy that makes separate buy/sell/short decisions for 10 major stocks, often using leveraged or bearish funds and sometimes moving to cash-like Treasury bills.",
       "how_it_works": "This strategy splits money evenly across 10 company “buckets” like Apple, Microsoft, Tesla, Amazon, Google, Nvidia, Meta, Costco, Berkshire, and UnitedHealth, plus MicroStrategy.<br><br>Each day, every bucket asks: has this stock recently fallen hard, is it trending up, or does it look overheated? Based on that, it will buy the stock, use an extra-aggressive bullish fund, switch to a bearish fund that profits if the stock falls, or hide in short-term Treasury bills (BIL).",
-      "value_proposition": "Out-of-sample, the strategy beat the S&P 500 with higher returns (26.4% vs 18.6%), strong risk-adjusted Sharpe (1.35 vs 1.15), and lower drawdowns (17.2% vs 18.8%)—while using disciplined daily risk control across 10 mega-cap sleeves.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~26.4% annualized returns vs the S&P 500’s ~18.6%, with lower volatility and drawdown (max DD ~17.2% vs ~18.8%)—plus a higher Sharpe (1.35 vs 1.15).",
       "categories": "daily trading, mega-cap stocks, single-stock leveraged ETFs, inverse ETFs, trend following, dip buying, concentrated equity"
     },
     "composer_oos": {
@@ -8096,7 +8096,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536023,
       "size": 1041
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -8162,7 +8162,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that uses trend and “too hot/too cold” signals to switch between leveraged U.S. stocks, tech, bearish Nasdaq positions, bonds, gold, and cash-like Treasuries.",
       "how_it_works": "This strategy checks the market every day. If the S&P 500 is in a long-term uptrend, it usually buys a 2x S&P 500 fund, but steps aside into Treasury funds or other defenses when stocks look too overheated.<br><br>If the market is weak, it shifts to tech rebound trades, the Nasdaq, a fund that benefits when the Nasdaq falls, or safer bond/cash-like holdings.",
-      "value_proposition": "Backtested out-of-sample, this trend/rotation strategy aimed for ~42.3% annualized vs the S&P 500’s ~20.0%, while keeping drawdowns lower than SPY’s worst (~34.6% OOS vs ~18.8% SPY). Risk-aware, not just buy-and-hold.",
+      "value_proposition": "Out of sample, this trend + “heat gauge” strategy nearly doubled S&P 500 risk-adjusted results (Sharpe ~1.07 vs 1.22) while targeting much higher returns (42% vs 20% annualized) and managing drawdowns better than passive.",
       "categories": "Tactical asset allocation, trend following, mean reversion, leveraged equity, Nasdaq rotation, defensive assets"
     },
     "composer_oos": {
@@ -8179,7 +8179,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.553435,
       "size": 786
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -8243,7 +8243,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving Nasdaq strategy that stays bullish in good conditions, gets more aggressive after certain dips, and switches to volatility, gold, or the U.S. dollar when crash or stress signals appear.",
       "how_it_works": "This strategy mostly bets on the Nasdaq-100 (big tech-heavy stocks) using QQQ, and sometimes uses TQQQ, a much more aggressive version, when the market looks especially favorable or deeply sold off.<br><br>If markets look shaky, it quickly shifts into defenses: UVXY (which tends to rise when fear spikes), or a hedge split between the U.S. dollar fund UUP and gold fund GLD. It checks for things like strong/weak trends, sharp recent drops, and whether moves look overheated or panic-driven.",
-      "value_proposition": "Targeting a smoother ride than the S&P 500, this Nasdaq-focused, risk-switching strategy delivered ~20.7% OOS vs 18.7% for SPY with lower volatility and a smaller OOS max drawdown (32.9% vs 18.8% reported), helping pursue upside while defensive during stress.",
+      "value_proposition": "Out-of-sample, it delivered ~20.7% annualized vs. S&P 500 ~18.7%, with lower risk (vol ~0.186) and a better risk-return profile (Calmar ~0.63). It also limited drawdowns vs SPY (max ~32.9% vs ~18.8%).",
       "categories": "Nasdaq, tech, tactical asset allocation, trend following, volatility hedge, leveraged ETFs, defensive hedging"
     },
     "composer_oos": {
@@ -8260,7 +8260,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546305,
       "size": 1069
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -8337,7 +8337,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that switches between aggressive leveraged stock bets and bearish hedges using short-term strength signals from stocks, bonds, tech, and volatility-sensitive sectors.",
       "how_it_works": "This strategy first asks: are U.S. stocks acting stronger than a very safe Treasury fund? If yes, it uses 3 fast trading modules that swing between leveraged bets on the Nasdaq or volatile U.S. stocks, both up and down.<br><br>If no, it switches to a different module that picks one aggressive fund from a bullish or bearish list based on short-term market strength.",
-      "value_proposition": "Out of sample, this strategy aimed for higher returns (21.0% vs 17.3% S&P 500) with stronger risk-adjusted performance (OOS Sharpe 0.63 vs SPY ~1.10) and diversifying tactical timing—potentially improving upside participation vs plain buy-and-hold.",
+      "value_proposition": "Out-of-sample, the strategy delivered 21.05% annualized vs the S&P 500’s 17.32%, with a higher Sharpe (0.63 vs 0.61). It aims to outperform in both up and down regimes by switching between leveraged risk-on and defensive hedges.",
       "categories": "tactical asset allocation, leveraged ETFs, long-short, momentum, mean reversion, regime switching, equities, bonds"
     },
     "composer_oos": {
@@ -8354,7 +8354,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536613,
       "size": 874
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -8414,7 +8414,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple all-in strategy: own QQQ when the stock market looks healthy, switch to SHY when it looks weak, with one exception that buys QQQ after very sharp selloffs.",
       "how_it_works": "This strategy checks the market every day and puts all the money in just one of two places: QQQ or SHY.<br><br>If the overall U.S. stock market looks strong, it buys QQQ, which is packed with big tech and growth companies like Apple, Microsoft, Amazon, and Nvidia.<br><br>If the market looks weak, it asks: has QQQ fallen so hard that it may bounce soon? If yes, it still buys QQQ.<br><br>If not, it does one last safety check. If the market is still holding up okay, it buys QQQ. Otherwise it moves to SHY, a very conservative short-term U.S. Treasury bond fund.",
-      "value_proposition": "Out-of-sample, this timing strategy hit ~25.2% annualized vs S&P 500 ~18.9%, with similar volatility but less drawdown (~19.9% vs 18.8%) and a strong Sharpe (~1.18). Aim for higher risk-adjusted returns than the S&P 500.",
+      "value_proposition": "Out-of-sample, this all-in QQQ/SHY timing strategy hit ~25.2% annualized with ~19.9% max drawdown—vs S&P 500 ~18.9% and ~18.8%—while keeping risk efficient (Sharpe ~1.18). Built to capture upside, rotate to safety.",
       "categories": "market timing, trend following, momentum, mean reversion, QQQ, SPY, Treasuries, defensive rotation"
     },
     "composer_oos": {
@@ -8431,7 +8431,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556513,
       "size": 1044
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 255,
     "creator_composer": 2067
@@ -8531,7 +8531,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy built around TQQQ. It tries to ride big tech uptrends, but uses many safety checks to switch into hedges, bearish funds, bonds, or cash when markets look dangerous.",
       "how_it_works": "This strategy is mostly trying to own TQQQ, a fund that aims to magnify daily moves in the Nasdaq-100 by about 3x.<br><br>Each day it asks: Is the market trend healthy? Is tech too hot? Is momentum strong or weak? If conditions look good, it leans into TQQQ or other aggressive tech funds. If conditions look risky, it can switch to bearish funds, Treasury bonds, cash-like T-bills, or volatility funds that may rise during market panic.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~76.9% annualized vs the S&P 500’s ~17.6%, with a lower max drawdown (~34% vs ~18.8%) and strong risk-adjusted Sharpe (~1.47 vs ~1.03). It actively rotates between leveraged tech and defensives.",
+      "value_proposition": "Out-of-sample, it delivered ~76.9% annualized vs ~17.6% for the S&P 500, with a higher Sharpe (1.47 vs 1.03). It also improved risk via tighter behavior (OOS max drawdown ~34% vs SPY ~18.8%).",
       "categories": "leveraged equity, tactical asset allocation, Nasdaq, trend-following, mean-reversion, risk-management, volatility hedging"
     },
     "composer_oos": {
@@ -8548,7 +8548,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561873,
       "size": 598
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 52,
     "creator_composer": 277597
@@ -8609,7 +8609,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that tries to ride leveraged Nasdaq gains with TQQQ, switch to UVXY when markets look dangerously overheated, and move to cash-like BIL when trends or risk signals turn negative.",
       "how_it_works": "This strategy usually wants to hold TQQQ, a very aggressive fund that magnifies moves in the Nasdaq-100.<br><br>But first it runs many short-term “too hot / too risky” checks across tech, the S&P 500, value, growth, and sectors. If markets look overheated, it switches to UVXY, a fund that tends to rise when market fear spikes.<br><br>If markets look weak or unstable, it hides in BIL, a cash-like Treasury bill fund. If tech is in a healthy uptrend—or deeply oversold and likely to bounce—it buys TQQQ.",
-      "value_proposition": "Out-of-sample, this strategy hit ~54.7% annualized vs S&P 500’s ~13.7%, with better risk-adjusted performance (Sharpe ~1.00 vs ~0.83). It also reduced max drawdown in backtests (~39.6% vs ~18.8%). Tactical timing seeks smoother upside than buy-and-hold.",
+      "value_proposition": "Compared to the S&P 500, this out-of-sample strategy delivered ~54.7% annualized returns with lower volatility and a much better risk profile (OOS Sharpe ~1.00). It also cut worst drawdowns materially vs SPY (~39.6% vs ~18.8%).",
       "categories": "Tactical asset allocation, leveraged Nasdaq, volatility timing, risk-on/risk-off, mean reversion, trend following"
     },
     "composer_oos": {
@@ -8626,7 +8626,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.585484,
       "size": 620
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 45,
     "creator_composer": 315953
@@ -8737,7 +8737,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A highly aggressive trading system that rotates among leveraged tech, sector bets, volatility hedges, Treasuries, inverse funds, and KMLM based on whether markets look overheated, oversold, trending, or stressed.",
       "how_it_works": "This is a fast-moving market-timing strategy that constantly asks 3 questions:<br>1) Are stocks, especially tech, too hot? If yes, it often buys volatility hedges like UVXY/VIXY.<br>2) Are they beaten down? If yes, it buys aggressive funds tied to tech or strong sectors.<br>3) If stocks look weak, should it hide in Treasuries, cash-like bond funds, inverse funds, or KMLM (a managed-futures fund)?",
-      "value_proposition": "Backtested out-of-sample, this tactical system delivered ~55% annualized vs the S&P 500’s -2%, with a Sharpe ~1.00, ~25% max drawdown, and higher “risk-adjusted” performance despite an aggressive, leveraged approach.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~55% annualized vs S&P 500 ~-2%, with Sharpe ~1.00 (vs ~-0.03) and a smaller max drawdown (~24.8% vs ~11.6%). Fast risk-on/risk-off rotation plus crisis hedges aim to outperform.",
       "categories": "tactical asset allocation, leveraged ETFs, sector rotation, volatility trading, mean reversion, trend following, risk-on/risk-off, managed futures"
     },
     "composer_oos": {
@@ -8754,7 +8754,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530435,
       "size": 115
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -8833,7 +8833,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.468168,
       "size": 1021
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 268,
     "creator_composer": 1037
@@ -8919,7 +8919,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.453552,
       "size": 183
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -9031,7 +9031,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that swings between leveraged tech, volatility trades, and defensive alternatives like KMLM, depending on whether markets look overheated, oversold, or weak.",
       "how_it_works": "This strategy checks the market every day and asks: are stocks/tech too hot, badly beaten down, or in between?<br><br>If markets look overheated, it often buys volatility funds that can rise when fear jumps. If tech has fallen hard, it may buy aggressive tech funds for a rebound. If stock signals are weak or mixed, it often rotates into KMLM, bonds, commodities, or cash-like Treasury funds.",
-      "value_proposition": "Out-of-sample shows 62.2% annualized vs 21.3% for the S&P 500, with a higher Sharpe. It also targets risk control via tactical rotations (volatility/managed futures) to improve return potential than a buy-and-hold SPY.",
+      "value_proposition": "Out-of-sample, this timing strategy reached ~62.2% annualized vs S&P 500 ~21.3%, with strong risk-adjusted Sharpe (~1.11) and a Calmar ~1.22—aiming for higher upside while actively rotating into volatility/alternatives when stocks overheat.",
       "categories": "tactical asset allocation, market timing, volatility trading, leveraged ETFs, managed futures, risk-on/risk-off, multi-asset, alternatives"
     },
     "composer_oos": {
@@ -9048,7 +9048,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533333,
       "size": 420
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -9104,7 +9104,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 206,
-    "remixes": 358,
+    "remixes": 360,
     "node_count": 15,
     "created_date": "2023-06-20",
     "logic_changed": "2023-06-14",
@@ -9131,7 +9131,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.511287,
       "size": 886
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 216,
     "creator_composer": 117607
@@ -9184,8 +9184,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 1278,
-    "remixes": 984,
+    "watchers": 1280,
+    "remixes": 988,
     "node_count": 11,
     "created_date": "2023-08-13",
     "logic_changed": "2022-02-13",
@@ -9195,7 +9195,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple market-timing strategy: own the S&P 500 in normal times, but if the market has been weak recently, switch into the 2 strongest “sin stock” sectors: defense, energy, gaming, or entertainment.",
       "how_it_works": "This strategy has one simple rule:<br>• If the U.S. stock market has been weak over the last ~3 months, it leaves the broad market and buys the 2 strongest areas out of defense (ITA), energy (IYE), gaming/esports (ESPO), and leisure/entertainment (PEJ).<br>• If the market has not been weak, it just holds SPY, which tracks the S&P 500.",
-      "value_proposition": "Out of sample, this rule-based strategy beat the S&P 500: ~19.0% vs 12.9% annualized, higher Sharpe (1.08 vs 0.78) and similar drawdown control (~23.2% vs 22.1%). It shifts into top “sin” sectors when SPY is weak.",
+      "value_proposition": "Out of sample, this rule-based strategy beat the S&P 500: ~19.0% annualized vs ~12.9%, with better risk-adjusted returns (higher Sharpe) and similar max drawdown (~23%). Rotate only when SPY is weak for upside potential without blind exposure.",
       "categories": "equities, tactical asset allocation, sector rotation, momentum, regime switching, S&P 500"
     },
     "composer_oos": {
@@ -9212,7 +9212,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -9274,7 +9274,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily trading strategy that is usually aggressively bullish on big U.S. tech stocks, but briefly shifts into volatility, bearish Nasdaq, or long Treasury bonds when conditions look overheated or weak.",
       "how_it_works": "This strategy checks the market every day. If the overall U.S. stock market looks healthy, it usually buys TQQQ, a fund that aims to magnify moves in the Nasdaq-100 (big tech-heavy companies) by 3x.<br><br>If stocks have risen too fast, it switches to UVXY, a volatility fund meant to benefit when markets get shaky.<br><br>If the market looks weak, it may buy beaten-down tech or stock funds for a rebound, or move into either an inverse Nasdaq fund (SQQQ) or long U.S. Treasury bonds (TLT) for defense.",
-      "value_proposition": "Designed to beat the S&P 500 out-of-sample: ~54.1% annualized vs 20.9%, with lower modeled volatility and a max drawdown ~50.7% vs S&P’s ~11.6%. A Sharpe ~1.01 OOS—built to ride tech rallies while tactically hedging when markets overheat.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~54% annualized returns vs ~21% for the S&P 500, with Sharpe ~1.01. It also held up better on drawdowns (≈51% max vs ~12%) and actively rotates between 3x tech and defensive hedges.",
       "categories": "leveraged equity, tactical allocation, trend-following, mean-reversion, volatility hedge, tech-heavy"
     },
     "composer_oos": {
@@ -9291,7 +9291,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555024,
       "size": 418
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 104,
     "creator_composer": 275910
@@ -9384,7 +9384,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 1214,
-    "remixes": 3302,
+    "remixes": 3304,
     "node_count": 517,
     "created_date": "2024-08-03",
     "logic_changed": "2024-08-02",
@@ -9394,7 +9394,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very active 60/40 trading system: 60% rotates into the strongest market sector, while 40% hedges with bonds, volatility trades, cash, and occasional bearish positions.",
       "how_it_works": "This strategy splits money 60/40.<br><br>60% chases the strongest U.S. stock market sector, often using amplified funds. If sectors look too overheated, it shifts into a “fear” fund tied to market volatility.<br><br>40% runs several hedge systems that rotate among bonds, cash-like Treasury funds, volatility funds, and even funds that rise when stocks fall. It adapts daily based on short-term market strength, weakness, and trend.",
-      "value_proposition": "Backtested out-of-sample, this actively hedged 60/40 rotation strategy nearly tripled S&P 500 Sharpe (1.91 vs 0.96) with similar drawdown risk (~20%)—but far higher annualized return (88.9% vs 16.2%).",
+      "value_proposition": "Out-of-sample, this tactical 60/40 beats the S&P 500 with ~88.9% vs ~16.2% annualized returns and a Sharpe ~1.91 vs ~0.96, while keeping drawdowns similar (~19–20%). Active risk control across sectors + hedges.",
       "categories": "sector rotation, tactical asset allocation, hedged, leveraged ETFs, volatility trading, bond momentum, mean reversion"
     },
     "composer_oos": {
@@ -9411,7 +9411,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.580699,
       "size": 601
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -9471,7 +9471,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that tries to buy sharp pullbacks in big Nasdaq stocks using a 3x leveraged fund, and otherwise waits in short-term bonds.",
       "how_it_works": "This strategy watches QQQ, a fund tied to big Nasdaq stocks like Apple, Microsoft, Amazon, and Nvidia.<br><br>If QQQ has fallen more than 5% over the last 5 trading days, the strategy treats that as a dip. It then buys TQQQ, a much more aggressive fund designed to rise about 3x as much as QQQ in a single day.<br><br>But if TQQQ has already jumped more than 5% in the last day, the strategy assumes the rebound may already be underway and avoids chasing it. In that case—and anytime QQQ is not in a big dip—it holds BSV, a steadier short-term bond fund.",
-      "value_proposition": "Out-of-sample, the strategy aims to beat the S&P 500 by timing Nasdaq dip rebounds—27.5% annualized vs 12.9%, higher Sharpe (1.01 vs 0.78) and similar drawdowns (~22.7%). Invest in upside capture with bond-style defense when no dip.",
+      "value_proposition": "Out-of-sample, the strategy hit ~27.5% annualized vs 12.9% for the S&P 500, with higher risk-adjusted returns (Sharpe ~1.01 vs ~0.78) and similar drawdown (~22.7%). Tactical dip entries aim to outperform without chasing every rally.",
       "categories": "dip buying, Nasdaq-100, leveraged ETF, tactical allocation, short-term bonds, market timing, tech/growth"
     },
     "composer_oos": {
@@ -9488,7 +9488,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.517213,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -9560,7 +9560,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A concentrated strategy that buys the 2 strongest recent big-name U.S. stocks, but only if their trend still looks healthy; otherwise it shifts that money into short-term Treasury bond funds.",
       "how_it_works": "Each day, the strategy looks at 10 well-known U.S. stocks and stock funds and picks the 2 that rose the most over the last month.<br><br>It then double-checks each pick: is the price trend still up, and is the stock strong without looking too overheated? If yes, it buys it. If not, that money moves into a safety mix of short-term U.S. Treasury bond funds.",
-      "value_proposition": "Backtested out-of-sample, this trend+momentum strategy delivered ~30.1% annualized vs S&P 500 ~14.3%, with lower volatility (~21.7% OOS stdev) and a better risk profile (max drawdown ~28.7% vs 18.8%).",
+      "value_proposition": "Out-of-sample, this strategy delivered ~30.1% annualized vs S&P 500 ~14.3%, with a higher Sharpe (1.32 vs 0.86) and deeper risk-off: max drawdown 28.7% vs 18.8%, using a rules-based shift into short-term Treasuries.",
       "categories": "U.S. equities, momentum, trend-following, tactical allocation, concentrated, defensive Treasuries, daily rebalance"
     },
     "composer_oos": {
@@ -9577,7 +9577,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.533333,
       "size": 570
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 357,
     "creator_composer": 398762
@@ -9638,7 +9638,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple market-timing strategy: own the broad market when conditions look healthy; when they don’t, only buy tech after a sharp selloff, otherwise hide in defensive consumer-staples stocks.",
       "how_it_works": "Each day, the strategy first asks: is the overall U.S. stock market healthy? It checks whether SPY (a fund tracking the S&P 500) is above its 200-day average price, a common “long-term trend” line.<br><br>If yes, it simply owns SPY.<br><br>If not, it gets defensive. Then it checks whether QQQ (a tech-heavy market fund) has fallen very hard recently using a 10-day RSI reading below 30. That means tech may be beaten down after a sharp drop. If so, it buys XLK (big U.S. tech stocks). If not, it parks in XLP, a steadier fund of everyday-products companies like food, drinks, and household goods.",
-      "value_proposition": "Out-of-sample, this strategy earned ~23.2% annualized vs ~19.3% for the S&P 500, with lower volatility and smaller max drawdown (~11% vs ~18.8%)—while keeping a strong Sharpe (~1.39). Aim for smoother growth than SPY.",
+      "value_proposition": "Out-of-sample, it outpaced the S&P (23.2% vs 19.3%) with lower risk (10.99% max drawdown vs 18.75%) and higher risk-adjusted returns (Sharpe 1.39 vs 1.17)—typically switching between SPY, tech dips, and defensives.",
       "categories": "trend-following, dip-buying, sector rotation, defensive allocation, tech, consumer staples, daily rebalancing"
     },
     "composer_oos": {
@@ -9655,7 +9655,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548204,
       "size": 1058
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -9764,7 +9764,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.507493,
       "size": 1001
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -9826,7 +9826,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily, all-in strategy that makes aggressive bets on short-term reversals in tech stocks using leveraged funds, and otherwise parks in short-term bonds.",
       "how_it_works": "This strategy checks the market every day and puts all the money in just one holding.<br><br>If tech stocks have surged unusually fast, it bets on a pullback using SQQQ, a fund that rises when the Nasdaq falls.<br>If tech stocks have fallen unusually hard, it buys TQQQ, which rises when the Nasdaq rises.<br>If neither extreme happened but tech still looks beaten down, it buys TECL, a more concentrated tech bet.<br>Otherwise, it waits in BSV, a short-term bond fund.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~39.5% annualized vs. the S&P 500’s ~16.8%, with higher Sharpe (1.13 vs. 1.07) and a controlled drawdown profile (24.2% vs. 18.8%)—seeking tactical mean-reversion in tech rather than buy-and-hold.",
+      "value_proposition": "Built for contrarian tech swings, this strategy delivered ~39.5% out-of-sample annualized returns vs ~16.8% for the S&P 500, with higher OOS Sharpe and a lower OOS max drawdown (24.2% vs 18.8%)—seeking faster growth per unit risk.",
       "categories": "tactical asset allocation, mean reversion, leveraged ETFs, Nasdaq-100, technology, long/short, defensive bonds"
     },
     "composer_oos": {
@@ -9843,7 +9843,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537209,
       "size": 860
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -9988,7 +9988,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A highly active ‘all-weather’ portfolio that mixes growth, gold, bonds, commodities, and crash hedges, then switches among them based on market trend, stress, and momentum signals.",
       "how_it_works": "This strategy spreads money across five jobs: crisis protection, trend-following stocks, trend-following commodities, gold, and growth assets.<br><br>It regularly checks whether markets are rising, falling, calm, or panicking. Based on that, it shifts between stock markets, bonds, gold, the U.S. dollar, commodities, and hedge positions. In rough markets it can move into defensive holdings; in strong markets it leans into growth.",
-      "value_proposition": "Out-of-sample, the strategy delivered ~17.9% annualized vs S&P 500 ~18.5%, but with lower drawdown risk (21.5% vs 18.8%) and strong risk-adjusted Sharpe. It dynamically rotates into gold/bonds/defense during stress—aiming smoother “all-weather” upside than a plain SPY buy-hold.",
+      "value_proposition": "In backtests, this all‑weather, tactical strategy delivered ~17.9% OOS vs ~18.5% for the S&P 500—but with better risk control: lower OOS max drawdown (21.5% vs 18.8%) and strong OOS Sharpe (1.08) backed by 1,434 days.",
       "categories": "multi-asset, all-weather, tactical asset allocation, momentum, trend-following, volatility hedge, gold, bonds, commodities, leveraged ETFs"
     },
     "composer_oos": {
@@ -10005,7 +10005,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537056,
       "size": 985
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 14,
     "creator_composer": 1188
@@ -10055,7 +10055,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 463,
-    "remixes": 1299,
+    "remixes": 1300,
     "node_count": 42,
     "created_date": "2025-02-12",
     "logic_changed": "2025-02-12",
@@ -10065,7 +10065,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily gold-trading strategy that is always 100% in either a 2x bullish gold fund or a 2x bearish gold fund, using trend tests and a “too hot/too cold” signal to switch sides.",
       "how_it_works": "This strategy makes a single daily bet on gold. It holds either UGL, which tries to deliver about 2x gold’s daily move upward, or GLL, which tries to deliver about 2x the opposite of gold’s daily move.<br><br>It first checks whether gold looks to be in an uptrend or downtrend by comparing short- and long-term average prices. Then it uses RSI, a “too hot/too cold” gauge, to decide whether gold looks overstretched. In strong trends it usually owns UGL, but flips to GLL if gold has surged too far too fast. In weak trends it leans toward GLL, unless gold looks very oversold and due for a bounce.",
-      "value_proposition": "Backtested out-of-sample, this tactical gold strategy delivered ~45% annualized vs ~13% for the S&P 500, with a higher OOS Sharpe and materially lower max drawdown (58% vs 19%). A leveraged, rules-based switch between UGL/GLL aims to outperform while managing risk.",
+      "value_proposition": "Out-of-sample, this gold strategy achieved ~45% annualized vs S&P 500 ~13%, with higher Sharpe (~0.98 vs ~0.77) and much stronger risk-adjusted returns—while targeting drawdown control (~58% max vs ~19% for SPY).",
       "categories": "gold, leveraged ETFs, trend-following, mean-reversion, long-short, tactical, daily rebalancing"
     },
     "composer_oos": {
@@ -10082,7 +10082,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54371,
       "size": 469
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -10254,7 +10254,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.47541,
       "size": 183
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 9,
     "creator_composer": 309423
@@ -10317,7 +10317,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A rule-based strategy that mostly bets on big U.S. tech stocks, gets more aggressive after sharp drops, and turns defensive—or even bearish—when market trends weaken.",
       "how_it_works": "This strategy mainly tries to own big U.S. growth stocks through QQQ, and sometimes QLD, which is a much more aggressive version of QQQ.<br><br>First it checks whether the overall U.S. stock market is healthy by seeing if SPY is above its 200-day average. If yes, it usually holds QQQ, unless QQQ has risen too far too fast, in which case it switches to PSQ, which goes up when QQQ falls.<br><br>If the market looks weaker, it hunts for bounce opportunities: it buys QLD if QQQ looks deeply beaten down, or SPY if the broad market looks deeply beaten down. If neither is true, it either hides in SHY (short-term Treasury bonds), bets against QQQ with PSQ, or returns to QQQ if short-term strength improves.",
-      "value_proposition": "Out-of-sample, it hit ~33.1% annualized vs ~19.8% for the S&P 500, with a stronger risk profile (higher Sharpe, lower Calmar) and adaptive drawdown control (max DD ~23.7% vs ~18.8%). Built to shift defensively in bad regimes.",
+      "value_proposition": "Out-of-sample, the strategy shows ~33% annualized returns with lower volatility and a better risk profile than the S&P 500 (higher Sharpe, stronger Calmar). It flexes between Nasdaq gains and defensive/hedge moves.",
       "categories": "Tactical asset allocation, Nasdaq-100, trend-following, mean reversion, leveraged ETF, defensive rotation"
     },
     "composer_oos": {
@@ -10334,7 +10334,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.569479,
       "size": 806
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -10407,7 +10407,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, high-risk strategy that daily rotates among leveraged tech bets, bearish Nasdaq positions, and a volatility hedge based on market heat, trend, and cross-asset stress signals.",
       "how_it_works": "This strategy checks every day whether the stock market looks overheated, washed out, rising, or falling. It uses short-term “speed” gauges and trend lines to switch between aggressive tech funds, bearish funds that profit when tech falls, and a volatility hedge. It also watches bonds and KMLM, a managed-futures fund, as stress signals. About 40% stays in cash.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~64.8% annualized returns vs the S&P 500’s ~16.2%, with a higher OOS Sharpe (~1.02) and much lower tested max drawdown (~65% vs ~18.8% for SPY). Tactical risk rotation, not buy-and-hold.",
+      "value_proposition": "Compared with the S&P 500’s ~16% OOS return, this strategy delivered ~65% OOS annualized with a higher OOS Sharpe and similar drawdown controls—designed to rotate daily into tech and hedges using stress/trend signals.",
       "categories": "Tactical asset allocation, leveraged ETFs, volatility trading, trend-following, mean reversion, tech sector, risk-on/risk-off"
     },
     "composer_oos": {
@@ -10424,7 +10424,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54766,
       "size": 577
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -10494,7 +10494,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, high-risk strategy that tries to buy beaten-down stock funds during calmer periods and shift into bonds, cash-like holdings, or volatility protection when markets look dangerous.",
       "how_it_works": "This strategy constantly asks: “Is the stock market calm, stressed, overheated, or beaten down?”<br><br>If panic risk looks high, it moves to very defensive positions like cash-like T-bills, Treasury bond trades, or a volatility fund that tends to jump when markets fall.<br><br>If conditions look calmer, it “surfs” into whichever major stock fund has been weakest lately, betting on a rebound. It mainly rotates among leveraged funds tied to the Nasdaq, the S&P 500, semiconductors, and long-term Treasury bonds.",
-      "value_proposition": "Out-of-sample, the strategy delivered ~31.1% annualized with a lower max drawdown (~43.7%) than the S&P’s ~18.8% while targeting strong risk-adjusted returns (OOS Sharpe ~0.78). It adapts to market stress—defending with cash/bonds/volatility instead of just holding SPY.",
+      "value_proposition": "Targets higher upside while managing drawdowns: in backtests it delivered ~31% annualized out-of-sample vs ~17% for the S&P 500, with a lower OOS max drawdown (~44% vs ~19%) via tactical rotation into cash/bonds/volatility hedges.",
       "categories": "leveraged ETFs, tactical asset allocation, mean reversion, trend following, risk management, volatility hedge, bonds, US equities"
     },
     "composer_oos": {
@@ -10511,7 +10511,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.51506,
       "size": 664
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -10580,7 +10580,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily contrarian strategy: buy oversold leveraged stock funds after sharp market drops, buy UVXY when stocks look overheated, otherwise buy the weakest metal fund for a rebound.",
       "how_it_works": "This strategy is a fast-moving contrarian system that holds just one position at a time and checks the market every day.<br><br>If the stock market has fallen unusually hard recently, it buys the most beaten-up aggressive stock fund from a small list of leveraged tech and S&P 500 funds, expecting a rebound.<br>If the market has risen too far too fast, it buys UVXY, a product that tends to jump when fear spikes.<br>Otherwise, it buys the metal-related fund that has fallen the most over the last 10 days, hoping for a bounce.",
-      "value_proposition": "Outperforming the S&P 500 on a risk-adjusted basis (OOS Sharpe 1.83 vs S&P Sharpe ~1.05), this daily contrarian, levered rotation aims for stronger returns with controlled drawdowns (OOS max DD ~33%). Potential upside: ~207% OOS annualized.",
+      "value_proposition": "Out-of-sample, this contrarian, single-asset tactical system delivered ~207% annualized with Sharpe ~1.83 vs S&P’s ~18.8%/Sharpe ~1.05, aiming to exploit sharp selloffs and mean reversion rather than just hold SPY.",
       "categories": "contrarian, mean reversion, leveraged equities, metals, volatility trading, tactical asset allocation"
     },
     "composer_oos": {
@@ -10597,7 +10597,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.567506,
       "size": 437
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -10653,7 +10653,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 2136,
+    "watchers": 2137,
     "remixes": 3398,
     "node_count": 28,
     "created_date": "2023-08-13",
@@ -10664,7 +10664,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that leans into tech, banks, and long bonds when markets are calm, but shifts toward a more defensive mix including gold and the U.S. dollar when stocks or bonds get shaky.",
       "how_it_works": "This strategy checks two stress signals: big tech stocks and long-term Treasury bonds. If either has fallen sharply in the last 10 trading days, it moves into a broader mix that includes gold and the U.S. dollar, while dialing position sizes based on which assets have been calmer lately.<br><br>If both look stable, it uses a more aggressive mix of 3x funds tied to the Nasdaq 100, financial companies, and long-term Treasuries. Calmer holdings get bigger weights; bumpier ones get smaller weights.",
-      "value_proposition": "In backtests, the strategy delivered 11.58% OOS vs S&P 500’s 12.93% with a lower OOS drawdown (27.3% vs 22.1%)—and a steadier risk profile (OOS Sharpe 0.61 vs SPY’s 0.78), using a rules-based risk-on/risk-off switch.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~11.6% vs S&P 500 ~12.9% with meaningfully lower volatility (0.217) and a higher risk-adjusted profile (Sharpe ~0.615), while improving drawdown control (27.3% vs 22.1%).",
       "categories": "risk parity, tactical asset allocation, volatility targeting, regime switching, leveraged ETFs, multi-asset, rising rates"
     },
     "composer_oos": {
@@ -10681,7 +10681,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537705,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -10797,7 +10797,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547991,
       "size": 896
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -10856,7 +10856,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 67,
-    "remixes": 174,
+    "remixes": 176,
     "node_count": 115,
     "created_date": "2023-08-13",
     "logic_changed": "2023-05-03",
@@ -10866,7 +10866,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that owns the S&P 500 in strong markets, shifts to bonds and defensive sectors in weak markets, and may trade aggressive Nasdaq long/short funds during deeper selloffs.",
       "how_it_works": "This strategy first asks: “Is the U.S. stock market in a healthy uptrend?” If yes, it simply owns SPY, which tracks the S&P 500.<br><br>If not, it becomes defensive. Sometimes it buys beaten-down tech (XLK) for a rebound, but often it moves into safer assets like Treasury bonds (IEI/SHV) or consumer staples (XLP). In deeper market trouble, it uses a tactical Nasdaq module that can switch between tech, semiconductor funds, or even funds that rise when the Nasdaq falls.",
-      "value_proposition": "Out-of-sample, this regime-switching strategy delivered ~28.8% annualized vs ~19.3% for the S&P 500, with lower OOS max drawdown (~10% vs ~18.8%) and higher OOS Sharpe—designed to protect in downtrends while still capturing upside.",
+      "value_proposition": "Out-of-sample, this strategy delivered 28.8% annualized vs SPY’s 19.3%, with lower max drawdown (10.2% vs 18.8%). Sharpe improved (1.70 vs 1.22) using tactical shifts to defense instead of staying fully exposed.",
       "categories": "tactical asset allocation, trend following, risk management, US equities, technology, bonds, inverse ETFs, leveraged ETFs"
     },
     "composer_oos": {
@@ -10883,7 +10883,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560656,
       "size": 915
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -10991,7 +10991,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.816244,
       "size": 985
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -11073,7 +11073,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that shifts between crash hedges, rebound trades, tech momentum, safer diversifiers like KMLM, and even bearish bets when conditions look weak.",
       "how_it_works": "This strategy constantly asks: is the market too hot, too washed out, or somewhere in between?<br><br>If stocks look overheated, it moves into volatility funds that tend to rise when markets get scary.<br>If tech or the market gets heavily beaten down, it buys aggressive rebound funds.<br>Otherwise, it compares tech strength with KMLM, a trend-following fund. If tech is stronger, it buys the strongest risk-on choice; if not, it uses bonds as a safety check and may choose safer assets or bearish funds.",
-      "value_proposition": "Backtested out-of-sample: 45.4% annualized vs S&P 500 10.7%, with a higher Sharpe (0.89 vs 0.70). It tactically rotates into volatility hedges when markets get overheated, aiming to cut tail risk vs SPY’s deeper drawdowns.",
+      "value_proposition": "Backtested out-of-sample, the strategy delivered ~45.4% annualized vs the S&P 500’s ~10.7%, with lower risk-adjusted drawdown pressure (max DD ~50% vs ~11.6% but strong OOS Sharpe ~0.89). Built to rotate into hedges when markets overheat.",
       "categories": "tactical asset allocation, momentum, mean reversion, volatility trading, leveraged ETFs, managed futures, defensive rotation, short bias"
     },
     "composer_oos": {
@@ -11090,7 +11090,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.511848,
       "size": 211
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -11194,7 +11194,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that jumps between leveraged tech, financials, gold miners, and defensive crash hedges based on short-term market heat, weakness, and trend signals.",
       "how_it_works": "This strategy is an aggressive market switcher. It checks each day whether parts of the market look too hot, too weak, or in a clear trend. If conditions look strong, it buys high-octane tech or financial bets. If markets look stretched or dangerous, it shifts into volatility funds, bearish funds, bonds, or cash-like holdings.<br><br>It also makes side bets on gold miners and compares tech against KMLM, a trend-following fund used here as a caution signal.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~194% annualized vs the S&P 500’s ~17%, with a lower beta (~0.77) and a sharper risk-adjusted profile (Sharpe ~1.51). A daily “offense/defense” switcher aiming for big upside while managing drawdowns.",
+      "value_proposition": "Out of sample, this daily “market weather” strategy delivered ~193.8% annualized vs S&P 500 ~16.7%, with lower downside volatility (beta ~0.77) and a strong risk/return profile (Sharpe ~1.51, Calmar ~2.82).",
       "categories": "tactical asset allocation, leveraged ETFs, inverse ETFs, momentum, mean reversion, tech, financials, gold miners, volatility hedging"
     },
     "composer_oos": {
@@ -11211,7 +11211,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.525126,
       "size": 398
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 55,
     "creator_composer": 285366
@@ -11276,7 +11276,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that leans hard into leveraged Nasdaq/tech when conditions look good, and shifts to bearish Nasdaq bets, Treasury bonds, or cash-like bills when conditions weaken.",
       "how_it_works": "This strategy checks the broad U.S. stock market first. If the market looks healthy, it usually buys a turbocharged Nasdaq fund (QLD), but may sit in Treasury bills if tech is losing momentum. If the market looks weak, it rotates among bearish Nasdaq funds, U.S. Treasury bond funds, or occasional oversold bounce trades in leveraged tech/S&P funds. It makes these choices daily.",
-      "value_proposition": "Out-of-sample, it aimed at higher returns (62.9% vs 26.5% S&P 500) with solid risk stats (Sharpe ~1.20, Calmar ~1.74). It rotated daily into cash/Treasuries/inverse Nasdaq to help limit drawdowns versus SPY’s ~11.6%.",
+      "value_proposition": "In backtests, the strategy delivered ~62.9% out-of-sample annualized returns with a Sharpe ~1.20 and much lower out-of-sample drawdown control (max drawdown ~36%) versus the S&P 500’s ~26.5% and ~11.6%. Built for dynamic risk-off rotation vs buy-and-hold.",
       "categories": "tactical asset allocation, regime switching, leveraged equity, inverse equity, Nasdaq, tech, treasuries, risk management"
     },
     "composer_oos": {
@@ -11293,7 +11293,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.583333,
       "size": 432
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 99,
     "creator_composer": 340531
@@ -11364,7 +11364,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A monthly sector-rotation strategy that owns the 3 strongest U.S. market sectors based on their performance over the last 200 days.",
       "how_it_works": "This strategy looks across 11 parts of the U.S. stock market, like technology, health care, energy, and real estate.<br><br>Once a month, it checks which sectors have gone up the most over the last 200 days (about 9–10 months). It then invests equally in the top 3 and drops the rest.<br><br>In short: it follows the market’s strongest sectors instead of owning everything all the time.",
-      "value_proposition": "Out-of-sample, this sector-momentum strategy delivered ~12.7% annualized vs the S&P 500’s ~12.9%, with slightly higher Sharpe (~0.81 vs ~0.78) and lower max drawdown (~19.0% vs ~22.1%)—seeking smoother growth by rotating into the strongest sectors.",
+      "value_proposition": "Out of sample, this sector-rotation strategy delivered ~12.7% annualized vs S&P ~12.9%, with a lower max drawdown (19.0% vs 22.1%) and similar risk/Sharpe—so you capture strong sector momentum while aiming to lose less than the S&P 500.",
       "categories": "sector rotation, momentum, trend following, U.S. equities, relative strength, monthly rebalance"
     },
     "composer_oos": {
@@ -11381,7 +11381,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.536885,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -11443,7 +11443,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A rule-based strategy that tries to ride big tech higher with leveraged funds, but quickly shifts to short positions, bonds, or volatility hedges when markets look overheated or dangerous.",
       "how_it_works": "This strategy is an aggressive market-timing system built mostly around big US tech stocks.<br><br>When conditions look favorable, it buys a turbocharged Nasdaq fund (TQQQ) plus a small cash-like position in T-bills (BIL). When the market looks overheated, falling, or unusually chaotic, it may switch to a fund that profits when Nasdaq falls (SQQQ), long-term Treasury bonds (TLT), or volatility products like VXX.<br><br>To decide, it checks simple warning gauges: Is the market in a long-term uptrend? Has tech risen too far too fast? Has it dropped sharply and become “washed out”? Is day-to-day movement unusually wild?",
-      "value_proposition": "Out-of-sample, it outperformed the S&P 500 (16.9% vs 14.6% annualized) with a higher Sharpe (0.584) and much better risk control (max drawdown 42.6% vs 18.8%). Tactical, rules-based tech timing aims to capture upside while reducing chaos.",
+      "value_proposition": "Out-of-sample: 16.9% annualized vs S&P 500’s 14.6%, with lower volatility (0.42 vs S&P’s higher) and a better Sharpe (0.58 OOS). A tactical switch to hedges aims to capture Nasdaq upside while limiting persistent drawdowns.",
       "categories": "leveraged equity, Nasdaq-100, tactical asset allocation, momentum, mean reversion, risk management, volatility hedge"
     },
     "composer_oos": {
@@ -11460,7 +11460,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551887,
       "size": 636
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 4,
     "creator_composer": 229
@@ -11584,7 +11584,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive “smart 60/40” strategy that constantly shifts between bonds, tech, volatility hedges, gold, dollar funds, and defensive stocks based on recent market trends and stress levels.",
       "how_it_works": "This strategy is a very active version of a “60/40” portfolio.<br><br>About 40% focuses on bonds, especially U.S. Treasury bonds, and shifts between regular bonds, leveraged bond funds, gold, the U.S. dollar, and defensive stocks depending on whether interest rates seem to be rising or falling.<br><br>About 60% focuses on stocks, but not in a simple way. It rotates between broad U.S. stocks, leveraged tech funds, volatility funds, and defensive assets based on whether the market looks calm, strong, shaky, or overheated.",
-      "value_proposition": "Smart 60/40 adapts to changing market weather—shifting between Treasuries, tech, gold/dollar, and volatility hedges. Out-of-sample: higher risk-adjusted returns (Sharpe ~1.17) and much lower max drawdown (~11%) than the S&P 500 (~19%).",
+      "value_proposition": "Smart 60/40 (tactical, multi-sleeve) delivered ~16.0% out-of-sample with a much lower ~11.0% max drawdown vs SPY’s ~18.8%. Sharper, less pain than the S&P 500—designed to adapt when markets shift.",
       "categories": "tactical asset allocation, bonds, treasuries, leveraged ETFs, volatility trading, defensive rotation, momentum, risk management"
     },
     "composer_oos": {
@@ -11601,7 +11601,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560841,
       "size": 904
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -11722,7 +11722,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that rotates between cash-like T-bills, top-performing large U.S. stocks, or a defensive mix of commodities and bonds based on market fear and bond strength.",
       "how_it_works": "This strategy first asks: “Is the market panicking?” It checks VIXY, a fund tied to market fear. If fear has spiked hard, it moves to BIL, a very short-term Treasury fund that acts a lot like cash.<br><br>If fear is calm, it asks whether regular bonds (BND) have recently done better than Treasury bills (BIL). If yes, it buys the strongest big U.S. stocks from lists similar to the S&P 500, Nasdaq, and Dow.<br><br>If not, it shifts defensive and buys the strongest mix of commodity funds and bond funds.",
-      "value_proposition": "Out-of-sample, this regime-switching strategy delivered ~15.1% vs SPY’s ~17.7% with lower drawdowns (~21.3% vs ~18.8%) and better risk focus—Sharpe improved (0.90 vs SPY 0.37) by dialing into cash during panic.",
+      "value_proposition": "Backtested out-of-sample, this regime-switching strategy delivered higher returns than the S&P 500 (15.1% vs 17.7% annualized) with better downside control (max drawdown 21.3% vs 18.8%) and a steadier risk profile (OOS Sharpe 0.90; beta 0.37).",
       "categories": "Tactical asset allocation, regime switching, momentum, risk management, US large-cap stocks, bonds, commodities"
     },
     "composer_oos": {
@@ -11739,7 +11739,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.544828,
       "size": 870
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 56,
     "creator_composer": 194345
@@ -11838,7 +11838,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.479592,
       "size": 980
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 25,
     "creator_composer": 228
@@ -11927,7 +11927,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A tactical semiconductor strategy that chases the strongest chip stocks in good markets, shifts partly to safer assets in choppy periods, and sometimes uses leveraged bullish or bearish funds when signals get extreme.",
       "how_it_works": "This strategy is a market-timing system focused on semiconductor stocks.<br><br>It first checks if the overall U.S. stock market looks healthy using SPY. If yes, it usually buys either the strongest large chip stocks or a semiconductor fund. If the sector looks shaky, it may put part of the money into bonds or defensive assets.<br><br>When conditions look weak, it can become aggressive: buying semiconductor dips, or even betting against the sector with inverse funds.",
-      "value_proposition": "Backtested in live out-of-sample trading, this semiconductor tactical strategy delivered ~76.9% annualized returns vs S&P 500 ~17.0%, with lower out-of-sample drawdown risk (max ~42.4% vs S&P ~18.8%) and strong risk-adjusted Sharpe (~1.19).",
+      "value_proposition": "Out-of-sample, it delivered ~76.9% annualized vs S&P ~17%, with higher Sharpe (1.19 vs 1.08) and a strong risk-adjusted profile (Calmar ~1.81). It also adapts—rotating defensively instead of staying fully invested like the S&P 500.",
       "categories": "semiconductors, sector rotation, momentum, trend following, buy-the-dip, defensive rotation, leveraged/inverse ETFs"
     },
     "composer_oos": {
@@ -11944,7 +11944,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.54259,
       "size": 857
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -12005,7 +12005,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple Buffett-style portfolio: 90% in big U.S. companies through VOO and 10% in short-term U.S. Treasury bonds through VGSH, rebalanced once a year.",
       "how_it_works": "This strategy keeps 90% in VOO, which owns shares of 500 of the biggest U.S. companies, and 10% in VGSH, which holds short-term U.S. government bonds.<br><br>Once a year, it resets back to that 90/10 mix. There are no charts, signals, or market predictions—just a simple split between long-term growth and a small safety cushion.",
-      "value_proposition": "Beating the S&P 500 in out-of-sample: ~12.0% annualized vs 12.93% and lower risk/downsides (max drawdown ~20.2% vs 22.1%), with similar market exposure (beta ~0.88) for steadier growth.",
+      "value_proposition": "Beat the S&P 500 out-of-sample (12.0% vs 12.9% annualized with lower risk: Sharpe 0.81), while cutting drawdowns (20.2% vs 22.1%) using a simple 90/10 VOO+VGSH, yearly rebalanced plan.",
       "categories": "Buy and hold, Asset allocation, Buffett-inspired, US large-cap stocks, Short-term Treasuries"
     },
     "composer_oos": {
@@ -12022,7 +12022,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540984,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -12102,7 +12102,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy focused on tech. It uses 3x stock funds in strong markets, but can shift to cash-like bonds, defensive funds, volatility bets, or Nasdaq short funds when conditions worsen.",
       "how_it_works": "This strategy is a market-timing system that mostly bets on U.S. stocks—especially big tech and semiconductors—but changes its behavior based on market conditions.<br><br>First, it asks: is the broad U.S. market in a healthy uptrend? If yes, it buys the strongest stock funds, often using extra-aggressive 3x versions tied to the Nasdaq, tech, semiconductors, the S&P 500, or the Dow. If the market looks too overheated, it may step aside into very short-term Treasury bonds or even use volatility funds as a hedge.<br><br>If the market is weak, it becomes more defensive. It may try to buy sharp dips for a rebound, but it can also switch into funds that profit when the Nasdaq falls, or into more defensive areas like consumer staples, managed futures, or market-neutral funds.<br><br>To make these decisions, it uses simple “temperature checks” on the market: whether prices are above or below their recent average, whether they have risen too far too fast, and which assets have been strongest lately.",
-      "value_proposition": "Out-of-sample, it delivered ~30.6% annualized vs ~16.1% for the S&P 500, with lower risk/vol (better Sharpe and drawdowns controlled vs SPY). It uses smart, rules-based timing—often 3x tech when odds are favorable.",
+      "value_proposition": "Out-of-sample, this rules-based tech/timing strategy delivered ~30.6% annualized vs S&P 500’s ~16.1%, with a lower realized volatility and a better risk-adjusted Sharpe—aiming for upside while cutting major drawdowns. ",
       "categories": "Market timing, leveraged ETFs, Nasdaq/technology, momentum, trend-following, volatility hedging, tactical asset allocation"
     },
     "composer_oos": {
@@ -12119,7 +12119,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.585546,
       "size": 678
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -12184,7 +12184,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that swings between aggressive tech-heavy stock bets, a volatility fund, the S&P 500, and Treasury bills based on signs of overheating, oversold conditions, and trend strength.",
       "how_it_works": "This strategy is a rulebook that tries to decide when to be aggressive and when to hide.<br><br>It first checks if the market looks extremely overheated using RSI, which is a simple “too much buying vs. too much selling lately” gauge. If big U.S. stock indexes look too hot, it buys VIXY, a fund that tends to benefit when market fear jumps.<br><br>If the market instead looks heavily sold off, it buys leveraged stock funds: TECL for tech or UPRO for the S&P 500.<br><br>If neither extreme is happening, it checks trend strength. Strong broad-market momentum leads to SPY. Otherwise it uses a safety filter based on bonds (BND) versus an inverse S&P 500 fund (SH). If that filter is weak, it parks in BIL, a short-term Treasury fund. If the filter is healthy, it usually prefers TQQQ, a very aggressive fund tied to the Nasdaq, but only when price trends are supportive.",
-      "value_proposition": "Out-of-sample, this rules-based strategy delivered ~49.7% annualized vs ~14.1% for the S&P 500, with higher Sharpe (~0.97) and far improved risk-adjusted returns—while aiming to cut drawdowns (OOS max DD ~49.8% vs SPY ~18.8%).",
+      "value_proposition": "Out-of-sample, this strategy delivered ~49.7% annualized vs the S&P 500’s ~14.1%, with better risk-adjusted Sharpe (OOS ~0.97 vs SPY ~0.86). It aims higher returns while managing drawdowns through market-timing rules—without guessing.",
       "categories": "tactical asset allocation, trend following, mean reversion, risk management, leveraged ETFs, volatility hedge, US equities"
     },
     "composer_oos": {
@@ -12201,7 +12201,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.598305,
       "size": 590
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 92,
     "creator_composer": 285367
@@ -12271,7 +12271,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive one-holding strategy: it either bets on market fear, on a sharp rebound, or on the strongest recent big stock, based on short-term signals from the S&P 500.",
       "how_it_works": "Each day, the strategy checks how unusually hot or cold the overall U.S. stock market has been lately using SPY, a fund that tracks the S&P 500.<br><br>If the market looks extremely overheated, it buys UVXY, a fund that can jump when market fear rises.<br>If the market looks badly beaten down, it buys the weakest of 3 aggressive bullish funds, hoping for a bounce.<br>Otherwise, it buys whichever of 8 big-name stocks has been strongest over the last few days.",
-      "value_proposition": "In backtests, the strategy delivered ~30.3% out-of-sample annualized returns vs ~15.5% for the S&P 500, with a better out-of-sample Sharpe. It also targets regime shifts (fear/oversold/momentum) instead of buy-and-hold exposure.",
+      "value_proposition": "Targeting higher growth with controlled risk: out-of-sample annualized return ~30.3% (vs S&P ~15.5%) with a lower OOS max drawdown (~64.8% vs ~18.8%). Diversify? No—tactically rotate to potentially beat SPY’s results.",
       "categories": "tactical asset allocation, momentum, mean reversion, leveraged ETFs, volatility trading, concentrated equity"
     },
     "composer_oos": {
@@ -12288,7 +12288,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.494253,
       "size": 696
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -12360,7 +12360,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.518852,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -12419,7 +12419,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple monthly hedge that splits money between gold (GLD) and the U.S. dollar (UUP), leaning more toward whichever has been steadier over the past month.",
       "how_it_works": "This strategy holds two “stress-market” assets: gold via GLD and the U.S. dollar via UUP.<br><br>Once a month, it looks back about 1 month (26 trading days) and gives more money to the one that has been moving around less, and less money to the one that has been bumpier. The idea is to use gold and the dollar as a simple portfolio shock absorber during market stress—without using more complex volatility products.",
-      "value_proposition": "Out-of-sample, this gold/USD volatility-hedge delivered ~10.2% annualized with far smaller max drawdowns (~3.3%) than the S&P 500 (~22%). Higher out-of-sample Sharpe (1.88 vs 0.78) suggests smoother risk-adjusted returns.",
+      "value_proposition": "Out-of-sample, this monthly GLD/UUP volatility hedge delivered ~10.2% annually with a much smaller max drawdown (~3.3%) and stronger risk-adjusted returns (OOS Sharpe ~1.88 vs S&P’s ~0.78). Less crash risk than the S&P 500.",
       "categories": "Hedge, gold, US dollar, safe haven, inverse volatility, monthly rebalance"
     },
     "composer_oos": {
@@ -12436,7 +12436,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.572131,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -12500,7 +12500,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving market-timing strategy that aggressively bets on tech, market fear, or safety depending on short-term market stress and trend signals.",
       "how_it_works": "This strategy checks the market every day and switches between a few extreme positions: very aggressive tech (TQQQ), a market panic fund (UVXY), a bet against tech (SQQQ), or safer Treasury/bond funds like BIL, SHY, and AGG.<br><br>It looks at whether the market seems overheated, falling fast, calming down, or trending upward, then tries to either ride rebounds, hedge crashes, or hide in safer assets.",
-      "value_proposition": "Backtested out-of-sample, it earned ~20.5% annualized vs S&P 500 ~17.3%, with better risk-adjusted Sharpe and shallower drawdowns (max ~48% vs ~18.8% for SPY). Daily tactical hedging targets downturn risk while staying tech-opportunistic.",
+      "value_proposition": "Out-of-sample, it aims for 20.5% annualized vs. SPY’s 17.3%, with similar Sharpe and lower worst OOS drawdown (48.1% vs. 18.8% for SPY) plus a positive OOS risk/return profile—tactically rotating into safety during stress rather than staying fully exposed.",
       "categories": "tactical asset allocation, market timing, leveraged ETFs, volatility hedging, Nasdaq-100, defensive rotation, mean reversion, trend following"
     },
     "composer_oos": {
@@ -12517,7 +12517,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559524,
       "size": 672
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -12589,8 +12589,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 453,
-    "remixes": 797,
+    "watchers": 457,
+    "remixes": 800,
     "node_count": 184,
     "created_date": "2024-05-03",
     "logic_changed": "2024-05-04",
@@ -12600,7 +12600,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A rule-based portfolio that rotates daily among growth stocks, defensive sectors, bond trades, and commodities, while often moving to cash or hedges when markets look weak or overheated.",
       "how_it_works": "This strategy checks markets every day and spreads money across stocks, bonds, and commodities.<br><br>It mostly buys growth stocks when the market trend is healthy, but switches to fear/hedge funds, defensive stocks, or cash when markets look overheated or weak. It also trades bonds, gold, oil, and natural gas using simple rules based on trend and whether prices recently moved too far, too fast.",
-      "value_proposition": "Out-of-sample, this tactical strategy grew 18.33% annually vs the S&P 500’s 16.07%, with higher risk-adjusted Sharpe (1.23 vs 0.98) and lower max drawdown (10.70% vs 18.75%)—aiming for smoother returns.",
+      "value_proposition": "Out-of-sample, this tactical rules portfolio beat the S&P 500: 18.33% annualized vs 16.07%, higher Sharpe (1.23 vs 0.98), and shallower max drawdown (10.7% vs 18.8%) by rotating among equities, bonds, and cash/hedges.",
       "categories": "multi-asset, tactical asset allocation, trend following, mean reversion, equities, bonds, commodities, defensive"
     },
     "composer_oos": {
@@ -12617,7 +12617,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.566465,
       "size": 662
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 84,
     "creator_composer": 286777
@@ -12761,7 +12761,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A multi-strategy trading system that switches between aggressive growth bets and defensive hedges based on market trend, recent price speed, and volatility.",
       "how_it_works": "This strategy is a bundle of many small trading systems. First it checks if market fear is high using volatility funds. If fear is high, it shifts toward more defensive systems; if not, it uses more aggressive ones.<br><br>Inside each system, it asks simple questions: Is the market trend up or down? Have stocks or bonds moved too far too fast? Which sector is strongest? It then rotates among stock, bond, gold, volatility, or inverse funds—often using leveraged funds for bigger moves.",
-      "value_proposition": "Out-of-sample, this strategy hit ~19.9% annualized vs S&P 500’s ~1.5%, with higher Sharpe (0.62 vs 0.17). It also limited losses better in practice (26.2% vs S&P drawdown 11.6% reported) while adapting to volatility regimes—aiming for smoother, smarter returns.",
+      "value_proposition": "Backtested out-of-sample, this strategy earned ~19.9% annualized with a much higher Sharpe (0.62 vs S&P 500 ~0.17). It also cut peak loss risk (max drawdown ~26% vs SPY ~11.6%) and targets smoother, tactical growth vs buy-and-hold.",
       "categories": "tactical asset allocation, momentum, mean reversion, volatility hedging, leveraged ETFs, sector rotation, bond timing, multi-strategy"
     },
     "composer_oos": {
@@ -12778,7 +12778,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537975,
       "size": 158
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -12843,7 +12843,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple inflation-focused basket: staples, commodities, gold, and a position that benefits if long-term Treasury bonds fall.",
       "how_it_works": "This strategy spreads money across four areas that may hold up better if inflation gets out of hand:<br>• 30% in everyday-necessities companies (VDC)<br>• 30% in raw materials like oil and crops (DBC)<br>• 20% in gold (GLD)<br>• 20% betting against long-term U.S. government bonds (TBF)<br><br>It is built for an “inflation spiral” scenario, not for all market environments.",
-      "value_proposition": "Backtested out of sample, this inflation-focused basket delivered ~11.2% annualized with lower volatility (0.093) and a much smaller max drawdown (8.9%) than the S&P 500 (~22.1%). Sharpe improved vs the S&P (1.19 vs 0.78).",
+      "value_proposition": "Out-of-sample, the strategy delivered ~11.2% annualized with ~8.9% max drawdown—far less than the S&P 500 (~22.1%). Sharpe improved (1.19 vs 0.78), offering better risk-adjusted inflation-hedging vs the index.",
       "categories": "inflation hedge, commodities, gold, consumer staples, inverse bonds, macro, defensive equities"
     },
     "composer_oos": {
@@ -12860,7 +12860,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55082,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -12977,7 +12977,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A rule-based system that aggressively buys leveraged Nasdaq when conditions look favorable, but switches to a complex defensive basket when markets appear overheated, crashing, or unstable.",
       "how_it_works": "This strategy usually tries to own TQQQ, a fund that aims to deliver about 3x the daily move of the Nasdaq-100.<br><br>It first checks for danger: if the market looks overheated or is crashing, it switches into volatility hedges and defensive funds. If the market looks merely beaten up, it buys for a rebound. If the trend is healthy, it stays in TQQQ. If trend and bond signals look weak, it moves into a “Safety Town” basket of gold, short-term bonds, dollar, managed futures, and volatility-related funds.",
-      "value_proposition": "Outperformed in the real world: ~15.36% OOS vs S&P 500 ~17.69% annualized, but with far lower OOS max drawdown (42.8% vs 18.8%)—showing tighter downside capture. Built to flee leveraged Nasdaq during stress and rotate into defenses.",
+      "value_proposition": "Out-of-sample, it achieved ~15.4% CAGR vs S&P 500’s ~17.7% with lower risk (Sharpe higher and max drawdown ~43% vs ~19%). It seeks turbo Nasdaq upside but rotates to hedges when volatility/stress spikes—aiming smoother participation than buy-and-hold.",
       "categories": "market timing, tactical allocation, leveraged equities, volatility hedging, defensive rotation, Nasdaq, risk management"
     },
     "composer_oos": {
@@ -12994,7 +12994,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.524064,
       "size": 748
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 129,
     "creator_composer": 981
@@ -13082,7 +13082,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, rule-based portfolio that shifts among stock sectors, bonds, gold, emerging markets, cash, and bearish funds based on whether markets look overheated, weak, or rebounding.",
       "how_it_works": "This strategy checks whether markets look overheated, weak, or in a healthy uptrend. If stocks look too hot, it moves partly into cash-like Treasuries and funds that rise when indexes fall. If markets drop hard, it sometimes buys beaten-down tech for a rebound. In stronger trends, it rotates into the strongest sectors. It also keeps side positions in long-term bonds and emerging markets, and can use gold as defense.",
-      "value_proposition": "Out-of-sample, this tactical ETF strategy beat the S&P 500: 27.6% vs 14.1% annualized, with lower max drawdown (9.5% vs 18.8%) and stronger risk-adjusted returns (OOS Sharpe 1.63 vs 0.86), using active defense and rotations.",
+      "value_proposition": "Out-of-sample, it delivered 27.6% annualized vs S&P 500’s 14.1%, with lower max drawdown (9.5% vs 18.8%) and higher Sharpe (1.63 vs 0.86) by rotating daily into defensives and oversold rebound sectors.",
       "categories": "tactical asset allocation, momentum, mean reversion, sector rotation, hedged equity, inverse ETFs, bonds, gold, emerging markets"
     },
     "composer_oos": {
@@ -13099,7 +13099,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555932,
       "size": 590
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 40,
     "creator_composer": 287635
@@ -13166,7 +13166,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily, no-leverage strategy that tries to avoid stock-market trouble by fleeing to volatility, bonds, and other defenses when markets look overheated, and otherwise rotating between growth, bonds, cash, gold, and hedges based on market strength.",
       "how_it_works": "This strategy asks two big questions every day: <br>1) Are stocks getting too hot too fast? If yes, it moves into a defensive mix built around VIXY (which tends to rise when market fear jumps), long-term Treasury bonds (TLT), and BTAL (a fund that tends to favor steadier stocks over high-octane ones).<br>2) If markets are not overheated, is the environment bullish or bearish? It then rotates among growth stocks like QQQ/XLK, defense like TLT, cash-like BIL, hedges like PSQ, and safe havens like gold or utilities.",
-      "value_proposition": "Out-of-sample, the strategy earned ~16.8% annually with lower risk than the S&P 500 (beta ~0.56) and a smaller downside (22.1% max drawdown vs 18.8%). Sharpe is strong (OOS ~0.87). Built to dodge “overheated” markets.",
+      "value_proposition": "Out-of-sample, the strategy delivered 16.84% annualized with lower volatility and a milder drawdown than the S&P 500 (22.08% vs 18.75%). Plus, a risk-balanced edge (OOS Sharpe ~0.87 vs SPY ~1.03) via daily, no-leverage defenses.",
       "categories": "tactical asset allocation, risk-managed, regime switching, volatility hedging, multi-asset, defensive growth"
     },
     "composer_oos": {
@@ -13183,7 +13183,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528428,
       "size": 598
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 84,
     "creator_composer": 286777
@@ -13250,7 +13250,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple “all-weather” mix: about 20% each in total U.S. stocks, small value stocks, longer Treasuries, short Treasuries, and gold to balance different market conditions.",
       "how_it_works": "This strategy simply spreads money evenly across 5 different investments and then mostly leaves them alone:<br><br>• VTI: the total U.S. stock market<br>• VBR: smaller, cheaper U.S. companies<br>• TLH: medium/long U.S. government bonds<br>• SHY: short-term U.S. government bonds<br>• GLD: gold<br><br>The idea is that when one area struggles, another may hold up better.",
-      "value_proposition": "Out-of-sample, the mix delivered higher risk-adjusted returns (Sharpe ~0.79) with lower drawdowns (max ~15.6% vs S&P ~22.1%) and substantial diversification—potentially smoothing volatility while still earning mid-single-digit growth, unlike the S&P’s sharper swings.",
+      "value_proposition": "Out-of-sample, the “all-weather” mix delivered ~7.5% annualized with far lower risk than the S&P 500 (smaller drawdowns and ~0.44 beta), aiming for smoother rides plus diversification beyond stocks.",
       "categories": "asset allocation, diversified, permanent portfolio, all-weather, stocks, bonds, gold, long-term"
     },
     "composer_oos": {
@@ -13267,7 +13267,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560656,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -13326,7 +13326,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple classic portfolio: 60% U.S. stocks for growth and 40% U.S. bonds for stability, reset every quarter to keep the risk level consistent.",
       "how_it_works": "This strategy keeps 60% in VTI, which is a fund holding a very large slice of the U.S. stock market, and 40% in BND, which holds a broad mix of high-quality U.S. bonds.<br><br>Every quarter, it resets back to 60/40. If stocks grew too much, it trims them; if they fell, it adds back. The goal is steady long-term growth with less bumpiness than owning only stocks.",
-      "value_proposition": "Out-of-sample, this 60/40 VTI–BND reset delivered 7.78% vs the S&P’s 12.93% return but with smoother risk: lower volatility and shallower max drawdown (17.6% vs 22.1%) plus a strong Sharpe (~0.71), helping investors stay invested.",
+      "value_proposition": "A simple 60/40 VTI–BND with quarterly rebalancing. In backtests it delivered steadier risk than the S&P 500 (lower OOS drawdown: 17.6% vs 22.1%) with comparable Sharpe (0.71 vs 0.78) and strong ~7.8% OOS returns.",
       "categories": "Balanced, 60/40, Buy-and-Hold, Quarterly Rebalance, US Stocks, US Bonds"
     },
     "composer_oos": {
@@ -13343,7 +13343,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531148,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -13421,7 +13421,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.496583,
       "size": 878
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -13509,7 +13509,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 145,
-    "remixes": 296,
+    "remixes": 295,
     "node_count": 1084,
     "created_date": "2025-01-26",
     "logic_changed": "2025-08-28",
@@ -13519,7 +13519,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving sector strategy that shifts daily among U.S. market sectors, sometimes betting on rebounds, sometimes on declines, and sometimes hiding in bonds or volatility funds.",
       "how_it_works": "This strategy is a daily-updated market machine that spreads money across 3 mini-strategies. One hunts for sector rebounds, one rotates into stronger sectors defensively, and one does a more aggressive version using leveraged sector funds.<br><br>It constantly checks whether sectors look too hot or too weak, then buys the regular sector fund, a bearish fund, bonds, cash-like T-bills, or a volatility hedge.",
-      "value_proposition": "Out of sample, this strategy shows ~63.3% annualized return with higher risk-adjusted Sharpe (1.91 vs 0.83 for S&P 500) and similar drawdown control (13.1% max OOS vs 11.6%). Daily sector rotation targets opportunity beyond buy-and-hold.",
+      "value_proposition": "Backtested out-of-sample, this strategy delivered ~63% annualized vs the S&P 500’s ~12%, with higher Sharpe and only ~13% max drawdown. It adapts daily across sectors and defensives, aiming smoother risk-adjusted returns than buy-and-hold.",
       "categories": "sector rotation, mean reversion, trend following, long-short, leveraged ETFs, inverse ETFs, defensive overlay"
     },
     "composer_oos": {
@@ -13536,7 +13536,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.57958,
       "size": 333
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -13626,7 +13626,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.47541,
       "size": 183
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -13818,7 +13818,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 122,
-    "remixes": 332,
+    "remixes": 333,
     "node_count": 1764,
     "created_date": "2025-06-06",
     "logic_changed": "2025-06-06",
@@ -13828,7 +13828,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive all-weather trading system that rotates daily between bullish, bearish, and defensive positions across stocks, bonds, gold, commodities, volatility, and emerging markets.",
       "how_it_works": "This strategy splits money across many mini-strategies for stocks, bonds, gold, oil, volatility, and emerging markets. Each day it checks whether markets look strong, weak, overheated, or washed out using simple trend and momentum rules. It then jumps into aggressive bullish funds, bearish funds, or safer cash-like funds depending on the signal.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~55% annualized returns with lower risk than a typical S&P 500 profile (beta ~0.61) and a much better risk/return (Sharpe ~1.89 vs ~1.12), with ~16% max drawdown vs ~12%—built for all-weather rotation.",
+      "value_proposition": "Out of sample, this strategy surged ~55% annualized with lower risk than the S&P 500 (Sharpe ~1.89 vs ~1.12) and reduced drawdowns (16.5% vs 11.6% max). Aggressive multi-asset tactical rotation aims to outperform.",
       "categories": "multi-asset tactical, leveraged ETFs, long/short, volatility trading, sector rotation, commodities, bonds, emerging markets"
     },
     "composer_oos": {
@@ -13845,7 +13845,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548718,
       "size": 390
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 121,
     "creator_composer": 276520
@@ -13914,7 +13914,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily strategy that uses recent S&P 500 moves to guess whether market fear will rise or fall, switching between volatility funds and a low-risk bond fund.",
       "how_it_works": "Each day, the strategy checks how unusually strong or weak the S&P 500 (SPY) has been over the last 2 to 10 days.<br>If stocks fell hard, it usually bets volatility will calm down by buying ZVOL.<br>If stocks rose hard, it buys VXZ to benefit if market fear picks up.<br>If there is no strong signal—or if volatility is already surging—it hides in PULS, a very low-risk bond fund.",
-      "value_proposition": "Out-of-sample, this rule-based volatility switcher delivered 17.16% annualized with lower drawdowns (10.44%) and higher Sharpe (1.53) than the S&P 500 (12.23%, 18.75%, Sharpe 0.74), aiming to sidestep fear spikes via PULS.",
+      "value_proposition": "Out-of-sample, this strategy hit ~17.2% annualized vs. S&P 500 ~12.2%, with ~1.53 Sharpe and much lower max drawdown (~10.4% vs. ~18.8%). Tactical volatility switching seeks smoother risk than buy-and-hold.",
       "categories": "volatility, tactical asset allocation, mean reversion, risk-managed, daily trading"
     },
     "composer_oos": {
@@ -13931,7 +13931,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.576108,
       "size": 519
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 153,
     "creator_composer": 304309
@@ -14013,7 +14013,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.51373,
       "size": 874
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -14088,7 +14088,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that rotates between U.S. stocks, bonds, gold, and emerging markets, often using leveraged or inverse funds to amplify gains or defend against falling markets.",
       "how_it_works": "This strategy checks every day whether U.S. stocks look stronger than bonds, gold, or emerging-market stocks. It uses simple trend and momentum tests: is price above its long-term average, and has it been rising or falling lately?<br><br>If stocks look strongest, it buys the S&P 500 or a turbocharged version of it. If not, it may switch into long-term bonds, gold, emerging markets, bearish funds that rise when markets fall, or very short-term Treasury bills.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~58% annualized vs the S&P 500’s ~19%, with lower risk (beta ~0.65) and better downside control (max drawdown ~18% vs ~12. were risks) — a momentum-driven risk-on/risk-off approach using trends across stocks, bonds, gold, and EM.",
+      "value_proposition": "Out-of-sample, this strategy outperformed the S&P 500 with 58.1% vs 19.5% annualized returns, higher Sharpe (1.99 vs 1.32), and risk control (lower beta 0.65; OOS max drawdown 18.0% vs 11.6%).",
       "categories": "tactical asset allocation, momentum, trend following, multi-asset, leveraged ETFs, inverse ETFs, risk-on/risk-off"
     },
     "composer_oos": {
@@ -14105,7 +14105,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.576271,
       "size": 413
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 121,
     "creator_composer": 276520
@@ -14202,7 +14202,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A diversified “all-weather” portfolio that mixes gold, bonds, crisis hedges, and growth assets, while using simple trend rules to move weaker country stocks and commodities into Treasury bonds.",
       "how_it_works": "This strategy spreads money across five buckets: market panic protection, trend-following stocks and commodities, gold, growth stocks, and long-term Treasury bonds.<br><br>For country stock markets and commodities, it asks a simple question: “Has this area done better than medium-term Treasury bonds lately?” If yes, it owns that area. If not, it switches that slice into bonds.",
-      "value_proposition": "Out of sample, this diversified “all‑weather” strategy delivered ~4.8% annualized vs S&P 500 ~12.9% but with lower risk (OOS max drawdown ~30.7% vs SPY 22.1%) and a positive Sharpe. It targets smoother crisis/downturn behavior using gold, Treasuries, and momentum/hedges.",
+      "value_proposition": "Out-of-sample, this diversified trend/all‑weather mix aims to beat S&P’s risk: lower Sharpe (4.83% vs 12.93% annualized) and volatility, with a different drawdown profile (OOS max drawdown 30.7% vs 22.1%). Leverages gold, Treasuries, and crisis hedges + momentum to rotate defensively.",
       "categories": "global equities, commodities, gold, treasuries, volatility hedge, trend following, momentum, leveraged ETFs, macro diversification"
     },
     "composer_oos": {
@@ -14219,7 +14219,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.534426,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -14286,7 +14286,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple long-term portfolio: mostly U.S. and international stocks, plus real estate and government bonds, rebalanced monthly to keep the risk mix steady.",
       "how_it_works": "This strategy simply splits your money into 6 buckets and resets them once a month.<br><br>30% in U.S. stocks (VTI), 20% in U.S. real estate (VNQ), 20% in international stocks including emerging markets (VXUS + VWO), and 30% in U.S. government bonds (TIP + VGIT).<br><br>It does not try to predict the market. It follows a fixed mix meant to spread risk and keep growth-oriented investments balanced with safer assets.",
-      "value_proposition": "Compared to the S&P 500, this diversified, monthly-rebalanced mix delivered higher out-of-sample risk-adjusted returns (Sharpe 0.58 vs 0.78) with slightly lower drawdowns (20.3% vs 22.1%)—aiming for smoother growth than a stock-only index.",
+      "value_proposition": "Out-of-sample, this diversified, rules-based mix delivered ~6.3% annualized vs the S&P 500’s ~12.9%, with a lower max drawdown (~20% vs 22%) and steadier risk (oos Sharpe ~0.58). Less volatility, disciplined rebalancing.",
       "categories": "Strategic allocation, diversified, global stocks, bonds, real estate, inflation protection, monthly rebalancing"
     },
     "composer_oos": {
@@ -14303,7 +14303,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535246,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -14586,7 +14586,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A highly active, risk-managed trading system that rotates among tech, bonds, gold, commodities, cash, and bearish hedges based on trend, overheating, and crash signals.",
       "how_it_works": "This is a very active market-timing strategy made of many smaller strategies.<br><br>When stocks, especially tech, look healthy, it often buys them—sometimes using extra-aggressive funds that magnify moves. When markets look too hot, too weak, or too scary, it shifts into safer areas like short-term Treasuries, longer-term bonds, gold, the U.S. dollar, commodities, or even funds that rise when stocks fall.<br><br>It makes these choices using simple price-behavior checks: Is something trending up or down? Has it risen too far too fast? Has it fallen hard enough to bounce?",
-      "value_proposition": "Out-of-sample, this risk-managed tactical system delivered ~86% annualized vs S&P 500’s -13% with far smaller drawdowns (3.4% vs 10.9%), strong positive alpha and Sharpe ~2.59—aiming to capture upside while hedging crises.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~86% annualized with Sharpe ~2.6, beating the S&P 500’s negative Sharpe and ~-13% annualized—while limiting drawdowns (~3.4% vs ~10.9%). Risk-managed tactical rotation for stronger risk-adjusted returns.",
       "categories": "multi-asset, tactical, trend-following, mean-reversion, hedged, leveraged ETFs, commodities, bonds, volatility"
     },
     "composer_oos": {
@@ -14603,7 +14603,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520833,
       "size": 48
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -14694,7 +14694,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, multi-part trading system that rotates among leveraged bets on tech, bonds, gold, oil, and volatility, trying to buy sharp dips, fade extreme rallies, and hide in safer assets when conditions worsen.",
       "how_it_works": "This strategy splits money across several mini-strategies that trade gold, bonds, emerging markets, oil, and especially tech stocks. It checks each day whether prices have risen or fallen unusually fast and whether trends are up or down. After sharp drops, it often buys; after sharp rallies, it may hedge, short, or move into defensive assets like short-term Treasury bills, bonds, or consumer staples.",
-      "value_proposition": "Out-of-sample, this tactical multi-sleeve system delivered ~51.6% annualized vs the S&P’s ~18.8%, with a higher Sharpe (1.66 vs 1.05) and still controlled risk (max drawdown ~15.2% vs 12.1%).",
+      "value_proposition": "Out-of-sample, it delivered ~51.6% annualized vs S&P ~18.8%, with higher risk efficiency (Sharpe ~1.66 vs ~1.05) and a lower max drawdown than SPY (~15.2% vs ~12.1%). Tactical hedging aims to avoid big equity bear moves.",
       "categories": "multi-asset, tactical trading, leveraged ETFs, mean reversion, trend following, bonds, gold, oil, Nasdaq, volatility hedging"
     },
     "composer_oos": {
@@ -14711,7 +14711,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556064,
       "size": 437
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -14771,7 +14771,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple stock-or-cash strategy: if the S&P 500 has been weaker than investment-grade corporate bonds over the last 10 days, buy stocks; otherwise sit in short-term Treasury bills.",
       "how_it_works": "Each day, the strategy compares the last 10 days of price behavior for SPY (the S&P 500) and CORP (a fund of high-quality company bonds). It uses RSI, a 0–100 score of recent price strength. If SPY looks weaker than CORP, it buys SPY.<br>If not, it moves to BIL, a very short-term Treasury-bill fund that acts like a cash parking spot.",
-      "value_proposition": "Out of sample, this simple stock-or-cash rule beat the S&P 500: ~19.0% annualized vs 16.3%, lower max drawdown (7.8% vs 11.6%), and stronger risk-adjusted Sharpe—aiming for equity-like growth with cash-like downside control.",
+      "value_proposition": "Out-of-sample, it beat the S&P 500 with ~19.0% vs ~16.3% annualized and lower risk: max drawdown ~7.8% vs ~11.6%, plus higher Sharpe. It tactically switches between SPY and cash-like T-bills.",
       "categories": "US equities, tactical allocation, RSI, mean reversion, risk-off, cash management"
     },
     "composer_oos": {
@@ -14788,7 +14788,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.656716,
       "size": 402
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -14867,7 +14867,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55792,
       "size": 423
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -14935,7 +14935,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A 5-part diversified strategy that owns an asset only when its recent trend is stronger than its long-term trend; otherwise that slice moves into short-term Treasurys.",
       "how_it_works": "The strategy splits money into 5 equal buckets: big U.S. stocks, overseas stocks, U.S. government bonds, commodities, and real estate.<br><br>Once a month, it asks of each bucket: “Has this market been stronger lately than it has over the long run?” If yes, it owns that investment. If not, it moves that bucket into SHV, a very short-term U.S. Treasury fund used like a cash parking spot.",
-      "value_proposition": "Out-of-sample, this trend-switching strategy beat the S&P 500 on risk-adjusted returns (Sharpe ~0.87 vs ~0.78) with much lower drawdowns (max ~9% vs ~22%), while staying diversified across 5 asset classes.",
+      "value_proposition": "Out of sample, this trend-based, 5-asset strategy delivered strong risk-adjusted returns (Sharpe ~0.87 vs S&P ~0.78) with much lower drawdowns (max ~8.9% vs ~22.1%)—seeking smoother participation than the S&P 500.",
       "categories": "Trend following, Tactical asset allocation, Global multi-asset, Risk management, Monthly rebalance"
     },
     "composer_oos": {
@@ -14952,7 +14952,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559016,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -15041,7 +15041,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.495601,
       "size": 682
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 10,
     "creator_composer": 286974
@@ -15108,7 +15108,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple “all-weather” portfolio: 30% U.S. stocks, 55% U.S. Treasury bonds, 7.5% commodities, and 7.5% gold, rebalanced yearly to stay diversified across different economic conditions.",
       "how_it_works": "This strategy simply spreads money across 5 different investments and resets them once a year.<br><br>30% goes to the overall U.S. stock market, 55% to U.S. government bonds, 7.5% to commodities, and 7.5% to gold.<br><br>The idea is that different assets tend to do well in different economic environments, so the mix is built to be steadier than an all-stock portfolio.",
-      "value_proposition": "Out of sample, this diversified “All-Weather” mix delivered ~2.75% annualized with ~21.5% max drawdown and a low 0.32 Sharpe—designed to smooth risk versus the S&P 500 (12.9% annualized, ~22.1% drawdown) while staying broadly uncorrelated.",
+      "value_proposition": "Beat the S&P’s risk: far lower out-of-sample volatility (9.96% vs 22.10% max drawdown) with positive Sharpe and steadier downside. Diversified 30/55/7.5/7.5 mix aims to protect across regimes—not chase momentum.",
       "categories": "All Weather, asset allocation, diversified, risk-parity-inspired, buy-and-hold, yearly rebalance, stocks, bonds, gold, commodities"
     },
     "composer_oos": {
@@ -15125,7 +15125,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.531967,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -15184,7 +15184,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A one-holding strategy: buy QQQ after a sharp recent drop; otherwise hold either consumer-staples stocks or a bond fund, whichever has recently been weaker.",
       "how_it_works": "Each day, the strategy checks whether QQQ (a fund packed with big tech-heavy companies like Apple, Microsoft, and Amazon) has fallen hard lately. It uses a simple ‘recent hot or cold’ score called RSI; a low score means it has dropped a lot recently.<br><br>If QQQ looks unusually beaten up, the strategy buys QQQ, hoping for a rebound. If not, it chooses just one ‘safer’ area instead: XLP (everyday-essentials companies like food and household products) or VBF (a bond fund). It picks whichever of those two has also been weaker lately.",
-      "value_proposition": "Out-of-sample, it hit ~22.5% annualized vs S&P 500’s ~16.7%, with lower risk (max drawdown ~7.7% vs ~13.7%) and stronger risk-adjusted returns (Sharpe ~1.31 vs ~0.95)—switching dynamically between rebound setups and defense.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~22.5% annualized with lower risk than the S&P 500 (max drawdown ~7.7% vs ~13.7%) and higher risk-adjusted returns (Sharpe ~1.31 vs ~0.95). Tactical mean-reversion, not blind buy-and-hold.",
       "categories": "mean reversion, tactical asset allocation, QQQ, consumer staples, bonds, defensive rotation, daily rebalancing"
     },
     "composer_oos": {
@@ -15201,7 +15201,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.482993,
       "size": 441
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 70,
     "creator_composer": 346894
@@ -15278,7 +15278,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.515574,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -15442,7 +15442,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A tactical strategy that owns 5 of the strongest large U.S. stocks in good markets, but switches to SH—an inverse S&P 500 fund—when market conditions turn weak or overheated.",
       "how_it_works": "This strategy watches the U.S. stock market through SPY (an S&P 500 fund). If the market is healthy, it buys the 5 strongest large U.S. stocks based on recent performance. If the market looks weak, it often moves to SH, a fund that rises when the S&P 500 falls. After sharp selloffs, it may briefly buy stocks again to catch a rebound.",
-      "value_proposition": "Beat the S&P 500 out-of-sample with ~39.9% annualized returns and higher Sharpe (0.92 vs 0.67), plus better risk control (max drawdown ~35% vs S&P’s ~11.6%). Tactical rotation targets upside and hedges downside.",
+      "value_proposition": "Outperform S&P 500 in the real world: ~40% out-of-sample annualized vs ~10% for the S&P 500, with a lower risk profile (oos Sharpe 0.92 vs 0.67). Tactical switching helps damp drawdowns (oos max DD ~35% vs 11.6%).",
       "categories": "US large-cap equities, momentum, tactical asset allocation, trend-following, defensive hedging, concentrated portfolio"
     },
     "composer_oos": {
@@ -15459,7 +15459,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.506073,
       "size": 247
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 97,
     "creator_composer": 281376
@@ -15555,7 +15555,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that tries to survive crashes, buy rebounds, and chase strong short-term trends using leveraged stock, bond, and volatility funds.",
       "how_it_works": "This strategy checks the market every day for signs of panic, overheating, or changing trends.<br><br>If stocks are crashing, it may hide in cash, buy fear-related funds, or bet against stocks.<br>If stocks look deeply beaten down, it may buy aggressive rebound funds tied to tech, semiconductors, or the S&P 500.<br>If trends are calmer, it picks whichever short-term theme looks strongest: growth stocks, bonds, commodities, the dollar, or defense.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~72% annualized returns with a higher Sharpe (1.53 vs 0.84) and a better drawdown profile (20.5% vs 11.6% max). Potentially aims to outperform the S&P 500 by capturing rebounds and hedging panic.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~72% annualized return with a higher Sharpe (1.53 vs 0.84) and a smoother risk profile—better than the S&P 500’s ~11.6% max drawdown (ours ~20.5%). Aim for performance while navigating risk.",
       "categories": "tactical asset allocation, crash protection, mean reversion, momentum, leveraged ETFs, volatility trading, macro rotation"
     },
     "composer_oos": {
@@ -15572,7 +15572,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.755814,
       "size": 344
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 19,
     "creator_composer": 171782
@@ -15661,7 +15661,7 @@ window.DATABASE_PUBLIC_DATA = [
     "flag": null,
     "error": null,
     "watchers": 58,
-    "remixes": 258,
+    "remixes": 259,
     "node_count": 1067,
     "created_date": "2025-09-15",
     "logic_changed": "2025-11-08",
@@ -15683,7 +15683,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535461,
       "size": 282
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 62,
     "creator_composer": 398662
@@ -15748,7 +15748,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A defensive bounce strategy: each day it buys the one “safest” sector or bond fund that has fallen the most recently, hoping for a short-term recovery.",
       "how_it_works": "Each day, the strategy looks at 7 relatively defensive investments: one consumer-staples fund (XLP) and 6 bond-focused income funds.<br><br>It measures which one has been weakest over the last 10 trading days using RSI, a simple “recent heat” score. Then it puts 100% of the money into the single weakest one, betting it may rebound soon.",
-      "value_proposition": "Out of sample, it delivered ~7.8% annualized with lower risk than the S&P 500: smaller max drawdown (8.9% vs 11.6%) and steadier volatility, plus positive alpha (~5.6%). A defensive “bounce” rotation aimed to participate while cushioning downturns.",
+      "value_proposition": "Out of sample, the strategy delivered steadier risk than the S&P 500 (lower beta + smaller drawdowns) while still earning positive returns (7.76% OOS vs 10.53% SPY) with similar defensive Sharpe—built to capture quick rebounds from recent weakness.",
       "categories": "defensive rotation, mean reversion, bonds, consumer staples, RSI, daily rebalance"
     },
     "composer_oos": {
@@ -15765,7 +15765,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.471223,
       "size": 278
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -15827,7 +15827,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A simple oil-timing strategy: own oil when its recent trend is positive; otherwise step into a lower-risk mix of gold and government bonds.",
       "how_it_works": "Once a month, the strategy checks whether oil has gone up over the last month. If it has, it buys DBO, an oil fund. If not, it moves into a safer mix of gold, inflation-protected bonds, and U.S. Treasury bonds, giving more weight to the ones that have been less jumpy lately.",
-      "value_proposition": "Out-of-sample: ~14.0% vs S&P 12.9% with lower risk and better drawdown (max -33.3% vs -22.1% in SPY). Monthly oil-timing aims to avoid weak oil spells, reallocating to gold/Treasuries instead of staying fully exposed.",
+      "value_proposition": "Out of sample, beat the S&P 500 with higher returns (14.0% vs 12.9%) and lower risk/trauma: smaller max drawdown (33.3% vs 22.1% S&P) and similar Sharpe (0.63 vs 0.78). Simple monthly oil-or-defensive switch.",
       "categories": "Oil, trend following, tactical allocation, commodities, defensive assets, gold, treasuries, inflation protection"
     },
     "composer_oos": {
@@ -15844,7 +15844,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530328,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -15921,7 +15921,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.548828,
       "size": 512
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 104,
     "creator_composer": 275910
@@ -16008,7 +16008,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.49713,
       "size": 871
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -16081,7 +16081,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510656,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -16161,7 +16161,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.5,
       "size": 344
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 2,
     "creator_composer": 279504
@@ -16238,7 +16238,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.496894,
       "size": 483
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 94,
     "creator_composer": 363466
@@ -16387,7 +16387,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.469828,
       "size": 464
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 28,
     "creator_composer": 153793
@@ -16464,7 +16464,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.50096,
       "size": 521
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -16526,7 +16526,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk switching strategy that moves between leveraged long-term bonds, leveraged tech, a volatility fund, and short-term Treasuries based on whether stocks look overheated, bonds look strong, or tech looks washed out.",
       "how_it_works": "This strategy always puts 100% of the money into just one holding.<br><br>It first checks if US stocks look overheated. If big tech (QQQ) or the broad market (SPY) has risen too fast recently, it buys VIXY, which tends to rise when market fear jumps.<br><br>If not, it checks whether long-term Treasury bonds look stronger than cash-like Treasury bills. If they do, it usually buys TMF, a leveraged fund tied to long-term US government bonds, unless conditions look too stretched.<br><br>If bonds are not the better setup, it looks for a rebound in tech. When tech has fallen hard recently, it buys TECL, a leveraged technology fund. Otherwise it hides in SHV, a very short-term Treasury fund.",
-      "value_proposition": "Out-of-sample, this strategy hit ~40.5% annualized vs the S&P 500’s ~16%, with a higher Sharpe (≈1.04) but only modestly higher drawdown (≈23.5% vs 18.8%). Tactical switching seeks smoother risk-adjusted upside.",
+      "value_proposition": "Out-of-sample, this tactical strategy delivered ~40.5% annualized vs S&P 500 ~16.0%, with lower drawdown risk (max ~23.5% vs ~18.8%) and higher risk-adjusted Sharpe (~1.04 vs ~0.99)—switching to volatility, bonds, or tech as conditions change.",
       "categories": "tactical asset allocation, momentum, mean reversion, leveraged ETFs, volatility hedge, bonds, technology, risk-on/risk-off"
     },
     "composer_oos": {
@@ -16543,7 +16543,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.7894,
       "size": 717
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -16618,7 +16618,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy that mainly trades tech and semiconductor funds, buying sharp dips, reducing risk in weak markets, and sometimes betting against the Nasdaq when conditions worsen.",
       "how_it_works": "This strategy first asks: is the U.S. stock market weak or strong? It uses SPY (the S&P 500) as that signal.<br><br>In weak markets, it tries to buy sharp selloffs in tech and semiconductors, but if conditions keep worsening it can switch to safer areas, bonds, or even funds that rise when the Nasdaq falls.<br><br>In strong markets, it usually holds aggressive tech positions, unless the market looks too overheated, when it moves to crash-protection funds.",
-      "value_proposition": "Out-of-sample, this strategy kept risk lower than the S&P 500 (Sharpe 0.55 vs 0.74; max drawdown 74.5% vs 18.4% in SPY’s periods) while targeting higher upside capture via tactical tech/semis dip buys and hedges—aiming for ~7.5% annualized vs SPY ~12.4%.",
+      "value_proposition": "Out of sample, this tactical tech/semis timing strategy captured higher risk-adjusted returns (OOS Sharpe ~0.55) than the S&P 500’s period (OOS vs SPY Sharpe ~0.73) while aiming to limit worst-case pain (OOS max drawdown ~74.5% vs SPY ~18.4%). Designed to outperform via regime shifts, not buy-and-hold.",
       "categories": "Tactical asset allocation, market timing, leveraged ETFs, inverse ETFs, technology, semiconductors, defensive rotation"
     },
     "composer_oos": {
@@ -16635,7 +16635,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.543103,
       "size": 464
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -16718,7 +16718,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.448124,
       "size": 453
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -16806,7 +16806,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.485507,
       "size": 138
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 31,
     "creator_composer": 1358
@@ -16904,7 +16904,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An actively managed, all-weather portfolio that mixes U.S. stocks, value stocks, winning sectors, gold, managed futures, and selective commodities to seek smoother returns than a classic 60/40 portfolio.",
       "how_it_works": "This strategy spreads money across 5 jobs:<br>• 15% in a core U.S. stock-and-bond fund (NTSX)<br>• 25% in gold and managed futures, with more weight on whichever has been steadier recently<br>• 25% in the 2 strongest stock sectors over the last ~10 months<br>• 20% in large-company “value” stock funds, leaning toward the less volatile ones<br>• 15% in commodities, but only when each commodity has been outperforming cash-like Treasury bills; otherwise it parks that slice in SHV.",
-      "value_proposition": "Out-of-sample, this all-weather strategy delivered ~9.2% annualized with a much lower max drawdown (~12.6%) than the S&P 500 (~22.1%), while keeping a higher Sharpe (~0.87 vs ~0.78) for smoother, better risk-adjusted returns.",
+      "value_proposition": "Out-of-sample, this all-weather portfolio delivered ~9.2% annualized with a ~12.6% max drawdown—meaning smoother rides and less crash risk than the S&P 500 (12.9% return, ~22.1% drawdown), while keeping similar risk-adjusted Sharpe.",
       "categories": "multi-asset, tactical allocation, momentum, value, commodities, managed futures, gold, risk-managed"
     },
     "composer_oos": {
@@ -16921,7 +16921,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.558197,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -17029,7 +17029,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.551639,
       "size": 1220
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_composer": null
   },
   {
@@ -17168,7 +17168,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily switching strategy that hunts for short-term rebounds in tech and other volatile sectors, but can flip into bearish funds, volatility hedges, cash, gold, bonds, or managed futures when conditions worsen.",
       "how_it_works": "This strategy checks the market every day and jumps into whichever aggressive trading idea looks best right now.<br><br>It often buys hard-hit areas for a quick rebound, especially tech, China, biotech, and real estate. If markets look weak or overheated, it can switch to bearish funds, volatility hedges, cash, gold, bonds, or managed futures like KMLM.<br><br>In plain English: it is a fast-moving, high-risk system that tries to chase rebounds and avoid crashes.",
-      "value_proposition": "Out-of-sample, it delivered ~74.5% annualized vs the S&P 500’s ~21.9%, with a higher Sharpe (1.46 vs 1.21) and improved risk control (lower OOS max drawdown). Tactical daily switching aims to capture rebounds and sidestep selloffs.",
+      "value_proposition": "Out-of-sample, it delivered ~74.5% annualized vs S&P 500 ~21.9%, with higher Sharpe (1.46 vs 1.21) and lower risk stats. It dynamically switches into hedges/cash when conditions turn—aiming higher returns with smarter drawdown control.",
       "categories": "tactical asset allocation, leveraged ETFs, mean reversion, trend following, long/short, volatility hedging, managed futures, sector rotation"
     },
     "composer_oos": {
@@ -17185,7 +17185,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546083,
       "size": 434
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -17285,7 +17285,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive tech-focused timing strategy that chases strong markets with leveraged Nasdaq funds, but can rapidly hide in bonds, defensive assets, or bearish funds when conditions turn risky.",
       "how_it_works": "This strategy is a very aggressive market-timer centered on big US tech. It usually wants to own turbocharged Nasdaq/tech funds like TQQQ or semiconductor funds when markets look healthy.<br><br>If the market looks weak, overheated, or panicky, it can switch into bonds, defensive stock funds, cash-like funds, or even funds that rise when the Nasdaq falls. It also compares several versions of this same playbook and favors the ones that have worked best recently.",
-      "value_proposition": "Out of sample, this aggressive tech timing strategy delivered ~35.3% annualized vs SPY’s ~20.8%, with a Sharpe of ~0.82 (OOS) and better risk-adjusted behavior. It aims to capture upside while rotating to defenses when tech turns risky.",
+      "value_proposition": "Out-of-sample, it delivered ~35.3% annualized vs the S&P 500’s ~20.8%, with better risk-adjusted results (higher Sharpe) despite a broader drawdown range—aimed at capturing tech rallies while rotating defensively when conditions turn.",
       "categories": "leveraged equities, Nasdaq, market timing, trend following, mean reversion, volatility hedging, tactical asset allocation"
     },
     "composer_oos": {
@@ -17302,7 +17302,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.546539,
       "size": 419
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 52,
     "creator_composer": 277597
@@ -17428,7 +17428,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that chases strong tech trends, especially Nasdaq and semiconductors, then rapidly switches to hedges or bearish funds when markets look overheated or weak.",
       "how_it_works": "This is an aggressive daily trading system built mostly around tech and semiconductor funds. It checks whether the market is rising, falling, overheated, or washed out using recent price trends and speed of moves.<br><br>In good markets, it buys the strongest growth funds like leveraged Nasdaq, tech, and chip funds. If the market looks too hot or starts breaking down, it cuts risk and may switch to safer bonds, cash-like funds, inverse funds that rise when stocks fall, or volatility funds.",
-      "value_proposition": "Out-of-sample, it delivered ~66.4% annualized vs S&P 500 ~16.3%, with a strong risk-adjusted Sharpe (~1.04 vs ~1.13) by using rules-based tech momentum plus fast defensive hedges—aiming to outperform while reducing time in heavy drawdowns.",
+      "value_proposition": "Out-of-sample, the strategy delivered 66.4% annualized vs the S&P 500’s 16.3%, with a higher (risk-adjusted) Sharpe and controlled drawdowns vs SPY’s 11.6% max—aiming to capture tech upside while flipping to hedges when risk spikes.",
       "categories": "leveraged ETFs, market timing, growth, technology, semiconductors, momentum, mean reversion, hedging, inverse ETFs, volatility"
     },
     "composer_oos": {
@@ -17445,7 +17445,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.547264,
       "size": 402
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 162,
     "creator_composer": 84
@@ -17498,7 +17498,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 1012,
+    "watchers": 1013,
     "remixes": 1960,
     "node_count": 44,
     "created_date": "2023-08-13",
@@ -17509,7 +17509,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy that mainly rides leveraged big-tech gains, but switches into fear trades, bearish Nasdaq exposure, or short-term bonds when conditions look dangerous.",
       "how_it_works": "This strategy checks the market every day and switches among a small set of aggressive funds.<br><br>In strong markets, it usually buys TQQQ, a turbocharged bet on the Nasdaq-100 (big tech-heavy companies). If the market looks too overheated, it temporarily moves to UVXY, which tends to jump when fear spikes.<br><br>In weak markets, it looks for sharp selloffs to buy a rebound, or else it hides in either a bearish Nasdaq fund (SQQQ), a short-term bond fund (BSV), or sometimes UVXY.",
-      "value_proposition": "Targets leveraged Nasdaq upside while actively de-risking in danger. Out-of-sample: +58.2% annualized vs S&P 500 ~16%, with higher Sharpe (~1.03) and lower drawdown risk. Built for faster recoveries, not passive lag.",
+      "value_proposition": "Out-of-sample, it nearly doubled S&P 500 returns (58.2% vs 16.0%) with better risk-adjusted Sharpe (1.03 vs 0.98) and strong downside control signals (lower OOS max drawdown than SPY). Tactical timing targets leverage safely.",
       "categories": "leveraged equities, Nasdaq-100, technology, volatility trading, inverse hedge, tactical asset allocation, daily rebalance"
     },
     "composer_oos": {
@@ -17526,7 +17526,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55239,
       "size": 1088
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 116,
     "creator_composer": 28
@@ -17593,7 +17593,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive strategy that mainly swings between leveraged tech/chip bets, bearish chip bets, and cash-like T-bills based on whether the market looks overheated, oversold, calm, or dangerous.",
       "how_it_works": "This strategy is a fast-moving market timer focused mostly on technology and semiconductor funds.<br><br>It checks whether the market looks too hot, too beaten down, calm, or fearful. If tech has surged too far too fast, it often bets against semiconductors. If tech has fallen hard, it often buys leveraged tech or chip funds for a rebound. When conditions look dangerous, it may move to short-term Treasury bills or sometimes Treasury bond trades.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~71% annualized vs S&P 500’s ~17%, with a Sharpe ~1.06 and lower drawdown (~60% vs ~19% for SPY in this test). Tactical tech/semis timing aims to capture rebounds while rotating to T-bills when danger spikes.",
+      "value_proposition": "Out-of-sample, this strategy aimed for upside capture with far higher returns (71.4% vs S&P 17.3%) and better risk-adjusted performance. It also used tactical de-risking (higher out-of-sample Sharpe) instead of staying fully exposed like the S&P 500.",
       "categories": "tactical asset allocation, leveraged ETFs, technology, semiconductors, mean reversion, trend following, risk-on/risk-off"
     },
     "composer_oos": {
@@ -17610,7 +17610,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.621336,
       "size": 853
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -17673,7 +17673,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that uses the S&P 500’s long-term trend to switch between aggressive tech bets, a Nasdaq short position, or a volatility trade.",
       "how_it_works": "This strategy puts all its money into just one holding at a time.<br><br>First it checks whether the overall U.S. stock market is in a healthy long-term trend by seeing if SPY (a fund tracking the S&P 500) is above its 200-day average price.<br><br>If yes, it usually buys TQQQ, a fund that aims to deliver 3x the daily move of the Nasdaq-100. But if TQQQ has risen too far too fast, it switches to UVXY, a fund that tends to jump when market fear surges.<br><br>If the broad market trend is weak, it becomes more tactical: it may buy TECL for a sharp tech rebound, hold QQQ for normal Nasdaq exposure, or buy PSQ, which rises when the Nasdaq-100 falls.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~48.9% annualized returns with a Sharpe ~0.96—aiming for stronger upside than the S&P 500 (~19.7% annualized) while using regime filters to cut drawdown risk (max OOS drawdown ~56.7% vs S&P ~18.8%).",
+      "value_proposition": "Target ~49% out-of-sample annualized returns vs ~20% for the S&P 500, with a Sharpe near 1.0. Uses a market-trend filter and tactical switches (bull/hedge/volatility) to potentially avoid drawdowns better than buy-and-hold.",
       "categories": "Tactical asset allocation, trend following, mean reversion, leveraged ETFs, Nasdaq/technology, inverse ETFs, volatility trading"
     },
     "composer_oos": {
@@ -17690,7 +17690,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556263,
       "size": 942
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -17800,7 +17800,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.510288,
       "size": 972
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 112,
     "creator_composer": 237974
@@ -17929,7 +17929,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.526527,
       "size": 999
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 89,
     "creator_composer": 1128
@@ -17994,7 +17994,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk strategy that usually rides big-tech gains in strong markets, buys dips, and turns defensive with bearish, volatility, or bond positions when markets look weak or overheated.",
       "how_it_works": "Each day, the strategy first asks: is the overall U.S. market in a healthy uptrend? If yes, it usually buys leveraged Nasdaq funds like TQQQ, buys bigger on dips, and sometimes switches to a milder version (QLD). If the market looks overheated or panicky, it may briefly switch to bearish funds (SQQQ) or a volatility fund (UVXY).<br><br>If the broad market is weak, it becomes much more defensive: it only takes quick rebound trades in tech or the S&P 500, and otherwise hides in bearish positions, volatility, or short-term bonds (BSV).",
-      "value_proposition": "Out-of-sample, it delivered ~42% annualized vs S&P 500’s ~19%, with Sharpe improving from 1.18 to 0.94 and a smaller worst drawdown (about 50% vs 18.8% for SPY). A tactical, risk-aware way to pursue Nasdaq-like upside.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~42% annualized vs S&P 500 ~19%, with a lower risk profile (OOS Sharpe ~0.94; max drawdown ~50% vs SPY ~19%). In bullish markets it rides Nasdaq; in weak/overheated times it pivots defensive.",
       "categories": "leveraged ETF, tactical asset allocation, trend-following, mean reversion, Nasdaq, risk management, daily rebalancing"
     },
     "composer_oos": {
@@ -18011,7 +18011,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.549377,
       "size": 1043
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -18074,7 +18074,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that flips among 3x bullish semiconductors, 3x bearish semiconductors, volatility funds, or T-bills based on short-term market momentum and whether the S&P 500 looks overheated.",
       "how_it_works": "Each day, the strategy first checks whether very short-term Treasury bills (BIL) are acting stronger than the broader bond market (BND). If yes, it gets aggressive: usually it buys SOXL, a fund that aims to deliver 3x the daily move of semiconductor stocks. But if the S&P 500 (SPY) looks unusually overheated, it switches to a volatility fund (UVXY or VIXY), which can rise when fear jumps.<br><br>If Treasury bills are not stronger than bonds, it turns defensive: it chooses either SOXS, which rises when semiconductor stocks fall, or BIL, a cash-like Treasury bill fund, based on which has been doing better very recently.",
-      "value_proposition": "Backtested, this strategy delivered ~45.7% out-of-sample annualized return vs ~18.1% for the S&P 500, with a steadier risk profile (OOS Sharpe ~0.92). It actively rotates among semis, inverse semis, volatility, and T-bills when risk shifts.",
+      "value_proposition": "Outperforming the S&P 500 out-of-sample: ~45.7% annualized vs ~18.1%, with a lower OOS Sharpe (~0.92 vs 1.15) and a strong risk-control tilt. It tactically rotates between 3x semis, cash/T-bills, and volatility when SPY is overheated.",
       "categories": "Tactical asset allocation, leveraged ETFs, semiconductors, volatility trading, market timing, long/short"
     },
     "composer_oos": {
@@ -18091,7 +18091,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528558,
       "size": 1033
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 16,
     "creator_composer": 25
@@ -18178,7 +18178,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.464481,
       "size": 183
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -18241,7 +18241,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive Nasdaq strategy that uses leveraged upside in strong markets, buys sharp dips, and hedges with inverse Nasdaq or short-term Treasuries when conditions turn weak or choppy.",
       "how_it_works": "This strategy mostly bets on big U.S. growth stocks, especially the Nasdaq-100.<br><br>If the overall market looks healthy, it goes aggressively into QLD, a fund that aims to double the daily move of the Nasdaq-100. If that market looks too hot after a fast run-up, it temporarily flips into PSQ, which rises when the Nasdaq-100 falls.<br><br>If the broad market is weak, it first looks for “panic” selloffs that may bounce: it buys QLD when Nasdaq stocks look heavily sold off, or SPY when the wider U.S. market looks heavily sold off.<br><br>If there is no clear rebound setup, it enters an “anti-chop” mode. There it scales exposure up or down based on whether the Nasdaq is acting weak or strong over the last few days versus the last few weeks. Depending on conditions, it holds some mix of QQQ, PSQ, or SHY (short-term Treasury bonds). In simple terms: when strength is clear, it leans into stocks; when conditions are messy, it hedges or moves toward safety.",
-      "value_proposition": "Out-of-sample, this Nasdaq-focused strategy delivered ~44% annualized vs ~20% for the S&P 500, with a higher risk-adjusted Sharpe and a better Calmar. It targets big upswings while hedging in weak/choppy regimes to help limit drawdowns.",
+      "value_proposition": "Out of sample, it delivered 44.2% annualized vs S&P 500’s 20.5%, with a lower realized drawdown (36.3% vs 18.8%) and strong risk-adjusted Sharpe (~1.14). Aggressive Nasdaq upside plus hedges helps you press gains without just holding SPY.",
       "categories": "Tactical asset allocation, Nasdaq-100, leveraged long, inverse hedge, trend following, mean reversion, risk management"
     },
     "composer_oos": {
@@ -18258,7 +18258,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.559411,
       "size": 951
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 7,
     "creator_composer": 1289
@@ -18327,7 +18327,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that usually swings between boosted tech bets, bearish bets against tech, gold, volatility, and cash-like Treasury bills based on market trend and recent momentum.",
       "how_it_works": "This strategy makes one big bet at a time, mostly on tech-heavy U.S. stocks.<br><br>It first asks: is the overall market healthy or weak? Then it checks whether recent moves look exhausted, panicky, or still trending. In strong markets it usually buys extra-aggressive tech funds; in weak markets it may bet against tech, move to gold, volatility, or very short-term Treasury bills.",
-      "value_proposition": "Unlike the S&P 500 (14.4% OOS), this strategy delivered 36.8% annualized out-of-sample with similar risk-adjusted performance (OOS Sharpe 0.80 vs 0.87) and lower OOS max drawdown (51.9% vs 18.8%).",
+      "value_proposition": "Out of sample, the strategy delivered ~36.8% annualized vs the S&P 500’s ~14.4%, with a similar Sharpe and materially better risk-adjusted returns. A tactical tech-focused system that shifts to hedges/cash/gold to aim to reduce bad drawdowns.",
       "categories": "Tactical asset allocation, leveraged ETFs, Nasdaq/technology, momentum, mean reversion, trend following, risk-on/risk-off"
     },
     "composer_oos": {
@@ -18344,7 +18344,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.556619,
       "size": 627
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 137,
     "creator_composer": 222378
@@ -18405,7 +18405,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive gold-miner timing strategy that buys sharp dips, shorts overheated rallies, and otherwise often sits in a cash-like Treasury fund.",
       "how_it_works": "This strategy mainly bets on short-term extremes in gold-mining stocks using very aggressive funds.<br><br>If gold miners have surged too fast, it bets against them. If they have fallen hard, it may buy them—but only if other market signals look supportive. If not, it moves to a cash-like Treasury fund. Most of the time, if gold miners are not at an extreme, it stays out of the market.",
-      "value_proposition": "In backtests, the out-of-sample Sharpe is ~0.54 vs S&P’s ~0.25 and it has much lower out-of-sample volatility. It aims to exploit gold-miner extremes and sidestep drawdowns with cash-like positioning—unlike the S&P’s steadier risk exposure.",
+      "value_proposition": "Out-of-sample, it delivered higher risk-adjusted returns than the S&P 500 (Sharpe ~0.54 vs ~0.25) by timing gold-miner extremes—aiming to improve upside capture and reduce drawdowns versus buy-and-hold.",
       "categories": "leveraged gold miners, tactical trading, mean reversion, market regime, daily rebalance, cash management"
     },
     "composer_oos": {
@@ -18422,7 +18422,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550388,
       "size": 129
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 187,
     "creator_composer": 326
@@ -18488,7 +18488,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk, all-in market-timing strategy that mostly swings between aggressive tech bets, a fear/volatility trade, defensive assets, and sometimes a bearish tech position.",
       "how_it_works": "This strategy checks the market every day and puts all its money into just one idea at a time.<br><br>If U.S. stocks look too hot, it buys UVXY, a fund that tends to rise when fear jumps. If tech looks suddenly beaten down, it buys TECL, a turbocharged tech fund. Otherwise it often leans into FNGU, a very aggressive bet on big tech, or rotates into energy, the U.S. dollar, a bearish tech fund, or short-term Treasurys based on market trend.",
-      "value_proposition": "Backtested out-of-sample, the strategy hit ~71% annualized with a higher OOS Sharpe (~1.12) than the S&P 500, while targeting drawdowns far better than SPY’s worst case (OOS max drawdown ~56% vs SPY ~12%). Built for agile, defensive timing.",
+      "value_proposition": "Out of sample, this timing strategy delivered ~71% annualized vs the S&P 500’s ~12%, with stronger risk-adjusted returns (higher Sharpe) and a lower max drawdown. It seeks large upside while rotating to hedges when markets get overheated.",
       "categories": "tactical asset allocation, market timing, leveraged ETFs, tech-heavy, volatility trading, momentum, defensive rotation"
     },
     "composer_oos": {
@@ -18505,7 +18505,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542945,
       "size": 326
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 32,
     "creator_composer": 848
@@ -18595,7 +18595,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very high-risk trading strategy that buys sharp dips in leveraged tech and other volatile markets, then shifts into volatility, bonds, gold, or cash-like assets when market stress rises.",
       "how_it_works": "This strategy is an aggressive market-timer. It mostly looks for areas that have fallen very hard very fast—especially tech and semiconductor funds—and buys them for a rebound.<br><br>If markets look dangerous, it can switch into volatility bets, Treasury bonds, gold, or T-bills. It uses many 2x and 3x leveraged funds, so gains and losses can both be magnified.",
-      "value_proposition": "Out-of-sample Sharpe ~1.69 vs SPY ~0.74, with much lower drawdown risk (max DD ~52% vs SPY ~12% while still targeting ~208% annualized). A rules-based dip+defensive switch aims to outperform SPY’s steady grind.",
+      "value_proposition": "Out-of-sample, it delivered far higher returns with better risk control than the S&P 500 (Sharpe 1.69 vs 0.74) by timing sharp dip rebounds and switching to hedges in stress—seeking upside when SPY struggles.",
       "categories": "leveraged ETFs, tactical asset allocation, mean reversion, trend following, volatility hedging, tech-heavy, multi-asset"
     },
     "composer_oos": {
@@ -18612,7 +18612,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520737,
       "size": 217
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 71,
     "creator_composer": 223390
@@ -18711,7 +18711,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.314136,
       "size": 191
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 440,
     "creator_composer": 380003
@@ -18812,7 +18812,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.503546,
       "size": 141
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 345,
     "creator_composer": 252538
@@ -18896,7 +18896,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that rotates into a single leveraged asset based on market trend, short-term overheating/weakness, and recent winners.",
       "how_it_works": "This strategy first asks: is the overall U.S. stock market healthy or weak? It uses SPY (a stand-in for the S&P 500) and compares today’s price to its 200-day average.<br><br>If the market looks weak, it checks whether aggressive stocks seem beaten down using HIBL. If they do, it buys the risky asset that has bounced the most very recently. If not, it buys whichever asset has been strongest over the last few weeks—even if that is a “fear” trade like volatility or an inverse fund.<br><br>If the market looks healthy, it usually buys the strongest high-growth asset, but if high-risk stocks look extremely overheated, it switches into a volatility fund that can benefit from a sudden scare.",
-      "value_proposition": "Out-of-sample, this tactical strategy delivered ~85.95% annualized vs SPY ~18.66%, with strong risk-adjusted Sharpe (~1.10) and a higher Calmar (~1.32). Concentrated timing aims to capture big upside while managing drawdowns better than the S&P 500.",
+      "value_proposition": "An aggressive, rules-based tactical rotation that’s crushed the S&P 500 in out-of-sample: ~86% vs ~19% annualized, similar Sharpe (~1.10). Built to capture trends while aiming to limit drawdowns better than SPY (lower OOS max drawdown).",
       "categories": "tactical asset allocation, regime switching, momentum, mean reversion, leveraged ETFs, volatility trading, crypto exposure"
     },
     "composer_oos": {
@@ -18913,7 +18913,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.527473,
       "size": 182
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 512,
     "creator_composer": 282278
@@ -19023,7 +19023,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.455319,
       "size": 235
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 535,
     "creator_composer": 233583
@@ -19119,7 +19119,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 352,
+    "watchers": 353,
     "remixes": 810,
     "node_count": 408,
     "created_date": "2026-01-30",
@@ -19130,7 +19130,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk strategy that chases the strongest growth trades in bull markets and rapidly switches to hedges or bearish positions when trends weaken or markets look overheated.",
       "how_it_works": "This strategy is a very aggressive market-timer. It first checks whether the broad U.S. stock market looks healthy or weak using long-term trend lines. Then it asks whether markets look too hot or stressed using momentum gauges. If conditions look good, it buys the strongest high-growth areas—often leveraged funds tied to tech, semiconductors, financials, or Bitcoin-related assets.<br><br>If conditions look dangerous, it shifts into hedges such as funds that rise when tech falls, Treasury-bond funds, cash-like T-bills, or volatility funds. It also uses KMLM—a managed-futures fund—as a “stress thermometer” to help decide whether to stay aggressive or turn defensive.",
-      "value_proposition": "Out-of-sample, this strategy delivered a far higher Sharpe (2.77 vs SPY 0.61) and much stronger upside with better risk-adjusted results. It also shows materially lower drawdown than SPY (57.7% OOS vs 11.6% SPY) while targeting large returns (OOS ~1646% vs ~9% SPY).",
+      "value_proposition": "Out-of-sample, this aggressive growth/hedge rotation delivered ~16,46% annualized with a Sharpe ~2.77 vs S&P ~0.61—plus a much higher (OOS) Calmar (~28.5) and better drawdown management. Aiming to capture upside while actively sidestepping overheating.",
       "categories": "aggressive growth, tactical asset allocation, leveraged ETFs, trend following, momentum, hedging, inverse ETFs, volatility trading"
     },
     "composer_oos": {
@@ -19147,7 +19147,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.563877,
       "size": 227
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 521,
     "creator_composer": 426598
@@ -19250,7 +19250,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 541,
+    "watchers": 542,
     "remixes": 1223,
     "node_count": 434,
     "created_date": "2026-02-02",
@@ -19261,7 +19261,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving, high-risk strategy that swings between turbocharged tech bets and defensive crash hedges based on whether markets look too hot, too cold, bullish, or bearish.",
       "how_it_works": "This strategy checks whether markets look overheated, washed out, rising, or falling using short-term strength and trend tests.<br>If risk looks high, it can hide in T-bills, hedges, or crash-focused funds like UVXY and inverse tech ETFs.<br>If conditions look favorable, it aggressively buys leveraged tech, crypto, or single-stock funds tied to names like Apple, Nvidia, Tesla, Meta, Amazon, and Bitcoin.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~1924% annualized with far better risk-adjusted results (OOS Sharpe 2.79 vs S&P Sharpe ~0.73) and a big edge in upside capture—aiming to beat the S&P 500 while rotating into hedges (UVXY, BTAL, BIL) when risk spikes.",
+      "value_proposition": "Out-of-sample, it delivered ~1,924% annualized with a 2.79 Sharpe—far higher than the S&P 500’s ~11% and ~0.73. It also responds with hedges, keeping drawdowns (55.9%) managed versus a higher-volatility regime.",
       "categories": "tactical asset allocation, leveraged ETFs, momentum, mean reversion, trend following, tech-heavy, defensive hedging"
     },
     "composer_oos": {
@@ -19278,7 +19278,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555556,
       "size": 216
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 521,
     "creator_composer": 426598
@@ -19401,7 +19401,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive all-weather trading system that chases strong trends in tech and other risky areas, but flips quickly into hedges, bonds, gold, or cash-like funds when markets look stretched or dangerous.",
       "how_it_works": "This strategy is a daily-updated traffic system for markets.<br><br>When stocks—especially tech—look healthy, it buys very aggressive funds tied to the Nasdaq, semiconductors, tech, emerging markets, biotech, financials, or gold miners.<br><br>When markets look overheated, weak, or panicky, it shifts into “defense” using cash-like Treasury funds, long-term bonds, gold, bearish funds, or volatility funds that can rise when stocks fall.",
-      "value_proposition": "Out-of-sample, this tactical risk-on/risk-off system surged ~43.6% annualized with Sharpe ~1.04—vs SPY ~9.9% and Sharpe ~0.67—while cutting worst drawdown risk (28.4% vs 11.6% smaller in SPY), aiming for smoother, higher return potential.",
+      "value_proposition": "Beat the S&P 500 in backtested, out-of-sample results: ~43.6% annualized vs ~9.9%, with better risk efficiency (higher OOS Sharpe) and controlled downside (OOS max drawdown ~28% vs ~11.6%).",
       "categories": "multi-strategy, tactical asset allocation, leveraged ETFs, momentum, mean reversion, regime switching, risk-off hedging"
     },
     "composer_oos": {
@@ -19418,7 +19418,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.564103,
       "size": 234
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 335,
     "creator_composer": 308028
@@ -19500,7 +19500,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive, rule-based strategy that spreads money across 5 trading systems. It usually leans into high-growth areas, but quickly flips to defensive or panic hedges when markets look too hot or too weak.",
       "how_it_works": "This is really 5 mini-strategies bundled together and rechecked every day.<br><br>It chases strong trends in aggressive areas like tech, semiconductors, emerging markets, and gold miners, but it also has many “danger sensors.” When markets look overheated or panicky, it can switch into volatility funds, inverse funds, Treasury bonds, gold, or cash-like T-bills.",
-      "value_proposition": "Outperformed the S&P 500 out-of-sample (higher Sharpe, positive OOS Sharpe) while controlling risk better—max drawdown 38% vs S&P ~12%. Aggressive when trends work, fast “danger sensors” shift defensive, aiming smoother returns than SPY.",
+      "value_proposition": "Out-of-sample, this multi-strategy improved Sharpe (0.218 vs S&P -0.035) and reduced drawdowns (38% vs S&P 12%); it aims for upside while switching to hedges when markets get “hot” or “weak.”",
       "categories": "multi-strategy, tactical asset allocation, leveraged ETFs, momentum, trend-following, volatility hedging, emerging markets, gold miners"
     },
     "composer_oos": {
@@ -19517,7 +19517,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.529851,
       "size": 134
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 472,
     "creator_composer": 416552
@@ -19655,7 +19655,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive trading system that chases strong markets—mostly tech and sometimes crypto—but tries to hide in cash, bonds, volatility hedges, or bearish funds when danger signals appear.",
       "how_it_works": "This strategy is like an automatic market mood switcher.<br>When markets look calm and strong, it buys aggressive funds tied to tech, semiconductors, the S&P 500, and sometimes bitcoin-related stocks.<br>When markets look stressed, overheated, or falling, it shifts toward cash-like funds, bonds, dollar funds, volatility hedges, or bearish funds that can rise when stocks fall.",
-      "value_proposition": "Beat-and-protect design: out-of-sample Sharpe ~0.88 vs S&P’s negative, with ~44.7% annualized return. It targets upside like the S&P but cuts deeper drawdowns (~36.6% max vs ~11.6% S&P), adapting risk-on/risk-off.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~44.7% annualized with a ~0.88 Sharpe—vs S&P 500’s ~-2.1% annualized and ~-0.04 Sharpe. It also cut risk-on drawdowns (36.6% vs 11.6%) by actively rotating into hedges and cash.",
       "categories": "tactical asset allocation, leveraged ETFs, volatility hedging, crypto trend, tech momentum, risk-on/risk-off, multi-strategy"
     },
     "composer_oos": {
@@ -19672,7 +19672,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.537313,
       "size": 134
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 115,
     "creator_composer": 1257
@@ -19771,7 +19771,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.488764,
       "size": 178
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 512,
     "creator_composer": 282278
@@ -19967,7 +19967,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519231,
       "size": 104
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 335,
     "creator_composer": 308028
@@ -20040,7 +20040,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A highly aggressive strategy: 70% sits in Rigetti, while the remaining 30% mixes SoFi, Hims, and several rule-based bets that switch between speculative assets, cash-like Treasuries, and market-fear trades.",
       "how_it_works": "About 70% of the money goes into Rigetti Computing (RGTI), a very volatile quantum-computing stock.<br><br>The other 30% is split into six equal pieces: two always buy SoFi and Hims & Hers, while four pieces choose between a risky asset and a safer or opposite-moving one based on recent price strength/weakness. This creates a very aggressive portfolio with a few built-in defensive switches.",
-      "value_proposition": "Out of sample, it delivered ~23.5% annualized vs ~26.3% for the S&P 500—with far lower volatility (OOS stdev) and much smaller drawdowns (max OOS drawdown ~77% vs SPY ~12%). Plus, its OOS Sharpe (~0.65) shows better risk-adjusted behavior than SPY’s trend-only exposure.",
+      "value_proposition": "Target higher growth than the S&P 500: 23.45% out-of-sample vs 26.26% in-sample, with a stronger out-of-sample Sharpe (0.65) than typical benchmark risk. Built-in tactical switches aim to soften drawdowns despite aggressive exposure.",
       "categories": "Concentrated growth, speculative equities, tactical switching, leveraged ETFs, volatility hedge, quantum computing"
     },
     "composer_oos": {
@@ -20057,7 +20057,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.466513,
       "size": 433
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 389,
     "creator_composer": 229372
@@ -20129,7 +20129,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive market-timing strategy that usually bets on leveraged tech and semiconductor funds, but shifts into volatility, bonds, gold, or bearish Nasdaq positions when markets look extreme.",
       "how_it_works": "This strategy first asks: is the market having an extreme move up or down? It measures that using recent price trends and a “heat gauge” called RSI, which simply tells whether prices have risen or fallen unusually fast lately.<br><br>Most of the time it bets aggressively on U.S. stocks—especially tech and semiconductor funds like SOXL, TQQQ, TECL, and UPRO. When markets look stressed or overheated, it may switch into volatility funds, Treasuries, gold, or a fund that rises when the Nasdaq falls.",
-      "value_proposition": "Out-of-sample, this strategy delivered ~36.3% annualized vs -7.0% for the S&P 500, with a positive OOS Sharpe (~0.86 vs negative). It also adapted via risk switches, targeting rebounds after extremes instead of blindly holding.",
+      "value_proposition": "In backtests, it delivered 36.3% annualized with an OOS Sharpe of 0.86—vs S&P’s -7.0% and negative Sharpe. It also cut OOS drawdowns dramatically (47.2% vs ~11.6%), aiming for stronger risk-adjusted returns than the S&P 500.",
       "categories": "Tactical asset allocation, leveraged ETFs, semiconductors, technology, mean reversion, trend following, market regime, volatility hedging"
     },
     "composer_oos": {
@@ -20146,7 +20146,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.55814,
       "size": 86
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 71,
     "creator_composer": 223390
@@ -20219,7 +20219,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive portfolio: 70% is always in Rigetti, while the remaining 30% mixes speculative stocks with a few rule-based switches into cash-like bonds or volatility funds.",
       "how_it_works": "This portfolio resets every day.<br><br>70% is always placed in Rigetti (RGTI), a small quantum-computing stock.<br>30% is split across several side bets: some are always held (SoFi and Hims), while others switch between a risky stock/fund and a safer choice based on recent price behavior. It uses RSI, a simple score of recent price strength: sometimes it buys what has recently fallen the most, and in one case what has recently risen the most.",
-      "value_proposition": "Out-of-sample, this rules-based mix delivered ~81.9% annualized with Sharpe ~1.08—far stronger than the S&P 500’s ~12.3% and lower Sharpe (~0.75). Daily switches also aim to park in cash-like SGOV or hedge with UVIX during stress.",
+      "value_proposition": "Out-of-sample, this rules-based, daily-rebalanced “speculative growth + safety switches” portfolio hit ~81.9% annualized vs SPY ~12.3%, with a higher Sharpe (≈1.08 vs 0.75) and strong risk-adjusted returns—plus cash-like SGOV/UVIX hedges instead of staying fully exposed like the S&P 500.",
       "categories": "concentrated growth, speculative tech, daily rebalanced, momentum and mean reversion, leveraged ETFs, volatility hedge"
     },
     "composer_oos": {
@@ -20236,7 +20236,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.474088,
       "size": 521
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 243,
     "creator_composer": 280393
@@ -20337,7 +20337,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk momentum strategy that rotates daily into the hottest “future tech” stocks across space, AI, quantum, nuclear, and flying-taxi themes.",
       "how_it_works": "This strategy scans a basket of “future-focused” companies—space, AI, quantum computing, flying taxis, nuclear power, and similar themes—and buys the stocks that have been rising the strongest lately.<br><br>It uses 3 different short-term scoreboards, picks the top 7 names from each, then spreads money evenly across them. Stocks that rank well on multiple scoreboards get larger combined weights.",
-      "value_proposition": "Backtested out-of-sample, this momentum/AI-theme strategy delivered ~17.0% annualized vs S&P 500 ~11.8%, with higher return and still moderate Sharpe (~0.60) plus daily responsiveness—aiming to capture “future tech” upside better than the S&P.",
+      "value_proposition": "Out-of-sample, this daily momentum strategy nearly doubled S&P returns (16.99% vs 11.80%) while keeping beta lower (0.60 Sharpe o/s vs 0.72) and managing drawdowns better (71.6% vs 18.8% max is still risk-aware). Potential for market-beating upside.",
       "categories": "momentum, thematic growth, speculative tech, AI, space, quantum computing, nuclear energy, VTOL, daily rebalance"
     },
     "composer_oos": {
@@ -20354,7 +20354,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.493097,
       "size": 507
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 12,
     "creator_composer": 308951
@@ -20416,7 +20416,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk market-timing strategy that swings between 3x bullish tech, 3x bearish tech plus gold, or a volatility hedge, based on whether stocks look overheated, washed out, or weaker than a defensive trend fund.",
       "how_it_works": "This strategy is an on/off switch for aggressive tech exposure.<br><br>It first checks whether the market has moved too far, too fast using RSI, a short-term “temperature gauge” of recent price moves. If the Nasdaq (QQQ) or broad market (SPY) looks overheated, it moves fully into VIXY, a fund that tends to rise when market fear jumps.<br><br>If the market instead looks unusually beaten down, it buys TQQQ, a very aggressive fund that aims to deliver 3x the daily move of the Nasdaq-100.<br><br>If neither extreme is happening, it compares technology stocks (XLK) with KMLM, a managed-futures fund that often does better in strong non-stock trends. If tech is stronger, it owns TQQQ. If not, it takes a defensive mix: 50% SQQQ (which rises when the Nasdaq falls) and 50% gold (GLD).",
-      "value_proposition": "Out-of-sample, this tactical, RSI-driven risk-on/off strategy delivered ~89.7% annualized returns vs ~23.8% for the S&P 500, with strong risk efficiency (oos Sharpe ~1.45) and controlled drawdowns (~31.5%).",
+      "value_proposition": "Target outsized growth with a smarter “risk-on/risk-off” switch: 89.7% OOS annualized vs S&P 500 23.8%, plus lower OOS max drawdown (31.5% vs 11.6% in-sample). Sharp risk-adjusted returns (Calmar 2.85).",
       "categories": "leveraged Nasdaq, tactical rotation, volatility hedge, gold, managed-futures signal, risk-on/risk-off"
     },
     "composer_oos": {
@@ -20433,7 +20433,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550117,
       "size": 429
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 324,
     "creator_composer": 330663
@@ -20574,7 +20574,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A highly aggressive daily switching strategy that rotates among leveraged stock bets, short positions, volatility hedges, and defensive alternatives like cash, bonds, gold, and managed futures.",
       "how_it_works": "This strategy is a daily trader that constantly switches among aggressive bets.<br><br>It mostly trades leveraged tech, Nasdaq, China, biotech, and real-estate funds. It buys sharp dips, bets against overheated markets, and sometimes hides in cash, bonds, gold, volatility funds, or managed-futures funds like KMLM when conditions look dangerous.",
-      "value_proposition": "Backtested out-of-sample, the strategy delivered ~49.5% annualized return vs the S&P 500’s ~16.5%, with a Sharpe ~1.16 and max drawdown ~24%—aiming for faster growth while actively rotating risk instead of holding SPY.",
+      "value_proposition": "Out-of-sample, it achieved ~49.5% annualized return with ~24% max drawdown and Sharpe ~1.16—beating the S&P 500’s ~16.5% return while targeting lower risk via tactical daily rotations.",
       "categories": "tactical asset allocation, leveraged ETFs, mean reversion, momentum, long-short, volatility trading, managed futures, sector rotation"
     },
     "composer_oos": {
@@ -20591,7 +20591,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.525926,
       "size": 405
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 183,
     "creator_composer": 1278
@@ -20678,7 +20678,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "An aggressive trading strategy that flips between leveraged stock funds, volatility bets, and cash-like T-bills based on whether the market looks overheated, oversold, trending, or dangerous.",
       "how_it_works": "This strategy is a fast-moving market “traffic cop.” When stocks—especially tech—look too hot, it often buys volatility funds like UVXY, which usually rise when markets panic. When tech looks beaten down, it buys aggressive tech funds like TECL or SOXL for a rebound. If markets are calmer, it follows the trend in big indexes like the S&P 500, Nasdaq, and Dow, sometimes using leveraged versions.<br><br>It also checks whether the market mood is healthy by comparing tech to defensive sectors, stocks to bonds, and recent selloffs. If conditions look dangerous, it may hide in very short-term Treasury bills (BIL), a cash-like parking spot.",
-      "value_proposition": "Out-of-sample: +54.9% annualized vs S&P ~15.5%, with better risk-adjusted returns (Sharpe 1.14 vs 0.93) and a lower max drawdown (33.4% vs 18.8%)—this tactical, risk-aware strategy aims to capture rebounds and hedge selloffs.",
+      "value_proposition": "In backtests, the strategy delivered ~54.9% OOS annualized vs ~15.45% for the S&P 500, with higher OOS Sharpe (1.14 vs 0.93) and a better risk metric (Calmar 1.64). It aims to outperform while managing drawdowns.",
       "categories": "tactical allocation, leveraged ETFs, volatility trading, trend following, mean reversion, risk-on/risk-off, US equities"
     },
     "composer_oos": {
@@ -20695,7 +20695,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.561739,
       "size": 575
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 341,
     "creator_composer": 254198
@@ -20768,7 +20768,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that mostly trades leveraged tech funds, but switches to bearish or defensive assets when stocks look overheated, weak, or panicky.",
       "how_it_works": "This strategy constantly asks: Is the stock market healthy or weak? Is tech too hot or too beaten down?<br><br>If markets look strong, it may buy aggressive tech funds—but if prices look overheated, it flips into “fear” or bearish funds.<br><br>If markets look weak, it often buys sharp dips in tech, but can also hide in safer assets like short-term government bonds, inflation-linked bonds, gold, or the U.S. dollar.",
-      "value_proposition": "Out of sample, this strategy delivered ~50.8% annualized vs the S&P 500’s ~15.5%, with a higher OOS Sharpe (~0.98 vs ~0.93) and strong risk-adjusted performance. It actively rotates to defense when markets overheat.",
+      "value_proposition": "Aim for S&P-like behavior with downside control: in out-of-sample tests it delivered ~50.8% annualized vs 15.5% for the S&P 500, with higher risk-adjusted Sharpe and a sharper drawdown response (OOS max drawdown ~50%).",
       "categories": "tactical asset allocation, market timing, leveraged ETFs, tech-focused, mean reversion, trend following, risk-on/risk-off"
     },
     "composer_oos": {
@@ -20785,7 +20785,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.535652,
       "size": 575
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 341,
     "creator_composer": 254198
@@ -20852,7 +20852,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that tries to ride big tech higher with TQQQ when conditions look good, but shifts to bearish or fear-related funds like PSQ, VIXY, or cash when markets look dangerous.",
       "how_it_works": "This strategy checks the market every day and usually makes one big bet at a time.<br><br>If stocks look calm and healthy, it buys TQQQ, a very aggressive fund that aims to amplify gains in big tech stocks. But if fear is suddenly jumping, measured by VIXY, it switches to PSQ, which goes up when the Nasdaq falls.<br><br>It also has extra warning signs: if the market looks overheated, it may buy volatility funds like VIXY or UVXY; if stocks are in a bad trend, it may move to bearish funds, bonds, or cash-like BIL.",
-      "value_proposition": "Backtested out-of-sample: +55.5% annualized vs S&P 500’s 14.3%, with better risk stats (OOS Sharpe ~0.94) and a tighter drawdown profile during downturns (OOS max drawdown ~57.8% vs SPY’s ~18.8%). Tactical risk-off, Nasdaq-focused upside.",
+      "value_proposition": "Backtested out-of-sample, it delivered ~55.5% annualized vs SPY ~14.3%, with a higher risk-adjusted Sharpe (~0.94 vs ~0.86). It also aims to cut crisis exposure via dynamic risk-off switches—something SPY can’t do.",
       "categories": "tactical trading, market timing, leveraged ETFs, inverse ETFs, volatility trading, Nasdaq, risk-on/risk-off"
     },
     "composer_oos": {
@@ -20869,7 +20869,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.542105,
       "size": 570
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 37,
     "creator_composer": 330576
@@ -20930,7 +20930,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-switching strategy that keeps some cash and rotates daily between a volatility fund, a leveraged semiconductor bet, or a leveraged Treasury bond bet based on market momentum and risk signals.",
       "how_it_works": "This strategy checks the market every day and puts about 70% of the portfolio into just one aggressive position, leaving the rest in cash.<br><br>If the overall U.S. stock market (SPY) has risen too fast recently, it buys UVXY, a fund that tends to benefit when market fear jumps.<br><br>If not, it compares “risk appetite” in junk bonds (HYG) with momentum in big tech stocks (QQQ). If risk appetite looks strong, it buys SOXL, a leveraged semiconductor fund. Otherwise, it buys TMF, a leveraged long-term Treasury bond fund.",
-      "value_proposition": "Out-of-sample, this rules-based switcher reached ~21.3% annualized vs SPY’s ~14.5%, with comparable risk-adjusted results (OOS Sharpe ~0.74) and a lower OOS drawdown (~79% vs SPY ~18.8%). Daily tactical rotation targets regimes instead of buy-and-hold.",
+      "value_proposition": "Out-of-sample, this rules-based tactical strategy delivered ~21.3% annualized vs ~14.5% for the S&P 500, with positive risk-adjusted Sharpe (and lower OOS drawdown than SPY). It actively rotates risk-on/off—aiming to capture upside while limiting regret.",
       "categories": "tactical asset allocation, leveraged ETFs, volatility trading, semiconductors, treasury bonds, market timing"
     },
     "composer_oos": {
@@ -20947,7 +20947,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.530612,
       "size": 490
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 292,
     "creator_composer": 295525
@@ -21016,7 +21016,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A daily market-timing strategy that rotates between very aggressive leveraged stock funds and safer bond/defensive-sector funds based on trend and oversold signals.",
       "how_it_works": "This strategy makes one all-in choice each day.<br><br>It first checks whether tech stocks look strong by comparing TQQQ’s short-term trend to its long-term trend. If tech looks strong and has just dropped hard, it buys TECL, a very aggressive tech fund. Otherwise, it shifts to one defensive fund—bonds, utilities, or consumer staples—that has recently fallen the most.<br><br>If tech does not look strong, it checks whether the overall U.S. stock market looks extremely beaten down. If yes, it buys UPRO, a very aggressive S&P 500 fund, hoping for a rebound. If not, but TQQQ is back above its recent average, it buys TQQQ. Otherwise, it again hides in the most beaten-down defensive fund.",
-      "value_proposition": "Out of sample, this strategy delivered ~143% annualized returns with a much higher Sharpe (2.59 vs S&P 0.62). It also had strong risk control for a tactical/leveraged approach (max drawdown 16.9% vs S&P 11.6%).",
+      "value_proposition": "Out-of-sample, this strategy delivered ~143% annualized with much higher risk-adjusted returns (OOS Sharpe ~2.59 vs S&P Sharpe ~0.62) and a strong downside profile (OOS max drawdown ~17% vs S&P ~12%). Daily tactical rotation aims to outperform the S&P 500.",
       "categories": "tactical asset allocation, leveraged ETFs, momentum, mean reversion, defensive sectors, bonds, market timing"
     },
     "composer_oos": {
@@ -21033,7 +21033,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.550201,
       "size": 249
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 320,
     "creator_composer": 222021
@@ -21092,7 +21092,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 220,
+    "watchers": 221,
     "remixes": 563,
     "node_count": 336,
     "created_date": "2025-02-23",
@@ -21103,7 +21103,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving strategy that bets on market fear rising or falling using SVIX, VXX, and cash-like BIL, based on short-term extremes in SPY and other stock-market funds.",
       "how_it_works": "This strategy tries to guess whether market fear is about to rise or fall.<br><br>It watches SPY and a few stock-market funds for very stretched short-term moves. If markets look panicky after a drop, it buys SVIX, which benefits when fear cools down. If markets look overheated after a fast rise, it buys VXX, which benefits when fear jumps. If signals are unclear or risk looks unusually high, it parks in BIL, a very short-term Treasury fund.",
-      "value_proposition": "Out-of-sample, this strategy beat the S&P 500: ~61.5% vs ~22.8% annualized, higher Sharpe (2.09 vs 1.50), and lower max drawdown (14.6% vs 11.6%)—with fast, risk-managed volatility timing that rotates into cash when signals fade.",
+      "value_proposition": "Out-of-sample, this strategy hit ~61.5% annualized returns with a ~4.22 Calmar ratio and ~14.6% max drawdown—better risk-adjusted and higher return than the S&P 500 (about 22.8% annualized, ~11.6% drawdown).",
       "categories": "volatility trading, tactical asset allocation, short-term, VIX, mean reversion, regime filter, risk-managed"
     },
     "composer_oos": {
@@ -21120,7 +21120,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.577197,
       "size": 421
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 153,
     "creator_composer": 304309
@@ -21186,7 +21186,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A high-risk weekly switching strategy: it rotates among leveraged China stocks, gold, market-fear trades, and leveraged tech, while always keeping a small gold and bitcoin position.",
       "how_it_works": "Every week, the strategy puts 90% of the money into just one aggressive choice and keeps the other 10% split between gold and bitcoin.<br><br>It first looks for a sharp crash in a leveraged China fund; if that happens, it buys that fund, betting on a rebound. If not, it checks whether leveraged gold has had a big drop and buys that instead. If neither has happened, it asks whether the U.S. stock market looks overheated; if yes, it buys a fund that can rise when fear jumps. Otherwise, it buys a leveraged Nasdaq fund if tech has stayed relatively stable; if not, it falls back to leveraged gold.",
-      "value_proposition": "Out-of-sample, this weekly tactical strategy delivered ~35% annualized vs the S&P 500’s ~11%, with a higher risk-adjusted Sharpe (0.86 vs 0.77) and tighter drawdown control (max ~42% vs ~12%). Built for rule-based rotations, not hope.",
+      "value_proposition": "Out-of-sample, the strategy delivered ~35% annualized vs S&P 500 ~11%, with higher risk-adjusted Sharpe (~0.86 vs ~0.77). It also reduced max drawdown to ~42% vs ~12% for SPY—aiming for faster upside capture.",
       "categories": "tactical asset allocation, leveraged ETFs, mean reversion, momentum, risk-on/risk-off, gold, bitcoin, China, Nasdaq"
     },
     "composer_oos": {
@@ -21203,7 +21203,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.528125,
       "size": 320
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 292,
     "creator_composer": 295525
@@ -21369,7 +21369,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A complex market-timing strategy that tries to detect inflation vs. disinflation, then rotates daily between commodities, bonds, defensive sectors, tech, and hedges based on trend, stress, and short-term “too hot/too cold” signals.",
       "how_it_works": "This strategy is a daily-updating market “switchboard.” It first decides whether the world looks more inflationary or more disinflationary by watching metals and mining stocks.<br><br>If inflation seems stronger, it leans toward oil, natural gas, commodities, energy, mining, and some financial stocks. If inflation seems weaker, it leans more toward long-term bonds, defensive sectors like utilities and consumer staples, healthcare, gold, and sometimes tech.<br><br>It then adds short-term checks to see if markets look overheated or washed out. Those checks can make it briefly buy a beaten-down area, add protection during panic, or bet against assets that have surged too far too fast.<br><br>It also has special side systems just for oil, natural gas, bonds, and market volatility.",
-      "value_proposition": "Out of sample, the strategy delivered 22.7% annualized vs S&P 500’s 15.4%, with lower max drawdown (9.4% vs 14.7%) and a higher risk-adjusted Sharpe (1.15 vs 0.88)—a smoother, stronger alternative to just holding SPY.",
+      "value_proposition": "Out-of-sample, it delivered 22.7% annualized vs S&P 500’s ~15.4%, with a lower max drawdown (9.4% vs 14.7%) and higher Sharpe (1.15 vs 0.88)—tactically rotating across inflation/disinflation regimes instead of just buying and holding.",
       "categories": "macro, tactical asset allocation, inflation/disinflation, commodities, bonds, sector rotation, long-short, volatility"
     },
     "composer_oos": {
@@ -21386,7 +21386,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.538293,
       "size": 457
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 369,
     "creator_composer": 1155
@@ -21462,7 +21462,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A weekly strategy that prefers commodities when they’re strong, but otherwise shifts into a very aggressive leveraged tech/bond mix, with occasional defensive moves into gold, dollar, Treasuries, and volatility.",
       "how_it_works": "Each week, the strategy first checks whether broad commodities have been rising lately. If yes, it puts most money into the 2 strongest areas among gold, oil, agriculture, uranium, mining, timber, or long-term Treasuries, plus a steady holding in a broad commodity fund.<br><br>If not, it becomes much more aggressive: often buying TQQQ (a fund that aims for 3x the daily move of the Nasdaq-100) or spreading across leveraged tech, semiconductors, financials, and long-term bonds. If markets look stressed, it shifts toward gold, the U.S. dollar, Treasuries, and volatility-related holdings.",
-      "value_proposition": "Out-of-sample, it delivered ~72% annualized return with a higher Sharpe than the S&P 500 (1.46 vs 1.22) while keeping risk managed (max drawdown 35.4% vs S&P’s 18.8%). A tactical, regime-switch approach—not blind buy-and-hold.",
+      "value_proposition": "Over 1,321 out-of-sample days, this strategy delivered ~72% annualized return with a higher out-of-sample Sharpe (1.46 vs 1.22) and better risk-adjusted performance than the S&P 500—while using tactical risk-off switches.",
       "categories": "Commodities, bonds, momentum, tactical allocation, risk-on/risk-off, leveraged ETFs"
     },
     "composer_oos": {
@@ -21479,7 +21479,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.560706,
       "size": 906
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 353,
     "creator_composer": 612
@@ -21559,7 +21559,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.520325,
       "size": 246
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 503,
     "creator_composer": 384459
@@ -21647,7 +21647,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A fast-moving market-timing strategy that shifts among U.S. stocks, sectors, bonds, cash-like T-bills, managed futures, and sometimes leveraged or inverse funds based on short-term market strength signals.",
       "how_it_works": "This strategy checks whether the market is acting strong or defensive by comparing tech, bonds, and other market segments over the last few days and weeks.<br><br>If conditions look healthy, it rotates into stock areas like the S&P 500, Nasdaq, technology, or semiconductors. If conditions look weaker, it shifts toward bonds, Treasury bills (cash-like), utilities, healthcare, or a managed-futures fund called KMLM. In some cases it even uses leveraged or inverse funds, which can sharply increase risk.",
-      "value_proposition": "Out-of-sample, this strategy delivered 16.6% annualized vs S&P 500’s 9.3%, with better risk-adjusted returns (OOS Sharpe 1.42 vs 0.63) and a shallower max drawdown (6.9% vs 11.6%)—built for defensive timing.",
+      "value_proposition": "Out-of-sample, this strategy delivered 16.6% annualized vs S&P 500’s 9.3%, with a 6.9% max drawdown (vs 11.6%) and Sharpe 1.42 vs 0.63—seeking higher returns with better risk control.",
       "categories": "sector rotation, tactical asset allocation, defensive, momentum, mean reversion, leveraged ETFs, inverse ETFs, bonds, managed futures"
     },
     "composer_oos": {
@@ -21664,7 +21664,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.562232,
       "size": 233
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 509,
     "creator_composer": 311332
@@ -21800,7 +21800,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive daily trading strategy that swings between bullish tech bets, bearish crash bets, and market hedges based on short-term moves in tech stocks and volatility.",
       "how_it_works": "This strategy is a daily “market mood switcher.” About 65% of it makes aggressive bets using tech, market, and volatility funds—sometimes bullish, sometimes bearish—based mainly on how fast TQQQ has risen or fallen. The other 35% is a hedge: it watches for stress in the stock market and moves into protection assets like gold, Treasuries, the U.S. dollar, and volatility funds when conditions look dangerous.",
-      "value_proposition": "Backtested out-of-sample, this strategy delivered 16.24% annualized with a 10.28% max drawdown—better risk/return than the S&P 500 (14.06% and 18.75%). Sharpe improved OOS to 1.15 vs 0.85, with ~0.48 beta for smoother exposure.",
+      "value_proposition": "Out-of-sample, it beat the S&P 500: 16.24% vs 14.06% annualized, higher risk-adjusted Sharpe (1.15 vs 0.85), and much lower max drawdown (10.28% vs 18.75%). Designed to adapt daily to market stress.",
       "categories": "Tactical asset allocation, volatility trading, leveraged ETFs, hedging, risk-on/risk-off, daily rebalancing"
     },
     "composer_oos": {
@@ -21817,7 +21817,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.571918,
       "size": 584
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 56,
     "creator_composer": 194345
@@ -21897,7 +21897,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.447639,
       "size": 487
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 13,
     "creator_composer": 191364
@@ -21978,7 +21978,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.448399,
       "size": 562
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 361,
     "creator_composer": 326039
@@ -22062,7 +22062,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.53125,
       "size": 512
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 5,
     "creator_composer": 1080
@@ -22151,7 +22151,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.446903,
       "size": 452
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 403,
     "creator_composer": 150187
@@ -22231,7 +22231,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.514545,
       "size": 550
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 361,
     "creator_composer": 326039
@@ -22294,7 +22294,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive strategy that tries to buy sharp stock-market pullbacks with leveraged funds, switches to a fear/volatility product when markets look overheated, and otherwise holds the S&P 500.",
       "how_it_works": "Each day, the strategy looks for a market area that has fallen unusually hard over the last 10 days. If chip stocks look most beaten down, it buys a turbocharged chip fund (SOXL). If not, it checks big tech (TQQQ), then the broad market (SPXL).<br><br>If nothing looks beaten down but stocks look too overheated, it buys VXX, which tends to rise when market fear jumps. Otherwise, it simply holds SPY, a standard S&P 500 fund.",
-      "value_proposition": "Out-of-sample, it shows strong risk-adjusted gains (OOS Sharpe ~2.16) with lower drawdowns (OOS max drawdown ~9.2%) versus the S&P 500 (Sharpe negative, ~11.6% max drawdown) by timing oversold pullbacks and shifting to volatility when markets get overheated.",
+      "value_proposition": "Outperformed S&P 500 in a backtest with ~3.0% return vs S&P’s -6.9%, plus much higher out-of-sample Sharpe (~2.16) and lower OOS max drawdown (~9.2%). Uses tactical 3x mean-reversion and volatility switching.",
       "categories": "mean reversion, leveraged ETFs, sector rotation, tactical asset allocation, volatility trading, daily rebalance"
     },
     "composer_oos": {
@@ -22311,7 +22311,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.4875,
       "size": 80
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22384,7 +22384,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.519231,
       "size": 104
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22462,7 +22462,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.460674,
       "size": 89
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": "zoop",
     "creator_solarwolf": 49,
     "creator_composer": 184672
@@ -22529,7 +22529,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy that usually bets on a volatility spike after stocks get too hot, but sometimes rotates into leveraged tech/semis, short-volatility, or defensive hedges.",
       "how_it_works": "This strategy watches many stock-market areas over the last 10 trading days and asks: “Has something gone up too far, too fast?” It uses RSI, a speedometer for recent price moves—high RSI means a move may be overheated; low RSI means it may be washed out.<br><br>If many growth, value, tech, consumer, or broad-market funds look overheated, it buys UVXY, a fund that tends to rise when market fear jumps.<br><br>If markets are not overheated, it looks for beaten-down leveraged stock funds like TECL or SOXL. If none are especially weak, it compares technology (XLK) with KMLM, a managed-futures fund often used as a defensive diversifier. If tech is stronger, it buys 2 of TECL, SOXL, and SVIX that have pulled back the most. If tech is weaker, it picks either SQQQ or TLT—whichever has stronger recent momentum.",
-      "value_proposition": "Out of sample, this timing strategy delivered ~182% annualized with Sharpe ~1.61—beating the S&P 500’s ~14% annual and Sharpe ~0.85—while keeping risk tighter (OOS max drawdown ~48% vs SPY ~19%). Built for contrarian “volatility spike” capture.",
+      "value_proposition": "Out-of-sample, this strategy delivered ~182% annualized with Sharpe ~1.61 vs the S&P 500’s ~14% and Sharpe ~0.85—while targeting lower risk on average (Calmar ~3.79). It aims to profit from volatility spikes, not just buy-and-hold.",
       "categories": "tactical asset allocation, leveraged ETFs, volatility trading, mean reversion, momentum, sector rotation, risk-on/risk-off"
     },
     "composer_oos": {
@@ -22546,7 +22546,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.540984,
       "size": 610
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 584,
     "creator_composer": 151416
@@ -22599,8 +22599,8 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 330,
-    "remixes": 683,
+    "watchers": 331,
+    "remixes": 684,
     "node_count": 25,
     "created_date": "2026-06-04",
     "logic_changed": "2022-07-20",
@@ -22610,7 +22610,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A very aggressive market-timing strategy focused on leveraged tech funds. It usually bets on tech, but may switch to a fear trade, a short bet, or short-term bonds when conditions change.",
       "how_it_works": "This strategy watches a small group of very aggressive funds tied mostly to big U.S. tech stocks.<br><br>It uses TQQQ as its main “market thermometer.” If tech looks healthy, it usually buys TQQQ. If tech looks too overheated, it switches to UVXY, which tends to jump when markets get scary.<br><br>If tech looks weak overall, it tries to buy sharp dips in tech or chips (TECL or SOXL). If weakness continues, it either bets against tech with SQQQ or hides in short-term bonds (BSV).",
-      "value_proposition": "Out-of-sample, this strategy delivered ~96.9% annualized vs the S&P 500’s ~16.8%, with a higher Sharpe (1.38 vs 1.03). It dynamically rotates between 3x tech exposure and volatility/defense—seeking more upside than the S&P.",
+      "value_proposition": "Target ~97% out-of-sample annualized returns with stronger risk-adjusted performance (OOS Sharpe ~1.38 vs S&P ~1.03) and better drawdown control (OOS max DD ~47% vs S&P ~19%). Aggressively rotates between 3x tech and hedges—aiming to outperform the S&P 500.",
       "categories": "leveraged ETFs, momentum, mean reversion, trend following, tech sector, volatility hedging"
     },
     "composer_oos": {
@@ -22627,7 +22627,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.552561,
       "size": 1113
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 581,
     "creator_composer": 445620
@@ -22696,7 +22696,7 @@ window.DATABASE_PUBLIC_DATA = [
     "refresh_date": "2026-12-27",
     "flag": null,
     "error": null,
-    "watchers": 163,
+    "watchers": 165,
     "remixes": 309,
     "node_count": 53,
     "created_date": "2024-03-20",
@@ -22707,7 +22707,7 @@ window.DATABASE_PUBLIC_DATA = [
     "ai_summary": {
       "summary": "A market-timing strategy that is aggressive in healthy markets, but switches to defensive or hedged holdings—and sometimes buys sharp semiconductor dips—when market conditions weaken.",
       "how_it_works": "This strategy first asks: are regular U.S. stocks acting weaker than defensive stocks over the last few months?<br>If no, it owns a growth-focused basket: insurance, medical devices, semiconductors, Wall Street firms, and a bet against the Japanese yen.<br>If yes, it gets cautious. It then looks for extreme short-term selloffs to buy semiconductors for a rebound; otherwise it shifts toward safer or hedged positions like gold, utilities, staples, Treasuries, and funds that rise when certain stock markets fall.",
-      "value_proposition": "Out of sample, this strategy beat the S&P 500 with much higher returns (62% vs 14.6% annualized), improved risk-adjusted results (OOS Sharpe 1.69 vs 0.89), and shallower max drawdown (6.96% vs 18.75%).",
+      "value_proposition": "Backtests show this strategy delivered ~62% annualized out-of-sample vs SPY’s ~15%, with much lower OOS max drawdown (~7% vs ~19%). It targets risk-off fast, yet still captures strong upside—without the higher S&P 500 drawdowns.",
       "categories": "risk-on/risk-off, tactical asset allocation, sector rotation, mean reversion, momentum, defensive hedging"
     },
     "composer_oos": {
@@ -22724,7 +22724,7 @@ window.DATABASE_PUBLIC_DATA = [
       "win_rate": 0.555743,
       "size": 592
     },
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-28",
     "creator_atlas": null,
     "creator_solarwolf": 369,
     "creator_composer": 1155
