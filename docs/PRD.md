@@ -310,6 +310,29 @@ Composer Atlas is a fully static, browser-only application. There is no server, 
 | Hosting | GitHub Pages | Serves static files directly from repository root |
 | CI/CD | GitHub Actions | rsync to `_site/`, upload artifact, deploy |
 | Scripts | Python 3 (stdlib only) | Data refresh; no pip dependencies. All `.py` files must live in `scripts/` |
+| Processing | Rust | Compiled to WebAssembly for work in the visitor's browser, native for heavy work run on the owner's machine. See "Which Language Does What" below |
+
+### Which Language Does What (owner, 2026-12-27)
+
+**Owner decision, 2026-12-27:** any code that has to be fast is written in Rust. Python stays for the jobs it does better. This extends the 2026-12-21 ruling (Rust/WebAssembly first for processing in the browser, V2.22) to work run on the owner's own machine. The owner approved it after asking whether Python does anything better than Rust.
+
+| Kind of work | Language | Why |
+|---|---|---|
+| Heavy processing in the visitor's browser: symphony evaluation, signal mining, indicator sweeps | Rust compiled to WebAssembly, with the JavaScript kept as a fallback | Runs on the static site with no server. The Backtester evaluator is 4x to 14.5x faster with bit-identical results (V2.22) |
+| Heavy processing run locally: loops over price data, simulators, sweep runners, indicator and metric maths | Native Rust command-line programs | Same code paths as the browser engine (a native program can link the engine's crate directly), with no WebAssembly overhead |
+| Calling web APIs (Composer, Yahoo, Treasury, FRED, issuer pages) | Python | Network-bound: the waiting is the same in any language, and Python's HTTP, retry and pacing code is short and already proven in the pipelines |
+| Reshaping JSON (symphony trees, data files), exploratory one-off scripts, report tables | Python | Changes often and runs once. Fast to write and read matters more than run speed, and these finish in milliseconds |
+| Data refresh pipelines (GitHub Actions) | Python, with a Rust step only where a step is CPU-bound on evidence | Mostly waiting on remote servers (V2.22 R6) |
+| UI, rendering, page logic | HTML, CSS, vanilla JavaScript (TypeScript for the Backtester) | DOM work and downloads cannot be sped up by Rust |
+
+**How to decide for new code:** if it loops over prices, days, symphonies or parameter grids, write it in Rust. If it mostly waits on the network, edits JSON or prints a table, write it in Python. When in doubt, measure first: a Python script that already finishes in under a second gains nothing from a rewrite.
+
+**Rules for moving code to Rust** (the same rules as V2.22):
+- Parity first: the Rust version must reproduce the existing output exactly (to the last digit for floating-point sums) on the same inputs before the old version is retired. Keep sums in the original order, and keep the old version as the reference.
+- Batch the work. A native program pays a start-up cost per call, so send a whole sweep or grid in one call and compute the metrics in the same pass rather than shipping daily values back.
+- Record timings before and after on the same machine.
+
+**First local results (2026-12-27):** a native runner linked to the Backtester engine's crate reproduced the Node and WebAssembly path's daily values exactly on 20 symphony runs. Running and scoring 10 symphonies took 0.78 s, against 2.24 s for Node plus Python. Rebuilding the site's own tools to this structure is roadmap item V2.23.
 
 **V2 upgrade path:** Astro 5.x is the preferred migration target if the site grows beyond ~20 pages or content management complexity increases. The data schema, design system, and directory conventions are compatible with an Astro migration.
 
@@ -3273,6 +3296,7 @@ numbering schemes; they answer different questions.
 | V2.20 | **Faster price loading in the Backtester.** Now the slowest part of a large run: Rain's Unified Best Signals (34 tickers) took 34 s in a local Edge test, about 32 s of it loading, mostly `priceLoader.ts` asking the relay for each ticker's days after the snapshot ("Fetching X from 2026-12-18 to 2026-12-22...", often "could not refresh, using cached data"), three tickers at a time (`loadTickers` CONCURRENCY 3). Ideas to measure first: skip the relay when `_recent.js` already reaches the latest finished session; one batched spark call for all tickers instead of one call each; a shorter timeout and remembering a failed relay for the session; higher concurrency. Must keep the same prices and results (re-run `backtest-src/engine-rs/parity/run.py` and compare a few full backtests before and after). Test locally in real-time headless Edge (see the Rust engine notes in The Backtester Clone) | Found 2026-12-21 while shipping the Rust engine | **Backlog, next candidate** |
 | V2.21 | **Signal Miner's Pass 1 loop in Rust/WebAssembly.** Measured 2026-12-21 on a copy of its inner loop: 10.4 ns per signal-day in JavaScript, 7.0 ns in WASM (1.5x), 3.9 ns native. Projected: a full 72-ticker run from about 6 min to about 4 min unthrottled, about 30 to 20 min at Medium. Same pattern as `backtest-src/engine-rs/` (no-import cdylib, embedded base64, JS fallback, bit-identical parity proof). Signal Miner is a plain HTML page with no build step, so this adds one (a small script that embeds the .wasm). The CPU throttle stays: ceilings are about heat, not speed. **Prerequisite:** repair `scripts/measure_throughput.py`, which fails with "IIFE tail not found" because `signal-miner.html` changed shape (`scripts/harness/_edge.py` needs updating), so before/after throughput can be measured honestly | Owner chose Rust/WASM first for processing, 2026-12-21 | **Backlog** |
 | V2.22 | **Rust/WebAssembly migration of the rest of the site (owner: "for all things", Composer Atlas only, 2026-12-21).** Full plan, inventory with measured verdicts, phases R0 to R6, acceptance rules and the owner decisions in **"V2.22: Rust/WebAssembly Migration Plan"** below. In short: R0 foundations (shared `wasm/` workspace, build script and loader, V8-exact math check, real-time timing harness, repaired Miner harness, `?engine=js` switch); R1 = V2.20 price loading (TypeScript); R2 = V2.21 Signal Miner; R3 finish the Backtester engine (netting, simulator, metrics); R4 RSI Backtester pages; R5 pages with nothing to port (Database, Ticker, Overfit, small tools: measured, DOM- or network-bound); R6 Python pipelines stay Python (network-bound). Backtester evaluator already done | Owner ruling 2026-12-21 | **Planned, waiting on the 6 owner decisions** |
+| V2.23 | **Bring every site tool and process into the language structure (owner, 2026-12-27).** Audit every page, script and pipeline against "Which Language Does What" (Section 10): heavy processing in Rust (WebAssembly in the browser, native for scripts), web APIs, JSON reshaping and report tables in Python, UI in JavaScript. Then move whatever is in the wrong place, measured and parity-tested. Covers the in-browser work already planned in V2.22, plus the local and pipeline scripts in `scripts/` that V2.22 left in Python. Full scope in **"V2.23: Bringing Every Tool Into the Language Structure"** below | Requested by the owner 2026-12-27 | **Planned** |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
 | V2.1 | Live RSI signals page | Complete, built ahead of slot | v1.13.0 |
 | **V2.2** | **Signal Miner robustness (items A, B, C).** Split 2026-09-07: the curated-set refresh and library expansion moved out to V2.6. **A shipped** (parameter plateau scoring, verified by `run_harness.py plateau`). **C's empirical null shipped 2026-09-08 as v1.79.0**; the other five rating components C names remain unbuilt and are not queued. **B, walk-forward validation, is NOT built**, and it is the only item here that can fail a rule outright rather than caveat it | **A and C shipped, B outstanding** | Through v1.79.0 |
@@ -7182,6 +7206,26 @@ Console.
 4. **Parity in CI:** add a GitHub Actions job that runs the parity harnesses when a crate or its page changes?
 5. **Signal Miner in a Web Worker** (page stays responsive during a run; the throttle stays)?
 6. **Order:** R0, R1, R2, R3, R4 as listed, or Signal Miner before price loading?
+
+### V2.23: Bringing Every Tool Into the Language Structure (plan, 2026-12-27)
+
+**Owner request, 2026-12-27:** "we should aim to redesign all tools and processes on the site to follow this structure". The structure is "Which Language Does What" in Section 10: Rust for anything that has to be fast, Python for web APIs, JSON reshaping, one-off scripts and report tables, and JavaScript for the UI. The owner first applied it to the local strategy-research tools: a native Rust sweep runner, metric maths and simulators, each parity-tested against the code it replaced. This item applies it to everything on the site.
+
+**Relation to V2.22:** V2.22 already plans the in-browser half (Signal Miner, the rest of the Backtester engine, the RSI pages) and its six owner decisions still apply. V2.23 adds the other half, the scripts. V2.22 phase R6 kept every Python pipeline in Python because the pipelines are network-bound. That stays true for fetching. But a few scripts compute heavily over thousands of symphonies or long price histories, and under the new rule that part belongs in Rust.
+
+**Steps:**
+1. **Inventory.** List every page, every file in `scripts/` and every workflow step. For each, record whether it is mostly waiting (network), reshaping (JSON or text), or computing (loops over prices, symphonies or grids), and time a real run. Add the result as a column in the V2.22 inventory table, or in a sibling table for scripts.
+2. **Script candidates to measure first** (they compute rather than fetch, judging by their code): `build_overfit.py` (the overfit cone tables over every unedited symphony), `analyze_leaderboard.py` and `stamp_leaderboard_scores.py` (leaderboard scoring), `build_research.py`, `dedupe_symphonies.py` (logic-tree comparison) and `check_daily_returns.py`. A script that finishes in about a second stays Python.
+3. **Port by the V2.22 rules:** measure first, bit-identical parity against the Python output, old version kept as the reference, batch the work so one call does a whole job, timings before and after in PATCHNOTES.
+4. **Shared crates.** Indicator and metric maths should live in one Rust crate, used by the browser engine (WebAssembly) and the native tools alike, so the site and the scripts compute RSI, drawdown and Sharpe the same way. This fits V2.22 R0's planned `wasm/atlas-core` crate.
+5. **Pipelines:** a CPU-bound step becomes a native Rust program that the workflow builds and runs (`ubuntu-latest` has cargo). The fetching around it stays Python.
+6. **Python that stays:** record a one-line verdict for each script that is staying ("network-bound", "JSON reshaping", "report"), so the audit is complete and nobody re-asks.
+
+**Done when:** every page, script and pipeline step has a recorded verdict, every "port" verdict is shipped with recorded parity and timings, and new code follows Section 10 from the start.
+
+**Owner decisions needed (before step 3):**
+1. **Order:** after V2.22's in-browser phases, or interleaved, script by script, as each script is next touched?
+2. **Workflow build time:** building Rust in GitHub Actions adds about a minute per run, unless the binary is cached. Accept that, or commit prebuilt binaries?
 
 ### V2.10: Composer's Own Symphonies as Curated Strategies
 
