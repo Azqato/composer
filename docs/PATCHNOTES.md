@@ -17,7 +17,7 @@ Format: `[VERSION] - YYYY-MM-DD`
 - **Engine:** `backtest-src/src/symphony/explain.ts` on the Backtester's own evaluator, bundled by `scripts/build_explainer.py` into `js/explainer-engine.js` (25 KB) and run in a Web Worker. The evaluator gained read-only fields for it; results are unchanged (`engine-rs/parity/run.py` 163 of 163 identical).
 - **Verified:** new check `engine-rs/parity/explain.py`, on 163 real and generated symphonies with every day's holdings bit-identical to the Rust engine, traced shares adding up and every one of 4,128 switches naming a cause; The Holy Grail's 12 switches since Oct 1 match Composer's own backtest date for date; real-time headless Edge runs The Holy Grail in about 1 s and Rain's Unified Best Signals (1,151 nodes) in about 5.5 s with no script errors.
 - Known limit: very large symphonies take a few seconds, because the path record needs the TypeScript evaluator. Moving it into the Rust engine is a recorded follow-up (PRD V2.24).
-- `sitemap.xml` regenerated: the new page, and `lastmod` dates for the pages changed on Dec 27.
+- `sitemap.xml` regenerated: adds the new page.
 
 **Files changed:** `symphony-explainer.html` (new), `js/explainer-engine.js` (new, generated), `scripts/build_explainer.py` (new), `backtest-src/src/symphony/explain.ts` (new), `backtest-src/src/explain-entry.ts` (new), `backtest-src/engine-rs/parity/explain.py`, `explain.cjs`, `explain-entry.ts` (new), `backtest-src/src/symphony/evaluator.ts`, `js/app.js`, `index.html`, `llms.txt`, `sitemap.xml`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/PATCHNOTES.md`
 
