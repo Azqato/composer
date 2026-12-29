@@ -64,3 +64,7 @@ backtest-src/engine-rs/target/
 # Private strategy development (creations/): our own Composer strategies, built
 # from scratch or from others. Local only; never on GitHub or the live site.
 creations/
+
+# Daily values kept by scripts/refresh_full_database.py for the scoring model's
+# walk-forward test (owner, 2026-12-29). Local only, never committed or served.
+data/daily_series/

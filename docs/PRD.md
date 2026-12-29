@@ -7281,6 +7281,24 @@ fill in as the scheduled refreshes run. Already equivalent: `bytes_size` (our no
   `composer_oos` by `pull_public_records.py`; full-history beta computed by `daily_stats()` in
   `refresh_full_database.py` from `dvm_capital` against SPY's shipped closes.
 - Profit factor and risk/reward: the same `daily_stats()` pass, daily definitions below.
+- Daily values kept (owner, 2026-12-29, "option A"): `save_daily_series()` writes each backtest's
+  `dvm_capital` to `data/daily_series/<id>.json.gz` (`days` in epoch days, `values` to 7 significant
+  figures), no extra calls. Local only: gitignored and in `.assetsignore`. Purpose: the walk-forward
+  test of the scoring model (score on data up to a cutoff, measure what happened after), which
+  decides the OOS/BT ratio's weight. The scoring change waits for that test.
+- OOS/BT ratio in the tier list (owner, 2026-12-29), decided so far: a scored metric, best at 1.
+  Grades S+ 0.95-1.05, S 0.85-1.15, A 0.75-1.25, B 0.65-1.35, C 0.55-1.5, F outside (draft points
+  100/80/60/40/20/0; the line 100% - 200% x |ratio - 1| matches them within ~2 points on average).
+  Half weight for 90-364 live days. Both CAGRs must be positive. Goal of the tier list: **best
+  all-round, including avoiding big drawdowns**, not "most likely to beat SPY". Room comes mainly
+  from Backtest Days in both models (Advanced Longevity split proposed 37 / 25 / 60).
+- Test C (local data, 3,887 symphonies, live part at most a third of the history): Backtest Days
+  predicts nothing for histories over two years; Calmar, Sharpe and Sortino carry forward; ARR
+  predicts beating SPY through risk; max drawdown and volatility predict live risk (~0.85).
+  Today's Simplified backtest weights beat a return-heavy reshape on the all-round goal; cutting
+  Advanced Backtest Days 97->37 and Median 59->30 changed nothing measurable. No weights change
+  until the walk-forward test (needs the saved daily values) measures the ratio and the trailing
+  returns.
 - Inactive tickers: derived at export from the stored `data_warnings` ("Close price data is not
   available for X after date"), listed per symphony. 109 symphonies in the full database, none public.
   ICDB flags 376 (363 in our database, 77 overlapping ours): it likely checks every ticker in the

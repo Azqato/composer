@@ -44,6 +44,7 @@ Usage:
     but are missing the new fields.
 """
 
+import gzip
 import json
 import math
 import os
@@ -233,6 +234,34 @@ def daily_stats(result, symphony_id):
     return out
 
 
+# Owner, 2026-12-29: keep each backtest's daily values (dvm_capital, already in
+# the response, so no extra calls) for the walk-forward test of the scoring
+# model. One gzipped file per symphony, local only (gitignored, .assetsignore).
+SERIES_DIR = BASE_DIR / "data" / "daily_series"
+
+
+def save_daily_series(result, symphony_id):
+    """Write {"days": [epoch days], "values": [capital]} to data/daily_series/<id>.json.gz.
+    Returns True when a series was written. A failure here never fails the row."""
+    dv = result.get("dvm_capital") or {}
+    series = dv.get(symphony_id) or (next(iter(dv.values())) if len(dv) == 1 else None)
+    if not isinstance(series, dict) or len(series) < 2:
+        return False
+    days = sorted(series, key=int)
+    payload = {"symphony_id": symphony_id, "saved": date.today().isoformat(),
+               "days": [int(d) for d in days], "values": [float(f"{series[d]:.7g}") for d in days]}
+    try:
+        SERIES_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = SERIES_DIR / f"{symphony_id}.json.gz.tmp"
+        with gzip.open(tmp, "wt", encoding="utf-8") as fh:
+            json.dump(payload, fh, separators=(",", ":"))
+        os.replace(tmp, SERIES_DIR / f"{symphony_id}.json.gz")
+        return True
+    except OSError as exc:
+        print(f"  note: daily series not saved ({exc})", end=" ")
+        return False
+
+
 def apply_backtest_result(entry, result):
     """Overwrite entry's metrics block in full from a successful API response."""
     stats = result.get("stats", {})
@@ -399,6 +428,7 @@ def main():
                 url = f"{API_BASE}/api/v0.1/symphonies/{entry['symphony_id']}/backtest"
                 result = pacer.call(lambda: post(url, BODY))
                 apply_backtest_result(entry, result)
+                save_daily_series(result, entry["symphony_id"])
                 entry["refresh_date"] = today
                 ok += 1
                 print("OK")

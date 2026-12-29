@@ -119,3 +119,7 @@ data/storage.csv
 # Private strategy development, gitignored too. Listed so a local wrangler
 # deploy can never publish it.
 creations/
+
+# Daily values for the scoring model's walk-forward test (2026-12-29). Gitignored,
+# so CI never has them; listed here too so a local deploy cannot publish them.
+data/daily_series/
