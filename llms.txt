@@ -16,6 +16,7 @@
 - [RSI Backtest](https://composeratlas.com/rsi-backtest) and [Advanced RSI Backtest](https://composeratlas.com/rsi-backtest-advanced): test an RSI rule on a signal ticker and see how robust the level is.
 - [Signal Miner](https://composeratlas.com/signal-miner): backtests thousands of RSI, return and volatility rules in the browser to find IF/THEN signals.
 - [Overfit Check](https://composeratlas.com/overfit): whether a symphony's live record kept the promise of its backtest.
+- [Symphony Explainer](https://composeratlas.com/symphony-explainer): paste a symphony to see which branch chose its holdings, which condition triggered its last trade, and what it would trade if the market closed now.
 - [Node Counter](https://composeratlas.com/nodes): node count of a symphony, by node type.
 - [Converter](https://composeratlas.com/converter): clean symphony JSON beside a readable IF/ELSE logic tree.
 - [ETF Cloner](https://composeratlas.com/etf-cloner): a symphony that clones an ETF's top holdings.

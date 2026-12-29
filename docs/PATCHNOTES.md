@@ -5,6 +5,22 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-29 - Symphony Explainer
+
+- **New tool: Symphony Explainer** at `/symphony-explainer` ("Why Is My Composer Symphony Holding This?"). Paste a symphony URL, ID or JSON and see:
+  - what it holds now, and while the market is open, what it would hold **if the market closed now**, and whether that is a switch;
+  - the branch behind the holdings: every IF on the path with its condition, today's values, the side taken and what that part would hold if it flipped; every filter's ranking; the weights;
+  - the **closest triggers**: the conditions nearest to flipping, how far each is in its own units, and what that part would switch to;
+  - **recent switches** (up to eight, last two years), each with the condition that flipped and its value before and after.
+- The limits are on the page: Yahoo prices can differ slightly from Composer's, so a condition at its threshold is marked **Near tie**; Composer trades in a window shortly before the close, not at the close itself; rebalancing trims are not listed.
+- Built for search and AI assistants: the question as the H1, a static How It Works section and FAQ, WebApplication, FAQPage and BreadcrumbList structured data, in the sitemap, site search, llms.txt, the Tools menu, the footer and the home page grid. `?s=<id or URL>` links open straight into an explanation.
+- **Engine:** `backtest-src/src/symphony/explain.ts` on the Backtester's own evaluator, bundled by `scripts/build_explainer.py` into `js/explainer-engine.js` (25 KB) and run in a Web Worker. The evaluator gained read-only fields for it; results are unchanged (`engine-rs/parity/run.py` 163 of 163 identical).
+- **Verified:** new check `engine-rs/parity/explain.py`, on 163 real and generated symphonies with every day's holdings bit-identical to the Rust engine, traced shares adding up and every one of 4,128 switches naming a cause; The Holy Grail's 12 switches since Oct 1 match Composer's own backtest date for date; real-time headless Edge runs The Holy Grail in about 1 s and Rain's Unified Best Signals (1,151 nodes) in about 5.5 s with no script errors.
+- Known limit: very large symphonies take a few seconds, because the path record needs the TypeScript evaluator. Moving it into the Rust engine is a recorded follow-up (PRD V2.24).
+- `sitemap.xml` regenerated: the new page, and `lastmod` dates for the pages changed on Dec 27.
+
+**Files changed:** `symphony-explainer.html` (new), `js/explainer-engine.js` (new, generated), `scripts/build_explainer.py` (new), `backtest-src/src/symphony/explain.ts` (new), `backtest-src/src/explain-entry.ts` (new), `backtest-src/engine-rs/parity/explain.py`, `explain.cjs`, `explain-entry.ts` (new), `backtest-src/src/symphony/evaluator.ts`, `js/app.js`, `index.html`, `llms.txt`, `sitemap.xml`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/PATCHNOTES.md`
+
 ## [Unreleased] - 2026-12-24 - Research section, and corrected S&P 500 history before 1993
 
 - **New Research section** at `/research/`, linked in the nav and footer, for original data studies. Each page is static HTML (chart drawn as inline SVG, every number in a real table, JSON-LD Article, Dataset and BreadcrumbList), so crawlers that do not run JavaScript see all of it. The section and its pages are in the sitemap.

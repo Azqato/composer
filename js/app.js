@@ -302,6 +302,7 @@ function renderNav() {
       { href: u('/signal-miner.html'), label: 'Signal Miner' },
       { href: u('/converter.html'), label: 'Converter' },
       { href: u('/nodes.html'), label: 'Nodes' },
+      { href: u('/symphony-explainer.html'), label: 'Symphony Explainer' },
       { href: u('/k1.html'), label: 'K1 Lookup' },
       { href: u('/rsi-backtest.html'), label: 'RSI Backtester' },
       { href: u('/overfit.html'), label: 'Overfit Check' },
@@ -440,6 +441,7 @@ function renderFooter() {
       <a href="${u('/glossary.html')}">Glossary</a>
       <a href="${u('/converter.html')}">Converter</a>
       <a href="${u('/nodes.html')}">Nodes</a>
+      <a href="${u('/symphony-explainer.html')}">Symphony Explainer</a>
       <a href="${u('/k1.html')}">K1 Lookup</a>
       <a href="${u('/rsi-backtest.html')}">RSI Backtester</a>
       <a href="${u('/overfit.html')}">Overfit Check</a>
@@ -913,6 +915,7 @@ const SEARCH_PAGES = [
   ['/signal-miner.html', 'Signal Miner', 'Backtest thousands of RSI, return and volatility rules to find IF/THEN signals in your browser.'],
   ['/converter.html', 'Converter', 'Turn a Composer symphony into clean JSON and a readable IF/ELSE logic tree.'],
   ['/nodes.html', 'Nodes', 'Count the nodes in a Composer symphony, with a breakdown by node type.'],
+  ['/symphony-explainer.html', 'Symphony Explainer', 'Why a symphony holds what it holds: the branch behind its holdings, its last switch and what it would trade if the market closed now.'],
   ['/k1.html', 'K1 Lookup', 'Check whether an ETF issues a Schedule K-1 instead of a 1099.'],
   ['/rsi-backtest.html', 'RSI Backtester', 'Pick a signal ticker, an RSI level and a fund, and backtest it with a robustness check.'],
   ['/rsi-backtest-advanced.html', 'Advanced RSI Backtester', 'The full RSI backtest: verdict, Sharpe and worst drop per level, and year-by-year results.'],

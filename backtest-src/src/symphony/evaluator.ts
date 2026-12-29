@@ -89,7 +89,31 @@ export function runSymphony(
 
 type PathingDefault = { start: number; value: boolean } | null
 
-function evaluate(root: Json, n: number, prices: Record<string, (number | null)[]>, defaults?: PathingDefault[], netting?: NettingTables) {
+export type DayHook = (t: number, root: Node, valid: boolean) => void
+
+/**
+ * The TypeScript evaluator with a hook called after every day's step, for the Symphony Explainer
+ * (explain.ts). Same passes and Default Pathing as runSymphony, so the holdings are the same.
+ */
+export function evaluateWithHook(json: unknown, n: number, prices: Record<string, (number | null)[]>, hook: () => DayHook) {
+  const root = findRoot(json)
+  const first = evaluate(root, n, prices, undefined, undefined, hook())
+  const defaults = first.conds.map(c => {
+    let start = -1, trues = 0
+    for (let t = 0; t < n; t++) {
+      const r = c.test(t)
+      if (start < 0 && r.valid) start = t
+      if (start >= 0 && r.valid && r.value) trues++
+    }
+    return start < 0 ? null : { start, value: trues >= Math.floor((n - start) / 2) }
+  })
+  const again = defaults.some(d => d && (first.firstValid < 0 || d.start > first.firstValid))
+  const run = again ? evaluate(root, n, prices, defaults, undefined, hook()) : first
+  return { allocations: run.allocations, valid: run.valid, firstValid: run.firstValid, conds: run.conds,
+    pathingUsed: again, rebalance: parseRebalance(root.rebalance), corridor: corridorOf(root), name: String(root.name ?? 'Symphony') }
+}
+
+function evaluate(root: Json, n: number, prices: Record<string, (number | null)[]>, defaults?: PathingDefault[], netting?: NettingTables, hook?: DayHook) {
   const ctx = new Context(n, prices, netting)
   const conds: BinaryCond[] = []
   condRegistry = conds
@@ -108,6 +132,7 @@ function evaluate(root: Json, n: number, prices: Record<string, (number | null)[
     allocations[t] = out.alloc
     valid[t] = out.valid
     if (out.valid && firstValid < 0) firstValid = t
+    hook?.(t, node, out.valid)
     for (const nd of all) nd.grow(t)
   }
   return { allocations, valid, firstValid, conds }
@@ -329,6 +354,8 @@ interface Holding { alloc: Alloc; valid: boolean }
 abstract class Node {
   /** Today's holdings (only the current day is ever read) */
   h!: Holding
+  /** The JSON step this node was compiled from (read by the explainer, explain.ts) */
+  src?: Json
   private equity: Float64Array | null = null
   private indicators = new Map<string, Indicator>()
 
@@ -369,7 +396,7 @@ abstract class Node {
   }
 }
 
-class AssetNode extends Node {
+export class AssetNode extends Node {
   private s: Float64Array
   constructor(ctx: Context, public ticker: string) {
     super(ctx)
@@ -382,9 +409,11 @@ class AssetNode extends Node {
   override grow() {}
 }
 
-class WeightNode extends Node {
+export class WeightNode extends Node {
   private inv: { window: number; prev: number[] } | null = null
-  constructor(ctx: Context, private kids: Node[], private weights: number[] | null, invWindow: number) {
+  /** Today's child weights (explainer) */
+  lastWs: number[] = []
+  constructor(ctx: Context, readonly kids: Node[], readonly weights: number[] | null, readonly invWindow: number) {
     super(ctx)
     if (invWindow > 0) {
       this.inv = { window: invWindow, prev: [] }
@@ -412,6 +441,7 @@ class WeightNode extends Node {
     } else {
       ws = this.kids.map(() => 1)
     }
+    this.lastWs = ws
     this.h = { alloc: merge(hs.map(h => h.alloc), ws), valid }
   }
 }
@@ -424,8 +454,8 @@ function inverseVolFractions(recips: number[]): number[] {
   return sum > 0 ? recips.map(x => x / sum) : recips.map(() => 1)
 }
 
-class PassNode extends Node {
-  constructor(ctx: Context, private kids: Node[]) { super(ctx) }
+export class PassNode extends Node {
+  constructor(ctx: Context, readonly kids: Node[]) { super(ctx) }
   step(t: number) {
     const hs = this.kids.map(k => k.h)
     this.h = {
@@ -435,8 +465,8 @@ class PassNode extends Node {
   }
 }
 
-class IfNode extends Node {
-  constructor(ctx: Context, private cond: Cond, private yes: PassNode, private no: PassNode) { super(ctx) }
+export class IfNode extends Node {
+  constructor(ctx: Context, readonly cond: Cond, readonly yes: PassNode, readonly no: PassNode) { super(ctx) }
   step(t: number) {
     const { value, valid } = this.cond.test(t)
     // Like Crescendo, the symphony starts once every branch has data, not just the one taken
@@ -445,9 +475,12 @@ class IfNode extends Node {
   }
 }
 
-class FilterNode extends Node {
+export class FilterNode extends Node {
   private inds: Indicator[]
-  constructor(ctx: Context, private kids: Node[], spec: IndicatorSpec, private top: boolean, private count: number) {
+  /** Today's ranking, best first, and how many were picked (explainer) */
+  lastPool: { k: Node; v: number }[] = []
+  lastPicked = 0
+  constructor(ctx: Context, readonly kids: Node[], readonly spec: IndicatorSpec, readonly top: boolean, readonly count: number) {
     super(ctx)
     this.inds = kids.map(k => k.indicator(spec))
   }
@@ -466,6 +499,7 @@ class FilterNode extends Node {
       const bv = Number.isNaN(b.v) ? Infinity : b.v * dir
       return av - bv
     })
+    this.lastPool = pool; this.lastPicked = Math.min(this.count, pool.length)
     const chosen = pool.slice(0, Math.min(this.count, pool.length)).map(x => x.k.h)
     this.h = {
       alloc: merge(chosen.map(h => h.alloc), chosen.map(() => 1)),
@@ -475,8 +509,10 @@ class FilterNode extends Node {
 }
 
 /** QuantMage Switch: with k of the n conditions true, holds branch n − k. */
-class SwitchNode extends Node {
-  constructor(ctx: Context, private conds: Cond[], private kids: Node[]) { super(ctx) }
+export class SwitchNode extends Node {
+  /** Index of today's branch (explainer) */
+  lastPick = 0
+  constructor(ctx: Context, readonly conds: Cond[], readonly kids: Node[]) { super(ctx) }
   step(t: number) {
     let trues = 0, valid = true
     for (const c of this.conds) {
@@ -484,27 +520,31 @@ class SwitchNode extends Node {
       valid &&= r.valid
       if (r.value) trues++
     }
+    this.lastPick = this.conds.length - trues
     const pick = this.kids[this.conds.length - trues]
     this.h = { alloc: pick.h.alloc, valid: valid && this.kids.every(k => k.h.valid) }
   }
 }
 
 /** QuantMage Mixed: blends from → to as the indicator moves from `from` to `to` (clamped). */
-class MixedNode extends Node {
-  constructor(ctx: Context, private operand: Expr, private from: number, private to: number,
-    private a: Node, private b: Node) { super(ctx) }
+export class MixedNode extends Node {
+  /** Today's blend toward the second branch, 0 to 1 (explainer) */
+  lastW = 0
+  constructor(ctx: Context, readonly operand: Expr, readonly from: number, readonly to: number,
+    readonly a: Node, readonly b: Node) { super(ctx) }
   step(t: number) {
     const v = this.operand.at(t)
     const w = Number.isNaN(v) ? 0 : Math.max(0, Math.min(1, (v - this.from) / (this.to - this.from)))
+    this.lastW = w
     const alloc = w === 0 ? this.a.h.alloc : w === 1 ? this.b.h.alloc : merge([this.a.h.alloc, this.b.h.alloc], [1 - w, w])
     this.h = { alloc, valid: !Number.isNaN(v) && this.a.h.valid && this.b.h.valid }
   }
 }
 
 /** QuantMage Enter/Exit: a latch. Out until the enter condition holds, then in until the exit one does. */
-class EnterExitNode extends Node {
-  private entered = false
-  constructor(ctx: Context, private enter: Cond, private exit: Cond, private inside: Node, private outside: Node) { super(ctx) }
+export class EnterExitNode extends Node {
+  entered = false
+  constructor(ctx: Context, readonly enter: Cond, readonly exit: Cond, readonly inside: Node, readonly outside: Node) { super(ctx) }
   step(t: number) {
     const r = this.entered ? this.exit.test(t) : this.enter.test(t)
     if (r.valid && r.value) this.entered = !this.entered
@@ -515,7 +555,7 @@ class EnterExitNode extends Node {
 }
 
 /** Crescendo's Expand: nets offsetting leveraged funds and reinvests the freed capital pro rata. */
-class ExpandNode extends Node {
+export class ExpandNode extends Node {
   constructor(ctx: Context, private kid: Node) { super(ctx) }
   step() {
     const tb = this.ctx.netting
@@ -525,7 +565,7 @@ class ExpandNode extends Node {
 }
 
 /** Crescendo's Collapse: nets the primary branch and fills the freed capital with the secondary. */
-class CollapseNode extends Node {
+export class CollapseNode extends Node {
   constructor(ctx: Context, private primary: Node, private secondary: Node) { super(ctx) }
   step() {
     const tb = this.ctx.netting
@@ -552,9 +592,9 @@ function merge(allocs: Alloc[], weights: number[]): Alloc {
 
 // ─── Conditions ─────────────────────────────────────────────────────────────
 
-interface Cond { test(t: number): { value: boolean; valid: boolean } }
+export interface Cond { test(t: number): { value: boolean; valid: boolean }; src?: Json }
 
-type Comparator = (a: number, b: number) => boolean
+export type Comparator = ((a: number, b: number) => boolean) & { op?: string }
 const COMPARATORS: Record<string, Comparator> = {
   gt: (a, b) => a > b, '>': (a, b) => a > b,
   gte: (a, b) => a >= b, '>=': (a, b) => a >= b,
@@ -562,18 +602,19 @@ const COMPARATORS: Record<string, Comparator> = {
   lte: (a, b) => a <= b, '<=': (a, b) => a <= b,
 }
 
-interface Expr { at(t: number): number }
+export interface Expr { at(t: number): number }
 const fixed = (v: number): Expr => ({ at: () => v })
 
 // Conditions compiled during a run register here so runSymphony can give them pathing defaults
 let condRegistry: BinaryCond[] | null = null
 
-class BinaryCond implements Cond {
+export class BinaryCond implements Cond {
   pathing: PathingDefault = null
+  src?: Json
   constructor(
-    private lhs: Expr, private cmp: Comparator, private rhs: Expr,
-    private forDays = 1, private lhsAgo = 0, private rhsAgo = 0,
-    private rhsWeight = 1, private rhsBias = 0
+    readonly lhs: Expr, readonly cmp: Comparator, readonly rhs: Expr,
+    readonly forDays = 1, readonly lhsAgo = 0, readonly rhsAgo = 0,
+    readonly rhsWeight = 1, readonly rhsBias = 0
   ) { condRegistry?.push(this) }
   test(t: number) {
     if (this.pathing && t < this.pathing.start) return { value: this.pathing.value, valid: true }
@@ -588,8 +629,9 @@ class BinaryCond implements Cond {
   }
 }
 
-class CompoundCond implements Cond {
-  constructor(private all: boolean, private parts: Cond[]) {}
+export class CompoundCond implements Cond {
+  src?: Json
+  constructor(readonly all: boolean, readonly parts: Cond[]) {}
   test(t: number) {
     let valid = true
     for (const p of this.parts) {
@@ -643,6 +685,12 @@ class Compiler {
   private dummy?: Context
 
   node(j: Json): Node {
+    const nd = this.nodeOf(j)
+    nd.src ??= j
+    return nd
+  }
+
+  private nodeOf(j: Json): Node {
     const step = String(j.step ?? '')
     const kids = () => ((j.children as Json[] | undefined) ?? []).map(c => this.node(c))
     if (step === 'root') return compileRoot(j, this.tickers, this.ctx)
@@ -724,7 +772,10 @@ class Compiler {
       else { cond = this.condition(b); yes = kids }
     }
     if (!cond) throw new Error('An "if" block has no condition')
-    return new IfNode(this.cx, cond, new PassNode(this.cx, yes), new PassNode(this.cx, no))
+    const y = new PassNode(this.cx, yes), n = new PassNode(this.cx, no)
+    y.src = branches.find(b => b['is-else-condition?'] !== true)
+    n.src = branches.find(b => b['is-else-condition?'] === true) ?? { step: 'if-child', 'is-else-condition?': true }
+    return new IfNode(this.cx, cond, y, n)
   }
 
   private condition(b: Json): Cond {
@@ -744,7 +795,9 @@ class Compiler {
     const rhs = b['rhs-fixed-value?'] === true
       ? fixed(Number(b['rhs-val']))
       : this.flatExpr(b['rhs-fn'], b['rhs-val'], windowFrom(b['rhs-fn-params']) ?? b['rhs-window-days'], b['rhs-fn-params'])
-    return new BinaryCond(lhs, cmp, rhs, ...mods(b))
+    const bc = new BinaryCond(lhs, cmp, rhs, ...mods(b))
+    bc.src = b
+    return bc
   }
 
   private mods = (c: Json) => [
@@ -756,20 +809,30 @@ class Compiler {
     const type = String(c['condition-type'] ?? 'binary')
     if (type === 'compound') {
       const parts = ((c.conditions as Json[] | undefined) ?? []).map(x => this.nested(x, mods))
-      return new CompoundCond(String(c.operator ?? 'any') === 'all', parts)
+      const cc = new CompoundCond(String(c.operator ?? 'any') === 'all', parts)
+      cc.src = c
+      return cc
     }
     const cmp = comparator(c.comparator)
     const lhsJ = (c.lhs ?? {}) as Json
     const rhsJ = (c.rhs ?? {}) as Json
     const tickers = Array.isArray(c.tickers) ? (c.tickers as string[]) : []
     if (type === 'binary-compound' && tickers.length > 0) {
-      const parts = tickers.map(tk => new BinaryCond(
-        this.objExpr(lhsJ, tk), cmp,
-        rhsJ.constant != null ? fixed(Number(rhsJ.constant)) : this.objExpr(rhsJ, tk)))
-      return parts.length === 1 ? parts[0] : new CompoundCond(String(c.operator ?? 'any') === 'all', parts)
+      const parts = tickers.map(tk => {
+        const bc = new BinaryCond(this.objExpr(lhsJ, tk), cmp,
+          rhsJ.constant != null ? fixed(Number(rhsJ.constant)) : this.objExpr(rhsJ, tk))
+        bc.src = { ...c, 'condition-type': 'binary', ticker: tk }
+        return bc
+      })
+      if (parts.length === 1) return parts[0]
+      const cc = new CompoundCond(String(c.operator ?? 'any') === 'all', parts)
+      cc.src = c
+      return cc
     }
     const rhs = rhsJ.constant != null ? fixed(Number(rhsJ.constant)) : this.objExpr(rhsJ)
-    return new BinaryCond(this.objExpr(lhsJ), cmp, rhs, ...mods(c))
+    const bc = new BinaryCond(this.objExpr(lhsJ), cmp, rhs, ...mods(c))
+    bc.src = c
+    return bc
   }
 
   private objExpr(e: Json, wildcard?: string): Expr {
@@ -822,5 +885,6 @@ function num(v: unknown, dflt: number): number {
 function comparator(v: unknown): Comparator {
   const c = COMPARATORS[String(v ?? '')]
   if (!c) throw new Error(`Unknown comparator: ${String(v)}`)
+  c.op ??= { gt: '>', gte: '>=', lt: '<', lte: '<=' }[String(v)] ?? String(v)
   return c
 }
