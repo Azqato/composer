@@ -2723,6 +2723,23 @@ Composer Atlas uses only unauthenticated endpoints: the backtest and score endpo
 
 ### Rate Limits
 
+**Usage rule (owner, 2026-12-29, also in the owner's global instructions for every project):** every
+API call stays at **75-85% of every limit the API defines** (per second, minute, hour, day, quota),
+with a **new random gap for each call** between the 85% and the 75% gap, start to start. It averages
+80%, never bursts and never exceeds 85%. Where Composer's documented limit and the measured one
+differ, the stricter counts. An API with no defined limit gets no pace until the owner chooses one.
+In `scripts/composer_pacer.py` (`usage_band()`):
+
+| Endpoint | Limit used | Gap (random per call) | Average |
+|---|---|---|---|
+| Backtest | 25 a minute (measured; documented 500 a second) | 2.82-3.20 s | about 20 a minute (80%) |
+| Score | 60 a minute (documented 1 a second; none reached when measured) | 1.18-1.33 s | about 48 a minute (80%) |
+| Public record | 250 a minute (measured); owner deciding whether the documented 1 a second applies | 0.4 s fixed for now | 150 a minute (60%) |
+
+Slower rungs (backtest 3.5, 4, 5 s; score 1.5, 2, 3 s) are used only after a 429 or a block. Before
+this, backtests paused 2 s after each response (about 88-96% of the limit) and score 0.5 s (about 80
+a minute, above the documented 1 a second).
+
 Composer documents 1 req/sec for most endpoints and 500 req/sec for backtests. Neither matches what
 the servers actually enforce. Each endpoint below has its own measured limit, and they do not share
 a quota with each other. All limits were measured from a home connection, one call at a time.

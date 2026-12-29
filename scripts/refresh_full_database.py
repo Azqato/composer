@@ -86,7 +86,7 @@ STALE_AFTER_DAYS = 7
 # each response) or `--gap SECONDS` (start to start) to set a different first
 # rung; a 429 always steps down the ladder, and the run stops cleanly when
 # refused at its slowest rung.
-API_CALL_DELAY_SECONDS = BACKTEST_LADDER[0]
+API_CALL_DELAY_SECONDS = 2.0  # only used with --delay/--gap; the default is the 75-85% band
 CHECKPOINT_EVERY = 10
 
 # `flag` classification (PRD.md Section 12 / V1.14 Part B). Permanent
@@ -311,9 +311,14 @@ def main():
     # Composer's one-minute window to reset, steps down a rung and retries the
     # same row; refused at the slowest rung, the run stops and keeps its
     # progress. --delay / --gap set the first rung for a local test.
-    first = gap if gap is not None else delay
-    ladder = (first,) + tuple(x for x in BACKTEST_LADDER if x > first)
-    pacer = Pacer("backtest", ladder, after=gap is None)
+    # Default: the 75-85% usage band, start to start (composer_pacer.BACKTEST_LADDER).
+    # --delay / --gap set a fixed first rung for a local test.
+    if delay_overridden:
+        first = gap if gap is not None else delay
+        ladder = (first,) + tuple(x for x in BACKTEST_LADDER if not isinstance(x, tuple) and x > first)
+        pacer = Pacer("backtest", ladder, after=gap is None)
+    else:
+        pacer = Pacer("backtest", BACKTEST_LADDER, after=False)
     print(f"Processing {len(due)} rows. {pacer.describe()}")
     ok = fail = 0
     started = time.time()

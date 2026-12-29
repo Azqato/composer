@@ -47,8 +47,8 @@ API_BASE = "https://api.composer.trade"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from composer_pacer import BACKTEST_LADDER, SCORE_LADDER, Pacer, RateLimitStop  # noqa: E402
-BACKTEST_PACER = Pacer("backtest", BACKTEST_LADDER, after=True)
-SCORE_PACER = Pacer("score", SCORE_LADDER, after=True)
+BACKTEST_PACER = Pacer("backtest", BACKTEST_LADDER, after=False)   # 75-85% of the limit, start to start
+SCORE_PACER = Pacer("score", SCORE_LADDER, after=False)
 
 STALE_AFTER_DAYS = 7
 API_CALL_DELAY_SECONDS = 2  # kept for reference; pacing is composer_pacer's ladders now

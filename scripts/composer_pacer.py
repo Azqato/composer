@@ -49,11 +49,27 @@ owner's choice), or after MAX_BLOCKS_PER_RUN blocks in one run. Never work
 around a block (VPN, other addresses): stop, and contact Composer with the Ray
 ID if it persists.
 """
+import random
 import time
 import urllib.error
 
-BACKTEST_LADDER = (2.0, 2.25, 2.5, 2.75, 3.0, 3.5, 4.0)
-SCORE_LADDER = (0.5,) + BACKTEST_LADDER
+# USAGE RULE (owner, 2026-12-29; global CLAUDE.md "API usage"): stay at 75-85% of
+# every limit, with a new random gap for each call, start to start. Where the
+# documented and the measured limit differ, the stricter one counts.
+USAGE_LOW, USAGE_HIGH = 0.75, 0.85
+BACKTEST_LIMIT_PER_MIN = 25   # measured (documented: 500 a second)
+SCORE_LIMIT_PER_MIN = 60      # documented 1 a second (none reached when measured, at ~91 a minute)
+
+
+def usage_band(limit_per_min):
+    """(shortest, longest) start-to-start gap in seconds for 75-85% of a limit."""
+    return (60.0 / (limit_per_min * USAGE_HIGH), 60.0 / (limit_per_min * USAGE_LOW))
+
+
+# A rung is a fixed gap or a (low, high) range drawn at random per call. The first
+# rung is the usage band; the slower rungs are only reached after a 429 or a block.
+BACKTEST_LADDER = (usage_band(BACKTEST_LIMIT_PER_MIN), 3.5, 4.0, 5.0)   # 2.82-3.2 s
+SCORE_LADDER = (usage_band(SCORE_LIMIT_PER_MIN), 1.5, 2.0, 3.0)         # 1.18-1.33 s
 RECORD_LADDER = (0.4, 0.5, 0.75, 1.0, 2.0)  # 0.4 s = 150 a minute, 60% of the limit (owner, 2026-12-29)
 RESET_WAIT = 65  # the window resets ~60 s after it opened; 5 s of margin
 BLOCK_WAITS = (65, 2 * 60, 5 * 60)
@@ -102,11 +118,21 @@ class Pacer:
 
     @property
     def pace(self):
-        return self.ladder[self.rung]
+        """This call's gap: the rung, or a random draw from a (low, high) rung."""
+        r = self.ladder[self.rung]
+        return random.uniform(r[0], r[1]) if isinstance(r, tuple) else r
+
+    @staticmethod
+    def _fmt(r):
+        return "%.2f-%.2fs" % r if isinstance(r, tuple) else "%gs" % r
+
+    @property
+    def pace_text(self):
+        return self._fmt(self.ladder[self.rung])
 
     def describe(self):
         kind = "pause after each response" if self.after else "start to start"
-        return "%s: %gs %s (ladder %s)" % (self.name, self.pace, kind, " > ".join("%g" % x for x in self.ladder))
+        return "%s: %s %s (ladder %s)" % (self.name, self.pace_text, kind, " > ".join(self._fmt(x) for x in self.ladder))
 
     def wait(self):
         """Sleep until the next call may start."""
@@ -125,12 +151,12 @@ class Pacer:
         RateLimitStop when already at the slowest rung."""
         self.refusals += 1
         if self.rung >= len(self.ladder) - 1:
-            raise RateLimitStop("%s: refused at the slowest pace (%gs); stopping so the "
-                                "next run can resume" % (self.name, self.pace))
-        old = self.pace
+            raise RateLimitStop("%s: refused at the slowest pace (%s); stopping so the "
+                                "next run can resume" % (self.name, self.pace_text))
+        old = self.pace_text
         self.rung += 1
         self.log("\n  [rate limit] %s refused (HTTP 429). Waiting %ds for Composer's window to "
-                 "reset, then %gs -> %gs.\n" % (self.name, self.reset_wait, old, self.pace))
+                 "reset, then %s -> %s.\n" % (self.name, self.reset_wait, old, self.pace_text))
         time.sleep(self.reset_wait)
         self._last_start = self._last_end = None
         return True
@@ -150,8 +176,8 @@ class Pacer:
         wait = BLOCK_WAITS[self._block_run - 1]
         self.rung = len(self.ladder) - 1
         self.log("\n  [blocked] %s: Composer's firewall refused the call (block %d this run). "
-                 "Waiting %ds, then retrying the same call at the slowest pace (%gs).\n"
-                 % (self.name, self.blocks, wait, self.pace))
+                 "Waiting %ds, then retrying the same call at the slowest pace (%s).\n"
+                 % (self.name, self.blocks, wait, self.pace_text))
         time.sleep(wait)
         self._last_start = self._last_end = None
         return True
