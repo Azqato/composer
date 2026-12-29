@@ -5,6 +5,14 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-29 - Symphony Explainer: Why It Holds This, Full Tree, browser cache
+
+- **"Why It Holds This" now shows only what caused the holdings:** the conditions that held (an Else is shown as the opposite of its condition, so every line is true), only the true parts of an "any of", only branches that hold something, and each filter's picks. For The Holy Grail it reads as four "Because" lines down to TQQQ 100%.
+- **New "Full Tree" section** below it: the whole active path as before (every condition, the side taken, near ties, what would hold if it flipped, full filter rankings).
+- **Recent runs are saved in the browser** (`localStorage`, up to 10 symphonies): the symphony, downloaded histories and the latest prices. While the market is open a saved copy is used for 5 minutes, then everything is fetched again; while it is closed, until the next open. The data note says when a saved copy was used. Tested in headless Edge: a repeat run went from 1.5 s to 0.26 s.
+
+**Files changed:** `symphony-explainer.html`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/PATCHNOTES.md`
+
 ## [Unreleased] - 2026-12-29 - Symphony Explainer
 
 - **New tool: Symphony Explainer** at `/symphony-explainer` ("Why Is My Composer Symphony Holding This?"). Paste a symphony URL, ID or JSON and see:

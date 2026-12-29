@@ -58,6 +58,8 @@
     .se-tree .asset { font-weight: 600; color: var(--color-primary); }
     .se-tree .share { font-variant-numeric: tabular-nums; color: var(--color-disabled); font-size: 0.8125rem; margin-left: 6px; }
     .se-tree .block { color: var(--color-primary); }
+    .se-tree .se-fact { display: block; }
+    .se-tree .se-fact::before { content: "\2713"; color: var(--color-green); font-weight: 700; margin-right: 6px; }
     .se-cond { display: block; margin-top: 2px; }
     .se-ok { color: var(--color-green); font-weight: 600; }
     .se-no { color: var(--color-pink); font-weight: 600; }
@@ -177,6 +179,12 @@
         <div class="se-panel">
           <div class="se-head"><h2 id="se-path-title">Why It Holds This</h2></div>
           <p class="se-note" style="margin-top:0" id="se-path-note"></p>
+          <ul class="se-tree" id="se-why"></ul>
+        </div>
+
+        <div class="se-panel">
+          <div class="se-head"><h2 id="se-full-title">Full Tree</h2></div>
+          <p class="se-note" style="margin-top:0" id="se-full-note"></p>
           <ul class="se-tree" id="se-tree"></ul>
         </div>
 
@@ -321,6 +329,58 @@
         return next();
       }
 
+      // ---- Browser cache of recent runs ----
+      // A refresh skips the slow downloads (the symphony, full histories the site does not ship, the
+      // latest Yahoo prices). One rule for all of them: while the market is open a saved copy is used
+      // for 5 minutes, then everything is fetched again; while it is closed, prices do not move, so a
+      // copy saved since the last close is used until the next open. Stored in this browser only,
+      // never sent anywhere. Every access is wrapped: a private window or blocked site data throws
+      // on the accessor itself.
+      var CK = 'seCache:', KEEP_SYMPHONIES = 10, OPEN_MAX_AGE = 5 * 60e3;
+      // The market state now: open, or the closed period since a given session's close
+      function marketState() {
+        var n = nyNow(), wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(n.weekday);
+        var weekday = wd >= 1 && wd <= 5;
+        if (weekday && n.minutes >= 9 * 60 + 30 && n.minutes < 16 * 60) return { open: true };
+        // The closed period is named after the last session that closed (holidays count as sessions; harmless)
+        var d = new Date(n.date + 'T12:00:00Z'), back = 0;
+        if (!(weekday && n.minutes >= 16 * 60)) {
+          do { d.setUTCDate(d.getUTCDate() - 1); back++; } while ((d.getUTCDay() === 0 || d.getUTCDay() === 6) && back < 7);
+        }
+        return { open: false, period: d.toISOString().slice(0, 10) };
+      }
+      function cacheGet(key) {
+        try {
+          var e = JSON.parse(localStorage.getItem(CK + key) || 'null');
+          if (!e || typeof e.t !== 'number' || e.v == null) return null;
+          var m = marketState();
+          if (m.open ? (e.open && Date.now() - e.t < OPEN_MAX_AGE) : (!e.open && e.period === m.period)) return e;
+        } catch (err) { /* blocked or corrupt: treat as a miss */ }
+        return null;
+      }
+      function cacheKeys() {
+        var out = [];
+        try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(CK) === 0) out.push(k); } } catch (err) {}
+        return out;
+      }
+      function cacheAge(k) { try { return (JSON.parse(localStorage.getItem(k) || '{}') || {}).t || 0; } catch (err) { return 0; } }
+      function cacheSet(key, value) {
+        var m = marketState(), s = JSON.stringify({ t: Date.now(), v: value, open: m.open, period: m.period || '' });
+        for (var attempt = 0; attempt < 4; attempt++) {
+          try { localStorage.setItem(CK + key, s); break; }
+          catch (err) {
+            // Full: drop the oldest half of our own entries and try again
+            var ks = cacheKeys().sort(function (a, b) { return cacheAge(a) - cacheAge(b); });
+            if (!ks.length) return;
+            ks.slice(0, Math.max(1, Math.ceil(ks.length / 2))).forEach(function (k) { try { localStorage.removeItem(k); } catch (e2) {} });
+          }
+        }
+        if (key.indexOf('sym:') === 0) {
+          var syms = cacheKeys().filter(function (k) { return k.indexOf(CK + 'sym:') === 0; }).sort(function (a, b) { return cacheAge(b) - cacheAge(a); });
+          syms.slice(KEEP_SYMPHONIES).forEach(function (k) { try { localStorage.removeItem(k); } catch (err) {} });
+        }
+      }
+
       // ---- Symphony input ----
       function extractId(s) {
         var m = s.match(/symphony\/([A-Za-z0-9_-]+)/);
@@ -375,6 +435,8 @@
         });
       }
       function fullHistory(t) {
+        var hit = cacheGet('hist:' + t);
+        if (hit) return Promise.resolve(hit.v);
         return relayJson('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(t) +
           '?interval=1d&range=max&includeAdjustedClose=true&events=div|split').then(function (j) {
           var r = j && j.chart && j.chart.result && j.chart.result[0];
@@ -382,6 +444,7 @@
           var ac = (r.indicators.adjclose && r.indicators.adjclose[0] && r.indicators.adjclose[0].adjclose) || r.indicators.quote[0].close;
           var out = [];
           r.timestamp.forEach(function (ts, i) { if (ac[i] != null && ac[i] > 0) out.push([new Date(ts * 1000).toISOString().slice(0, 10), ac[i]]); });
+          if (out.length) cacheSet('hist:' + t, out);
           return out;
         }).catch(function () { return null; });
       }
@@ -389,13 +452,17 @@
         var chunks = [], got = {};
         for (var i = 0; i < tickers.length; i += 20) chunks.push(tickers.slice(i, i + 20));
         return Promise.all(chunks.map(function (c) {
+          var key = 'live:' + c.slice().sort().join(','), hit = cacheGet(key);
+          if (hit) { Object.keys(hit.v).forEach(function (k) { got[k] = hit.v[k]; }); return; }
+          var mine = {};
           return relayJson('https://query1.finance.yahoo.com/v8/finance/spark?symbols=' + c.map(encodeURIComponent).join(',') + '&range=5d&interval=1d')
             .then(function (j) {
               Object.keys(j || {}).forEach(function (k) {
                 var v = j[k] || {}, ts = v.timestamp || [], cl = v.close || [], pts = [];
                 ts.forEach(function (t, n) { if (cl[n] != null && cl[n] > 0) pts.push([new Date(t * 1000).toISOString().slice(0, 10), cl[n]]); });
-                if (pts.length) got[k.toUpperCase()] = pts;
+                if (pts.length) got[k.toUpperCase()] = mine[k.toUpperCase()] = pts;
               });
+              if (Object.keys(mine).length) cacheSet(key, mine);
             }).catch(function () { /* relay busy: the snapshot's last close is used */ });
         })).then(function () { return got; });
       }
@@ -483,6 +550,43 @@
         return '<li><span class="block">' + esc(p.label) + extra + '</span>' + kids(p.kids) + '</li>';
       }
 
+      // ---- Why it holds this: only the facts that held, and only the branches that hold something ----
+      var NEG = { '>': '<=', '>=': '<', '<': '>=', '<=': '>' };
+      function factHtml(c, want) {
+        var vals = isFinite(c.l) ? ' <span class="share">now ' + fmtVal(c.l, c.unit) + ' vs ' + fmtVal(c.r, c.unit) + '</span>' : '';
+        var days = c.forDays > 1 ? ' for ' + c.forDays + ' days' : '';
+        var text = want ? c.text + days
+          : (c.forDays > 1 || !NEG[c.op]) ? 'Not (' + c.text + days + ')' : c.lhs + ' ' + NEG[c.op] + ' ' + c.rhs;
+        return '<span class="se-fact">' + esc(text) + vals + (c.nearTie ? '<span class="se-tie">Near tie</span>' : '') +
+          (c.pathing ? ' <span class="share">(not enough history yet: Composer\'s default path)</span>' : '') + '</span>';
+      }
+      // The parts of a condition that made it come out as `want`
+      function facts(c, want) {
+        if (c.k === 'bin') return c.value === want ? [factHtml(c, want)] : [];
+        var needAll = (c.k === 'all') === want;      // all true, or any false: every part counts
+        var parts = needAll ? c.parts : c.parts.filter(function (q) { return q.value === want; });
+        return [].concat.apply([], parts.map(function (q) { return facts(q, want); }));
+      }
+      function whyHtml(p) {
+        if (!(p.share > 1e-9)) return '';
+        var kids = function (list) { var h = list.map(whyHtml).join(''); return h ? '<ul>' + h + '</ul>' : ''; };
+        if (p.kind === 'asset') return '<li><span class="asset">' + esc(p.ticker) + '</span><span class="share">' + fmtShare(p.share) + '</span></li>';
+        if (p.kind === 'if') {
+          var want = p.took === 'then', f = facts(p.cond, want);
+          var oneOf = f.length > 1 && ((p.cond.k === 'any') === want) ? ' <span class="share">(any one is enough)</span>' : '';
+          return '<li><span class="block">Because</span>' + oneOf + f.join('') + kids((p.kids[0] || { kids: [] }).kids) + '</li>';
+        }
+        if (p.kind === 'filter') {
+          var picked = p.ranked.filter(function (r) { return r.picked; }).map(function (r) { return esc(r.label) + ' <span class="share">' + fmtVal(r.v, 'num') + '</span>'; });
+          return '<li><span class="block">' + esc(p.label === 'Filter' ? p.filterText : p.label + ': ' + p.filterText) + '</span>' +
+            '<span class="se-fact">Picked ' + picked.join(', ') + '</span>' + kids(p.kids) + '</li>';
+        }
+        if ((p.kind === 'weight' || p.kind === 'group') && (p.kids.filter(function (k) { return k.share > 1e-9; }).length === 1 || p.label === 'Group' || p.label === 'Then' || p.label === 'Else'))
+          return p.kids.map(whyHtml).join('');
+        var extra = p.kind === 'mixed' ? ' (blend ' + fmtShare(p.blend) + ')' : p.kind === 'enter-exit' ? (p.entered ? ' (entered)' : ' (out)') : p.kind === 'switch' ? ' (branch ' + (p.pick + 1) + ')' : '';
+        return '<li><span class="block">' + esc(p.label) + extra + '</span>' + (p.kind === 'weight' || p.kind === 'group' ? '<span class="share">' + fmtShare(p.share) + '</span>' : '') + kids(p.kids) + '</li>';
+      }
+
       // Conditions on the path whose flip would flip their IF
       function triggers(path) {
         var out = [];
@@ -566,8 +670,12 @@
         document.getElementById('se-tiles').innerHTML = tiles;
 
         document.getElementById('se-path-title').textContent = partial ? 'Why It Would Hold This at Current Prices' : 'Why It Holds This';
-        document.getElementById('se-path-note').innerHTML = 'The path the symphony takes at ' +
-          (partial ? 'the latest prices' : fmtDate(last.date) + "'s close") + '. Each IF shows its condition, today\'s values, and the side taken.';
+        var at = partial ? 'the latest prices' : fmtDate(last.date) + "'s close";
+        document.getElementById('se-path-note').innerHTML = 'Only the conditions that held at ' + at +
+          ' and led to the holdings. An Else is shown as the opposite of its condition, so every line here is true.';
+        document.getElementById('se-why').innerHTML = whyHtml(last.path) || '<li>Nothing is held: the symphony is in cash.</li>';
+        document.getElementById('se-full-note').innerHTML = 'The whole path the symphony takes at ' + at +
+          ': each IF with its full condition, today\'s values, the side taken and what that part would hold if it flipped; each filter with its full ranking.';
         document.getElementById('se-tree').innerHTML = nodeHtml(last.path);
 
         var tr = triggers(last.path).slice(0, 10);
@@ -589,6 +697,10 @@
         var notes = [];
         if (ctx.stale.length) notes.push('No price for today yet for ' + ctx.stale.map(esc).join(', ') + ': its last close is used.');
         if (ctx.downloaded.length) notes.push('Downloaded from Yahoo because the site has no saved history: ' + ctx.downloaded.map(esc).join(', ') + '.');
+        if (ctx.symAge != null) {
+          var mins = Math.round(ctx.symAge / 60e3);
+          notes.push('Loaded from this browser\'s saved copy of a run ' + (mins < 1 ? 'less than a minute' : mins + ' minute' + (mins === 1 ? '' : 's')) + ' ago. While the market is open a saved copy is used for 5 minutes; while it is closed, until the next open. An edit made on Composer since then is not shown yet.');
+        }
         if (e.pathingUsed) notes.push('Some conditions start later than the symphony; before they have data, the symphony takes Composer\'s default path.');
         notes.push('Price history from ' + fmtDate(e.dates[0]) + ' to ' + fmtDate(e.dates[1]) + '. Engine: the Composer Atlas Backtester\'s evaluator.');
         document.getElementById('se-data-note').textContent = '';
@@ -612,7 +724,8 @@
           }
         });
       }
-      function explainTree(json) {
+      function explainTree(json, from) {
+        from = from || {};
         if (!EX) { setMsg('The explainer engine did not load. Reload the page and try again.', 'err'); return; }
         var tickers;
         try { tickers = EX.tickers(json); } catch (err) { setMsg('Could not read this symphony: ' + esc(err.message), 'err'); return; }
@@ -649,7 +762,7 @@
             setMsg('Running the symphony over ' + dates.length.toLocaleString() + ' trading days...', 'info');
             evaluate(json, dates, prices).then(function (e) {
               setMsg('', '');
-              render(json, e, { partial: partial, clock: now.clock, tickers: all, stale: stale, downloaded: downloaded });
+              render(json, e, { partial: partial, clock: now.clock, tickers: all, stale: stale, downloaded: downloaded, symAge: from.symAge });
             }, function (err) { setMsg('Could not evaluate this symphony: ' + esc(err.message || err), 'err'); });
           });
         }).catch(function (err) { setMsg(esc(err.message || String(err)), 'err'); });
@@ -669,10 +782,13 @@
         }
         var id = extractId(raw);
         if (!id) { setMsg('Could not find a symphony ID in that input.', 'err'); return; }
+        var hit = cacheGet('sym:' + id);
+        if (hit && hit.v.step) { explainTree(hit.v, { symAge: Date.now() - hit.t }); return; }
         setMsg('Fetching symphony <code>' + esc(id) + '</code> from Composer...', 'info');
         relayJson(SCORE_URL(id)).then(function (j) {
           var tree = findTree(j);
           if (!tree) throw new Error('no symphony tree in the response');
+          cacheSet('sym:' + id, tree);
           explainTree(tree);
         }).catch(function (err) {
           if (err && err.missing) {
