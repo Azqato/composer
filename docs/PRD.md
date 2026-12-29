@@ -325,6 +325,8 @@ Composer Atlas is a fully static, browser-only application. There is no server, 
 | Data refresh pipelines (GitHub Actions) | Python, with a Rust step only where a step is CPU-bound on evidence | Mostly waiting on remote servers (V2.22 R6) |
 | UI, rendering, page logic | HTML, CSS, vanilla JavaScript (TypeScript for the Backtester) | DOM work and downloads cannot be sped up by Rust |
 
+**New tools and features are built this way from the start (owner, 2026-12-29):** "from now on though, any new tools or features we build should be done the right way (using rust where possible to save resources/time)". The processing core of anything new is written in Rust in its first version, with parity and timings recorded before it ships. Do not ship a TypeScript or JavaScript core with "port to Rust later" as a follow-up. That is how the Symphony Explainer shipped (V2.24), and its port is now catch-up work in V2.23. Where Rust is genuinely not possible, say why in the feature's PRD entry before building.
+
 **How to decide for new code:** if it loops over prices, days, symphonies or parameter grids, write it in Rust. If it mostly waits on the network, edits JSON or prints a table, write it in Python. When in doubt, measure first: a Python script that already finishes in under a second gains nothing from a rewrite.
 
 **Rules for moving code to Rust** (the same rules as V2.22):
