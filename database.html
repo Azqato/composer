@@ -202,9 +202,34 @@
           // copied while on another tab never carries stale filters.
           writeAllQuery();
           writeScreenerHash();
+          writeTabHash();
         });
       });
     })();
+
+    // ---- Linkable tabs: #leaderboard, #screener, #creators, #metrics ----
+    // All Strategies is the default and keeps its state in the query string, so
+    // it has no fragment (#all is accepted on load). The Screener writes its own
+    // "#screener&..." fragment with its filters.
+    const PLAIN_TAB_HASHES = ['all', 'leaderboard', 'creators', 'metrics'];
+    function activeDbTabName() {
+      const t = document.querySelector('.db-tabs[aria-label="Database views"] .db-tab.active');
+      return t ? t.dataset.tab : 'all';
+    }
+    function writeTabHash() {
+      if (!window.history || !history.replaceState) return;
+      const name = activeDbTabName();
+      if (name === 'all' || name === 'screener') return;
+      if (location.hash === '#' + name) return;
+      history.replaceState(null, '', location.pathname + location.search + '#' + name);
+    }
+    // Returns true if the fragment named a plain tab, and opens it.
+    function applyTabHash() {
+      const name = (location.hash || '').replace(/^#/, '').split('&')[0].toLowerCase();
+      if (PLAIN_TAB_HASHES.indexOf(name) < 0) return false;
+      activateDbTab(name);
+      return true;
+    }
 
     // ---- All Strategies tab: sortable, paginated data table ----
     const PAGE_SIZE = 42;
@@ -1346,8 +1371,9 @@
     // the name box, and pushing would bury the back button under hundreds of
     // entries.
     function writeScreenerHash() {
-      if (!window.history || !history.replaceState) return;
-      const next = screenerTabIsActive() ? screenerStateHash() : '';
+      // Only while the Screener is showing: another tab's fragment is its own.
+      if (!window.history || !history.replaceState || !screenerTabIsActive()) return;
+      const next = screenerStateHash();
       if ((location.hash || '') === next) return;
       const base = location.pathname + location.search;
       history.replaceState(null, '', next ? base + next : base);
@@ -2500,6 +2526,7 @@
       // first render, which would otherwise overwrite the fragment with the
       // default state.
       if (applyScreenerHash()) activateDbTab('screener');
+      else applyTabHash();
       allUrlReady = true;
       writeAllQuery();
 
@@ -2513,6 +2540,18 @@
       // After recomputeGlobalRanking: Best Symphony and A or Better read it.
       recomputeCreators();
       renderCreatorsPage();
+
+      // A tab link typed or clicked on this page (replaceState never fires this)
+      window.addEventListener('hashchange', () => {
+        if (applyScreenerHash()) {
+          activateDbTab('screener');
+          recomputeScreenerEntries();
+          applyScreenerSort();
+          renderScreenerPage();
+        } else if (!applyTabHash() && !location.hash) {
+          activateDbTab('all');
+        }
+      });
     })().catch(err => {
       const errorHtml = `
         <div class="error-state">
