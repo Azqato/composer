@@ -5,6 +5,19 @@ Format: `[VERSION] - YYYY-MM-DD`
 
 ---
 
+## [Unreleased] - 2026-12-29 - Database: ICDB stat parity, REJECTED no longer shown
+
+- **New Database filters:** OOS CAGR, OOS / BT Ratio (computed as ICDB does), 1W Return, 1D Return, Mean Daily Return, Annualized Turnover, Herfindahl Index, Rebalance and Backtest Start (Year).
+- **New Screener view, Live & Trading:** ARR, OOS CAGR, OOS / BT, 1W, 1D, Turnover, Herfindahl.
+- **Detail view:** a Trading section (rebalance, turnover, Herfindahl, mean daily return, backtest start, OOS / BT ratio). The metric guide explains the new metrics, including how to read the ratio.
+- **Rebalance and Backtest Start** come from fields the existing Composer calls already return, now kept (`rebalance_frequency`/`rebalance_corridor_width` from the public record, `first_day` from the backtest). They fill in as the scheduled refreshes run. No new API calls.
+- **Composer's REJECTED status is no longer shown or shipped publicly** (owner). It stays in the local database.
+- Public summary 694 KB to 707 KB. Tested in headless Edge: the OOS / BT 0.6-2 filter, the new Screener view and the detail section.
+- **Local storage archive (`data/storage.csv`, not committed):** now has `symphony_id,url` columns for all 8,051 symphonies, including 19 IDs from the owner's ICDB export that it lacked. `sync_database_to_storage.py` writes both columns. Backup kept outside the repo.
+- **V2.25 shipped the same day, no new Composer calls:** Profit Factor, Risk / Reward and Beta vs SPY (backtest) computed from the daily values the backtest call already returns; Composer's OOS beta kept from the public record call; Inactive Tickers derived from the stored data warnings (109 symphonies, none public). Filters, Screener columns and detail facts added; values fill in over the next refreshes. Only max extendable date is left (it would need an extra call per symphony).
+
+**Files changed:** `database.html`, `scripts/export_summary.py`, `scripts/pull_public_records.py`, `scripts/refresh_full_database.py`, `scripts/sync_database_to_storage.py`, `data/database_summary.json`/`.js`, `data/overfit.json`/`.js`, `docs/PRD.md`, `docs/PATCHNOTES.md`
+
 ## [Unreleased] - 2026-12-29 - Public database to 417, linkable database tabs, Composer block safety
 
 - **Public database: 224 to 417 symphonies.** Owner's rule: every symphony with 100 or more watchers or 100 or more remixes (the set already held everything at about 150 and up). The 193 added come from data already in the database, so no Composer calls were made. 39 of them carry Composer's REJECTED community status and show that note as before. Existing public rows are unchanged.

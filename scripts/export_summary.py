@@ -75,18 +75,24 @@ FLOAT_DIGITS = 4
 
 # Fields pull_public_records.py writes (V2.9), dated by record_date.
 RECORD_FIELDS = ("watchers", "remixes", "node_count", "created_date", "logic_changed",
+                 "rebalance_frequency", "rebalance_corridor",
                  "remixed_from", "creator_id", "creator_composer", "review_status", "ai_summary", "composer_oos",
                  "record_date", "oos_date", "flag", "error")
 
 DROPPED_FIELDS = {
     "cumulative_return",
-    "mean",
     "min",
     "max",
     "active_asset_nodes",
     "total_costs",
-    "annualized_turnover",
-    "herfindahl_index",
+    # mean, annualized_turnover and herfindahl_index ship again since 2026-12-29
+    # (owner: filters for everything ICDB has). rebalance_frequency/_corridor are
+    # shipped as one derived `rebalance` label instead.
+    "rebalance_frequency",
+    "rebalance_corridor",
+    # Composer's community review status: kept in database.json, not used or shown
+    # publicly (owner, 2026-12-29: "it isn't relevant for using or displaying publicly").
+    "review_status",
     # local refresh-order stamp (stamp_leaderboard_scores.py), never shipped
     "leaderboard_rank",
     "leaderboard_score",
@@ -129,8 +135,54 @@ def collect_fields(entries):
     return [k for k in fields if k not in DROPPED_FIELDS]
 
 
+def _oos_cagr(e):
+    o = e.get("composer_oos") or {}
+    v = o.get("annualized_rate_of_return")
+    return v if isinstance(v, (int, float)) else None
+
+
+def _oos_bt_ratio(e):
+    """OOS CAGR / backtest CAGR, computed as ICDB does (any sign, so two
+    negatives give a positive ratio; the page's help text says so)."""
+    oc, bt = _oos_cagr(e), e.get("annualized_rate_of_return")
+    if oc is None or not isinstance(bt, (int, float)) or bt == 0:
+        return None
+    return oc / bt
+
+
+def _rebalance(e):
+    """Composer's rebalance setting as a label: Daily, Weekly, ... or Threshold 5%."""
+    corridor = e.get("rebalance_corridor")
+    if isinstance(corridor, (int, float)) and corridor > 0:
+        return "Threshold %g%%" % round(corridor * 100, 2)
+    f = e.get("rebalance_frequency")
+    return str(f).replace("-", " ").title() if f and f != "none" else None
+
+
+def _oos_beta(e):
+    v = (e.get("composer_oos") or {}).get("spy_beta")
+    return v if isinstance(v, (int, float)) else None
+
+
+def _inactive_tickers(e):
+    """Tickers Composer says have no prices after some date (delisted or inactive),
+    from the stored backtest data_warnings. None when there are none."""
+    w = e.get("error")
+    if not isinstance(w, dict):
+        return None
+    out = [t for t, msgs in w.items() if isinstance(msgs, list) and any(
+        "not available" in str((m or {}).get("message", "")).lower() for m in msgs)]
+    return ", ".join(sorted(out)) or None
+
+
+# Computed from stored fields at export time, never stored in database.json.
+DERIVED_FIELDS = {"oos_cagr": _oos_cagr, "oos_bt_ratio": _oos_bt_ratio, "rebalance": _rebalance,
+                  "oos_beta": _oos_beta, "inactive_tickers": _inactive_tickers}
+
+
 def write_summary(entries, json_path, js_path, fields, note):
-    rows = [round_floats([entry.get(f) for f in fields]) for entry in entries]
+    rows = [round_floats([DERIVED_FIELDS[f](entry) if f in DERIVED_FIELDS else entry.get(f) for f in fields])
+            for entry in entries]
     payload = {"fields": fields, "rows": rows}
     text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
     json_path.write_text(text, encoding="utf-8")
@@ -264,7 +316,7 @@ def main():
     public_rows = [e for e in slice_rows if e.get("symphony_id") in public_ids]
     # One column layout for both summaries, so a page reading either one sees
     # the same fields. Derived from the widest source available.
-    fields = collect_fields(entries if entries is not None else slice_rows)
+    fields = collect_fields(entries if entries is not None else slice_rows) + list(DERIVED_FIELDS)
 
     write_summary(public_rows, SUMMARY_JSON_PATH, SUMMARY_JS_PATH, fields,
                   "Public database summary: the featured set the live site shows (v1.84.0).")

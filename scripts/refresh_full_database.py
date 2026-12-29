@@ -169,6 +169,70 @@ def write_js(entries):
     )
 
 
+# ---- V2.25 (owner, 2026-12-29): stats from the daily values the backtest call
+# already returns (dvm_capital), kept as numbers; the series itself is not stored.
+SPY_FILES = (BASE_DIR / "backtest" / "price-cache" / "SPY.js", BASE_DIR / "backtest" / "price-cache" / "_recent.js")
+_spy = None
+
+
+def spy_closes():
+    """SPY date -> close, from the Backtester's shipped snapshot plus _recent.js."""
+    global _spy
+    if _spy is None:
+        _spy = {}
+        try:
+            snap = SPY_FILES[0].read_text(encoding="utf-8")
+            j = json.loads(snap[snap.index("= {", snap.index('["SPY"]')) + 2:].rstrip().rstrip(";"))
+            _spy.update(zip(j["dates"], j["closes"]))
+            rec = SPY_FILES[1].read_text(encoding="utf-8")
+            r = json.loads(rec[rec.index("= {") + 2:].rstrip().rstrip(";"))["prices"].get("SPY")
+            if r:
+                # _recent.js may sit on a different adjusted base: scale on the last shared day
+                shared = [d for d in r["dates"] if d in _spy]
+                if shared:
+                    k = _spy[shared[-1]] / r["closes"][r["dates"].index(shared[-1])]
+                    _spy.update({d: c * k for d, c in zip(r["dates"], r["closes"]) if d not in _spy})
+        except Exception as exc:  # noqa: BLE001 (beta is optional; the other stats still compute)
+            print(f"  note: SPY prices unavailable for beta ({exc})")
+    return _spy
+
+
+def daily_stats(result, symphony_id):
+    """profit_factor, risk_reward and beta_spy from the backtest's daily values.
+
+    profit factor = sum of gaining days' returns / |sum of losing days' returns|
+    risk/reward   = average gaining day / |average losing day|
+    beta vs SPY   = cov(daily returns, SPY daily returns) / var(SPY), on shared days
+    (ICDB's profit_factor matches risk_reward * win / (1 - win) on 86% of its rows,
+    which fits these daily definitions.)"""
+    out = {"profit_factor": None, "risk_reward": None, "beta_spy": None}
+    dv = result.get("dvm_capital") or {}
+    series = dv.get(symphony_id) or (next(iter(dv.values())) if len(dv) == 1 else None)
+    if not isinstance(series, dict) or len(series) < 3:
+        return out
+    days = sorted(series, key=int)
+    vals = [series[d] for d in days]
+    rets = [(b / a - 1) for a, b in zip(vals, vals[1:]) if a]
+    gains = [x for x in rets if x > 0]
+    losses = [x for x in rets if x < 0]
+    if gains and losses:
+        out["profit_factor"] = sum(gains) / abs(sum(losses))
+        out["risk_reward"] = (sum(gains) / len(gains)) / abs(sum(losses) / len(losses))
+    spy = spy_closes()
+    if spy:
+        iso = [(date(1970, 1, 1) + timedelta(days=int(d))).isoformat() for d in days]
+        pts = [(v, spy[d]) for d, v in zip(iso, vals) if d in spy]
+        pairs = [(b[0] / a[0] - 1, b[1] / a[1] - 1) for a, b in zip(pts, pts[1:]) if a[0] and a[1]]
+        if len(pairs) > 20:
+            n = len(pairs)
+            mx = sum(p[0] for p in pairs) / n
+            my = sum(p[1] for p in pairs) / n
+            var = sum((p[1] - my) ** 2 for p in pairs)
+            if var > 0:
+                out["beta_spy"] = sum((p[0] - mx) * (p[1] - my) for p in pairs) / var
+    return out
+
+
 def apply_backtest_result(entry, result):
     """Overwrite entry's metrics block in full from a successful API response."""
     stats = result.get("stats", {})
@@ -178,6 +242,10 @@ def apply_backtest_result(entry, result):
 
     entry["max_drawdown"] = -abs(stats["max_drawdown"]) if "max_drawdown" in stats else None
     entry["backtest_days"] = stats.get("size")
+    entry.update(daily_stats(result, entry["symphony_id"]))
+    # first_day: epoch days, already in the response (2026-12-29, ICDB parity)
+    first = result.get("first_day")
+    entry["backtest_start"] = (date(1970, 1, 1) + timedelta(days=int(first))).isoformat() if isinstance(first, (int, float)) else None
 
     entry["last_market_days_holdings"] = result.get("last_market_days_holdings")
     entry["active_asset_nodes"] = result.get("active_asset_nodes")

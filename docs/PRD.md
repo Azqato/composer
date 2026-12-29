@@ -386,7 +386,7 @@ composer/
 │   ├── k1.js                    # Same data as window.K1_DATA, for file:// compat (v1.27.0)
 │   ├── k1_seed.txt              # Ticker candidate list refresh_k1.py reads with --seed; a request to check, not a claim (v1.27.0)
 │   ├── creator_names.json       # Hand-set creator names (V2.11, v1.104.0), e.g. zoop; outranks solarwolf and Composer numbers
-│   ├── storage.csv              # Append-only archive of EVERY symphony URL ever seen, alive or dead; deliberately larger than database.json (v1.10.1). Local-only since 2026-11-06: in .gitignore, .assetsignore and deploy.yml's excludes; its only copy is the OneDrive-synced working tree, and check_database_keys.py skips the archive check when it is absent (CI)
+│   ├── storage.csv              # Append-only archive of EVERY symphony URL ever seen, alive or dead; deliberately larger than database.json (v1.10.1). Columns `symphony_id,url` since 2026-12-29 (was `url` only); every reader keys on `url`. 8,051 rows after 19 ids from the owner's ICDB export were added (2026-12-29). Local-only since 2026-11-06: in .gitignore, .assetsignore and deploy.yml's excludes; its only copy is the OneDrive-synced working tree, and check_database_keys.py skips the archive check when it is absent (CI)
 │   ├── AddSymphony.csv          # User-submitted URL inbox, single `url` column, manual-only (added 2026-07-15)
 │   └── Full Database.xlsx       # Local-only export of the JSON for spreadsheet work. Untracked since 2026-11-06: in .gitignore, .assetsignore and deploy.yml's excludes, so it is never committed or served. Old versions remain in git history
 ├── js/
@@ -1216,13 +1216,13 @@ reference. The roadmap goal is 500 public symphonies (Section 14).
 
 ### Submitting New Symphonies (`data/AddSymphony.csv`)
 
-**Added 2026-07-15.** A single-column CSV (`url`, matching `storage.csv`'s existing format) where the user drops new Composer symphony URLs to submit for inclusion in the full database, outside of the original bulk-scrape/sync pipeline. Manual-only by design, same posture as `flag_name_noise.py`/`dedupe_symphonies.py`: this is never run automatically or from a scheduled workflow.
+**Added 2026-07-15.** A single-column CSV (`url`; `storage.csv` itself has `symphony_id,url` since 2026-12-29, so step 3 below writes both) where the user drops new Composer symphony URLs to submit for inclusion in the full database, outside of the original bulk-scrape/sync pipeline. Manual-only by design, same posture as `flag_name_noise.py`/`dedupe_symphonies.py`: this is never run automatically or from a scheduled workflow.
 
 **Workflow, run only when the user explicitly asks (e.g. "check AddSymphony.csv"):**
 
 1. Read every URL currently in `data/AddSymphony.csv`.
 2. Check each one against `data/storage.csv` (the durable, deduped URL backup, one row per unique symphony ever seen) to filter out anything already present.
-3. Append the surviving (genuinely new) URLs to `data/storage.csv`.
+3. Append the surviving (genuinely new) URLs to `data/storage.csv`, as `symphony_id,url` rows.
 4. Add the same new URLs to `data/database.json` as new, unrefreshed entries, matching `scripts/sync_storage_to_database.py`'s row shape (every field null except `symphony_url`/`symphony_id`). **Do NOT actually run `scripts/sync_storage_to_database.py` for this**: see the warning immediately below. Add the specific new rows directly instead.
    - **⚠️ `storage.csv` is deliberately larger than `database.json`, by design, confirmed 2026-07-15:** `storage.csv` retains URLs for symphonies that were later **purged** from `database.json` (see "Purging Flagged Full-Database Entries" below, 1,004 permanently-404/422-broken rows were removed from `database.json` outright in v1.11.14, but their URLs were deliberately kept in `storage.csv` forever, per its own "never lose a URL once seen" design). Running `sync_storage_to_database.py` blindly does not distinguish "genuinely new URL" from "URL that was intentionally purged as dead", it will resurrect every purged dead entry as a new unrefreshed row. This actually happened: running it to process 10 new `AddSymphony.csv` URLs pulled in 1,055 stale/purged entries instead of 10. Reverted (nothing was committed) and redone by adding just the specific new rows directly. **If `sync_storage_to_database.py` is ever run for real, sanity-check the entry-count delta against the number of genuinely new URLs before proceeding to refresh/commit**: a large mismatch means purged entries are being resurrected.
 5. Manually update the affected stats: run `scripts/refresh_full_database.py` (will pick up the new unrefreshed rows on its normal staleness check) or refresh just the new rows, then `scripts/export_summary.py` to regenerate `database_summary.json`/`.js`, then commit.
@@ -3348,6 +3348,7 @@ numbering schemes; they answer different questions.
 | V2.20 | **Faster price loading in the Backtester.** Now the slowest part of a large run: Rain's Unified Best Signals (34 tickers) took 34 s in a local Edge test, about 32 s of it loading, mostly `priceLoader.ts` asking the relay for each ticker's days after the snapshot ("Fetching X from 2026-12-18 to 2026-12-22...", often "could not refresh, using cached data"), three tickers at a time (`loadTickers` CONCURRENCY 3). Ideas to measure first: skip the relay when `_recent.js` already reaches the latest finished session; one batched spark call for all tickers instead of one call each; a shorter timeout and remembering a failed relay for the session; higher concurrency. Must keep the same prices and results (re-run `backtest-src/engine-rs/parity/run.py` and compare a few full backtests before and after). Test locally in real-time headless Edge (see the Rust engine notes in The Backtester Clone) | Found 2026-12-21 while shipping the Rust engine | **Backlog, next candidate** |
 | V2.21 | **Signal Miner's Pass 1 loop in Rust/WebAssembly.** Measured 2026-12-21 on a copy of its inner loop: 10.4 ns per signal-day in JavaScript, 7.0 ns in WASM (1.5x), 3.9 ns native. Projected: a full 72-ticker run from about 6 min to about 4 min unthrottled, about 30 to 20 min at Medium. Same pattern as `backtest-src/engine-rs/` (no-import cdylib, embedded base64, JS fallback, bit-identical parity proof). Signal Miner is a plain HTML page with no build step, so this adds one (a small script that embeds the .wasm). The CPU throttle stays: ceilings are about heat, not speed. **Prerequisite:** repair `scripts/measure_throughput.py`, which fails with "IIFE tail not found" because `signal-miner.html` changed shape (`scripts/harness/_edge.py` needs updating), so before/after throughput can be measured honestly | Owner chose Rust/WASM first for processing, 2026-12-21 | **Backlog** |
 | V2.22 | **Rust/WebAssembly migration of the rest of the site (owner: "for all things", Composer Atlas only, 2026-12-21).** Full plan, inventory with measured verdicts, phases R0 to R6, acceptance rules and the owner decisions in **"V2.22: Rust/WebAssembly Migration Plan"** below. In short: R0 foundations (shared `wasm/` workspace, build script and loader, V8-exact math check, real-time timing harness, repaired Miner harness, `?engine=js` switch); R1 = V2.20 price loading (TypeScript); R2 = V2.21 Signal Miner; R3 finish the Backtester engine (netting, simulator, metrics); R4 RSI Backtester pages; R5 pages with nothing to port (Database, Ticker, Overfit, small tools: measured, DOM- or network-bound); R6 Python pipelines stay Python (network-bound). Backtester evaluator already done | Owner ruling 2026-12-21 | **Planned, waiting on the 6 owner decisions** |
+| V2.25 | **ICDB stat parity, from calls we already make** (owner, 2026-12-29): beta vs SPY, profit factor, risk/reward, contains-inactive and max extendable date, the five ICDB columns that need new Composer data. Owner: avoid new API feeds; extra fields in existing calls are fine. Breakdown in **"V2.25: ICDB Stat Parity"** below | Requested by the owner 2026-12-29 | **Mostly shipped 2026-12-29** (owner: "do this immediately" for fields the existing calls already return). Left: max extendable date (needs the score call; ask first) |
 | V2.24 | **Symphony Explainer** (`/symphony-explainer`): paste a symphony, see which branch chose its holdings, which condition triggered its recent switches, and what it would trade if the market closed now, with how far each condition is from flipping. SEO-oriented standalone page. Details, verification and follow-ups in **"V2.24: Symphony Explainer"** below | Requested by the owner 2026-12-29 | **Shipped 2026-12-29.** Follow-up: the per-day trace in Rust |
 | V2.23 | **Bring every site tool and process into the language structure (owner, 2026-12-27).** Audit every page, script and pipeline against "Which Language Does What" (Section 10): heavy processing in Rust (WebAssembly in the browser, native for scripts), web APIs, JSON reshaping and report tables in Python, UI in JavaScript. Then move whatever is in the wrong place, measured and parity-tested. Covers the in-browser work already planned in V2.22, plus the local and pipeline scripts in `scripts/` that V2.22 left in Python. Full scope in **"V2.23: Bringing Every Tool Into the Language Structure"** below | Requested by the owner 2026-12-27 | **Planned** |
 | V2.8 | **Fed meeting odds on the Federal Funds Rate page.** Market-implied hold, cut and hike odds for each upcoming FOMC meeting, and the market-expected rate path, computed from 30-day fed funds futures with CME's published method | Added to the roadmap by the owner 2026-12-01; data check passed the same day (Yahoo serves every ZQ contract, from GitHub's runners too) | **Shipped v1.91.0** |
@@ -7259,6 +7260,48 @@ Console.
 4. **Parity in CI:** add a GitHub Actions job that runs the parity harnesses when a crate or its page changes?
 5. **Signal Miner in a Web Worker** (page stays responsive during a run; the throttle stays)?
 6. **Order:** R0, R1, R2, R3, R4 as listed, or Signal Miner before price loading?
+
+### V2.25: ICDB Stat Parity (long term, planned 2026-12-29)
+
+**Owner request, 2026-12-29:** make sure the Database has filters and stats for everything in ICDB's
+export (`<id>-symphonies.csv`, 38 columns, 5,529 symphonies, 5,371 of them already in our database).
+
+**Shipped the same day (no new data):** OOS CAGR and OOS / BT ratio (from Composer's stored OOS
+stats, ratio computed as ICDB does), 1W and 1D returns, mean daily return, annualized turnover and
+Herfindahl index (shipped in the public summary again), as filters, a "Live & Trading" Screener view
+and a Trading section in the detail. Rebalance and backtest start come from fields the existing calls
+already return and are now kept: `rebalance_frequency` / `rebalance_corridor_width` from the public
+record (`pull_public_records.py`) and `first_day` from the backtest (`refresh_full_database.py`); they
+fill in as the scheduled refreshes run. Already equivalent: `bytes_size` (our node count),
+`sample_size` (backtest days), `user_id` (solarwolf creator label). Not copied (owner agreed):
+`source` (a Discord link) and `asset_class` (ICDB marks every holding "stock").
+
+**Shipped 2026-12-29, no new calls** (owner: do immediately whatever only needs keeping fields):
+- Beta vs SPY: Composer's OOS beta (`stats_oos_spy_beta`, plus alpha and correlation) kept in
+  `composer_oos` by `pull_public_records.py`; full-history beta computed by `daily_stats()` in
+  `refresh_full_database.py` from `dvm_capital` against SPY's shipped closes.
+- Profit factor and risk/reward: the same `daily_stats()` pass, daily definitions below.
+- Inactive tickers: derived at export from the stored `data_warnings` ("Close price data is not
+  available for X after date"), listed per symphony. 109 symphonies in the full database, none public.
+  ICDB flags 376 (363 in our database, 77 overlapping ours): it likely checks every ticker in the
+  tree, or has fresher data. Re-check the overlap after the next full refresh.
+These fill in as the scheduled refreshes run. Filters, Screener columns (Live & Trading) and detail
+facts are in place.
+
+**Original plan, kept for the record:**
+
+| ICDB column | Source | New API feed? | How |
+|---|---|---|---|
+| `average_beta_vs_spy` | (a) Public record's `stats_oos_spy_beta` (also `stats_oos_spy_alpha`, `stats_oos_spy_pearson_r`); (b) the backtest's `dvm_capital` daily values | No | (a) Keep three more fields in `compact()`: beta over the OOS window, zero cost. (b) Full-history beta: `refresh_full_database.py` already receives `dvm_capital` and discards it; compute beta of daily returns against SPY's daily closes (shipped in `backtest/price-cache/SPY.js`) during the refresh and store one number. Check which ICDB uses by comparing with its values on the 5,371 shared symphonies |
+| `profit_factor` | Backtest `dvm_capital` | No | Sum of gaining days' returns over the absolute sum of losing days', computed in the refresh, one number stored. Confirm the definition against ICDB's values first |
+| `risk_reward` | Backtest `dvm_capital` | No | Average gaining day over the absolute average losing day, same pass. Confirm against ICDB |
+| `contains_inactive` | Backtest `data_warnings` (already read; it sets the `caution` flag) | Probably no | Check whether the warnings name delisted or inactive tickers, against ICDB's 376 flagged symphonies. If they do, store a yes/no. If not, it needs each symphony's full ticker list, which only the score endpoint gives: one more call per symphony, so ask the owner first |
+| `max_extendable_date` | The newest ticker's start date | **Yes, unless** `data_warnings` or the backtest response carries it | Needs every ticker the symphony reads (signals too), which only the score endpoint returns, plus `data/ticker_inception.json`. Check the backtest response first; otherwise ask the owner before adding the score call |
+
+**Rules:** the daily series is never stored, only the computed numbers. All calls follow the usage
+rule (75-85% of each limit). Computing over about 6,800 daily series inside a network-bound refresh
+is light; per Section 10, Python is fine unless measurement says otherwise. Verify each new number
+against ICDB's export on the shared symphonies before shipping it.
 
 ### V2.24: Symphony Explainer (shipped 2026-12-29)
 

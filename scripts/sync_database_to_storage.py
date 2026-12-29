@@ -48,10 +48,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 STORAGE_PATH = BASE_DIR / "data" / "storage.csv"
 JSON_PATH = BASE_DIR / "data" / "database.json"
 
-# storage.csv is written with CRLF, like every other committed text file in the
-# repo on the machine that maintains it. Appending with "\n" here would leave a
-# file with mixed endings and a diff on every subsequent line.
-LINE_ENDING = "\r\n"
+# Appends use the file's own line ending (LF as of 2026-12-29), so the file never
+# ends up with mixed endings.
+def line_ending():
+    return "\r\n" if b"\r\n" in STORAGE_PATH.read_bytes()[:4096] else "\n"
 
 
 def extract_id(url):
@@ -80,7 +80,7 @@ def main():
         if key in seen:
             continue
         seen.add(key)
-        missing.append((entry.get("name"), url))
+        missing.append((entry.get("name"), key, url))
 
     print(
         f"{len(entries)} entries in database.json, "
@@ -91,12 +91,14 @@ def main():
         print("Nothing to do: every approved symphony already has an archived URL.")
         return
 
-    for name, url in missing:
+    for name, _, url in missing:
         print(f"  + {url}  ({name or 'unnamed'})")
 
+    # Columns since 2026-12-29 (owner): symphony_id,url
+    eol = line_ending()
     with open(STORAGE_PATH, "a", encoding="utf-8", newline="") as f:
-        for _, url in missing:
-            f.write(url + LINE_ENDING)
+        for _, sid, url in missing:
+            f.write(f"{sid},{url}{eol}")
 
     print(f"Appended {len(missing)} URL(s) to {STORAGE_PATH.name}")
     print("storage.csv is append-only: nothing is ever removed from it.")

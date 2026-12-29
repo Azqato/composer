@@ -63,6 +63,10 @@ OOS_MAP = {
     "calmar_ratio": "stats_calmar_ratio",
     "win_rate": "stats_oos_win_rate",
     "size": "stats_size",
+    # 2026-12-29 (V2.25, owner): already in this response, now kept
+    "spy_beta": "stats_oos_spy_beta",
+    "spy_alpha": "stats_oos_spy_alpha",
+    "spy_pearson_r": "stats_oos_spy_pearson_r",
 }
 
 
@@ -90,6 +94,9 @@ def compact(rec):
         "creator_id": rec.get("user_sid") or None,
         "creator_composer": num(rec.get("user_id")),
         "review_status": rec.get("community_review_status") or None,
+        # 2026-12-29 (owner): ICDB parity, read from this same call
+        "rebalance_frequency": rec.get("rebalance_frequency") or None,
+        "rebalance_corridor": num(rec.get("rebalance_corridor_width")),
         "ai_summary": None,
         "composer_oos": None,
     }

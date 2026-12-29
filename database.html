@@ -121,7 +121,17 @@
 
           <h2>Trading Behavior &amp; Cost</h2>
           <p><strong>Annualized Turnover</strong>: how often the strategy buys and sells positions over the course of a year. A higher number means more frequent trading, which tends to add more fees and tax drag.</p>
+          <p><strong>Rebalance</strong>: how Composer rebalances the symphony: on a schedule (Daily, Weekly, Monthly...) or only when a holding drifts past a threshold (Threshold 5% means a holding has to move more than 5% from its target weight before it is trimmed).</p>
           <p><strong>Total Costs</strong>: the actual dollar amount lost to trading fees, slippage, and related costs over the backtest.</p>
+
+          <h2>Live Results vs the Backtest</h2>
+          <p><strong>OOS CAGR</strong>: the yearly return the symphony has actually earned since its logic last changed on Composer (its out-of-sample period), from Composer's own record.</p>
+          <p><strong>OOS / BT Ratio</strong>: OOS CAGR divided by the backtest's ARR. Near 1 means it has performed live about as well as it backtested; well below 1 is a sign the backtest was fitted to the past. Computed as ICDB does, so two negative returns give a positive ratio: pair it with OOS CAGR above 0, and give it at least a year of OOS days before trusting it.</p>
+          <p><strong>Mean Daily Return</strong>: the average return of a single day over the backtest.</p>
+          <p><strong>Profit Factor</strong>: the total of all gaining days divided by the total of all losing days. Above 1 means the gains outweigh the losses; 2 means twice as much was gained as lost.</p>
+          <p><strong>Risk / Reward</strong>: the average gaining day divided by the average losing day. Below 1 means losing days are bigger than winning days, so the strategy relies on winning more often.</p>
+          <p><strong>Beta vs SPY</strong>: how strongly the strategy moves with the S&amp;P 500. 1 moves in step, 2 moves twice as much, 0 moves independently, below 0 moves against it. Backtest beta is computed here from the full daily history; OOS beta is Composer's own, since the last logic change.</p>
+          <p><strong>Inactive Tickers</strong>: tickers that Composer reports have no prices after some date (delisted or no longer trading), from the backtest's data warnings. A symphony holding one can behave differently from its backtest.</p>
 
           <h2>Holdings</h2>
           <p><strong>Currently Holding (Ticker)</strong>: matches a strategy only if it held that ticker with a position above zero on the last market day of its backtest, as of that row's refresh date. <strong>This is a snapshot, not a list of everything the strategy can hold.</strong> A rotation strategy that was sitting in BIL on the day it was measured will not match a search for TQQQ, even when TQQQ is the position it exists to take. Use it to find what is held right now.</p>
@@ -287,10 +297,16 @@
     const FILTER_FIELDS = [
       { key: 'name', label: 'Symphony Name', type: 'text' },
       { key: 'annualized_rate_of_return', label: 'ARR', type: 'number' },
+      // Composer's live (out-of-sample) CAGR since the last logic change, and
+      // that over the backtest ARR, computed as ICDB does (2026-12-29).
+      { key: 'oos_cagr', label: 'OOS CAGR', type: 'number' },
+      { key: 'oos_bt_ratio', label: 'OOS / BT Ratio', type: 'number' },
       { key: 'trailing_one_year_return', label: '1Y Return', type: 'number' },
       { key: 'trailing_three_month_return', label: '3M Return', type: 'number' },
       { key: 'trailing_one_month_return', label: '1M Return', type: 'number' },
       { key: 'trailing_two_week_return', label: '2W Return', type: 'number' },
+      { key: 'trailing_one_week_return', label: '1W Return', type: 'number' },
+      { key: 'trailing_one_day_return', label: '1D Return', type: 'number' },
       { key: 'max_drawdown', label: 'Max Drawdown', type: 'number' },
       { key: 'standard_deviation', label: 'Standard Deviation', type: 'number' },
       { key: 'sharpe_ratio', label: 'Sharpe Ratio', type: 'number' },
@@ -301,10 +317,22 @@
       { key: 'skewness', label: 'Skewness', type: 'number' },
       { key: 'kurtosis', label: 'Kurtosis', type: 'number' },
       { key: 'tail_ratio', label: 'Tail Ratio', type: 'number' },
+      { key: 'mean', label: 'Mean Daily Return', type: 'number' },
+      { key: 'annualized_turnover', label: 'Annualized Turnover', type: 'number' },
+      { key: 'herfindahl_index', label: 'Herfindahl Index', type: 'number' },
+      { key: 'rebalance', label: 'Rebalance (Daily, Threshold...)', type: 'text' },
+      // V2.25 (2026-12-29): from data the existing Composer calls already return
+      { key: 'profit_factor', label: 'Profit Factor', type: 'number' },
+      { key: 'risk_reward', label: 'Risk / Reward', type: 'number' },
+      { key: 'beta_spy', label: 'Beta vs SPY (Backtest)', type: 'number' },
+      { key: 'oos_beta', label: 'Beta vs SPY (OOS)', type: 'number' },
+      { key: 'inactive_tickers', label: 'Inactive Tickers (Ticker)', type: 'text' },
       { key: 'top_one_day_contribution', label: 'Top 1-Day Contribution', type: 'number' },
       { key: 'top_five_percent_day_contribution', label: 'Top 5% Contribution', type: 'number' },
       { key: 'top_ten_percent_day_contribution', label: 'Top 10% Contribution', type: 'number' },
       { key: 'backtest_days', label: 'Backtest Days', type: 'number' },
+      { key: 'backtest_start_year', label: 'Backtest Start (Year)', type: 'number',
+        derived: e => (e.backtest_start ? parseInt(String(e.backtest_start).slice(0, 4), 10) : null) },
       { key: 'oos_days', label: 'OOS Days', type: 'number', derived: oosDaysValue },
       // V2.9: Composer's public record (scripts/pull_public_records.py).
       // Community counts, deliberately not part of any score.
@@ -1040,6 +1068,23 @@
           { key: 'top_one_day_contribution', label: 'Top 1-Day %', fmt: formatPct, colored: false },
           { key: 'top_five_percent_day_contribution', label: 'Top 5% %', fmt: formatPct, colored: false },
           { key: 'top_ten_percent_day_contribution', label: 'Top 10% %', fmt: formatPct, colored: false },
+        ],
+      },
+      // 2026-12-29: live results against the backtest, and how it trades.
+      liveTrading: {
+        label: 'Live & Trading',
+        columns: [
+          ...RANK_COLUMNS,
+          { key: 'name', label: 'Symphony', sortable: false },
+          { key: 'annualized_rate_of_return', label: 'ARR', fmt: formatPct, colored: true },
+          { key: 'oos_cagr', label: 'OOS CAGR', fmt: formatPct, colored: true },
+          { key: 'oos_bt_ratio', label: 'OOS / BT', fmt: formatRatio, colored: false },
+          { key: 'trailing_one_week_return', label: '1W Return', fmt: formatPct, colored: true },
+          { key: 'trailing_one_day_return', label: '1D Return', fmt: formatPct, colored: true },
+          { key: 'annualized_turnover', label: 'Turnover', fmt: formatRatio, colored: false },
+          { key: 'herfindahl_index', label: 'Herfindahl', fmt: formatRatio, colored: false },
+          { key: 'profit_factor', label: 'Profit Factor', fmt: formatRatio, colored: false },
+          { key: 'beta_spy', label: 'Beta', fmt: formatRatio, colored: false },
         ],
       },
       // V2.9: Composer's public record. Shown and filterable, never scored.
@@ -1984,9 +2029,7 @@
       if (e.flag === 'excluded' && String(e.error || '').startsWith(COMPOSER_GONE)) {
         html += `<p class="db-detail-note">${COMPOSER_GONE}: Composer no longer serves this symphony, so it is listed under Broken.</p>`;
       }
-      if (e.review_status === 'REJECTED') {
-        html += `<p class="db-detail-note">Composer's community review rejected this symphony. It stays listed here, but Composer's own search may not show it.</p>`;
-      }
+      // Composer's community review status is stored but not shown (owner, 2026-12-29).
 
       html += '<h3>Community</h3>';
       html += detailFact('Watchers', count(e.watchers));
@@ -2003,6 +2046,20 @@
           : `<a href="${composerUrl(e.remixed_from)}" target="_blank" rel="noopener noreferrer">A symphony on Composer &#8599;</a>`;
         html += detailFact('Remixed From', link);
       }
+
+      const num2 = v => (typeof v === 'number' ? formatRatio(v) : dash);
+      html += '<h3>Trading</h3>';
+      html += detailFact('Rebalance', e.rebalance ? escapeHtml(e.rebalance) : dash);
+      html += detailFact('Annualized Turnover', num2(e.annualized_turnover));
+      html += detailFact('Herfindahl Index', num2(e.herfindahl_index));
+      html += detailFact('Mean Daily Return', formatMetric(e.mean, formatPct));
+      html += detailFact('Backtest Start', date(e.backtest_start));
+      html += detailFact('OOS / Backtest Ratio', num2(e.oos_bt_ratio));
+      html += detailFact('Profit Factor', num2(e.profit_factor));
+      html += detailFact('Risk / Reward', num2(e.risk_reward));
+      html += detailFact('Beta vs SPY (Backtest)', num2(e.beta_spy));
+      html += detailFact('Beta vs SPY (OOS, Composer)', num2(e.oos_beta));
+      if (e.inactive_tickers) html += detailFact('Inactive Tickers', escapeHtml(e.inactive_tickers));
 
       const oos = ((window.OOS_DATA && window.OOS_DATA.series) || {})[e.symphony_id];
       if (oos) {
