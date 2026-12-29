@@ -7247,7 +7247,8 @@ Console.
 3. **Port by the V2.22 rules:** measure first, bit-identical parity against the Python output, old version kept as the reference, batch the work so one call does a whole job, timings before and after in PATCHNOTES.
 4. **Shared crates.** Indicator and metric maths should live in one Rust crate, used by the browser engine (WebAssembly) and the native tools alike, so the site and the scripts compute RSI, drawdown and Sharpe the same way. This fits V2.22 R0's planned `wasm/atlas-core` crate.
 5. **Pipelines:** a CPU-bound step becomes a native Rust program that the workflow builds and runs (`ubuntu-latest` has cargo). The fetching around it stays Python.
-6. **Python that stays:** record a one-line verdict for each script that is staying ("network-bound", "JSON reshaping", "report"), so the audit is complete and nobody re-asks.
+6. **Symphony Explainer trace (added 2026-12-29, owner: keep it on the long-term roadmap and revisit it).** `/symphony-explainer` runs on the TypeScript evaluator because the path trace needs each node's daily state, which the Rust engine does not return: Rain's Unified Best Signals (1,151 nodes) takes about 4 to 5 s against 0.19 s in Rust. Port it: the Rust engine returns the per-day path record (IF results with both sides' values, filter rankings, weights, Switch, Mixed and Enter/Exit states) for the traced days. The TypeScript trace stays as the reference, and `engine-rs/parity/explain.py` must pass unchanged. Details in "V2.24: Symphony Explainer".
+7. **Python that stays:** record a one-line verdict for each script that is staying ("network-bound", "JSON reshaping", "report"), so the audit is complete and nobody re-asks.
 
 **Done when:** every page, script and pipeline step has a recorded verdict, every "port" verdict is shipped with recorded parity and timings, and new code follows Section 10 from the start.
 
