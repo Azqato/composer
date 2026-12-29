@@ -31,6 +31,25 @@ the top rung on every run (it is per run, never remembered).
                 pacer.done()
             break
 or simply  result = pacer.call(lambda: call(row)).
+
+BLOCKS (owner, 2026-12-29). A firewall block is different from a 429: Cloudflare
+answers HTTP 403 (sometimes 503) with an HTML page ("Sorry, you have been
+blocked") instead of Composer's JSON. Before this, a block counted as one failed
+row and the run went straight on to the next, hitting the block thousands of
+times and marking good rows broken. That is how a temporary block becomes a
+lasting one (it happened to another community database in December 2026, whose
+owner was then blocked from composer.trade and other Cloudflare sites at home).
+pacer.call() now handles it: on a block it waits BLOCK_WAITS (15, 30, then 60
+minutes), drops to the slowest rung and retries the SAME row, so a block never
+marks a row. Every success resets the run of waits. It raises BlockedStop (a
+RateLimitStop, so every caller already saves its progress and exits) when the
+waits are used up, or after MAX_BLOCKS_PER_RUN blocks in one run. Never work
+around a block (VPN, other addresses): stop, and contact Composer with the Ray
+ID if it persists.
+
+GENTLE ladders are for the big local runs (run_full_refresh.py), which the owner
+wants slow rather than near Composer's limits: about 10 backtests and 60 record
+reads a minute instead of about 25 and 240.
 """
 import time
 import urllib.error
@@ -39,10 +58,36 @@ BACKTEST_LADDER = (2.0, 2.25, 2.5, 2.75, 3.0, 3.5, 4.0)
 SCORE_LADDER = (0.5,) + BACKTEST_LADDER
 RECORD_LADDER = (0.25, 0.5, 0.75, 1.0, 2.0)
 RESET_WAIT = 65  # the window resets ~60 s after it opened; 5 s of margin
+GENTLE_BACKTEST_LADDER = (6.0, 8.0, 10.0)
+GENTLE_RECORD_LADDER = (1.0, 1.5, 2.0)
+BLOCK_WAITS = (15 * 60, 30 * 60, 60 * 60)
+MAX_BLOCKS_PER_RUN = 6
+BLOCK_MARKERS = ("you have been blocked", "attention required", "cloudflare ray id", "cf-error", "cf-chl")
+
+
+def is_block(err):
+    """True when an HTTPError is a firewall block page, not Composer's own answer.
+    Composer's API errors are JSON; a Cloudflare block is an HTML page or carries
+    the cf-mitigated header. Reads the error body, so call it once."""
+    if getattr(err, "code", None) not in (403, 503):
+        return False
+    headers = getattr(err, "headers", None) or {}
+    if headers.get("cf-mitigated"):
+        return True
+    try:
+        body = err.read(4096).decode("utf-8", "replace").lower()
+    except Exception:  # noqa: BLE001 (an unreadable body is judged by its headers)
+        body = ""
+    ctype = (headers.get("Content-Type") or "").lower()
+    return "text/html" in ctype or any(m in body for m in BLOCK_MARKERS)
 
 
 class RateLimitStop(Exception):
     """Refused at the slowest rung: stop the run, keep its progress."""
+
+
+class BlockedStop(RateLimitStop):
+    """Blocked by the firewall too often: stop the run, keep its progress."""
 
 
 class Pacer:
@@ -54,6 +99,8 @@ class Pacer:
         self.log = log
         self.rung = 0
         self.refusals = 0
+        self.blocks = 0             # firewall blocks this run
+        self._block_run = 0         # consecutive blocks since the last success
         self._last_start = None
         self._last_end = None
 
@@ -92,14 +139,39 @@ class Pacer:
         self._last_start = self._last_end = None
         return True
 
+    def blocked(self):
+        """Call after a firewall block. Waits the next BLOCK_WAITS step at the
+        slowest rung and returns True so the caller retries the same call.
+        Raises BlockedStop when the waits are used up or the run has had
+        MAX_BLOCKS_PER_RUN blocks."""
+        self.blocks += 1
+        self._block_run += 1
+        if self._block_run > len(BLOCK_WAITS) or self.blocks > MAX_BLOCKS_PER_RUN:
+            raise BlockedStop("%s: blocked by Composer's firewall %d time(s) in a row, %d this run; "
+                              "stopping so nothing more is sent. Progress is kept. If it persists, "
+                              "contact Composer with the Ray ID from the block page; do not work "
+                              "around it." % (self.name, self._block_run, self.blocks))
+        wait = BLOCK_WAITS[self._block_run - 1]
+        self.rung = len(self.ladder) - 1
+        self.log("\n  [blocked] %s: Composer's firewall refused the call (block %d this run). "
+                 "Waiting %d minutes, then retrying the same call at the slowest pace (%gs).\n"
+                 % (self.name, self.blocks, wait // 60, self.pace))
+        time.sleep(wait)
+        self._last_start = self._last_end = None
+        return True
+
     def call(self, fn):
-        """Run fn() at this pace, retrying the same call after a 429."""
+        """Run fn() at this pace, retrying the same call after a 429 or a block."""
         while True:
             self.wait()
             try:
-                return fn()
+                result = fn()
+                self._block_run = 0
+                return result
             except urllib.error.HTTPError as e:
                 if e.code == 429 and self.refused():
+                    continue
+                if is_block(e) and self.blocked():
                     continue
                 raise
             finally:
