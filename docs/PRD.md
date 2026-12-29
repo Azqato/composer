@@ -2734,7 +2734,7 @@ In `scripts/composer_pacer.py` (`usage_band()`):
 |---|---|---|---|
 | Backtest | 25 a minute (measured; documented 500 a second) | 2.82-3.20 s | about 20 a minute (80%) |
 | Score | 60 a minute (documented 1 a second; none reached when measured) | 1.18-1.33 s | about 48 a minute (80%) |
-| Public record | 250 a minute (measured); owner deciding whether the documented 1 a second applies | 0.4 s fixed for now | 150 a minute (60%) |
+| Public record | 250 a minute (measured; owner, 2026-12-29: use the measured limit, re-test it often, change `RECORD_LIMIT_PER_MIN` if it changes) | 0.28-0.32 s | about 200 a minute (80%) |
 
 Slower rungs (backtest 3.5, 4, 5 s; score 1.5, 2, 3 s) are used only after a 429 or a block. Before
 this, backtests paused 2 s after each response (about 88-96% of the limit) and score 0.5 s (about 80
@@ -2826,7 +2826,7 @@ community review status, an AI summary and more. See "Public Symphony Record" be
 The window resets about 60 s after it opened (refused at +5, +10 and +15 s after the refusal, OK
 at +21 s, about 64 s after the burst began).
 
-- **Safe pace:** at most about 240 a minute, one call every 0.25 s start to start or slower. **Used: 150 a minute** (0.4 s), for margin under the cap (owner, 2026-12-29). A
+- **Safe pace:** at most about 240 a minute, one call every 0.25 s start to start or slower. **Used: about 200 a minute** (0.28-0.32 s at random, 75-85% of the cap; owner, 2026-12-29). A
   response takes about 0.2 s, so even a 0.1 s pause runs at about 300 a minute and hits the limit
   after about 50 s.
 - **Other errors:** `HTTP 404` for deleted or private symphonies (2 of 80 random rows on
@@ -7067,7 +7067,7 @@ fields; Section 13 ("Rate Limits") its limit, 250 calls per one-minute window.
 |---|---|
 | When the full pull runs | Only as part of a full database refresh, never on its own. Test on the public set first |
 | Rate-limit check | Every Composer API script paces itself. On HTTP 429: wait about 65 s for the window to reset, step down one rung, retry the **same** symphony. The ladder restarts at the top each run. Refused at the slowest rung: stop cleanly, keep progress, resume next run |
-| Public record pace | 0.4, 0.5, 0.75, 1, 2 s, start to start. 0.4 s is 150 a minute, 60% of the 250 cap (owner, 2026-12-29, for margin; it was 0.25 s, 240 a minute, 96% of the cap). 0.1 s was rejected because it runs about 300 a minute |
+| Public record pace | 0.28-0.32 s at random per call (75-85% of the 250 cap, owner's usage rule 2026-12-29), then 0.5, 0.75, 1, 2 s after a 429 or block. Earlier: 0.25 s (96% of the cap), then briefly 0.4 s (60%). 0.1 s was rejected because it runs about 300 a minute |
 | Backtest pace | 2, 2.25, 2.5, 2.75, 3, 3.5, 4 s, as a pause **after** each response. One ladder for the full refresh, the old OOS script and the daily metrics, because they share one quota of about 25 a minute |
 | Score pace | 0.5 s, then the backtest ladder on a refusal |
 | Watchers and Remixes | Sortable columns and min/max filters on All Strategies and the Screener, and on the Details dialog. **Not in any score** |

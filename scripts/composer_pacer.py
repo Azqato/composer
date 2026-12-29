@@ -10,7 +10,7 @@ until the window resets, about 60 seconds after it opened.
 So each endpoint gets a ladder of paces, the owner's choice (2026-12-02):
     BACKTEST_LADDER  2, 2.25, 2.5, 2.75, 3, 3.5, 4 s, a pause AFTER each response
     SCORE_LADDER     0.5 s, then the backtest ladder
-    RECORD_LADDER    0.4, 0.5, 0.75, 1, 2 s, start to start (0.4 s since 2026-12-29)
+    RECORD_LADDER    0.28-0.32 s (75-85% of 250 a minute, random), then 0.5, 0.75, 1, 2 s
 On a 429 the pacer waits RESET_WAIT seconds for the window to clear, steps down
 one rung and the caller retries the SAME symphony, so a refusal never costs a
 row. Refused again at the slowest rung, it raises RateLimitStop: the caller
@@ -59,6 +59,8 @@ import urllib.error
 USAGE_LOW, USAGE_HIGH = 0.75, 0.85
 BACKTEST_LIMIT_PER_MIN = 25   # measured (documented: 500 a second)
 SCORE_LIMIT_PER_MIN = 60      # documented 1 a second (none reached when measured, at ~91 a minute)
+RECORD_LIMIT_PER_MIN = 250    # measured 2026-12-02 (owner, 2026-12-29: use the measured limit, re-test
+                              # it often, and change this number if Composer's limit changes)
 
 
 def usage_band(limit_per_min):
@@ -70,7 +72,7 @@ def usage_band(limit_per_min):
 # rung is the usage band; the slower rungs are only reached after a 429 or a block.
 BACKTEST_LADDER = (usage_band(BACKTEST_LIMIT_PER_MIN), 3.5, 4.0, 5.0)   # 2.82-3.2 s
 SCORE_LADDER = (usage_band(SCORE_LIMIT_PER_MIN), 1.5, 2.0, 3.0)         # 1.18-1.33 s
-RECORD_LADDER = (0.4, 0.5, 0.75, 1.0, 2.0)  # 0.4 s = 150 a minute, 60% of the limit (owner, 2026-12-29)
+RECORD_LADDER = (usage_band(RECORD_LIMIT_PER_MIN), 0.5, 0.75, 1.0, 2.0)   # 0.28-0.32 s
 RESET_WAIT = 65  # the window resets ~60 s after it opened; 5 s of margin
 BLOCK_WAITS = (65, 2 * 60, 5 * 60)
 MAX_BLOCKS_PER_RUN = 6
