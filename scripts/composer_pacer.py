@@ -10,7 +10,7 @@ until the window resets, about 60 seconds after it opened.
 So each endpoint gets a ladder of paces, the owner's choice (2026-12-02):
     BACKTEST_LADDER  2, 2.25, 2.5, 2.75, 3, 3.5, 4 s, a pause AFTER each response
     SCORE_LADDER     0.5 s, then the backtest ladder
-    RECORD_LADDER    0.25, 0.5, 0.75, 1, 2 s, start to start
+    RECORD_LADDER    0.4, 0.5, 0.75, 1, 2 s, start to start (0.4 s since 2026-12-29)
 On a 429 the pacer waits RESET_WAIT seconds for the window to clear, steps down
 one rung and the caller retries the SAME symphony, so a refusal never costs a
 row. Refused again at the slowest rung, it raises RateLimitStop: the caller
@@ -54,7 +54,7 @@ import urllib.error
 
 BACKTEST_LADDER = (2.0, 2.25, 2.5, 2.75, 3.0, 3.5, 4.0)
 SCORE_LADDER = (0.5,) + BACKTEST_LADDER
-RECORD_LADDER = (0.25, 0.5, 0.75, 1.0, 2.0)
+RECORD_LADDER = (0.4, 0.5, 0.75, 1.0, 2.0)  # 0.4 s = 150 a minute, 60% of the limit (owner, 2026-12-29)
 RESET_WAIT = 65  # the window resets ~60 s after it opened; 5 s of margin
 BLOCK_WAITS = (65, 2 * 60, 5 * 60)
 MAX_BLOCKS_PER_RUN = 6

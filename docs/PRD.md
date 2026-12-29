@@ -2809,7 +2809,7 @@ community review status, an AI summary and more. See "Public Symphony Record" be
 The window resets about 60 s after it opened (refused at +5, +10 and +15 s after the refusal, OK
 at +21 s, about 64 s after the burst began).
 
-- **Safe pace:** at most about 240 a minute, one call every 0.25 s start to start or slower. A
+- **Safe pace:** at most about 240 a minute, one call every 0.25 s start to start or slower. **Used: 150 a minute** (0.4 s), for margin under the cap (owner, 2026-12-29). A
   response takes about 0.2 s, so even a 0.1 s pause runs at about 300 a minute and hits the limit
   after about 50 s.
 - **Other errors:** `HTTP 404` for deleted or private symphonies (2 of 80 random rows on
@@ -7050,7 +7050,7 @@ fields; Section 13 ("Rate Limits") its limit, 250 calls per one-minute window.
 |---|---|
 | When the full pull runs | Only as part of a full database refresh, never on its own. Test on the public set first |
 | Rate-limit check | Every Composer API script paces itself. On HTTP 429: wait about 65 s for the window to reset, step down one rung, retry the **same** symphony. The ladder restarts at the top each run. Refused at the slowest rung: stop cleanly, keep progress, resume next run |
-| Public record pace | 0.25, 0.5, 0.75, 1, 2 s, start to start (0.25 s is 240 a minute, under the 250 cap; 0.1 s was rejected because it runs about 300 a minute) |
+| Public record pace | 0.4, 0.5, 0.75, 1, 2 s, start to start. 0.4 s is 150 a minute, 60% of the 250 cap (owner, 2026-12-29, for margin; it was 0.25 s, 240 a minute, 96% of the cap). 0.1 s was rejected because it runs about 300 a minute |
 | Backtest pace | 2, 2.25, 2.5, 2.75, 3, 3.5, 4 s, as a pause **after** each response. One ladder for the full refresh, the old OOS script and the daily metrics, because they share one quota of about 25 a minute |
 | Score pace | 0.5 s, then the backtest ladder on a refusal |
 | Watchers and Remixes | Sortable columns and min/max filters on All Strategies and the Screener, and on the Details dialog. **Not in any score** |
