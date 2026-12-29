@@ -44,7 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import public_database as pdb  # noqa: E402
-from composer_pacer import GENTLE_RECORD_LADDER, Pacer, RECORD_LADDER, RateLimitStop  # noqa: E402
+from composer_pacer import Pacer, RECORD_LADDER, RateLimitStop  # noqa: E402
 
 URL = "https://backtest-api.composer.trade/api/v1/public/symphonies/%s"
 UA = "Mozilla/5.0 (composer-atlas public record refresh)"
@@ -117,9 +117,6 @@ def main():
     args = sys.argv[1:]
     public_only = "--public" in args
     args = [a for a in args if a != "--public"]
-    # --gentle (run_full_refresh.py, owner 2026-12-29): about 60 a minute, well under the limit
-    gentle = "--gentle" in args
-    args = [a for a in args if a != "--gentle"]
     work = None
     if "--scratch" in args:
         i = args.index("--scratch")
@@ -147,7 +144,7 @@ def main():
             print("Resuming today's pull from %s (%d already read)." % (work, len(store)))
     todo = [i for i in ids if i not in store]
 
-    pacer = Pacer("public record", GENTLE_RECORD_LADDER if gentle else RECORD_LADDER, after=False)
+    pacer = Pacer("public record", RECORD_LADDER, after=False)
     print("%s: %d symphonies, %d to read. %s" % (path.name, len(ids), len(todo), pacer.describe()))
 
     def checkpoint():

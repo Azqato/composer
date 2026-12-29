@@ -39,17 +39,15 @@ row and the run went straight on to the next, hitting the block thousands of
 times and marking good rows broken. That is how a temporary block becomes a
 lasting one (it happened to another community database in December 2026, whose
 owner was then blocked from composer.trade and other Cloudflare sites at home).
-pacer.call() now handles it: on a block it waits BLOCK_WAITS (15, 30, then 60
-minutes), drops to the slowest rung and retries the SAME row, so a block never
+pacer.call() now handles it: on a block it waits BLOCK_WAITS (65 seconds, 2
+minutes, then 5 minutes, the owner's choice), drops to the slowest rung and
+retries the SAME row, so a block never
 marks a row. Every success resets the run of waits. It raises BlockedStop (a
 RateLimitStop, so every caller already saves its progress and exits) when the
-waits are used up, or after MAX_BLOCKS_PER_RUN blocks in one run. Never work
+call is still blocked after the 5-minute wait (3 blocked retries in a row, the
+owner's choice), or after MAX_BLOCKS_PER_RUN blocks in one run. Never work
 around a block (VPN, other addresses): stop, and contact Composer with the Ray
 ID if it persists.
-
-GENTLE ladders are for the big local runs (run_full_refresh.py), which the owner
-wants slow rather than near Composer's limits: about 10 backtests and 60 record
-reads a minute instead of about 25 and 240.
 """
 import time
 import urllib.error
@@ -58,9 +56,7 @@ BACKTEST_LADDER = (2.0, 2.25, 2.5, 2.75, 3.0, 3.5, 4.0)
 SCORE_LADDER = (0.5,) + BACKTEST_LADDER
 RECORD_LADDER = (0.25, 0.5, 0.75, 1.0, 2.0)
 RESET_WAIT = 65  # the window resets ~60 s after it opened; 5 s of margin
-GENTLE_BACKTEST_LADDER = (6.0, 8.0, 10.0)
-GENTLE_RECORD_LADDER = (1.0, 1.5, 2.0)
-BLOCK_WAITS = (15 * 60, 30 * 60, 60 * 60)
+BLOCK_WAITS = (65, 2 * 60, 5 * 60)
 MAX_BLOCKS_PER_RUN = 6
 BLOCK_MARKERS = ("you have been blocked", "attention required", "cloudflare ray id", "cf-error", "cf-chl")
 
@@ -154,8 +150,8 @@ class Pacer:
         wait = BLOCK_WAITS[self._block_run - 1]
         self.rung = len(self.ladder) - 1
         self.log("\n  [blocked] %s: Composer's firewall refused the call (block %d this run). "
-                 "Waiting %d minutes, then retrying the same call at the slowest pace (%gs).\n"
-                 % (self.name, self.blocks, wait // 60, self.pace))
+                 "Waiting %ds, then retrying the same call at the slowest pace (%gs).\n"
+                 % (self.name, self.blocks, wait, self.pace))
         time.sleep(wait)
         self._last_start = self._last_end = None
         return True

@@ -57,7 +57,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from composer_pacer import BACKTEST_LADDER, GENTLE_BACKTEST_LADDER, Pacer, RateLimitStop  # noqa: E402
+from composer_pacer import BACKTEST_LADDER, Pacer, RateLimitStop  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 # database.json is local only since v1.84.0 (docs/PRD.md Section 12). On the
@@ -256,8 +256,6 @@ def main():
     args = [a for a in args if a not in ("--priority", "--dry-run")]
     force = "--force" in args
     args = [a for a in args if a != "--force"]
-    gentle = "--gentle" in args
-    args = [a for a in args if a != "--gentle"]
     delay = API_CALL_DELAY_SECONDS
     delay_overridden = "--delay" in args
     if delay_overridden:
@@ -315,9 +313,6 @@ def main():
     # progress. --delay / --gap set the first rung for a local test.
     first = gap if gap is not None else delay
     ladder = (first,) + tuple(x for x in BACKTEST_LADDER if x > first)
-    # --gentle (run_full_refresh.py, owner 2026-12-29): about 10 a minute, well under the limit
-    if gentle and not delay_overridden:
-        ladder = GENTLE_BACKTEST_LADDER
     pacer = Pacer("backtest", ladder, after=gap is None)
     print(f"Processing {len(due)} rows. {pacer.describe()}")
     ok = fail = 0

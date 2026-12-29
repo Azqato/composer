@@ -2744,17 +2744,16 @@ here, all in `scripts/composer_pacer.py`, so every Composer script gets them:
 
 - **A block waits, it does not fail the row.** `is_block()` recognises a 403 or 503 that is an HTML
   page or carries the `cf-mitigated` header (Composer's own errors are JSON, and a JSON 403 is still
-  raised to the caller as before). The pacer waits 15, then 30, then 60 minutes at the slowest pace
-  and retries the same symphony, so a block never marks a good row broken. Before this, a block
+  raised to the caller as before). The pacer waits 65 seconds, then 2 minutes, then 5 minutes
+  (owner's choice) at the slowest pace and retries the same symphony, so a block never marks a good row broken. Before this, a block
   counted as one failed row and the run moved straight on, which would have hit the block thousands
   of times.
-- **Too many blocks stop the run.** After three waits in a row, or seven blocks in one run, it
+- **Too many blocks stop the run.** If the retry after the 5-minute wait is blocked too (3 blocked
+  retries in a row, owner's choice), or after seven blocks in one run, it
   raises `BlockedStop` (a `RateLimitStop`, so every script saves its progress and exits cleanly).
   Tested on simulated responses (block page, JSON 403, endless and scattered blocks, 429).
-- **The big local runs are slow on purpose.** The owner keeps the full-database refresh but wants it
-  slow: `run_full_refresh.py` passes `--gentle`, which uses `GENTLE_BACKTEST_LADDER` (6, 8, 10 s
-  after each response, about 10 a minute, against the limit of about 25) and `GENTLE_RECORD_LADDER`
-  (1, 1.5, 2 s, about 60 a minute, against 250). A full run takes much longer; that is the point.
+- **The pace is unchanged:** the full refresh keeps the ladders above. (A slower "gentle" pace was
+  added and removed the same day; the owner had not asked for it.)
 - **No account is used.** Every call is anonymous, to public endpoints, so the traffic is not tied
   to the owner's Composer account. The exposure is the address a script runs from: the scheduled
   jobs run on GitHub's servers, the full refresh and the strategy tools on the owner's connection.

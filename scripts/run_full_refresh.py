@@ -48,9 +48,8 @@ SCRIPTS = BASE_DIR / "scripts"
 SCRATCH = str(Path.home() / "Downloads" / "composer-refresh-work")
 
 STEPS = [
-    # --gentle: the slow ladders (composer_pacer.py), well under Composer's limits (owner, 2026-12-29)
-    ("refresh", ["refresh_full_database.py", "--priority", "--gentle", "--scratch", SCRATCH]),
-    ("records", ["pull_public_records.py", "--gentle", "--scratch", SCRATCH]),
+    ("refresh", ["refresh_full_database.py", "--priority", "--scratch", SCRATCH]),
+    ("records", ["pull_public_records.py", "--scratch", SCRATCH]),
     ("export", ["export_summary.py"]),
     ("oos", ["build_oos.py"]),
     ("stamp", ["stamp_leaderboard_scores.py"]),
