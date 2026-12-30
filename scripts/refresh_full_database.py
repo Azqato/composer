@@ -31,7 +31,10 @@ on this script's next checkpoint. Stop this script first if you need to
 run one of those.
 
 Usage:
-    python scripts/refresh_full_database.py [LIMIT] [--force]
+    python scripts/refresh_full_database.py [LIMIT] [--force] [--public]
+
+    --public: only the public slice (Public Database.xlsx ids and the curated
+    strategies), not the whole full database.
 
     LIMIT: optional int, max number of rows to process this run (default:
     all rows due for refresh). Use a small LIMIT to test in batches before
@@ -350,7 +353,11 @@ def main():
     args = sys.argv[1:]
     priority = "--priority" in args
     dry_run = "--dry-run" in args
-    args = [a for a in args if a not in ("--priority", "--dry-run")]
+    # --public (local): only the public slice (data/Public Database.xlsx ids plus every
+    # curated strategy), the same rows the CI refresh covers. Without it a local run
+    # sweeps every stale row of the full database.
+    public_only = "--public" in args
+    args = [a for a in args if a not in ("--priority", "--dry-run", "--public")]
     force = "--force" in args
     args = [a for a in args if a != "--force"]
     delay = API_CALL_DELAY_SECONDS
@@ -392,6 +399,10 @@ def main():
         if e.get("symphony_id")
         and (force or not e.get("refresh_date") or date.fromisoformat(e["refresh_date"]) <= stale_cutoff)
     ]
+    if public_only:
+        keep = set(pdb.read_xlsx_ids()) | set(pdb.visible_curated_ids()) | set(pdb.hidden_curated_ids())
+        due = [e for e in due if e["symphony_id"] in keep]
+        print(f"Public slice only: {len(keep)} ids, {len(due)} due.")
     if priority:
         due, n_top = priority_order(due, entries)
         print(f"Priority order: {n_top} due top-ranked rows first, then the rest by Sharpe; excluded last.")

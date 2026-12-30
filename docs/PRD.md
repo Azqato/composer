@@ -2035,6 +2035,23 @@ The public set grows over time toward a goal of 500 (Section 14).
   schema. Hidden strategies are included because `build_strategy_extras.py` joins every curated
   strategy, and in CI the slice is the only database it can read.
 
+**Public set rule (owner, 2026-12-30).** Applied by `scripts/public_set_review.py` (report by
+default; `--apply` backs up the xlsx to `Documents/composer-refresh-logs/` and adds and removes rows).
+Run monthly, by hand (owner, 2026-12-30: no scheduled job, since the full database and the xlsx exist only on the owner's machine): full refresh, then the report, then `--apply` on the owner's OK, then the usual rebuild and gates. Next due 2027-01-30. Visible curated strategies are always public and are never touched by it.
+
+- **Add, proven live:** not excluded or a duplicate; 365+ days live since the last edit; live and
+  backtest CAGR both above 0; OOS/BT ratio (live CAGR / backtest CAGR) of 0.70 or more, no upper
+  limit; 20+ watchers or 20+ remixes; max drawdown better than -80%, unless watchers + remixes is 500+.
+- **Add, popular:** 100+ watchers or 100+ remixes (the 2026-12-29 rule), unless the removal rule applies.
+- **Remove:** max drawdown worse than -95% and watchers + remixes under 500. It comes back by itself
+  once watchers + remixes reaches 500.
+- Rows that no longer meet the add rule are reported, not removed (no ruling yet).
+- First run, 2026-12-30: 417 listed ids -> +388 proven live, +6 popular, -7 removed; public set 804
+  (816 rows in the slice with the hidden curated strategies). Removed: TSLA Optimized Profit Strategy,
+  Vigilante Bio - Mach BETA 3yr, miners, Gleezy's Garen y Vox, V0.21-MaR Beta Baller, [DEV] Beta Baller
+  v0.21, The Gold Digger But 2x (all -98% to -100% drawdown).
+- Local refreshes of only the slice: `python scripts/refresh_full_database.py --public`.
+
 **Files.**
 
 | File | Tracked | Served | Holds |
@@ -3333,7 +3350,7 @@ numbering schemes; they answer different questions.
 | V1.19 | K1 Lookup: `/k1`, structure-derived K-1 database, refresh script | Complete | v1.27.0, ETN display v1.27.9 |
 | V1.20 | Strategy page rebuild: database join, outlier and out-of-sample disclosure, K-1 cross-link, regime and risk sections | **Complete.** All 19 items shipped; 13, 14, 15 complete on all 24 visible strategies (v1.68.0); item 16 stores the daily series and the features it unblocks are tracked in Section 14 C3 | v1.72.0 |
 | V2.0 | Full database goes public | Complete | v1.12.0 |
-| V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Mechanism complete; public set at 417 of 500** (2026-12-02: the top 100 by Watchers and the next 100 by Remixes added; 2026-12-29, owner: every symphony with 100 or more watchers or 100 or more remixes, +193, of which 39 carry Composer's REJECTED community status) | v1.84.0 |
+| V2.7 | **Public database: featured set, goal 500.** Owner decision 2026-11-19: the live Database, Leaderboard, Screener and Overfit lookup show only the public set (the 24 visible curated strategies plus ids the owner lists in `data/Public Database.xlsx`); the full ~6,800-row database stays offline and opens in full from a local copy. Mechanism in Section 12, "Public and Full Database". **Goal: grow the public set to 500 symphonies in total**, added by hand over time | **Goal passed 2026-12-30: public set 804** under the public set rule (Section 12, "Public set rule"; reviewed monthly). Earlier: **public set at 417 of 500** (2026-12-02: the top 100 by Watchers and the next 100 by Remixes added; 2026-12-29, owner: every symphony with 100 or more watchers or 100 or more remixes, +193, of which 39 carry Composer's REJECTED community status) | v1.84.0 |
 | V2.9 | **Composer's public symphony record.** Watchers, remixes, size in nodes, creator, created and logic-changed dates, remix lineage, community review status, deleted/private detection, Composer's AI summary and Composer's own out-of-sample stats, from a keyless public endpoint; a Details dialog on the Database page; Composer's OOS replaces our re-run; a shared rate-limit check for every Composer API script | Found by the owner on icdb.solarwolf.xyz 2026-12-02; every decision asked one at a time the same day | **Shipped v1.92.0** (demo on the public 36; the full pull runs in the next full refresh) |
 | V2.10 | **Composer's own symphonies become curated strategies.** Add all 20 Composer-created symphonies in the top 100 by Watchers (no creator id, all created 2023-08-13; list in the V2.10 section) to the curated strategy list on the main site, each with a full strategy page in the curated format | Requested by the owner 2026-12-02, after the top-100-by-Watchers ranking | **Complete.** All 20 pages shipped, v1.94.0 to v1.115.0, one per release; the library is 44 visible strategies. Prerequisite shipped v1.93.0: library rank claims are live tokens |
 | V2.11 | **Readable creator labels in the Creator filter.** Composer publishes only an opaque 28-character creator id (e.g. `2r5zAgdhpTb54nK2P3AsJPFpzQw1`), so the Database page's Creator filter and the Details dialog currently label each creator by their best-known symphony ("Creator of X (+N more)"). Replace that with a short label assigned to each id, with no "Creator" prefix. **Owner decisions 2026-12-03: labels in priority order (1) a name set by hand in Atlas, e.g. `zoop` for the owner's creator id `2r5zAgdhpTb54nK2P3AsJPFpzQw1`; (2) the solarwolf database's short creator number (icdb.solarwolf.xyz export, `strategy_id,user_id`, 1 to 615, covers 502 of our 518 creators); (3) Composer's own numeric `user_id` from the public record (e.g. 184672) for anyone without either. The Details dialog shows both numbers.** Numbers are never invented by Atlas, so nothing can collide. Supersedes the stored-numbers-by-watchers plan below. Analysis written 2026-12-03 (V2.11 section): both options, how each would be built, 10 real examples each; recommends stored numbers | Requested by the owner 2026-12-02, revised the same evening | **Shipped v1.104.0** |

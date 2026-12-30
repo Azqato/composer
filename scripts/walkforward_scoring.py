@@ -119,7 +119,7 @@ def forward(days, vals, cut, spy):
             "max_dd": float((v / peak - 1).min())}
 
 
-# ---------- OOS/BT ratio grades (owner, 2026-12-29; top end still open, so every variant is tested) ----------
+# ---------- OOS/BT ratio grades: step versions are a reference only (owner chose the smooth line) ----------
 LOW = [(0.95, 100), (0.85, 80), (0.75, 60), (0.65, 40), (0.55, 20)]  # ratio >= bound -> points (below 1); F below 0.55
 TOPS = {
     "owner top (1.25/1.5/2, B above 2)": [(1.25, 100), (1.5, 80), (2.0, 60), (float("inf"), 40)],
@@ -144,6 +144,16 @@ def ratio_line_points(ratio):
     return max(0.0, 100 - 200 * abs(ratio - 1))
 
 
+# The ADOPTED shape (owner, 2026-12-30: gradual, no drop-offs; grades are display labels only).
+# Smooth line through the middle of the owner's grades: 20 points per 0.1 below 1,
+# gentle above 1 (S 1.25-1.5, A 1.5-2), then flat at B (40) past 2: no ceiling.
+OWNER_LINE = ([0.5, 1.0, 1.375, 1.75, 2.5], [0, 100, 80, 60, 40])
+
+
+def owner_line_points(ratio):
+    return float(np.interp(ratio, *OWNER_LINE))
+
+
 # ---------- the models ----------
 SIMPLIFIED = {"oos_excess": 35, "arr": 25, "backtest": 15, "max_dd": 15, "std_dev": 10}
 ADVANCED = {"arr": 99, "max_dd": 98, "backtest": 97, "calmar": 96, "sharpe": 85, "sortino": 75, "t1y": 64, "median": 59,
@@ -154,9 +164,9 @@ LOWER_BETTER = {"top1day", "top5pct", "top10pct", "std_dev", "kurtosis"}
 
 def candidates():
     c = {"Simplified today": (SIMPLIFIED, None, 0), "Advanced today": (ADVANCED, None, 0)}
-    for scheme in list(TOPS) + ["line"]:
+    for scheme in list(TOPS) + ["line", "owner line"]:
         c[f"Simplified, ratio 10 from Backtest Days, {scheme}"] = (dict(SIMPLIFIED, backtest=5), scheme, 10)
-    for scheme in ("capped top (1.25/1.5/2/3/4, F above 4)", "owner top (1.25/1.5/2, B above 2)", "line"):
+    for scheme in ("owner top (1.25/1.5/2, B above 2)", "owner line", "capped top (1.25/1.5/2/3/4, F above 4)", "line"):
         c[f"Advanced, Longevity 37/25/60, {scheme}"] = (dict(ADVANCED, backtest=37), scheme, 60)
     c["Advanced without trailing returns"] = ({k: v for k, v in ADVANCED.items() if k not in ("t1y", "t3m", "t1m", "t2w")}, None, 0)
     return c
@@ -178,7 +188,7 @@ def score_pool(pool, weights, scheme, ratio_cap):
         for i, p in enumerate(pool):
             r, w = p["ratio"], p["ratio_weight"]
             if r is None or w == 0: continue
-            pts = ratio_line_points(r) if scheme == "line" else ratio_grade_points(r, scheme)
+            pts = ratio_line_points(r) if scheme == "line" else owner_line_points(r) if scheme == "owner line" else ratio_grade_points(r, scheme)
             s[i] += ratio_cap * w * pts / 100
     return s
 
