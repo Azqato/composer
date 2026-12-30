@@ -3348,6 +3348,9 @@ numbering schemes; they answer different questions.
 | V2.20 | **Faster price loading in the Backtester.** Now the slowest part of a large run: Rain's Unified Best Signals (34 tickers) took 34 s in a local Edge test, about 32 s of it loading, mostly `priceLoader.ts` asking the relay for each ticker's days after the snapshot ("Fetching X from 2026-12-18 to 2026-12-22...", often "could not refresh, using cached data"), three tickers at a time (`loadTickers` CONCURRENCY 3). Ideas to measure first: skip the relay when `_recent.js` already reaches the latest finished session; one batched spark call for all tickers instead of one call each; a shorter timeout and remembering a failed relay for the session; higher concurrency. Must keep the same prices and results (re-run `backtest-src/engine-rs/parity/run.py` and compare a few full backtests before and after). Test locally in real-time headless Edge (see the Rust engine notes in The Backtester Clone) | Found 2026-12-21 while shipping the Rust engine | **Backlog, next candidate** |
 | V2.21 | **Signal Miner's Pass 1 loop in Rust/WebAssembly.** Measured 2026-12-21 on a copy of its inner loop: 10.4 ns per signal-day in JavaScript, 7.0 ns in WASM (1.5x), 3.9 ns native. Projected: a full 72-ticker run from about 6 min to about 4 min unthrottled, about 30 to 20 min at Medium. Same pattern as `backtest-src/engine-rs/` (no-import cdylib, embedded base64, JS fallback, bit-identical parity proof). Signal Miner is a plain HTML page with no build step, so this adds one (a small script that embeds the .wasm). The CPU throttle stays: ceilings are about heat, not speed. **Prerequisite:** repair `scripts/measure_throughput.py`, which fails with "IIFE tail not found" because `signal-miner.html` changed shape (`scripts/harness/_edge.py` needs updating), so before/after throughput can be measured honestly | Owner chose Rust/WASM first for processing, 2026-12-21 | **Backlog** |
 | V2.22 | **Rust/WebAssembly migration of the rest of the site (owner: "for all things", Composer Atlas only, 2026-12-21).** Full plan, inventory with measured verdicts, phases R0 to R6, acceptance rules and the owner decisions in **"V2.22: Rust/WebAssembly Migration Plan"** below. In short: R0 foundations (shared `wasm/` workspace, build script and loader, V8-exact math check, real-time timing harness, repaired Miner harness, `?engine=js` switch); R1 = V2.20 price loading (TypeScript); R2 = V2.21 Signal Miner; R3 finish the Backtester engine (netting, simulator, metrics); R4 RSI Backtester pages; R5 pages with nothing to port (Database, Ticker, Overfit, small tools: measured, DOM- or network-bound); R6 Python pipelines stay Python (network-bound). Backtester evaluator already done | Owner ruling 2026-12-21 | **Planned, waiting on the 6 owner decisions** |
+| V2.28 | **Net leverage of a symphony's holdings** (Discord request, owner agreed, 2026-12-30): allocation-weighted long/short leverage for the day (TQQQ +3, SSO +2, SQQQ -3), shown per asset class so bond funds like TMV do not mix with stocks, from the existing 837-ticker leveraged fund map. Breakdown in **"V2.28: Net Leverage of a Symphony's Holdings"** below | Requested 2026-12-30 | **Planned.** Owner 2026-12-30: Explainer only; plain and beta-adjusted leverage; volatility as its own group |
+| V2.27 | **A Composer Atlas account on X (Twitter) to promote the site** (owner, 2026-12-30): best practices, site updates, best performing symphonies (public database only) and investing infographics from the site's own data. Breakdown in **"V2.27: A Composer Atlas Account on X"** below | Requested by the owner 2026-12-30 | **Planned.** Open questions: handle, manual or scheduled posting, cadence |
+| V2.26 | **Site width matches the All Strategies list on wide windows** (owner, 2026-12-29). Breakdown in **"V2.26: Site Width Matches the All Strategies List"** below | Requested by the owner 2026-12-29 | **Planned.** Open questions: every page or only data pages; prose pages narrower |
 | V2.25 | **ICDB stat parity, from calls we already make** (owner, 2026-12-29): beta vs SPY, profit factor, risk/reward, contains-inactive and max extendable date, the five ICDB columns that need new Composer data. Owner: avoid new API feeds; extra fields in existing calls are fine. Breakdown in **"V2.25: ICDB Stat Parity"** below | Requested by the owner 2026-12-29 | **Mostly shipped 2026-12-29** (owner: "do this immediately" for fields the existing calls already return). Left: max extendable date (needs the score call; ask first) |
 | V2.24 | **Symphony Explainer** (`/symphony-explainer`): paste a symphony, see which branch chose its holdings, which condition triggered its recent switches, and what it would trade if the market closed now, with how far each condition is from flipping. SEO-oriented standalone page. Details, verification and follow-ups in **"V2.24: Symphony Explainer"** below | Requested by the owner 2026-12-29 | **Shipped 2026-12-29.** Follow-up: the per-day trace in Rust |
 | V2.23 | **Bring every site tool and process into the language structure (owner, 2026-12-27).** Audit every page, script and pipeline against "Which Language Does What" (Section 10): heavy processing in Rust (WebAssembly in the browser, native for scripts), web APIs, JSON reshaping and report tables in Python, UI in JavaScript. Then move whatever is in the wrong place, measured and parity-tested. Covers the in-browser work already planned in V2.22, plus the local and pipeline scripts in `scripts/` that V2.22 left in Python. Full scope in **"V2.23: Bringing Every Tool Into the Language Structure"** below | Requested by the owner 2026-12-27 | **Planned** |
@@ -7260,6 +7263,105 @@ Console.
 4. **Parity in CI:** add a GitHub Actions job that runs the parity harnesses when a crate or its page changes?
 5. **Signal Miner in a Web Worker** (page stays responsive during a run; the throttle stays)?
 6. **Order:** R0, R1, R2, R3, R4 as listed, or Signal Miner before price loading?
+
+### V2.28: Net Leverage of a Symphony's Holdings (planned 2026-12-30)
+
+**Request, 2026-12-30:** a Composer user on the owner's Discord, after trying the Symphony Explainer,
+asked for "something to figure a portfolio's average long/short leverage for the day: TQQQ +3,
+SSO +2, SQQQ -3, etc, weighted by portfolio allocation", and asked how bond funds such as TLT and TMV
+would fit in. The owner agreed to build it ("Sounds simple enough").
+
+**What it shows:** for today's holdings, the allocation-weighted sum of each fund's leverage. Example:
+50% TQQQ (+3) and 50% SQQQ (-3) nets to 0x; 60% TQQQ, 40% BIL nets to +1.8x.
+
+**Data already exists:** `backtest-src/src/assets/data/letf-map.json` (837 tickers) gives each
+leveraged or inverse fund's underlying and leverage (TQQQ: QQQ, +3; SSO: SPY, +2; SQQQ: QQQ, -3;
+TMV: TLT, -3). Plain 1x funds count as +1, cash funds (BIL, SGOV; `cash-map.json`) as 0. No new
+data feed is needed.
+
+**Plan:**
+1. **Per asset class, not one blended number.** Stocks, bonds and volatility do not add up: 3x TMV
+   is a bet against Treasuries, not against stocks. Group each holding by its underlying into
+   stocks, bonds, volatility, commodities and cash, and show net leverage per group (for example
+   "Stocks +2.1x, Bonds -0.6x, Cash 20%"), plus gross exposure (the sum of absolute leverage).
+2. **Unknown tickers are shown, not guessed:** a holding missing from the map is listed with its
+   weight as "leverage not known", and the total says how much of the portfolio it covers.
+3. **Where:** a line in the Symphony Explainer's result, beside today's holdings (it already
+   computes them). Explainer only (owner, 2026-12-30).
+4. Same calculation for "what it would trade if the market closed now", so the change in leverage
+   from today to the next rebalance is visible.
+
+**Owner decisions, 2026-12-30:**
+1. **Part of the Symphony Explainer only** (no Database column).
+2. **Show both:** plain leverage (the map's figure) and beta-adjusted leverage (each holding's
+   leverage times its underlying's beta to SPY, so SOXL counts for more than 3x SPY). Beta comes from
+   prices the Explainer already loads; state the window used.
+3. **Volatility funds (VXX and the like) are their own group,** never netted against stocks.
+
+### V2.27: A Composer Atlas Account on X (planned 2026-12-30)
+
+**Owner request, 2026-12-30:** "create and build out a Composer Atlas twitter account for promoting
+our site. we will post things like best practices, updates on our site, best performing symphonies,
+investing related infographics, etc."
+
+**What it posts (owner's list):**
+1. **Best practices:** short, factual tips drawn from the guides, glossary and methodology (for
+   example how to read a drawdown, why out-of-sample beats backtest, threshold rebalancing).
+2. **Site updates:** new pages, tools and features, linked to the page. The PATCHNOTES entries are
+   the source; each post links the page it describes.
+3. **Best performing symphonies:** from the public database only, with the window, engine and
+   whether the figure is backtest or out-of-sample stated in the post or image. Never anything
+   from `creations/` (private) unless the owner says so for a given strategy.
+4. **Investing infographics:** charts made from the site's own data (Database, Research, Fed rate
+   page, Signal Miner), following the owner's Colour and Web Design standards and the dataviz rules
+   used on the site.
+
+**Setup:**
+- Handle, display name, bio and link to the site; profile and banner images from the brand tokens
+  (the owner kept the emoji mark, 2026-09-28: do not swap in a new logo).
+- Every post links back to a page; the pages already carry Open Graph and Twitter Card tags
+  (v1.78.0), so links show a card. Check the card for each linked page before the first post.
+- A short standing disclaimer in the bio and on performance posts: educational, backtests are not
+  live results, not investment advice.
+
+**Open questions for the owner:**
+1. Handle and display name?
+2. Posting by hand, or drafted here and scheduled? Posting through the X API means its rate limits
+   and cost tier apply, and the API usage rule (75-85% of every limit, random gap per call) with it.
+   The site stays static either way (no server, owner ruling).
+3. Cadence (posts a week) and the mix between the four kinds of post?
+4. Is the referral code mentioned (it lives only in `app.js`; posts would link the referral page,
+   never repeat the code)?
+5. Should "best performing" use the tier list once its walk-forward test settles, or a simple
+   metric such as out-of-sample CAGR with a minimum live period?
+
+### V2.26: Site Width Matches the All Strategies List (planned 2026-12-29)
+
+**Owner request, 2026-12-29:** "on wider browsers, the whole site's width should be the size of
+the All Strategies list."
+
+**Today:** the site column is `--max-width: 1280px` (`css/main.css`, `:root`). Only the Database's
+table tabs break out wider: `.db-tab-panel.db-wide` grows to up to 1632px of content (1680px with
+padding), centred, using `100cqw` of `.page-db` so it never causes a horizontal scroll (v1.92.1).
+On a wide window the nav, page header and tab bar stay at 1280px while the list below runs to
+1632px, so the edges do not line up (owner's screenshot of /database).
+
+**Plan:**
+1. One shared wide width for every page on wide windows: the same `max(100%, min(1632px, window
+   less side padding))` rule the Database tables use, applied to the nav, header and page column,
+   so the site's edges line up with the All Strategies list. Below ~1680px nothing changes.
+2. Then `.db-wide` breakout is no longer needed on the Database (the column is already that wide);
+   remove it rather than keep two width rules.
+3. Reading text keeps a comfortable line length: prose blocks (guides, glossary, strategy page
+   text, methodology) keep their own `max-width` inside the wider column, so only layout, tables,
+   charts and card grids use the extra width.
+4. Check against the owner's Template Interface Web Design standard (widths section; fetch it fresh,
+   see memory) before building; if the standard's widths differ, ask which wins.
+5. Verify in headless Edge at 1280, 1440, 1680, 1920 and 2560 px wide: no horizontal scroll, nav /
+   header / content edges aligned, charts and tables resize, print styles unchanged, mobile unchanged.
+
+**Open questions for the owner:** every page, or only the data-heavy ones (Database, Screener,
+Strategies, Research, tools)? Should prose pages (guides, glossary) stay at the narrower column?
 
 ### V2.25: ICDB Stat Parity (long term, planned 2026-12-29)
 
