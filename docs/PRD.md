@@ -3365,6 +3365,9 @@ numbering schemes; they answer different questions.
 | V2.20 | **Faster price loading in the Backtester.** Now the slowest part of a large run: Rain's Unified Best Signals (34 tickers) took 34 s in a local Edge test, about 32 s of it loading, mostly `priceLoader.ts` asking the relay for each ticker's days after the snapshot ("Fetching X from 2026-12-18 to 2026-12-22...", often "could not refresh, using cached data"), three tickers at a time (`loadTickers` CONCURRENCY 3). Ideas to measure first: skip the relay when `_recent.js` already reaches the latest finished session; one batched spark call for all tickers instead of one call each; a shorter timeout and remembering a failed relay for the session; higher concurrency. Must keep the same prices and results (re-run `backtest-src/engine-rs/parity/run.py` and compare a few full backtests before and after). Test locally in real-time headless Edge (see the Rust engine notes in The Backtester Clone) | Found 2026-12-21 while shipping the Rust engine | **Backlog, next candidate** |
 | V2.21 | **Signal Miner's Pass 1 loop in Rust/WebAssembly.** Measured 2026-12-21 on a copy of its inner loop: 10.4 ns per signal-day in JavaScript, 7.0 ns in WASM (1.5x), 3.9 ns native. Projected: a full 72-ticker run from about 6 min to about 4 min unthrottled, about 30 to 20 min at Medium. Same pattern as `backtest-src/engine-rs/` (no-import cdylib, embedded base64, JS fallback, bit-identical parity proof). Signal Miner is a plain HTML page with no build step, so this adds one (a small script that embeds the .wasm). The CPU throttle stays: ceilings are about heat, not speed. **Prerequisite:** repair `scripts/measure_throughput.py`, which fails with "IIFE tail not found" because `signal-miner.html` changed shape (`scripts/harness/_edge.py` needs updating), so before/after throughput can be measured honestly | Owner chose Rust/WASM first for processing, 2026-12-21 | **Backlog** |
 | V2.22 | **Rust/WebAssembly migration of the rest of the site (owner: "for all things", Composer Atlas only, 2026-12-21).** Full plan, inventory with measured verdicts, phases R0 to R6, acceptance rules and the owner decisions in **"V2.22: Rust/WebAssembly Migration Plan"** below. In short: R0 foundations (shared `wasm/` workspace, build script and loader, V8-exact math check, real-time timing harness, repaired Miner harness, `?engine=js` switch); R1 = V2.20 price loading (TypeScript); R2 = V2.21 Signal Miner; R3 finish the Backtester engine (netting, simulator, metrics); R4 RSI Backtester pages; R5 pages with nothing to port (Database, Ticker, Overfit, small tools: measured, DOM- or network-bound); R6 Python pipelines stay Python (network-bound). Backtester evaluator already done | Owner ruling 2026-12-21 | **Planned, waiting on the 6 owner decisions** |
+| V2.32 | **Navigation: Composer tools separate from general stock tools** (owner, 2026-12-30): split the single "Tools" dropdown into a group for tools that work on Composer symphonies and a group for tools that work on any stock or ETF. Breakdown in **"V2.32: Composer Tools Separate From General Stock Tools"** below | Requested by the owner 2026-12-30 | **Planned, not started.** Open questions in the breakdown |
+| V2.31 | **Recessions page: what a recession is, how it is measured, and every year marked yes or no** (owner, 2026-12-30): a plain-English definition, the three ways it is defined (official NBER dating, two quarters of falling real GDP, the Sahm rule) written out as formulas, a year-by-year table and infographics, built for search. Breakdown in **"V2.31: Recessions Page"** below | Requested by the owner 2026-12-30 | **Planned, not started** (owner: roadmap only). Open questions in the breakdown |
+| V2.30 | **Santa Claus rally page: SPY in the rally window, every year, including the one in progress** (owner, 2026-12-30): a plain-English definition, a table of every year, and three infographics (the last 5 years, the largest rallies, the worst years), built for search. Breakdown in **"V2.30: Santa Claus Rally Page"** below | Requested by the owner 2026-12-30 | **Planned, not started** (owner: roadmap only). Open questions in the breakdown |
 | V2.29 | **Leaderboard scoring rebuilt on walk-forward evidence** (owner, 2026-12-29/30): add the OOS/BT ratio as a scored metric and re-weight the models by what predicts the next 6-18 months, for the all-round goal (return, Sharpe and avoiding big drawdowns). Breakdown in **"V2.29: Leaderboard Scoring Rebuilt on Walk-Forward Evidence"** below | Requested 2026-12-29 | **Testing.** Ratio shape decided (smooth line, owner's top end). First walk-forward (public set, 2026-12-30): today's Simplified anti-predicts; confirm on the full database before any weight change |
 | V2.28 | **Net leverage of a symphony's holdings** (Discord request, owner agreed, 2026-12-30): allocation-weighted long/short leverage for the day (TQQQ +3, SSO +2, SQQQ -3), shown per asset class so bond funds like TMV do not mix with stocks, from the existing 837-ticker leveraged fund map. Breakdown in **"V2.28: Net Leverage of a Symphony's Holdings"** below | Requested 2026-12-30 | **Planned.** Owner 2026-12-30: Explainer only; plain and beta-adjusted leverage; volatility as its own group |
 | V2.27 | **A Composer Atlas account on X (Twitter) to promote the site** (owner, 2026-12-30): best practices, site updates, best performing symphonies (public database only) and investing infographics from the site's own data. Breakdown in **"V2.27: A Composer Atlas Account on X"** below | Requested by the owner 2026-12-30 | **Planned.** Open questions: handle, manual or scheduled posting, cadence |
@@ -7281,6 +7284,164 @@ Console.
 4. **Parity in CI:** add a GitHub Actions job that runs the parity harnesses when a crate or its page changes?
 5. **Signal Miner in a Web Worker** (page stays responsive during a run; the throttle stays)?
 6. **Order:** R0, R1, R2, R3, R4 as listed, or Signal Miner before price loading?
+
+### V2.32: Composer Tools Separate From General Stock Tools (planned 2026-12-30)
+
+**Request (owner, 2026-12-30):** separate the Composer-related tools from the general stock tools in the
+navigation.
+
+**Today** (`js/app.js`, the `links` array): one "Tools" dropdown holds nine tools in no grouping: RSI
+Signals, Signal Miner, Converter, Nodes, Symphony Explainer, K1 Lookup, RSI Backtester, Overfit Check and
+Ticker Lookup. ETF Cloner is deliberately not in the nav (footer and homepage Explore grid only).
+
+**Split** (owner, 2026-12-30: RSI Signals, RSI Backtester and Signal Miner are Composer tools; the rest is a
+draft to confirm when this starts; the Backtester and ETF Cloner would join the Composer group):
+
+| Composer tools | General stock tools (any ticker) |
+|---|---|
+| Symphony Explainer | Ticker Lookup |
+| Nodes | K1 Lookup |
+| Converter | |
+| Overfit Check | |
+| RSI Signals (owner) | |
+| RSI Backtester (owner) | |
+| Signal Miner (owner) | |
+
+**Scope:** desktop dropdowns and the mobile menu groups (`mobile-nav-group`) both change, and the homepage
+Explore grid and footer follow the same grouping. Labels in Title Case. The Template Interface standard
+governs widths and tap targets. No page URLs change, so no redirects and no search impact.
+
+**Decided (owner, 2026-12-30):**
+- Signal Miner is a Composer tool, and the Backtester and ETF Cloner join the nav (in principle; whether
+  each is ready to be promoted is reviewed first, see below).
+- Two separate dropdowns, not one menu with sections.
+
+**Open questions:**
+1. Group names, for example "Composer Tools" and "Market Tools".
+2. Undecided (owner): whether Strategies and Database move under a Composer group. First **review which
+   pages deserve to be standalone** top-level links and which belong in a group.
+3. Readiness of the Backtester (unlinked since 2026-11-03 by owner choice; parity with Composer and price
+   loading speed are still on the backlog) and of the ETF Cloner (relies on free public relays) before
+   they are promoted into the nav.
+
+**Readiness check (2026-12-30):**
+- **Backtester:** feature-complete for its purpose, but its results differ from Composer's (no trading
+  costs, different start-date rule; median CAGR gap about 10%, about 1% with 0.05% slippage applied), price
+  loading is slow (V2.20) and netting symphonies fall back to the slower engine. Recommendation: ship the
+  Composer-parity defaults (slippage and start-date rule, backlog item "Backtester parity with Composer")
+  before it enters the nav, or label it "Beta".
+- **ETF Cloner:** the live "fetch by ticker" path looks broken. One request through each of its three
+  relays for SPY's holdings: `proxy.cors.sh` and `api.allorigins.win` timed out after 20 s, and
+  `api.codetabs.com` returned 521 (its origin is down). The file-upload path does not use a relay and still
+  works. Before promoting it: re-test in a local browser to confirm, then replace or drop the relay path,
+  or label the ticker fetch as unreliable.
+
+### V2.30: Santa Claus Rally Page (planned 2026-12-30)
+
+**Request (owner, 2026-12-30):** a page with an infographic and a table about the Santa Claus rally,
+showing SPY's performance in the rally window for every year, including a window still in progress.
+Infographics: the last 5 years, the largest rallies, and the worst years. Very search-friendly for people
+looking it up, including a plain-English definition based on the Wikipedia article. Roadmap only for now.
+
+**What the rally is (plain-English draft, our own words, from Wikipedia's "Santa Claus rally"):** the
+Santa Claus rally is the tendency of US stocks to rise over seven trading days: the last five of December
+and the first two of January. Yale Hirsch first recorded it in the *Stock Trader's Almanac* in 1972. The
+2019 Almanac puts the average gain at 1.3%, with prices up in 76% of years, more than a typical
+seven-day stretch. It does not always come: the weeks before Christmas show no special strength, and in
+2024-25 the S&P 500 fell on every business day between Christmas and New Year's. There is no accepted
+explanation. Common theories: buying ahead of the January effect, thin holiday volume, less tax-loss
+selling than earlier in December, and short sellers on holiday. Every figure quoted from the article is
+checked against our own data before it ships, and the sources are cited.
+
+**The window, exactly:** from the close of the trading day before the window (the sixth-last trading day
+of December) to the close of the second trading day of January, using the NYSE calendar (holidays move it:
+2026-27 runs Thursday 2026-12-24 to Tuesday 2027-01-05, measured from the 2026-12-23 close).
+
+**Table (one row per season, newest first, labelled "2026-27" etc.):** window dates; SPY close before and
+at the end; return; up or down; worst point inside the window (max drawdown); best and worst day; status
+("Complete" or "In progress, day 4 of 7", with the return so far). Summary rows: average, median, share of
+years up, compared with the average seven-day return across all years. The table is real HTML in the page
+source (sortable by script), never drawn only by JavaScript, so crawlers and AI answers can read it.
+
+**Infographics** (Template Interface and Colour standards, the dataviz rules, SVG with a text summary):
+1. the last 5 seasons, a bar each, the current one marked "In progress";
+2. the largest rallies, top 10 seasons by return;
+3. the worst years, bottom 10 seasons.
+
+**Data:** SPY daily closes from the site's price cache (`backtest/price-cache/SPY.js` plus `_recent.js`,
+already refreshed every trading day by `refresh-backtest-prices.yml`), first full season 1993-94. A build
+script writes the table's JSON and the static HTML; the daily price workflow rebuilds it, so the
+in-progress row updates during the window. No new API feed.
+
+**Search (SEO):**
+- One topic, one URL, in the Guides collection (`/guides/santa-claus-rally`), canonical, in the sitemap
+  and `llms.txt`.
+- Title and H1 matching how people search, for example "Santa Claus Rally: Dates, Meaning and S&P 500
+  Returns by Year"; meta description with this year's dates.
+- The definition in the first paragraph (featured-snippet length), then "This year's Santa Claus rally"
+  with the dates and the live result.
+- An FAQ section in plain words (When is the Santa Claus rally? Is it real? What happens when it does not
+  come? Why does it happen?) with `FAQPage` JSON-LD, plus `Article` (with `dateModified`) and `Dataset`
+  JSON-LD for the table.
+- Alt text and captions on every chart; an Open Graph image per the documentation standard's sharing rules.
+- Internal links from the glossary and related guides; outbound citations to Wikipedia and the Almanac.
+
+**Open questions (ask one at a time when this starts):**
+1. Price return or total return (dividends in)? Recommended: price, to match the Almanac's figures.
+2. Seasons before 1993 from the S&P 500 index (back to 1950, as the Almanac does)? Needs a source for
+   the index; SPY alone starts at 1993-94.
+3. "Worst years": the lowest window return, or the deepest drawdown inside the window?
+4. A Guides page, or a new Research or seasonal section?
+
+### V2.31: Recessions Page (planned 2026-12-30)
+
+**Request (owner, 2026-12-30):** the same treatment for recessions: what a recession is, how to define it
+mathematically, and infographics and tables showing whether each year had a recession. Search-friendly.
+Roadmap only for now.
+
+**Plain-English definition (draft):** a recession is a broad fall in economic activity (output, jobs,
+income and spending) that lasts more than a few months. In the US there is no single formula; three
+definitions are in common use, and the page shows all three side by side:
+
+1. **Official dating, NBER.** The National Bureau of Economic Research's Business Cycle Dating
+   Committee names the peak and trough months, judging depth, how widespread the decline is, and how long
+   it lasts. It announces months after the fact. Data: FRED `USREC` (1 in a recession month, else 0).
+2. **Technical recession: two quarters of falling real GDP.** With quarterly real GDP `G(t)` (FRED
+   `GDPC1`), a technical recession is under way when `G(t) < G(t-1)` and `G(t-1) < G(t-2)`. Simple and
+   widely quoted, but not the official rule.
+3. **The Sahm rule, a real-time signal.** With `U` the monthly unemployment rate (FRED `UNRATE`),
+   `S(t) = avg(U(t), U(t-1), U(t-2)) - min of that 3-month average over the previous 12 months`. The rule
+   triggers when `S(t) >= 0.50` percentage points. FRED also publishes it (`SAHMCURRENT`, `SAHMREALTIME`).
+
+**Table (one row per year, newest first, from 1948):** NBER recession months in the year (0-12) and yes or
+no; technical recession yes or no; Sahm rule triggered yes or no; real GDP growth; peak unemployment;
+proposed for this site's readers: SPY's return that year (S&P 500 before 1993, if question 2 of V2.30
+finds a source). The current year shows the latest readings with their dates, and a short "Are we in a
+recession now?" panel says what each definition shows today, without forecasting.
+
+**Infographics:**
+1. a timeline since 1948 with NBER recessions shaded over real GDP growth;
+2. the three definitions side by side, showing where they agreed and where they did not (the page states
+   the examples only after checking them against the data);
+3. the longest and deepest recessions (months, GDP fall, unemployment rise).
+
+**Data:** FRED's public CSV download (no API key), the same source as `scripts/update_macro.py`, refreshed
+by the existing macro workflow. Quarterly and monthly data: a handful of downloads a month. FRED publishes
+no limit for the CSV download, so the pace must be set by the owner before it is built (usage rule:
+no defined limit, ask).
+
+**Search (SEO):** the same pattern as V2.30: `/guides/recession` (or similar), a title such as "What Is a
+Recession? Definition, How It Is Measured and US Recessions by Year", the definition first, the formulas
+written out, an FAQ (What is a recession? Who decides? Is two quarters of negative GDP a recession? What
+is the Sahm rule? Are we in a recession now? How long do recessions last? How do stocks do in
+recessions?) with `FAQPage`, `Article` and `Dataset` JSON-LD, real HTML tables, captioned charts, sitemap,
+`llms.txt`, and citations to NBER, FRED and the BEA.
+
+**Open questions (ask one at a time when this starts):**
+1. The FRED download pace (no published limit).
+2. Include SPY's yearly return in the table?
+3. Start year: 1948 (all three definitions available) or earlier for NBER dates alone (back to 1854)?
+4. Same section as the Santa Claus rally page?
 
 ### V2.29: Leaderboard Scoring Rebuilt on Walk-Forward Evidence (testing, 2026-12-30)
 
