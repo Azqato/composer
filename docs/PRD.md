@@ -3365,6 +3365,7 @@ numbering schemes; they answer different questions.
 | V2.20 | **Faster price loading in the Backtester.** Now the slowest part of a large run: Rain's Unified Best Signals (34 tickers) took 34 s in a local Edge test, about 32 s of it loading, mostly `priceLoader.ts` asking the relay for each ticker's days after the snapshot ("Fetching X from 2026-12-18 to 2026-12-22...", often "could not refresh, using cached data"), three tickers at a time (`loadTickers` CONCURRENCY 3). Ideas to measure first: skip the relay when `_recent.js` already reaches the latest finished session; one batched spark call for all tickers instead of one call each; a shorter timeout and remembering a failed relay for the session; higher concurrency. Must keep the same prices and results (re-run `backtest-src/engine-rs/parity/run.py` and compare a few full backtests before and after). Test locally in real-time headless Edge (see the Rust engine notes in The Backtester Clone) | Found 2026-12-21 while shipping the Rust engine | **Backlog, next candidate** |
 | V2.21 | **Signal Miner's Pass 1 loop in Rust/WebAssembly.** Measured 2026-12-21 on a copy of its inner loop: 10.4 ns per signal-day in JavaScript, 7.0 ns in WASM (1.5x), 3.9 ns native. Projected: a full 72-ticker run from about 6 min to about 4 min unthrottled, about 30 to 20 min at Medium. Same pattern as `backtest-src/engine-rs/` (no-import cdylib, embedded base64, JS fallback, bit-identical parity proof). Signal Miner is a plain HTML page with no build step, so this adds one (a small script that embeds the .wasm). The CPU throttle stays: ceilings are about heat, not speed. **Prerequisite:** repair `scripts/measure_throughput.py`, which fails with "IIFE tail not found" because `signal-miner.html` changed shape (`scripts/harness/_edge.py` needs updating), so before/after throughput can be measured honestly | Owner chose Rust/WASM first for processing, 2026-12-21 | **Backlog** |
 | V2.22 | **Rust/WebAssembly migration of the rest of the site (owner: "for all things", Composer Atlas only, 2026-12-21).** Full plan, inventory with measured verdicts, phases R0 to R6, acceptance rules and the owner decisions in **"V2.22: Rust/WebAssembly Migration Plan"** below. In short: R0 foundations (shared `wasm/` workspace, build script and loader, V8-exact math check, real-time timing harness, repaired Miner harness, `?engine=js` switch); R1 = V2.20 price loading (TypeScript); R2 = V2.21 Signal Miner; R3 finish the Backtester engine (netting, simulator, metrics); R4 RSI Backtester pages; R5 pages with nothing to port (Database, Ticker, Overfit, small tools: measured, DOM- or network-bound); R6 Python pipelines stay Python (network-bound). Backtester evaluator already done | Owner ruling 2026-12-21 | **Planned, waiting on the 6 owner decisions** |
+| V2.29 | **Leaderboard scoring rebuilt on walk-forward evidence** (owner, 2026-12-29/30): add the OOS/BT ratio as a scored metric and re-weight the models by what predicts the next 6-18 months, for the all-round goal (return, Sharpe and avoiding big drawdowns). Breakdown in **"V2.29: Leaderboard Scoring Rebuilt on Walk-Forward Evidence"** below | Requested 2026-12-29 | **Testing.** Ratio shape decided (smooth line, owner's top end). First walk-forward (public set, 2026-12-30): today's Simplified anti-predicts; confirm on the full database before any weight change |
 | V2.28 | **Net leverage of a symphony's holdings** (Discord request, owner agreed, 2026-12-30): allocation-weighted long/short leverage for the day (TQQQ +3, SSO +2, SQQQ -3), shown per asset class so bond funds like TMV do not mix with stocks, from the existing 837-ticker leveraged fund map. Breakdown in **"V2.28: Net Leverage of a Symphony's Holdings"** below | Requested 2026-12-30 | **Planned.** Owner 2026-12-30: Explainer only; plain and beta-adjusted leverage; volatility as its own group |
 | V2.27 | **A Composer Atlas account on X (Twitter) to promote the site** (owner, 2026-12-30): best practices, site updates, best performing symphonies (public database only) and investing infographics from the site's own data. Breakdown in **"V2.27: A Composer Atlas Account on X"** below | Requested by the owner 2026-12-30 | **Planned.** Open questions: handle, manual or scheduled posting, cadence |
 | V2.26 | **Site width matches the All Strategies list on wide windows** (owner, 2026-12-29). Breakdown in **"V2.26: Site Width Matches the All Strategies List"** below | Requested by the owner 2026-12-29 | **Planned.** Open questions: every page or only data pages; prose pages narrower |
@@ -7281,6 +7282,54 @@ Console.
 5. **Signal Miner in a Web Worker** (page stays responsive during a run; the throttle stays)?
 6. **Order:** R0, R1, R2, R3, R4 as listed, or Signal Miner before price loading?
 
+### V2.29: Leaderboard Scoring Rebuilt on Walk-Forward Evidence (testing, 2026-12-30)
+
+**Goal (owner):** the tier list ranks the best all-round symphonies, including avoiding big drawdowns,
+not the ones most likely to beat SPY. Weights are chosen by a held-out test, not by argument, and the
+owner is fine with upending the Leaderboard if the evidence says so.
+
+**Decided (owner, 2026-12-29/30):**
+- The OOS/BT ratio (live CAGR since the last edit / backtest CAGR) becomes a scored metric, best at 1.
+  Half weight for 90-364 live days, full from 365. Zero if either CAGR is at or below 0.
+- Grades, shown as labels only: below 1, S+ 0.95-1, S 0.85-0.95, A 0.75-0.85, B 0.65-0.75,
+  C 0.55-0.65, F under 0.55. Above 1 (owner's top end, "we shouldn't heavily penalize something for
+  overperformance"): S+ 1-1.25, S 1.25-1.5, A 1.5-2, B above 2, no ceiling.
+- Points follow a smooth line, never steps (owner: "gradual", no drop-offs). The line runs through 0.5 -> 0,
+  1.0 -> 100, 1.375 -> 80, 1.75 -> 60, 2.5 -> 40, then flat at 40. Code: `OWNER_LINE` in
+  `scripts/walkforward_scoring.py`.
+- Room for it comes mainly from Backtest Days (Test C: it predicts nothing for histories over two years).
+
+**Test:** `scripts/walkforward_scoring.py` (local files only). It recomputes every scored metric from
+daily values (`data/daily_series/`) up to cutoffs 6, 12 and 18 months back, scores the pool the way
+`database.html` does, and correlates each model's score with what happened after: annualised return vs
+SPY, Sharpe and max drawdown (the all-round score is their average), with bootstrap ranges against
+today's Simplified. Only symphonies edited before the cutoff count.
+
+**First result, public set (645-769 symphonies per cutoff, 2026-12-30)**, report in the owner's
+`Documents/composer-refresh-logs/walkforward-public-2026-12-30.md`:
+
+| Model | 6 months | 12 months | 18 months |
+|---|---|---|---|
+| Simplified today | -0.18 | -0.20 | -0.13 |
+| Advanced today | -0.01 | -0.01 | -0.07 |
+| Advanced without trailing returns | +0.07 | +0.03 | -0.05 |
+| Any model + the ratio (any shape) | within +-0.03 of the same model without it | | |
+
+- Today's Simplified anti-predicts: higher scores led to lower Sharpe and deeper drawdowns afterwards.
+  Its return weight (35 points out-of-sample return vs SPY, 25 ARR) favours aggressive strategies.
+- The ratio changes nothing measurable on this sample, so the owner's shape stands.
+- **Caveat:** 388 of the public rows were admitted on live data that overlaps the forward windows, a
+  selection bias. Confirm on the full database before changing any weights.
+
+**Next steps:**
+1. Full refresh (`python scripts/run_full_refresh.py`, about 5 hours, owner's go-ahead) so every
+   symphony has daily values, then `python scripts/walkforward_scoring.py` on the full set.
+2. If the result holds, test re-weighted Simplified candidates in the same harness, with more weight on
+   drawdown, Sharpe and Calmar and less on raw return. Pick by the test; the owner decides.
+3. Ship the chosen weights and the ratio metric in `database.html` (both models, the Methodology modal,
+   the score breakdown), with the PRD Section 14 model text updated.
+4. Re-run the test at each monthly public-set review (Section 12, "Public set rule").
+
 ### V2.28: Net Leverage of a Symphony's Holdings (planned 2026-12-30)
 
 **Request, 2026-12-30:** a Composer user on the owner's Discord, after trying the Symphony Explainer,
@@ -7405,9 +7454,8 @@ fill in as the scheduled refreshes run. Already equivalent: `bytes_size` (our no
   figures), no extra calls. Local only: gitignored and in `.assetsignore`. Purpose: the walk-forward
   test of the scoring model (score on data up to a cutoff, measure what happened after), which
   decides the OOS/BT ratio's weight. The scoring change waits for that test.
-- OOS/BT ratio in the tier list (owner, 2026-12-29), decided so far: a scored metric, best at 1.
-  Grades S+ 0.95-1.05, S 0.85-1.15, A 0.75-1.25, B 0.65-1.35, C 0.55-1.5, F outside (draft points
-  100/80/60/40/20/0; the line 100% - 200% x |ratio - 1| matches them within ~2 points on average).
+- OOS/BT ratio in the tier list (owner, 2026-12-29): a scored metric, best at 1. **Superseded 2026-12-30:**
+  the final grades, the owner's top end and the smooth points line are in V2.29 above.
   Half weight for 90-364 live days. Both CAGRs must be positive. Goal of the tier list: **best
   all-round, including avoiding big drawdowns**, not "most likely to beat SPY". Room comes mainly
   from Backtest Days in both models (Advanced Longevity split proposed 37 / 25 / 60).
