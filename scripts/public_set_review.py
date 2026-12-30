@@ -159,7 +159,8 @@ def main():
         ws.append(row)
     wb.save(pdb.PUBLIC_XLSX)
     print(f"Wrote {pdb.PUBLIC_XLSX.name}: +{len(adds)} rows, -{len(removes)} rows. "
-          "Next: python scripts/export_summary.py, build_oos.py, build_overfit.py, check_database_keys.py.")
+          "Next: python scripts/export_summary.py, build_oos.py, build_overfit.py, build_strategy_extras.py, "
+          "then check_database_keys.py and check_strategy_extras.py must PASS.")
 
 
 if __name__ == "__main__":

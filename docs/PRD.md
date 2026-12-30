@@ -2037,7 +2037,7 @@ The public set grows over time toward a goal of 500 (Section 14).
 
 **Public set rule (owner, 2026-12-30).** Applied by `scripts/public_set_review.py` (report by
 default; `--apply` backs up the xlsx to `Documents/composer-refresh-logs/` and adds and removes rows).
-Run monthly, by hand (owner, 2026-12-30: no scheduled job, since the full database and the xlsx exist only on the owner's machine): full refresh, then the report, then `--apply` on the owner's OK, then the usual rebuild and gates. Next due 2027-01-30. Visible curated strategies are always public and are never touched by it.
+Run monthly, by hand (owner, 2026-12-30: no scheduled job, since the full database and the xlsx exist only on the owner's machine): full refresh, then the report, then `--apply` on the owner's OK, then `export_summary.py`, `build_oos.py`, `build_overfit.py` and `build_strategy_extras.py`, and the gates `check_database_keys.py` and `check_strategy_extras.py` (a local slice refresh must also run `build_strategy_extras.py`, or the deploy gate fails). Next due 2027-01-30. Visible curated strategies are always public and are never touched by it.
 
 - **Add, proven live:** not excluded or a duplicate; 365+ days live since the last edit; live and
   backtest CAGR both above 0; OOS/BT ratio (live CAGR / backtest CAGR) of 0.70 or more, no upper
