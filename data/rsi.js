@@ -1,7 +1,7 @@
 // RSI signals data - loaded as a script tag so the site works with file:// protocol.
 // To update: run scripts/refresh_rsi.py
 window.RSI_DATA = {
-  "refreshed_at": "2026-12-30T21:09:26Z",
+  "refreshed_at": "2026-12-31T02:21:45Z",
   "tickers": [
     {
       "symbol": "XLF",
