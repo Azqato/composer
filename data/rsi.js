@@ -1,13 +1,13 @@
 // RSI signals data - loaded as a script tag so the site works with file:// protocol.
 // To update: run scripts/refresh_rsi.py
 window.RSI_DATA = {
-  "refreshed_at": "2027-01-01T02:33:37Z",
+  "refreshed_at": "2027-01-01T21:38:59Z",
   "tickers": [
     {
       "symbol": "XLF",
       "name": "Financial Select Sector SPDR",
-      "rsi_10": 45.3,
-      "price": 54.92,
+      "rsi_10": 45.1,
+      "price": 54.9,
       "price_date": "2026-12-31"
     },
     {
@@ -27,8 +27,8 @@ window.RSI_DATA = {
     {
       "symbol": "SPY",
       "name": "SPDR S&P 500 ETF",
-      "rsi_10": 48.0,
-      "price": 723.38,
+      "rsi_10": 48.1,
+      "price": 723.41,
       "price_date": "2026-12-31"
     },
     {
@@ -62,8 +62,8 @@ window.RSI_DATA = {
     {
       "symbol": "XLK",
       "name": "Technology Select Sector SPDR",
-      "rsi_10": 48.3,
-      "price": 163.0,
+      "rsi_10": 48.2,
+      "price": 162.99,
       "price_date": "2026-12-31"
     },
     {
@@ -76,8 +76,8 @@ window.RSI_DATA = {
     {
       "symbol": "XLE",
       "name": "Energy Select Sector SPDR",
-      "rsi_10": 61.7,
-      "price": 62.77,
+      "rsi_10": 61.5,
+      "price": 62.74,
       "price_date": "2026-12-31"
     },
     {
@@ -132,8 +132,8 @@ window.RSI_DATA = {
     {
       "symbol": "XLP",
       "name": "Consumer Staples Select Sector SPDR",
-      "rsi_10": 42.4,
-      "price": 87.86,
+      "rsi_10": 42.5,
+      "price": 87.88,
       "price_date": "2026-12-31"
     },
     {
@@ -153,8 +153,8 @@ window.RSI_DATA = {
     {
       "symbol": "DIA",
       "name": "SPDR Dow Jones Industrial Average ETF",
-      "rsi_10": 44.3,
-      "price": 494.33,
+      "rsi_10": 44.2,
+      "price": 494.26,
       "price_date": "2026-12-31"
     }
   ]
